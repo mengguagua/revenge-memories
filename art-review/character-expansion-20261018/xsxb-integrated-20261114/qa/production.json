@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "source": "Production Godot phone scene; before and after both independently rendered by the game. Contact-aligned only; no effect compositing in the review page.",
+  "cases": [
+    {
+      "id": "50c48d42760f",
+      "profile": "blue",
+      "contacts": 1,
+      "commits": 1,
+      "hpStart": 40.0,
+      "hpEnd": 32,
+      "source": "reviewed/hunapu-promoted-battle/original_class_21_promoted"
+    },
+    {
+      "id": "47e7d1c9cc28",
+      "profile": "red",
+      "contacts": 1,
+      "commits": 1,
+      "hpStart": 40.0,
+      "hpEnd": 32,
+      "source": "reviewed/eileen-promoted-battle/original_class_11_normal"
+    },
+    {
+      "id": "9fcc373633a5",
+      "profile": "silver",
+      "contacts": 1,
+      "commits": 1,
+      "hpStart": 40.0,
+      "hpEnd": 32,
+      "source": "reviewed/professions-class-10-ally-battle/original_class_10_normal"
+    },
+    {
+      "id": "43c4149136a0",
+      "profile": "silver",
+      "contacts": 1,
+      "commits": 1,
+      "hpStart": 40.0,
+      "hpEnd": 32,
+      "source": "reviewed/professions-class-10-enemy-battle/original_class_10_enemy_normal"
+    },
+    {
+      "id": "cinema-hunapu-sword-advanced",
+      "profile": "original",
+      "contacts": 1,
+      "commits": 1,
+      "hpStart": 40.0,
+      "hpEnd": 34,
+      "source": "hunapu-sword-advanced"
+    },
+    {
+      "id": "cinema-eileen-sword-advanced",
+      "profile": "original",
+      "contacts": 1,
+      "commits": 1,
+      "hpStart": 40.0,
+      "hpEnd": 34,
+      "source": "eileen-sword-advanced"
+    }
+  ],
+  "checks": [
+    "identical source program",
+    "identical resolved event",
+    "exactly one contact and one commit",
+    "identical final target and source HP",
+    "no phone layout errors"
+  ],
+  "presentation": "Full XSXB retargeted to each actual weapon hilt/tip and mirrored sweep. Soft highlights and longer visibility preserved. Blue downward/upward cuts distinct, upward gain 0.72. Criticals unchanged.",
+  "device": "Apple M1 Max / Godot 4.7.1 Compatibility; background guarded desktop render; not an iPhone recording"
+}

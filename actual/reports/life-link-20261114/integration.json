@@ -1,0 +1,56 @@
+{
+  "status": "integrated",
+  "native_project": "actual/project.godot",
+  "rules": {
+    "passed": true,
+    "checks": 32
+  },
+  "native_ui_and_animation": {
+    "passed": true,
+    "checks": 113,
+    "viewports": [
+      "PC 426x240",
+      "minimum 256x240",
+      "wide phone 2556x1179",
+      "compact phone 1334x750"
+    ],
+    "guarded_background": true
+  },
+  "cover_regression": {
+    "passed": true,
+    "checks": 29
+  },
+  "old_experience_regression": {
+    "passed": false,
+    "same_as_preintegration": true,
+    "assertion_failures": 15,
+    "lookup_error": "class 27"
+  },
+  "changed_existing_files": [
+    "actual/core/campaign_experience.gd",
+    "actual/core/critical_cinema.gd",
+    "actual/core/campaign_save_validation.gd",
+    "actual/core/legacy_game_state.gd",
+    "actual/core/main.gd",
+    "actual/core/legacy_main.gd",
+    "actual/core/game_state.gd",
+    "actual/core/story_memories.gd",
+    "actual/core/battlefield_tactics.gd"
+  ],
+  "new_source_files": [
+    "actual/core/life_link_rules.gd",
+    "actual/core/life_link_screen.gd",
+    "actual/tests/life_link_rules.gd",
+    "actual/tools/capture_life_link.gd"
+  ],
+  "preserved_source_files": [
+    "actual/core/battle_animation.gd",
+    "actual/core/phone_shell.gd"
+  ],
+  "runtime_gallery": "art-review/life-link-20261114/runtime/index.html",
+  "isolated_save_roots": [
+    "/private/tmp/life-link-rules",
+    "/private/tmp/life-link-capture"
+  ],
+  "device_installation": false
+}

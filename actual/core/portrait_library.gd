@@ -23,7 +23,12 @@ static func phase_key(game, id: String) -> String:
 		return "eileen_chart" if game.flags.get("sea_chart_collected",false) else "eileen_departure"
 	return id
 static func unit(game, actor: Dictionary) -> Dictionary:
+	if bool(actor.get("phantom",false)):
+		var path="res://assets/phantom-portraits-20261113/class-%d.png"%int(actor.get("class_id",0))
+		return {"path":path,"size":[48,48],"key":"phantom_class_"+str(actor.class_id)} if ResourceLoader.exists(path) else {}
 	if bool(actor.get("campaign_final_boss",false)):return entry("vucub")
+	if actor.get("side","")=="enemy" and int(actor.get("class_id",0))==17:
+		return {"path":"res://assets/monster-portraits-20261117/bonewalker.png","size":[48,48],"key":"enemy_body_17"}
 	if actor.get("side","")=="enemy" and int(actor.get("class_id",0)) in [3,5,17,18]:
 		var cid=int(actor.class_id)
 		var path="res://assets/innate-enemies-20261023/class-%d-portrait.png"%cid
@@ -52,6 +57,11 @@ static func dialogue_emotion(page: Dictionary) -> String:
 	var text=str(page.get("text","")).replace("\n","")
 	return str(data().get("dialogue_emotions",{}).get(text,""))
 static func speaker(game, name: String, emotion: String="") -> Dictionary:
+	if name=="费恩":return entry("old_sailor")
+	if name in ["罗恩","持弓的渔民","持弓的人"]:return entry("roan")
+	if name=="女骑士":return entry("shia")
+	if name=="军港引航者":return entry("sailor")
+	if name=="薇娅的舵手":return entry("old_sailor")
 	if name == "舰队首领" and game.stage_id == 202:
 		var commander = game.find_unit("F22_boss")
 		if not commander.is_empty():return unit(game, commander)

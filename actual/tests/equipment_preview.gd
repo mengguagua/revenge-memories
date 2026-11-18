@@ -31,8 +31,8 @@ func run():
 	check(row(data,"power").delta==1,"iron sword raises effective attack by one")
 	check(g.convoy==inventory and g.roster==roster and g.flags==flags,"preview leaves inventory, roster and flags untouched")
 	var archer=g._initial_character("daan");archer.item_id=64;data=Compare.compare(archer,20,g.catalog.classes)
-	check(row(data,"power").delta==1 and row(data,"hit").delta==-5 and row(data,"speed").delta==-1 and row(data,"range").delta==2,"steel bow displays simultaneous power/range gains and hit/speed losses")
-	check(row(data,"hit").delta_text=="-5%" and row(data,"power").delta_text=="+1","positive and negative values carry explicit signs")
+	check(row(data,"power").delta==1 and row(data,"hit").delta==-10 and row(data,"speed").delta==-1 and row(data,"range").delta==2,"steel bow displays simultaneous power/range gains and hit/speed losses")
+	check(row(data,"hit").delta_text=="-10%" and row(data,"power").delta_text=="+1","positive and negative values carry explicit signs")
 	details.steel_bow=data
 	var mage=g._initial_character("hervi");mage.item_id=65;data=Compare.compare(mage,66,g.catalog.classes)
 	check(row(data,"power").delta==1 and row(data,"hit").delta==5 and row(data,"speed").delta==-1,"iron focus uses actual magic profile and added weight")
@@ -44,7 +44,7 @@ func run():
 	check(not data.can_equip and data.reason.contains("不适配") and int(data.after.power)==10,"unusable lance supplies no sword-user weapon bonus")
 	check(g.equipment_preview("hunapu",-1).is_empty() and g.equipment_preview("hunapu",99).is_empty(),"bad inventory indices rejected")
 	check(g.equipment_preview("eileen",0).is_empty(),"other army cannot withdraw this army's inventory")
-	for spec in [["otto",4,false],["otto",7,false],["otto",17,false],["hunapu",17,true]]:
+	for spec in [["otto",4,false],["otto",7,false],["otto",17,false],["hunapu",18,true],["hunapu",17,false],["eileen",17,true]]:
 		var actor=g._initial_character(spec[0]);check(Compare.compare(actor,spec[1],g.catalog.classes).compatible==spec[2],"special class and personal restriction "+str(spec))
 	var hero=g.roster.hunapu.duplicate(true);hero.promoted=true
 	check(Compare.compare(hero,64,g.catalog.classes).compatible,"promoted protagonist can use a bow")
@@ -55,7 +55,7 @@ func run():
 	data=Compare.compare(hero,51,g.catalog.classes)
 	check(row(data,"defence").delta==0 and data.target_description.contains("仅对魔物"),"holy shield conditional bonus is explained rather than made universal")
 	data=Compare.compare(hero,53,g.catalog.classes)
-	check(row(data,"defence").delta==13 and row(data,"resistance").delta==13,"dragon shield actual defence and resistance")
+	check(row(data,"defence").delta==5 and row(data,"resistance").delta==5,"escort shield actual defence and resistance")
 	hero.strength=50;data=Compare.compare(hero,15,g.catalog.classes)
 	check(row(data,"power").after==15,"lightning sword keeps fixed magic power instead of adding strength")
 	var healer=g._initial_character("fula");healer.magic_flags=0;healer.item_id=65;data=Compare.compare(healer,66,g.catalog.classes)

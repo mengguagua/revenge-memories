@@ -1,0 +1,2387 @@
+{
+  "passed": true,
+  "probe": false,
+  "source": "Original XSXB WebGL shader, composer, bloom and particle functions; original fable example textures and recipe",
+  "setup": {
+    "ready": true,
+    "renderer": "WebKit WebGL",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "layers": 3,
+    "fx": {
+      "seed": 7,
+      "sparks": {
+        "on": 1,
+        "count": 170,
+        "color": "#ff9a2e",
+        "hdr": 3.4,
+        "size": 1,
+        "speed": 1,
+        "len": 1,
+        "life": 1,
+        "colorHex": "#ff9a2e"
+      },
+      "drops": {
+        "on": 1,
+        "count": 30,
+        "color": "#dfe9ff",
+        "size": 1,
+        "speed": 1,
+        "life": 1,
+        "colorHex": "#dfe9ff"
+      },
+      "smoke": {
+        "on": 1,
+        "count": 44,
+        "tint": "rgb(230,232,242)",
+        "opacity": 0.6,
+        "size": 1.5,
+        "life": 1,
+        "flipbook": "assets/smoke_sheet_2048.png in the XSXB-Slash repo: 16x16 cells = 8 variants x 32 frames (variant v uses rows 2v, 2v+1), RGB = shade, A = mask"
+      }
+    },
+    "emit": {
+      "key": "0.24|-95|85|10",
+      "a": 0.029166666666666667,
+      "b": 0.20833333333333334,
+      "per": 10.24
+    },
+    "recipe": {
+      "format": "XSXB-Slash-recipe",
+      "version": 1,
+      "spec": "docs/SPEC.md in the XSXB-Slash repository: strip UVs, shader formula and per-engine notes",
+      "conventions": {
+        "stripU": "U = age / lifeS of the sample: 0 at the blade (newest), 1 at the oldest end",
+        "stripV": "V = 0 inner edge (towards the hilt), 1 outer edge (the blade tip path)",
+        "dist": "metres travelled by the blade tip since the swing started (second UV channel .x)",
+        "textureRows": "top image row = outer edge (V=1). Sample at (U, 1-V) in top-left-origin engines (UE, Godot); at (U, V) in Unity",
+        "colors": "linear RGB 0..1 (colorHex is the sRGB picker value)",
+        "order": "draw layers in array order; later layers on top"
+      },
+      "constants": {
+        "erodeBase": -0.12,
+        "erodeAgePow": 1.5,
+        "erodeInner": 0.1,
+        "maskTileV": 0.8,
+        "maskAgeDrift": 0.15,
+        "detailGain": 1.6,
+        "headSoft": 0.005
+      },
+      "textures": {
+        "shape": {
+          "file": "textures/shape.png",
+          "wrap": "clamp",
+          "srgb": false,
+          "size": [
+            1024,
+            256
+          ]
+        },
+        "mask": {
+          "file": "textures/mask.png",
+          "wrap": "repeat",
+          "srgb": false,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "highlight": {
+          "file": "textures/highlight.png",
+          "wrap": "clamp",
+          "srgb": false,
+          "size": [
+            1024,
+            256
+          ]
+        }
+      },
+      "layers": [
+        {
+          "name": "body",
+          "blend": "alpha",
+          "color": [
+            0.521,
+            0.5972,
+            0.88792
+          ],
+          "colorHex": "#BFCBF2",
+          "alpha": 0.96,
+          "hdr": 1,
+          "widthM": 0.8,
+          "lifeS": 0.4,
+          "taper": 0.55,
+          "windowNarrow": 0.6,
+          "shapeTexture": "shape",
+          "maskAmount": 0.55,
+          "maskTilePerM": 0.6,
+          "maskPanPerS": -0.35,
+          "erodeSpeed": 0.85,
+          "erodeSharp": 6,
+          "edgeWidth": 0.08,
+          "edgeGlow": 0,
+          "edgeColor": [
+            0.58408,
+            0.32314,
+            0.05951
+          ],
+          "highlight": 0,
+          "highlightColor": [
+            1,
+            0.64448,
+            0.19462
+          ],
+          "turbulence": {
+            "amount": 0,
+            "tilePerM": 2.2
+          },
+          "uvOffset": {
+            "shape": [
+              0,
+              0
+            ],
+            "highlight": [
+              0,
+              0
+            ],
+            "mask": [
+              0,
+              0
+            ]
+          },
+          "maskBlurLod": 0,
+          "highlightAlpha": 0,
+          "gnaw": null,
+          "ageColor": {
+            "color": [
+              0.01444,
+              0.01521,
+              0.01938
+            ],
+            "colorHex": "#202126",
+            "amount": 0
+          }
+        },
+        {
+          "name": "inner",
+          "blend": "additive",
+          "color": [
+            1,
+            0.89627,
+            0.71569
+          ],
+          "colorHex": "#fff3dc",
+          "alpha": 1,
+          "hdr": 0.32,
+          "widthM": 0.5,
+          "lifeS": 0.26,
+          "taper": 0.55,
+          "windowNarrow": 0.6,
+          "shapeTexture": "shape",
+          "maskAmount": 0.55,
+          "maskTilePerM": 0.6,
+          "maskPanPerS": -0.35,
+          "erodeSpeed": 0.85,
+          "erodeSharp": 6,
+          "edgeWidth": 0.08,
+          "edgeGlow": 0,
+          "edgeColor": [
+            0.58408,
+            0.32314,
+            0.05951
+          ],
+          "highlight": 0,
+          "highlightColor": [
+            1,
+            0.64448,
+            0.19462
+          ],
+          "turbulence": {
+            "amount": 0,
+            "tilePerM": 2.2
+          },
+          "uvOffset": {
+            "shape": [
+              0,
+              0
+            ],
+            "highlight": [
+              0,
+              0
+            ],
+            "mask": [
+              0,
+              0
+            ]
+          },
+          "maskBlurLod": 0,
+          "highlightAlpha": 0,
+          "gnaw": null,
+          "ageColor": {
+            "color": [
+              0.01444,
+              0.01521,
+              0.01938
+            ],
+            "colorHex": "#202126",
+            "amount": 0
+          }
+        },
+        {
+          "name": "gold",
+          "blend": "additive",
+          "color": [
+            1,
+            0.32314,
+            0.02732
+          ],
+          "colorHex": "#ff9a2e",
+          "alpha": 1,
+          "hdr": 2.6,
+          "widthM": 0.22,
+          "lifeS": 0.18,
+          "taper": 0.5,
+          "windowNarrow": 0.4,
+          "shapeTexture": "highlight",
+          "maskAmount": 0.8,
+          "maskTilePerM": 0.6,
+          "maskPanPerS": -0.35,
+          "erodeSpeed": 1.2,
+          "erodeSharp": 6,
+          "edgeWidth": 0.08,
+          "edgeGlow": 0,
+          "edgeColor": [
+            0.58408,
+            0.32314,
+            0.05951
+          ],
+          "highlight": 0,
+          "highlightColor": [
+            1,
+            0.64448,
+            0.19462
+          ],
+          "turbulence": {
+            "amount": 0,
+            "tilePerM": 2.2
+          },
+          "uvOffset": {
+            "shape": [
+              0,
+              0
+            ],
+            "highlight": [
+              0,
+              0
+            ],
+            "mask": [
+              0,
+              0
+            ]
+          },
+          "maskBlurLod": 0,
+          "highlightAlpha": 0,
+          "gnaw": null,
+          "ageColor": {
+            "color": [
+              0.01444,
+              0.01521,
+              0.01938
+            ],
+            "colorHex": "#202126",
+            "amount": 0
+          }
+        }
+      ],
+      "fx": {
+        "note": "preview-only in the v1 engine ports (they draw the ribbon layers); numbers are here so you can rebuild them in your engine",
+        "refraction": [],
+        "sparks": {
+          "on": 1,
+          "count": 170,
+          "color": [
+            1,
+            0.32314,
+            0.02732
+          ],
+          "hdr": 3.4,
+          "size": 1,
+          "speed": 1,
+          "len": 1,
+          "life": 1,
+          "colorHex": "#ff9a2e"
+        },
+        "drops": {
+          "on": 1,
+          "count": 30,
+          "color": [
+            0.73791,
+            0.81485,
+            1
+          ],
+          "size": 1,
+          "speed": 1,
+          "life": 1,
+          "colorHex": "#dfe9ff"
+        },
+        "smoke": {
+          "on": 1,
+          "count": 44,
+          "tint": [
+            0.7913,
+            0.80695,
+            0.88792
+          ],
+          "opacity": 0.6,
+          "size": 1.5,
+          "life": 1,
+          "flipbook": "assets/smoke_sheet_2048.png in the XSXB-Slash repo: 16x16 cells = 8 variants x 32 frames (variant v uses rows 2v, 2v+1), RGB = shade, A = mask"
+        }
+      },
+      "preview": {
+        "background": "#002FA7",
+        "bloomStrength": 0.85,
+        "bloomThreshold": 1,
+        "swingDurationS": 0.24,
+        "bladeLengthM": 1.2,
+        "hiltOffsetM": 0.2,
+        "weapon": "默认刀",
+        "previewImage": "preview.png",
+        "previewTimeS": 0.149
+      },
+      "generator": {
+        "shape": {
+          "seed": 668801,
+          "outerBottom": 1,
+          "size": 1024,
+          "strands": 59,
+          "clump": 0.5011630767839961,
+          "clusters": 4,
+          "outerDensity": 0.35295446068048475,
+          "width": 0.013720508090220393,
+          "widthVar": 0.9351934528909623,
+          "lenIn": 0.41102517836261543,
+          "lenOut": 0.8649539864109829,
+          "power": 1.419981752475724,
+          "jitter": 0.16644856514176354,
+          "lobes": 3,
+          "lobeAmp": 0.060618716168683015,
+          "headStart": 0.01226506698410958,
+          "headWave": 0.00472063161060214,
+          "headSoft": 0.007357275059446692,
+          "headMargin": 0.002,
+          "taper": 0.8706202356843278,
+          "tipPow": 1.3096116952365264,
+          "drift": 0.03771651381626725,
+          "wobble": 0.005116591747151688,
+          "intVar": 0.4180283205234446,
+          "tailFade": 0.9398095151409507,
+          "gain": 0.9385926022194326,
+          "rim": 0.7748365650186315,
+          "rimLen": 0.9172557905875146,
+          "rimWidth": 0.00768476801016368,
+          "bigU": 14,
+          "bigV": 2.5,
+          "smallU": 2.5,
+          "smallV": 0.75,
+          "mix": 0.5,
+          "margin": 0.04
+        },
+        "mask": {
+          "seed": 416739,
+          "size": 512,
+          "eq": 1,
+          "style": "smoke",
+          "p": {
+            "cells": 5,
+            "oct": 6,
+            "warp": 0.8997283624485135,
+            "stretch": 1.0587005659006536
+          }
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "frame": 87,
+      "time": 1.45,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 0.11495866666666649
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            21,
+            21,
+            21
+          ],
+          "sparks": 75,
+          "drops": 14,
+          "smoke": 24
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 88,
+      "time": 1.4666666666666666,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 0.22329199999999944
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            44,
+            44,
+            40
+          ],
+          "sparks": 170,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 89,
+      "time": 1.4833333333333334,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 0.3316253333333338
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.1015580000000002
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            44,
+            33,
+            14
+          ],
+          "sparks": 170,
+          "drops": 30,
+          "smoke": 44
+        },
+        {
+          "samples": [
+            18,
+            18,
+            18
+          ],
+          "sparks": 67,
+          "drops": 14,
+          "smoke": 22
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 90,
+      "time": 1.5,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 0.4399586666666668
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.14822466666666667
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            41,
+            7,
+            0
+          ],
+          "sparks": 160,
+          "drops": 30,
+          "smoke": 44
+        },
+        {
+          "samples": [
+            29,
+            29,
+            29
+          ],
+          "sparks": 109,
+          "drops": 20,
+          "smoke": 29
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 91,
+      "time": 1.5166666666666666,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 0.5482919999999998
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.1948913333333332
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            15,
+            0,
+            0
+          ],
+          "sparks": 126,
+          "drops": 30,
+          "smoke": 44
+        },
+        {
+          "samples": [
+            40,
+            40,
+            40
+          ],
+          "sparks": 159,
+          "drops": 26,
+          "smoke": 41
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 92,
+      "time": 1.5333333333333334,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 0.6566253333333341
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.24155800000000033
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 93,
+          "drops": 30,
+          "smoke": 44
+        },
+        {
+          "samples": [
+            44,
+            44,
+            36
+          ],
+          "sparks": 170,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 93,
+      "time": 1.55,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 0.764958666666667
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.2882246666666668
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 59,
+          "drops": 30,
+          "smoke": 44
+        },
+        {
+          "samples": [
+            44,
+            44,
+            25
+          ],
+          "sparks": 170,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 94,
+      "time": 1.5666666666666667,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 0.873292
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.33489133333333326
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 34,
+          "drops": 30,
+          "smoke": 44
+        },
+        {
+          "samples": [
+            44,
+            33,
+            13
+          ],
+          "sparks": 170,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 95,
+      "time": 1.5833333333333333,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 0.9816253333333329
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.3815579999999998
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 6,
+          "drops": 30,
+          "smoke": 44
+        },
+        {
+          "samples": [
+            44,
+            21,
+            2
+          ],
+          "sparks": 168,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 96,
+      "time": 1.6,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 1.0899586666666672
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.4282246666666669
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 30,
+          "smoke": 44
+        },
+        {
+          "samples": [
+            44,
+            10,
+            0
+          ],
+          "sparks": 161,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 97,
+      "time": 1.6166666666666667,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 1.1982920000000001
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.4748913333333334
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 28,
+          "smoke": 44
+        },
+        {
+          "samples": [
+            33,
+            0,
+            0
+          ],
+          "sparks": 151,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 98,
+      "time": 1.6333333333333333,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 1.306625333333333
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.521558
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 23,
+          "smoke": 44
+        },
+        {
+          "samples": [
+            21,
+            0,
+            0
+          ],
+          "sparks": 136,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 99,
+      "time": 1.65,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 1.414958666666666
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.5682246666666664
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 18,
+          "smoke": 40
+        },
+        {
+          "samples": [
+            10,
+            0,
+            0
+          ],
+          "sparks": 119,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 100,
+      "time": 1.6666666666666667,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 1.5232920000000005
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.6148913333333336
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 13,
+          "smoke": 34
+        },
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 104,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 101,
+      "time": 1.6833333333333333,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 1.6316253333333335
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.6615580000000001
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 4,
+          "smoke": 24
+        },
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 90,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 102,
+      "time": 1.7,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 1.7399586666666664
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.7082246666666666
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 15
+        },
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 75,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 103,
+      "time": 1.7166666666666666,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 1.8482919999999994
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.754891333333333
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 5
+        },
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 61,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 104,
+      "time": 1.7333333333333334,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 1.9566253333333339
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.8015580000000002
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 2
+        },
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 54,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 105,
+      "time": 1.75,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 2.064958666666667
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.8482246666666667
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        },
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 43,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 106,
+      "time": 1.7666666666666666,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 2.173292
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.8948913333333331
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        },
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 27,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 107,
+      "time": 1.7833333333333334,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 2.2816253333333343
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.9415580000000003
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        },
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 13,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 108,
+      "time": 1.8,
+      "phases": [
+        {
+          "name": "sword sweep",
+          "onset": 1.446032,
+          "rate": 6.5,
+          "x": 200,
+          "y": 208,
+          "ppm": 30,
+          "roll": 0,
+          "lead": 0.06,
+          "time": 2.3899586666666672
+        },
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 0.9882246666666668
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        },
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 3,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 109,
+      "time": 1.8166666666666667,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.0348913333333332
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 110,
+      "time": 1.8333333333333333,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.0815579999999998
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 111,
+      "time": 1.85,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.1282246666666669
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 30,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 112,
+      "time": 1.8666666666666667,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.1748913333333333
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 29,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 113,
+      "time": 1.8833333333333333,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.2215579999999997
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 28,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 114,
+      "time": 1.9,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.2682246666666663
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 25,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 115,
+      "time": 1.9166666666666667,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.3148913333333334
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 22,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 116,
+      "time": 1.9333333333333333,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.3615579999999998
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 21,
+          "smoke": 44
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 117,
+      "time": 1.95,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.4082246666666665
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 18,
+          "smoke": 41
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 118,
+      "time": 1.9666666666666666,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.4548913333333329
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 15,
+          "smoke": 37
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 119,
+      "time": 1.9833333333333334,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.501558
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 13,
+          "smoke": 34
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 120,
+      "time": 2,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.5482246666666666
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 13,
+          "smoke": 33
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 121,
+      "time": 2.0166666666666666,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.594891333333333
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 8,
+          "smoke": 27
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 122,
+      "time": 2.033333333333333,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.6415579999999996
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 3,
+          "smoke": 22
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 123,
+      "time": 2.05,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.688224666666666
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 18
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 124,
+      "time": 2.066666666666667,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.7348913333333338
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 16
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 125,
+      "time": 2.0833333333333335,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.7815580000000002
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 14
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 126,
+      "time": 2.1,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.8282246666666668
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 8
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 127,
+      "time": 2.1166666666666667,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.8748913333333332
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 3
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 128,
+      "time": 2.1333333333333333,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.9215579999999997
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 2
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 129,
+      "time": 2.15,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 1.9682246666666663
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 2
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 130,
+      "time": 2.1666666666666665,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 2.014891333333333
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 1
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 131,
+      "time": 2.183333333333333,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 2.0615579999999993
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 132,
+      "time": 2.2,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 2.108224666666667
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 133,
+      "time": 2.216666666666667,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 2.154891333333334
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 134,
+      "time": 2.2333333333333334,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 2.2015580000000003
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 135,
+      "time": 2.25,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 2.2482246666666668
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 136,
+      "time": 2.2666666666666666,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 2.294891333333333
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 137,
+      "time": 2.283333333333333,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 2.3415579999999996
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    },
+    {
+      "frame": 138,
+      "time": 2.3,
+      "phases": [
+        {
+          "name": "contact follow-through",
+          "onset": 1.471765,
+          "rate": 2.8,
+          "x": 168,
+          "y": 168,
+          "ppm": 44,
+          "roll": 0,
+          "lead": 0.04,
+          "time": 2.388224666666666
+        }
+      ],
+      "counts": [
+        {
+          "samples": [
+            0,
+            0,
+            0
+          ],
+          "sparks": 0,
+          "drops": 0,
+          "smoke": 0
+        }
+      ],
+      "fingerprint": "50891c97aa191bfa68fd54221acf5e567be20738341f1b9a999ae881c54ffc6d"
+    }
+  ],
+  "exceptions": []
+}

@@ -1,0 +1,224 @@
+extends SceneTree
+const State=preload("res://core/game_state.gd")
+const Story=preload("res://core/chapter2_tail_story.gd")
+const Battle=preload("res://core/late_battle_dialogue.gd")
+var checks=[]
+var errors=[]
+var ui
+var save_index=0
+func _initialize():call_deferred("run")
+func check(ok:bool,label:String):
+	checks.append({"label":label,"passed":ok})
+	if not ok:errors.append(label);push_error(label)
+func words(pages:Array)->String:return "／".join(pages.map(func(p):return str(p.speaker)+"："+str(p.text).replace("\n","")))
+func fixture(stage:int):
+	var g=State.new();save_index+=1
+	g.save_path="/private/tmp/ch2-tail-test-%d.json"%save_index;g.slot_directory="/private/tmp/ch2-tail-test-slots"
+	g.new_game();g.cleared_stages.append(105);g.flags.chapter1_complete=true
+	check(g.begin_chapter_two(),"fixture chapter-two transition %d"%stage)
+	g.world_node=int(g.stages[stage].node)
+	check(g.start_battle(stage),"start actual stage %d"%stage)
+	return g
+func read_pages(g,pages:Array):
+	for page in pages:Story.page_read(g,page)
+func near(g,id:String):
+	var u=g.find_unit("eileen");var target=g.find_unit(id)
+	u.position=[int(target.position[0])+1,int(target.position[1])];u.acted=false;g.selected_id="eileen"
+	return u
+func key(code:int):
+	var e=InputEventKey.new();e.physical_keycode=code;e.pressed=true;ui._input(e)
+	e=InputEventKey.new();e.physical_keycode=code;ui._input(e)
+func finish():
+	var deadline=Time.get_ticks_msec()+12000
+	while Time.get_ticks_msec()<deadline:
+		if ui.view=="plot" and not ui.recruitment_paused():key(KEY_Z)
+		await process_frame
+		if ui.view!="plot" and not ui.busy and not ui.recruitment_paused():return
+	check(false,"dialogue returns control: "+ui.view)
+func attach(g):
+	if ui!=null:ui.queue_free();await process_frame
+	ui=load("res://scenes/main.tscn").instantiate();ui.game=g;root.add_child(ui)
+	await process_frame;ui.instant_mode=true;ui.view="battle";ui.busy=false
+func hub(action:String):
+	ui.hub_controller.action(action);await process_frame
+	await finish();return words(ui.plot_pages)
+func run():
+	var g=fixture(203)
+	var start=Battle.resolve(g,[],"F23-BEGIN")
+	check(g.find_unit("roan").name_zh=="持弓的渔民" and start.any(func(p):return p.text.contains("我叫罗恩")),"F23 first shows a bowman and introduces him in the opening")
+	check(words(start).contains("做笔买卖") and words(start).contains("借住房屋"),"F23 preserves the reviewed bargain for shelter")
+	check(words(start).contains("我叫艾琳，我们来自风灯岛") and words(start).contains("船上有伤员"),"F23 mandatory opening explains who arrived and why")
+	check(words(start).contains("村民出海时候临时住的") and words(start).contains("本来住岛中央"),"F23 distinguishes the visible shared boat sheds from the inland village")
+	check(words(start).contains("以前只在北边森林") and words(start).contains("它们不断出现"),"F23 explains the recent monster attacks")
+	read_pages(g,start)
+	check(Story.known(g,"roan") and g.find_unit("roan").name_zh=="罗恩","reading the opening introduces Roan before free movement")
+	var followup=words(Story.resolve(g,"CH2-TALK:roan"))
+	check(followup.contains("飞行魔物") and not followup.contains("我叫罗恩"),"optional Talk gives the reviewed flying-enemy warning")
+	check(not words(Battle.resolve(g,[],"F23-END")).contains("我叫罗恩"),"victory does not introduce Roan again after the opening")
+	for stage in [203,204,205,212]:
+		g=fixture(stage);var id=str(Story.TALKS[stage]);var actor=near(g,id)
+		if stage in [205,212]:
+			check(not g.interactions_for(actor).any(func(o):return o.get("kind","")=="ch2_talk"),"locked NPC has no premature talk %d"%stage)
+			g.ChapterTwo.interact(g,"pilot_prison" if stage==205 else "hideout")
+		g.story_events.clear()
+		var before_party=g.party.duplicate();var before_hp=int(actor.hp);var before_items=g.convoy.duplicate(true)
+		check(g.interactions_for(actor).any(func(o):return o.id=="CH2-TALK:"+id and o.label=="对话"),"adjacent formal member gets Talk %d"%stage)
+		check(g.interact("CH2-TALK:"+id),"explicit Talk queues actual dialogue %d"%stage)
+		check(not Story.known(g,id) and not actor.acted and g.selected_id=="eileen","queueing does not introduce, spend action or clear selection %d"%stage)
+		check(g.party==before_party and int(actor.hp)==before_hp and g.convoy==before_items,"Talk does not recruit, heal or award equipment %d"%stage)
+		check(g.story_events[-1].callback=="ch2:met:"+id,"Talk carries a persistent completion callback %d"%stage)
+		g.flags.active_plot={"pages":g.story_events[-1].pages.duplicate(true),"index":0,"return":"battle","callback":g.story_events[-1].callback};g.story_events.clear()
+		check(g.save_game(),"save halfway through first Talk %d"%stage)
+		var restored=State.new();restored.save_path=g.save_path
+		check(restored.load_game() and not Story.known(restored,id) and restored.flags.active_plot.callback=="ch2:met:"+id,"load keeps unfinished Talk and does not prematurely introduce %d"%stage)
+		actor.position=[0,0];g.flags.erase("active_plot")
+		check(Story.interactions(g,actor).is_empty(),"distant member cannot talk %d"%stage)
+		g.find_unit(id).hp=0;actor=near(g,id)
+		check(Story.interactions(g,actor).is_empty(),"dead NPC cannot talk %d"%stage)
+	# All combinations of optional companions and missed introductions.
+	for stage in [203,204,205,206,212]:
+		g=fixture(stage)
+		for absent in [false,true]:
+			for id in ["mireille","lisa","carlo"]:g.find_unit(id).hp=0 if absent else int(g.find_unit(id).max_hp)
+			var opening=Battle.resolve(g,[],str(g.battle_data.code)+"-BEGIN")
+			check(not opening.is_empty() and (not absent or not opening.any(func(p):return p.speaker in ["米蕾","莉莎","卡洛"])),"independent companion substitutions %d absent=%s"%[stage,absent])
+			for survived in [false,true]:
+				var id=str(Story.TALKS.get(stage,""))
+				if not id.is_empty():g.find_unit(id).hp=int(g.find_unit(id).max_hp) if survived else 0
+				g.flags.old_sailor_rescued=survived
+				var ending=Battle.resolve(g,[],str(g.battle_data.code)+"-END")
+				check(not ending.is_empty(),"victory resolves %d absent=%s survived=%s"%[stage,absent,survived])
+				if stage==203 or stage==204:
+					var alias=str(Story.ALIASES[id]);var name=str(g.characters[id].name_zh)
+					check(ending.any(func(p):return p.speaker==alias)==(survived and stage==204),"missed introduction / dead witness branch %d survived=%s"%[stage,survived])
+					check(survived or not ending.any(func(p):return p.speaker==name),"dead recruit has no living speech %d"%stage)
+					Story.recognize(g,id)
+					var known_ending=Battle.resolve(g,[],str(g.battle_data.code)+"-END")
+					check(not known_ending.any(func(p):return p.speaker==alias),"known NPC never repeats self-introduction %d"%stage)
+					g.flags.ch2_known.erase(id)
+	# End-of-battle payloads still preserve the essential confession if FIRST skipped.
+	g=fixture(205);var fatal=Battle.resolve(g,[],"D22-DEFEAT")
+	check(words(fatal).contains("放箭是我下的令") and words(fatal).contains("先把门打开"),"fatal confession and still-trapped captive reminder")
+	g.ChapterTwo.interact(g,"pilot_prison")
+	check(not words(Battle.resolve(g,[],"D22-DEFEAT")).contains("先把门打开"),"opened prison is never described as still locked")
+	# Real UI: action menu, completed Talk, saved callback and return to action.
+	g=fixture(203);g.story_events.clear();var actor=near(g,"roan")
+	await attach(g);ui._unit_action_menu()
+	check(ui.menu_actions.has("interact:CH2-TALK:roan"),"real unit action menu contains Talk")
+	ui._menu_action("interact:CH2-TALK:roan",ui.menu_context);await process_frame
+	check(ui.view=="plot" and not Story.known(g,"roan"),"real Talk starts without early identity reveal")
+	await finish()
+	check(g.find_unit("roan").name_zh=="罗恩" and Story.known(g,"roan") and not actor.acted and not g.party.has("roan"),"reading real Talk reveals name, retains action and NPC status")
+	check(not ui.menu_actions.has("interact:CH2-TALK:roan") and not ui.menu_items.is_empty(),"Talk returns to action menu and cannot repeat")
+	check(not preload("res://core/story_memory_rules.gd").archive(g).get("records",{}).is_empty(),"completed new Talk is recorded in story memories")
+	# Persistent callbacks after reload use the same final-page completion path.
+	g=fixture(204);g.story_events.clear();near(g,"shia");g.interact("CH2-TALK:shia")
+	var ev=g.story_events.pop_front();g.flags.active_plot={"pages":ev.pages,"index":2,"return":"battle","callback":ev.callback};g.save_game()
+	var loaded=State.new();loaded.save_path=g.save_path;check(loaded.load_game(),"UI resume checkpoint loads")
+	await attach(loaded);ui._resume_journey();await finish()
+	check(Story.known(loaded,"shia") and loaded.flags.quest.ch2_talk_done.shia and not loaded.flags.has("active_plot"),"resumed Talk finishes exactly once")
+	# Hub callbacks: decline, accept, injury, handover, automatic mandatory story.
+	g=fixture(203);g.story_events.clear();g.cleared_stages.append(203);g.flags.east_recruit_ready={"roan":true,"shia":true};g.flags.F23_confirmed=true;g.flags.ch2_reef_welcome=true
+	Story.recognize(g,"roan");await attach(g);ui.hub_controller.enter_room("H24",false,false)
+	var text=await hub("roan")
+	check(text.contains("我们正缺一个弓箭手") and ui.menu_actions.has("hub:ch2_decline_roan") and not g.party.has("roan"),"hub invitation follows introduction without automatic recruitment")
+	text=await hub("ch2_decline_roan");check(text.contains("我会捎信回来") and not g.party.has("roan"),"decline has authored reply and leaves recruit available")
+	await hub("roan");await hub("east_recruit_roan")
+	check(g.party.has("roan") and g.party.count("roan")==1,"accepted invitation joins once")
+	g.roster.roan.hp=0;g.find_unit("roan").hp=0
+	text=await hub("roan");check(text.contains("养伤") and not text.contains("未能获救"),"formally recruited injured Roan gets treatment branch")
+	g.cleared_stages.append(212);g.flags.old_sailor_rescued=false
+	check(not g.flags.get("ch2_s22_handover",false),"battle completion alone is not relic handover")
+	text=await hub("invite_s22");check(g.flags.get("ch2_s22_handover",false) and text.contains("费恩没能回来"),"actual H24 handover records the dead rescuer's fate")
+	g.flags.east_recruit_ready.shia=true;g.recruit("shia");g.roster.carlo.hp=int(g.roster.carlo.max_hp);g.find_unit("carlo").hp=int(g.find_unit("carlo").max_hp)
+	text=await hub("r05");check(text.contains("费恩的家里") and not text.contains("陪着费恩一家家"),"R05 dead-sailor handover does not resurrect him")
+	ui.hub_controller.enter_room("H26",false,false);text=await hub("r05")
+	check(not text.contains("费恩的家里") and text.contains("搭把手"),"R05 first-conversation state is shared between H25 and H26")
+	g=fixture(204);g.story_events.clear();g.cleared_stages.append(204);g.flags.islanders_survived=false
+	await attach(g);ui.hub_controller.enter_room("H25",false,false);await process_frame
+	check(ui.view=="plot" and words(ui.plot_pages).contains("还有人没找到") and words(ui.plot_pages).contains("握不住锤子"),"H25 automatically reports actual rescue result and both residents")
+	check(not g.flags.get("islanders_settled",false),"H25 gate is not committed before reading")
+	await finish();check(g.flags.get("islanders_settled",false),"automatic H25 story completion unlocks treatment and main route")
+	text=await hub("islanders_settle");check(not text.contains("研究院") and text.contains("灯有人守"),"H25 repeat does not replay mandatory background")
+	g=fixture(205);g.story_events.clear();g.cleared_stages.append(205);g.ChapterTwo.interact(g,"pilot_prison");g.story_events.clear()
+	await attach(g);ui.hub_controller.enter_room("H26",false,false)
+	ui.hub_controller.action("chart_recover");await process_frame
+	check(words(ui.plot_pages).contains("我的同行") and words(ui.plot_pages).contains("老把礁石画错"),"H26 missed pilot talk and mother's map are both explained")
+	await finish();await process_frame;await finish()
+	check(g.flags.get("sea_chart_collected",false) and g.flags.get("harbor_patients_treated",false),"chart and automatic transfer report complete in sequence")
+	check(not g.flags.get("east_departure_confirmed",false),"chart does not silently close optional stages")
+	ui.hub_controller.action("ancient_departure");await process_frame
+	check(ui.menu_actions.has("hub:east_sail_confirm"),"original explicit closure confirmation is retained")
+	await hub("east_sail_confirm");check(g.flags.get("east_departure_confirmed",false) and g.party.has("mireille"),"explicit departure closes sidequests without removing Mireille")
+	# Dead pilot branch reads actual documents and preserves all essential clues.
+	g.flags.erase("sea_chart_collected");g.find_unit("sailors1").hp=0
+	text=await hub("chart_recover")
+	check(not text.contains("军港引航者：") and text.contains("禁航令") and text.contains("盐原邦研究院"),"dead harbor pilot cannot speak; captain preserves the document evidence")
+	# H23 chosen departure is persisted; cancel/stay never starts it.
+	g=fixture(203);g.cleared_stages.erase(203);g.story_events.clear();g.flags.F22_confirmed=true
+	await attach(g);ui.hub_controller.enter_room("H23",false,false)
+	check(Story.needs_departure(ui.hub_controller),"H23 has one mandatory route bridge before F23")
+	ui._menu_action("new:world","hub_exit");await process_frame
+	check(ui.view=="plot" and words(ui.plot_pages).contains("先在那儿的渔村靠岸"),"actual leave choice plays the new destination bridge")
+	await finish();check(ui.view=="world" and g.flags.get("ch2_reef_departure",false),"departure callback returns to world and persists once")
+	ui.hub_controller.enter_room("H23",false,false);check(not Story.needs_departure(ui.hub_controller),"return visit does not repeat bridge")
+	# Retry and rewind own the same identity flags as the battlefield snapshot.
+	g=fixture(203);Story.recognize(g,"roan");g.flags["seen_CH2-TALK:roan"]=true;g.flags.quest.ch2_talk_done={"roan":true}
+	check(g.retry_battle() and not Story.known(g,"roan") and g.find_unit("roan").name_zh=="持弓的渔民","retry restores the original unknown identity")
+	check(not g.flags.get("seen_CH2-TALK:roan",false),"retry restores the once-per-attempt talk command")
+	Story.recognize(g,"roan");g.turn=2;g.Rewind.record(g)
+	check(g.Rewind.commit(g) and not Story.known(g,"roan") and g.find_unit("roan").name_zh=="持弓的渔民","tactical rewind restores the identity at the real turn boundary")
+	check(Story.valid_flags({}) and not Story.valid_flags({"ch2_known":[]}) and not Story.valid_flags({"ch2_known":{"shia":"yes"}}),"new optional flags accept legacy saves and reject malformed identities")
+	check(not Story.valid_flags({"ch2_s22_handover":3}) and not Story.valid_flags({"quest":{"ch2_talk_done":{"intruder":true}}}),"malformed handover and unknown talk IDs are rejected")
+	# An old opening still in the queue has not yet introduced the bowman.
+	g=fixture(203);g.flags.erase("ch2_known");Story.restore(g)
+	check(not Story.known(g,"roan") and g.find_unit("roan").name_zh=="持弓的渔民","legacy queued opening does not invent a completed introduction")
+	g.flags.erase("ch2_known");g.story_events.clear();Story.restore(g)
+	check(Story.known(g,"roan"),"legacy opening already read keeps its existing introduction")
+	# H25 auto scene and H26 chart follow-up resume through their saved callbacks.
+	g=fixture(204);g.story_events.clear();g.cleared_stages.append(204)
+	await attach(g);ui.hub_controller.enter_room("H25",false,false);await process_frame
+	check(g.flags.has("active_plot") and g.save_game(),"automatic H25 scene saves before its gate is committed")
+	loaded=State.new();loaded.save_path=g.save_path;check(loaded.load_game(),"automatic H25 mid-scene checkpoint loads")
+	await attach(loaded);ui._resume_journey();await finish()
+	check(loaded.flags.get("islanders_settled",false) and not loaded.flags.has("active_plot"),"H25 resume completes its once-only gate")
+	g=fixture(205);g.story_events.clear();g.cleared_stages.append(205)
+	await attach(g);ui.hub_controller.enter_room("H26",false,false);ui.hub_controller.action("chart_recover");await process_frame
+	check(g.save_game(),"chart scene saves before automatic patient follow-up")
+	loaded=State.new();loaded.save_path=g.save_path;check(loaded.load_game(),"chart checkpoint loads")
+	await attach(loaded);ui._resume_journey();await finish();await process_frame;await finish()
+	check(loaded.flags.get("sea_chart_collected",false) and loaded.flags.get("harbor_patients_treated",false),"reloaded chart callback still runs automatic patient follow-up")
+	# No later chapter is handled by this script, including matching event names.
+	g.stage_id=304;check(not Story.handles(g,"F24-MID") and not Story.handles(g,"D22-DEFEAT"),"third through fifth chapters retain their original dialogue resolver")
+	# Original mission settlement does not depend on using any new Talk action.
+	for stage in [203,204,205,212]:
+		g=fixture(stage);g.story_events.clear()
+		for enemy in g.living("enemy"):enemy.hp=0
+		if stage==204:g.turn=6
+		elif stage==205:
+			g.ChapterTwo.interact(g,"pilot_prison");g.ChapterTwo.interact(g,"myth_box")
+		elif stage==212:
+			g.ChapterTwo.interact(g,"hideout");g.ChapterTwo.interact(g,"relics")
+			var sailor=g.find_unit("old_sailor");sailor.side="evacuated";sailor.hidden=true;g.flags.quest.evacuated.append("old_sailor")
+		check(g.check_outcome()=="victory" and g.complete_battle(),"original objective settles without new Talk %d"%stage)
+		check(g.story_events.any(func(event):return event.key==str(g.battle_data.code)+"-END"),"original settlement queues new automatic ending %d"%stage)
+		if stage==203 or stage==204:check(g.flags.east_recruit_ready.get("roan" if stage==203 else "shia",false),"skipped Talk does not block later recruitment %d"%stage)
+		if stage==204:
+			var before=g.convoy.celica.duplicate();g.Armaments.award_clear(g,204)
+			check(g.convoy.celica==before,"new F24 ending does not duplicate armament delivery")
+		if stage==205:check(g.story_events.filter(func(event):return event.key=="D22-DEFEAT").size()==1,"essential confession queues once even without first clash")
+		if stage==212:check(g.flags.old_sailor_rescued and not g.flags.get("carlo_promise_completed",false) and not g.flags.get("ch2_s22_handover",false),"rescue and relic recovery still wait for actual H24 handover")
+	# Source text coverage includes every authored character in the native font.
+	var font=State.read_json("res://data/legacy/font_zh.json");var missing={}
+	for area in Story.data().values():
+		for groups in area.values():
+			for group in groups:
+				for row in group.lines:
+					for ch in str(row):
+						if ch.unicode_at(0)>127 and not font.glyphs.has(ch):missing[ch]=true
+	check(missing.is_empty(),"all new Chinese dialogue glyphs exist: "+str(missing.keys()))
+	var out=FileAccess.open("res://reports/ch2-tail-dialogue-20261116/checks.json",FileAccess.WRITE)
+	out.store_string(JSON.stringify({"checks":checks,"errors":errors,"scope":"Directed dialogue/interaction, checkpoint and branch verification; no full-campaign combat playthrough."},"  "));out.close()
+	print("CH2_TAIL_STORY checks=",checks.size()," failures=",errors)
+	if ui!=null:ui.queue_free();await process_frame
+	quit(0 if errors.is_empty() else 1)

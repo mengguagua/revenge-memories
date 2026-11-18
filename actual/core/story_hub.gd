@@ -28,9 +28,11 @@ var chapter2_environment: Dictionary={}
 var chapter3_environment: Dictionary={}
 var chapter4_environment: Dictionary={}
 var chapter5_environment: Dictionary={}
+var treasure
 
 func _init(owner) -> void:
 	ui=owner
+	treasure=preload("res://core/hub_treasure.gd").new(self)
 	chapter1_climate=ui.GameState.read_json("res://data/chapter1_hub_climate.json")
 	chapter2_environment=ui.GameState.read_json("res://data/chapter2_hub_environment.json")
 	chapter3_environment=ui.GameState.read_json("res://data/chapter3_hub_environment.json")
@@ -46,6 +48,7 @@ func _init(owner) -> void:
 	chapter2_rooms.merge(fifth.rooms);east_materials.merge(fifth.materials)
 func process(delta: float) -> void:
 	clock+=delta
+	treasure.process(delta)
 	if motion_left>0.0:
 		motion_left=maxf(0.0,motion_left-delta)
 		render_position=motion_origin.lerp(motion_target,1.0-motion_left/STEP)
@@ -84,6 +87,7 @@ func enter_world() -> void:
 	enter_room(rooms.get(ui.game.world_node,"H07"))
 
 func enter_room(id: String,resuming: bool=false,checkpoint: bool=true) -> void:
+	treasure.reset()
 	ui.game.Equipment.reconcile(ui.game)
 	ui.game.ensure_treatment_sources()
 	room=id;ui.game.hub_record=id;ui.game.flags.hub_record=id;ui.view="hub";ui.game.mode="hub"
@@ -159,6 +163,10 @@ func enter_room(id: String,resuming: bool=false,checkpoint: bool=true) -> void:
 				scenery.append({"name":entry[0],"rect":Rect2i(entry[1],entry[2],module.footprint[0],module.footprint[1])});break
 	if room=="H06":scenery.append({"name":"medicine_wagon","rect":Rect2i(4,5,2,1)})
 	if chapter2_rooms.has(room):_configure_east_room()
+	# The redesigned deck can invalidate an old saved cell, but never its story flags.
+	if room=="H23" and not east_walkable(ui.game.hub_position):
+		ui.game.hub_position=Vector2i(east_data.spawn[0],east_data.spawn[1])
+		render_position=Vector2(ui.game.hub_position)*16;motion_origin=render_position;motion_target=render_position
 	if room=="H21":
 		var martin=_martin_cell()
 		if ui.game.hub_position==martin:
@@ -189,6 +197,16 @@ func enter_room(id: String,resuming: bool=false,checkpoint: bool=true) -> void:
 	ui.audio.play_music("village")
 	if checkpoint:ui.game.save_game()
 	ui.queue_redraw()
+	if room in ["H24","H25","H26"]:call_deferred("_chapter_two_arrival")
+
+func _chapter_two_arrival(after_chart: bool=false) -> void:
+	if after_chart:
+		# A completion callback runs before play_pages releases its busy state.
+		# Wait for that frame; the following scene remains automatic on reload.
+		while ui!=null and room=="H26" and (ui.busy or ui.view=="plot"):
+			await ui.get_tree().process_frame
+	if ui==null:return
+	await preload("res://core/chapter2_tail_story.gd").arrival(self)
 
 func obj(action: String,at: Array,name: String,sprite: String,source: int=0,text: String="",footprint: Vector2i=Vector2i.ONE) -> void:
 	objects.append({"action":action,"position":at,"name":name,"sprite":sprite,"source":source,"text":text,"footprint":[footprint.x,footprint.y]})
@@ -401,6 +419,7 @@ func _companion_invitable(id: String) -> bool:
 	return (room=="H08" and g.stage_cleared(111)) if id=="beck" else (room=="H09" and g.can_invite_hervi()) if id=="hervi" else false
 
 func finish_story(callback: String) -> void:
+	if preload("res://core/chapter2_tail_story.gd").finish(self,callback):return
 	if callback=="prometheus_maintenance":
 		preload("res://core/prometheus_story.gd").accept(ui.game);return
 	if callback.begins_with("late_invite:"):
@@ -544,8 +563,11 @@ func draw() -> void:
 			if ui.has_method("_party_hub_sprite"):sp=ui.call("_party_hub_sprite",o,sp)
 			ui._draw_frame(sp,int(sp.directions.down[0]),at-Vector2(sp.tile_origin[0],sp.tile_origin[1]))
 		else:
-			var tex=ui._tex(str(o.get("sprite_path","res://assets/battle_tiles/modules/"+str(o.sprite)+".png")));ui.draw_texture(tex,at-Vector2(0,tex.get_height()-16),Color.WHITE if o.sprite in ["sun_altar","lit_brazier","ritual_lamp","well"] else _east_environment_tint())
-		if object_occupies(o,ui.game.hub_position+facing):ui._draw_map_indicator("down",at+Vector2(4,-8))
+			if treasure.is_chest(o):treasure.draw_chest(o,at)
+			else:
+				var tex=ui._tex(str(o.get("sprite_path","res://assets/battle_tiles/modules/"+str(o.sprite)+".png")));ui.draw_texture(tex,at-Vector2(0,tex.get_height()-16),Color.WHITE if o.sprite in ["sun_altar","lit_brazier","ritual_lamp","well"] else _east_environment_tint())
+		if object_occupies(o,ui.game.hub_position+facing):ui._draw_map_indicator("down",at+Vector2(4,-18 if treasure.is_chest(o) else -8))
+	treasure.draw_effect()
 	ui._draw_map_indicator("down",ORIGIN+Vector2(6,8)*16+Vector2(4,-2))
 	var text=hint
 	for o in objects:
@@ -651,20 +673,27 @@ func _draw_east_floor(atlas: Texture2D) -> void:
 			var variant=posmod((x*73856093)^(y*19349663),4)
 			var id=int(ui.battle_pack.base[background][variant])
 			ui.draw_texture_rect_region(atlas,Rect2(Vector2(x,y)*16+ORIGIN,Vector2(16,16)),Rect2(id%32*16,id/32*16,16,16),tint*Color(float(environment.get("background_darkness",1.0)),float(environment.get("background_darkness",1.0)),float(environment.get("background_darkness",1.0))))
-	for y in range(9):
-		for x in range(14):
-			var mark=str(east_data.floor[y])[x]
-			if mark=="~":continue
-			var material=str(east_materials.get(mark,"sand"))
-			var variant=posmod((x*73856093)^(y*19349663)^((x+y*17)>>2),4)
-			var id=int(ui.battle_pack.base[material][variant])
-			if not environment.is_empty():
-				ui._draw_atlas_cell(ui._tex(str(environment_atlas)),int(environment.tiles[y][x]),Vector2(x,y)*16+ORIGIN,tint)
-			else:
-				ui.draw_texture_rect_region(atlas,Rect2(Vector2(x,y)*16+ORIGIN,Vector2(16,16)),Rect2(id%32*16,id/32*16,16,16),tint)
-			if background=="sea" and mark not in ["=","c"]:
-				var mask=_east_land_mask(Vector2i(x,y))
-				if mask!=255:ui.draw_texture(_east_shore_overlay(atlas,mask),Vector2(x,y)*16+ORIGIN,tint)
+	var patches: Array=environment.get("native_patches",[])
+	if not patches.is_empty():
+		# Dedicated room composition, with each approved hull region at native 1:1.
+		for patch in patches:
+			var source: Array=patch.source
+			ui.draw_texture_rect_region(ui._tex(str(patch.path)),Rect2(ORIGIN+Vector2(patch.position[0],patch.position[1]),Vector2(source[2],source[3])),Rect2(source[0],source[1],source[2],source[3]),tint)
+	else:
+		for y in range(9):
+			for x in range(14):
+				var mark=str(east_data.floor[y])[x]
+				if mark=="~":continue
+				var material=str(east_materials.get(mark,"sand"))
+				var variant=posmod((x*73856093)^(y*19349663)^((x+y*17)>>2),4)
+				var id=int(ui.battle_pack.base[material][variant])
+				if not environment.is_empty():
+					ui._draw_atlas_cell(ui._tex(str(environment_atlas)),int(environment.tiles[y][x]),Vector2(x,y)*16+ORIGIN,tint)
+				else:
+					ui.draw_texture_rect_region(atlas,Rect2(Vector2(x,y)*16+ORIGIN,Vector2(16,16)),Rect2(id%32*16,id/32*16,16,16),tint)
+				if background=="sea" and mark not in ["=","c"]:
+					var mask=_east_land_mask(Vector2i(x,y))
+					if mask!=255:ui.draw_texture(_east_shore_overlay(atlas,mask),Vector2(x,y)*16+ORIGIN,tint)
 	for prop in environment.get("props",[]):
 		ui.draw_texture(ui._tex(str(prop.path)),ORIGIN+Vector2(prop.position[0],prop.position[1]),tint)
 	# The boundary is outside the original walkable room. The original south exit remains open.
@@ -741,6 +770,8 @@ func resume_east_departure() -> void:
 	ui.busy=was_busy
 
 func _east_action(key: String) -> void:
+	if preload("res://core/chapter2_tail_story.gd").supports(key):
+		await preload("res://core/chapter2_tail_story.gd").hub_action(self,key);return
 	if key=="east_promotions" or key.begins_with("promote_"):
 		ui.field_notes.open_promotions();return
 	var g=ui.game
@@ -883,8 +914,13 @@ func _east_claim_item(flag: String,item_id: int,label: String) -> void:
 	var receipt=ui.game.receive_equipment(item_id)
 	if not receipt.valid:ui._notice("行囊已满，整理后可再次领取");return
 	ui.game.flags[flag]=true
-	if receipt.destination=="unit":ui._notice("获得"+label+"，已交给"+str(ui.game.roster[receipt.recipient].name_zh))
-	else:ui._notice("获得"+label+"，已放入东队行囊")
+	# Save item and opened state together before the two-second presentation.
+	ui.game.save_game()
+	if receipt.destination=="unit":ui._notice("获得"+label+"，已交给"+str(ui.game.roster[receipt.recipient].name_zh),4)
+	else:ui._notice("获得"+label+"，已放入东队行囊",4)
+	for object in objects:
+		var entry=treasure.definition(object)
+		if str(entry.get("flag",""))==flag:treasure.start(object);break
 
 func _east_relation() -> void:
 	var g=ui.game;var index=2;var callback=""

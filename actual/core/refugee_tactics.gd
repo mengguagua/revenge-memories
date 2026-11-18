@@ -4,12 +4,13 @@ const Rules=preload("res://core/combat_rules.gd")
 const Items=preload("res://core/item_rules.gd")
 const DIRECTIONS=[Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]
 
-static func safe_attack(game,unit: Dictionary,minimum_hp_ratio:float=0.6) -> Dictionary:
+static func safe_attack(game,unit: Dictionary,minimum_hp_ratio:float=0.6,allowed_cells:Dictionary={}) -> Dictionary:
 	if int(unit.hp)<=0 or unit.get("acted",false) or float(unit.hp)<float(unit.max_hp)*minimum_hp_ratio:return {}
 	var graph=game.reachable(unit);var best={};var score=-INF
 	var cells=graph.costs.keys()
 	cells.sort_custom(func(a,b):return a.y<b.y if a.y!=b.y else a.x<b.x)
 	for cell in cells:
+		if not allowed_cells.is_empty() and not allowed_cells.has(cell):continue
 		if not game.can_stop(unit,cell):continue
 		if game.stage_id==101 and str(unit.id) in ["M11_refugees0","M11_refugees1"] and not _has_cover(game,cell):continue
 		var risk=evaluate(game,unit,cell)

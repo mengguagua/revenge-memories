@@ -29,6 +29,7 @@ var layout_errors: Array = []
 var last_size := Vector2.ZERO
 var last_context := ""
 var map_contacts: Dictionary = {}
+var memory_pointer_id := -999
 var layout_probe_active := false
 var control_visual_state: Array = []
 signal layout_probe_completed(report: Dictionary)
@@ -114,6 +115,13 @@ func _available_area() -> Rect2:
 func _layout() -> void:
 	last_size = get_viewport_rect().size
 	safe_area = _available_area()
+	last_context=_control_context()
+	if last_context=="memory_reading":
+		pixel_scale=maxi(1,floori(safe_area.size.y/240.0))
+		var logical=Vector2i(floori(safe_area.size.x/pixel_scale),floori(safe_area.size.y/pixel_scale))
+		game_view.size=logical*pixel_scale;game_view.size_2d_override=logical
+		game_rect=Rect2((safe_area.get_center()-Vector2(game_view.size)/2).floor(),game_view.size)
+		_build_buttons();queue_redraw();return
 	pixel_scale = maxi(1, floori(safe_area.size.y / 240.0))
 	while pixel_scale > 1 and safe_area.size.x / pixel_scale < 256+LEFT_RAIL+RIGHT_RAIL: pixel_scale -= 1
 	var width = clampi(floori(safe_area.size.x / pixel_scale) - LEFT_RAIL-RIGHT_RAIL, 256, 512)
@@ -127,6 +135,7 @@ func _layout() -> void:
 
 func _control_context() -> String:
 	if game_ui==null:return "general"
+	if game_ui.story_memories!=null and game_ui.story_memories.immersive():return "memory_reading"
 	if game_ui.view=="combat":return "combat"
 	if game_ui.view=="overview":return "overview"
 	return "battle" if game_ui.view=="battle" else "general"
@@ -135,7 +144,7 @@ func _sync_controls() -> void:
 	var context=_control_context()
 	if context==last_context:return
 	# A finger that confirmed an attack cannot become a held speed gesture.
-	_release_all();last_context=context;_build_buttons()
+	_release_all();_layout()
 
 func _add_button(key:int,rect:Rect2,text_:String="",arrow:String="") -> void:
 	rect.position=rect.position.round()
@@ -148,6 +157,7 @@ func _add_button(key:int,rect:Rect2,text_:String="",arrow:String="") -> void:
 
 func _build_buttons() -> void:
 	buttons.clear()
+	if last_context=="memory_reading":return
 	var size=safe_area.size/pixel_scale
 	var left_end=(game_rect.position.x-safe_area.position.x)/pixel_scale
 	var right_begin=(game_rect.end.x-safe_area.position.x)/pixel_scale
@@ -221,6 +231,16 @@ func _release_finger(index:int) -> void:
 
 func _finger(index: int, position_: Vector2, pressed: bool, drag: bool=false) -> void:
 	_sync_controls()
+	if last_context=="memory_reading":
+		if not pressed:
+			if memory_pointer_id==index:
+				game_ui.story_memories.pointer((position_-game_rect.position)/pixel_scale-game_ui._canvas_offset(),false)
+				memory_pointer_id=-999
+			contacts.erase(index);blocked_contacts.erase(index);_sync_controls();queue_redraw();return
+		if blocked_contacts.has(index):return
+		if not drag and memory_pointer_id==-999 and game_rect.has_point(position_):memory_pointer_id=index
+		if memory_pointer_id==index:game_ui.story_memories.pointer((position_-game_rect.position)/pixel_scale-game_ui._canvas_offset(),pressed,drag)
+		queue_redraw();return
 	if not pressed:
 		_release_finger(index);contacts.erase(index);blocked_contacts.erase(index);map_contacts.erase(index);queue_redraw();return
 	if not contacts.has(index):
@@ -263,7 +283,8 @@ func _release_all() -> void:
 	var keys=[]
 	for key in fingers.values():
 		if not keys.has(key):keys.append(key)
-	fingers.clear();map_contacts.clear()
+	fingers.clear();map_contacts.clear();memory_pointer_id=-999
+	if game_ui.story_memories!=null:game_ui.story_memories.clear_motion()
 	for key in keys:_send(int(key),false)
 	game_ui.set_touch_fast_forward(false);game_ui.held_direction=Vector2i.ZERO
 	for index in contacts:blocked_contacts[index]=true
@@ -282,6 +303,8 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			_finger(-1,event.position,event.pressed);get_viewport().set_input_as_handled()
+	elif event is InputEventMouseMotion and memory_pointer_id==-1:
+		_finger(-1,event.position,true,true);get_viewport().set_input_as_handled()
 	elif event is InputEventKey:
 		game_ui._input(event);get_viewport().set_input_as_handled()
 
@@ -300,10 +323,11 @@ func _panel(rect: Rect2, pressed: bool, enabled:bool=true, visible_rect:Rect2=Re
 			var sy = 40 if y == 1 else 0 if y == 0 else MATERIAL.get_height()-8
 			draw_texture_rect_region(MATERIAL,Rect2(dx[x],dy[y],dw[x],dh[y]),Rect2(sx,sy,1 if x==1 else 8,1 if y==1 else 8),tint)
 
-func _label(value:String,rect:Rect2,enabled:bool) -> void:
+func _label(value:String,rect:Rect2,enabled:bool,warning:bool=false) -> void:
 	var lines=value.split("\n");var height=12+(lines.size()-1)*16
 	var y=roundf(rect.get_center().y-height/2.0)
-	for line in lines:
+	for index in range(lines.size()):
+		var line=lines[index]
 		var ink=Rect2(Vector2(roundf(rect.get_center().x-game_ui._preview_text_width(line)/2.0),y),Vector2(game_ui._preview_text_width(line),12))
 		if not rect.grow(-8).encloses(ink):layout_errors.append("text safe area "+value)
 		var cursor=ink.position
@@ -311,7 +335,8 @@ func _label(value:String,rect:Rect2,enabled:bool) -> void:
 			var glyph:Dictionary=game_ui._preview_glyph(character)
 			if glyph.is_empty():layout_errors.append("missing control glyph "+character);continue
 			var r:Array=glyph.rect
-			draw_texture_rect_region(game_ui._tex(game_ui.chinese_font.path),Rect2(cursor,Vector2(r[2],r[3])),Rect2(r[0],r[1],r[2],r[3]),Color("eee8d2") if enabled else Color("8d9aaa"))
+			var color=Color("ff8d88") if warning and index>0 else Color("eee8d2") if enabled else Color("8d9aaa")
+			draw_texture_rect_region(game_ui._tex(game_ui.chinese_font.path),Rect2(cursor,Vector2(r[2],r[3])),Rect2(r[0],r[1],r[2],r[3]),color)
 			cursor.x+=float(glyph.advance)
 		y+=16
 
@@ -342,6 +367,7 @@ func _draw() -> void:
 			draw_texture(texture,ink.position)
 		else:
 			var value="加速中\n松开恢复" if key==FAST_KEY and key in fingers.values() else str(button.text)
-			if key==KEY_S and game_ui.view=="battle":value="菜单\n"+str(game_ui.game.turn)+"回合" if game_ui.game.turn<1000 else "菜单\n回合\n"+str(game_ui.game.turn)
-			_label(value,rect,enabled)
+			var turn_warning=key==KEY_S and game_ui.view=="battle" and game_ui.game.BattleTurns.urgent(game_ui.game.turn)
+			if key==KEY_S and game_ui.view=="battle":value="菜单\n剩余%d\n回合" % game_ui.game.BattleTurns.remaining(game_ui.game.turn) if turn_warning else "菜单\n"+str(game_ui.game.turn)+"回合"
+			_label(value,rect,enabled,turn_warning)
 	draw_set_transform(Vector2.ZERO)

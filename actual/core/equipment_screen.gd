@@ -78,6 +78,7 @@ func panel_rect() -> Rect2:
 	return Rect2(bounds.get_center().x-width/2,4,width,232)
 func two_line_members() -> bool:
 	var width=panel_rect().size.x-32
+	if members.any(func(id):return not ui.game.equipment_preview(str(id),item_index).get("can_equip",false)):return true
 	return width<288 or members.any(func(id):return ui._text_width(member_label(str(id)))>width)
 func page_size() -> int:return 3 if two_line_members() else PAGE_SIZE
 func row_rect(slot: int) -> Rect2:
@@ -120,9 +121,11 @@ func draw_members(r: Rect2) -> void:
 	for slot in range(mini(page_size(),members.size()-first)):
 		var index=first+slot;var row=row_rect(slot);var id=str(members[index]);var unit: Dictionary=ui.game.roster[id]
 		art.panel(row,index==selected)
-		var color=INK if ui.game.can_deploy(unit) else DOWN
+		var available=ui.game.equipment_preview(id,item_index).get("can_equip",false)
+		var color=INK if available else Color("848c98")
 		if two_line_members():
-			text(str(unit.name_zh)+" · "+Comparison.profession_name(unit,ui.game.catalog.classes),Rect2(row.position+Vector2(8,8),Vector2(row.size.x-16,12)),color)
+			text(str(unit.name_zh)+" · "+Comparison.profession_name(unit,ui.game.catalog.classes),Rect2(row.position+Vector2(8,8),Vector2(row.size.x-16-(44 if not available else 0),12)),color)
+			if not available:art.text("无法穿戴",Rect2(row.end.x-44,row.position.y+8,36,12),true,color)
 			text("当前："+Comparison.held_name(unit),Rect2(row.position+Vector2(8,24),Vector2(row.size.x-16,12)),color)
 		else:text(member_label(id),row.grow(-8),color)
 	art.material_safe=r.grow(-8)
@@ -133,7 +136,7 @@ func draw_members(r: Rect2) -> void:
 
 func detail_lines(data: Dictionary,r: Rect2) -> Array:
 	var lines=[]
-	for value in ["当前特性："+str(data.current_description),"目标特性："+str(data.target_description),"换装规则：确认后原装备退回本队行囊。","数值说明：按当前生命计算，攻击力不含特效，命中不含目标回避。"]:
+	for value in [ui.Items.equipment_compatibility(target_id,ui.game.catalog.classes),"当前特性："+str(data.current_description),"目标特性："+str(data.target_description),"换装规则：确认后原装备退回本队行囊。","数值说明：按当前生命计算，攻击力不含特效，命中不含目标回避。"]:
 		for line in ui._wrapped_lines(value,r.size.x-32):lines.append({"text":line,"color":MUTED if value.begins_with("数值说明") else INK})
 		lines.append({"text":"","color":INK})
 	if not lines.is_empty():lines.pop_back()
@@ -180,7 +183,7 @@ func draw_preview(r: Rect2) -> void:
 	for i in range(3):
 		var box=button_rect(i);var enabled=i!=1 or bool(data.can_equip)
 		art.panel(box,i==button)
-		text(["返回角色","确认换装" if enabled else "无法换装","属性对比" if more else "装备特性"][i],box.grow(-8),INK if enabled else MUTED)
+		text(["返回角色","确认换装" if enabled else "无法穿戴","属性对比" if more else "装备特性"][i],box.grow(-8),INK if enabled else Color("848c98"))
 
 func draw() -> void:
 	art.audit.clear();art.material_safe=Rect2()

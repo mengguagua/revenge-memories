@@ -93,6 +93,7 @@ static func _map_fields(unit:Dictionary)->bool:
 
 static func _unit(unit: Variant, tactical: bool) -> bool:
 	if not unit is Dictionary or not unit.get("id") is String or unit.id.is_empty(): return false
+	if not preload("res://core/progression_traits.gd").valid_save(unit):return false
 	if not _body_fields(unit):return false
 	if unit.get("side") not in ["player", "enemy"] or not unit.get("acted") is bool: return false
 	for key in ["hp", "strength", "skill", "speed", "luck", "defence", "move"]:
@@ -126,6 +127,7 @@ static func _loot_record(value: Variant) -> bool:
 
 static func _flags(game, flags: Variant, state: Dictionary) -> bool:
 	if not flags is Dictionary: return false
+	if flags.has("story_memories") and not preload("res://core/story_memory_rules.gd").valid(flags.story_memories):return false
 	if flags.has("world_route_previous_nodes"):
 		if not flags.world_route_previous_nodes is Dictionary: return false
 		for route in flags.world_route_previous_nodes:
@@ -554,8 +556,9 @@ static func _campaign_core(game, state: Dictionary, snapshot: bool, revision: St
 
 static func _campaign_unit(game, unit: Variant, tactical: bool) -> bool:
 	if not unit is Dictionary or not unit.get("id") is String or unit.id.is_empty():return false
-	if not Items.Body.Mechanical.valid_unit(unit):return false
 	if not _integer(unit.get("class_id"),1,255):return false
+	if not Items.Body.Mechanical.valid_unit(unit):return false
+	if not preload("res://core/progression_traits.gd").valid_save(unit):return false
 	if not _body_fields(unit):return false
 	if not _map_fields(unit):return false
 	if unit.has("cover_target"):
@@ -599,6 +602,8 @@ static func _campaign_story(value: Variant) -> bool:
 	return true
 
 static func _campaign_flags(game, flags: Dictionary, stage: Dictionary) -> bool:
+	if not preload("res://core/chapter2_tail_story.gd").valid_flags(flags):return false
+	if not preload("res://core/life_link_rules.gd").valid(game,flags):return false
 	if flags.has("phantom_training"):
 		if not flags.phantom_training is Dictionary:return false
 		for id in flags.phantom_training:
@@ -656,6 +661,8 @@ static func _campaign_flags(game, flags: Dictionary, stage: Dictionary) -> bool:
 		if not plot is Dictionary or not _campaign_pages(plot.get("pages")) or not _integer(plot.get("index"),0,plot.pages.size()-1):return false
 		if plot.get("return") not in ["hub","world","battle","victory","defeat","chapter_end","ending"]:return false
 		if plot.has("callback") and not plot.callback is String:return false
+		if plot.has("reef_rest_time") and (not PrologueCheckpoint.number(plot.reef_rest_time) or float(plot.reef_rest_time)>5.6):return false
+		if plot.has("reef_rest_sip_index") and (not _integer(plot.reef_rest_sip_index,0,plot.pages.size()-1) or plot.reef_rest_sip_index!=plot.index or not plot.pages[int(plot.index)].get("reef_rest",false)):return false
 	if flags.has("prologue_scene") and not PrologueCheckpoint.valid(flags.prologue_scene):return false
 	if flags.has("m15_scene"):
 		var scene=flags.m15_scene

@@ -8,7 +8,7 @@ static func choices(unit:Dictionary)->Array:
 		for target in Progression.Items.data().villager_options:result.append({"class_id":int(target),"level_required":3})
 	else:
 		for p in Progression.Items.data().promotions:
-			if int(p.from_class)==cid:result.append({"class_id":int(p.to_class),"level_required":int(p.level)})
+			if int(p.from_class)==cid and not (cid==10 and int(p.to_class)==14):result.append({"class_id":int(p.to_class),"level_required":int(p.level)})
 	return result
 static func preview(g,id:String,target:int)->Dictionary:
 	if not g.party.has(id) or not g.roster.has(id):return {"valid":false,"reason":"该成员不在当前队伍中","rows":[]}
@@ -30,11 +30,11 @@ static func preview(g,id:String,target:int)->Dictionary:
 		for n in range(FIELDS.size()):
 			var key=FIELDS[n];rows.append({"label":LABELS[n],"before":int(u.get(key,0)),"after":int(outcome.unit.get(key,0)),"delta":int(outcome.unit.get(key,0))-int(u.get(key,0))})
 	return {"valid":reason.is_empty() and outcome.valid,"reason":reason if not reason.is_empty() else "需要等级%d · 条件已满足"%required,"required":required,"rows":rows,"before":u.duplicate(true),"after":outcome.get("unit",u),"id":id,"target":target}
-static func commit(g,snapshot:Dictionary)->Dictionary:
+static func commit(g,snapshot:Dictionary,trait_id:String="")->Dictionary:
 	var now=preview(g,str(snapshot.get("id","")),int(snapshot.get("target",-1)))
 	if not now.valid:return now
 	if now.before!=snapshot.get("before",{}):return {"valid":false,"reason":"成员状态已变化，请重新查看预览。"}
-	var old=g.roster[str(now.id)].duplicate(true);var result=g.promote_unit(str(now.id),int(now.target))
+	var old=g.roster[str(now.id)].duplicate(true);var old_convoy=g.convoy.duplicate(true);var result=g.promote_unit(str(now.id),int(now.target),false,trait_id)
 	if not result.get("valid",false):return {"valid":false,"reason":"进阶条件已变化，请重新选择。"}
-	if not g.save_game():g.roster[str(now.id)]=old;return {"valid":false,"reason":"保存失败，尚未执行进阶。"}
+	if not g.save_game():g.roster[str(now.id)]=old;g.convoy=old_convoy;return {"valid":false,"reason":"保存失败，尚未执行进阶。"}
 	return {"valid":true,"reason":"进阶完成。"}

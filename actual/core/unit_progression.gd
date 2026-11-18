@@ -12,7 +12,7 @@ static func promotion_options(unit: Dictionary) -> Array[Dictionary]:
 			result.append({"class_id": int(target), "level_required": 3})
 	else:
 		for entry in Items.data().promotions:
-			if int(entry.from_class) == cid and level >= int(entry.level):
+			if int(entry.from_class) == cid and level >= int(entry.level) and not (cid == 10 and int(entry.to_class) == 14):
 				result.append({"class_id": int(entry.to_class), "level_required": int(entry.level)})
 	return result
 
@@ -49,8 +49,8 @@ static func promote(unit: Dictionary, target_class: int, story_promotion: bool =
 		result.max_hp += 1
 		growths.hp = 1
 	result.move = int(Items.data().class_move[int(result.class_id) - 1])
-	# Dread Fighter has an additional15 resistance, removed on returning
-	# to Villager. Keep personal resistance separate from the class bonus.
+	# Keep the swordmaster class bonus separate from personal resistance.
+	# The campaign has no return-to-villager promotion.
 	var personal_res := int(result.get("personal_resistance", int(result.get("resistance", 0)) - (15 if old_class == 10 else 0)))
 	result.personal_resistance = personal_res
 	result.resistance = personal_res + (15 if int(result.class_id) == 10 else 0)

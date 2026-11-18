@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "revision": 3,
+  "source": "Unmodified original WebGL geometry, GLSL, particle simulator, UnrealBloomPass and OutputPass; author fable example recipe and PNGs",
+  "source_index_sha256": "c85cafd70be0d799da1c0132e8ecd567d619360d0e82c5e85848c729afebf6c0",
+  "custom_shader_or_pixel_arc_renderer_used": false,
+  "post_render_effect_simplification": false,
+  "render_resolution": [
+    512,
+    256
+  ],
+  "game_native_size": [
+    256,
+    128
+  ],
+  "composition": "Original renderer draws over captured clean Godot background plates; full output pasted only into battle field. No palette reduction or hand-drawn replacement.",
+  "layers": 3,
+  "features_max_alive": {
+    "sparks": 170,
+    "drops": 30,
+    "smoke": 44
+  },
+  "bloom_strength": 0.85,
+  "phase_mapping": [
+    {
+      "name": "sword sweep",
+      "onset": 1.446032,
+      "rate": 6.5,
+      "x": 200,
+      "y": 208,
+      "ppm": 30,
+      "roll": 0,
+      "lead": 0.06
+    },
+    {
+      "name": "contact follow-through",
+      "onset": 1.471765,
+      "rate": 2.8,
+      "x": 168,
+      "y": 168,
+      "ppm": 44,
+      "roll": 0,
+      "lead": 0.04
+    }
+  ],
+  "actual_game_contacts": 1,
+  "actual_game_commits": 1,
+  "runtime_unchanged": true,
+  "runtime_files_checked": 463,
+  "outside_battlefield_unchanged": true,
+  "source_reference_video": true,
+  "exceptions": [],
+  "visual_review": {
+    "key_motion_frames": true,
+    "actual_2x_display": true,
+    "desktop_and_mobile_page": true,
+    "unclipped_original_reference_framing": true,
+    "status": "inspected; awaiting user visual preference"
+  },
+  "scope": "Offline comparison only; no runtime assets, game code, save or device installation changes.",
+  "browser_passed": true,
+  "style_scope": "User explicitly requested the complete original effect without simplifying into pixel arcs; original continuous gradients, bloom and particles are retained for this offline comparison."
+}

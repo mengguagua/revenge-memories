@@ -14,6 +14,38 @@ func fresh(training:int=0):
  var c=g.find_unit("mireille");c.magic_flags=int(c.magic_flags)|32;c.hp=c.max_hp;c.acted=false
  return g
 func cast(g):return g.use_support("mireille",45)
+func phantom_hp_state(g):
+ var values={}
+ for u in g.units:
+  if P.is_phantom(u):values[str(u.id)]=[int(u.max_hp),int(u.hp),bool(u.dead),bool(u.acted)]
+ return values
+func legacy_hp_checkpoint():
+ var g=fresh(12);cast(g)
+ for n in range(4):g.next_phase()
+ g.save_path="/private/tmp/phantom-hp-legacy-20261117.json"
+ check(g.turn==3 and g.save_game(),"phantom formation records genuine rewind boundaries before compatibility fixture")
+ var old=State.read_json(g.save_path);var groups=[old.units]
+ for start in old.battle_rewind.starts:groups.append(start.units)
+ for actors in groups:
+  var slot=0
+  for u in actors:
+   if not P.is_phantom(u):continue
+   u.max_hp=int(u.max_hp)+4;u.hp=0 if slot==0 else int(u.max_hp)-7;u.dead=slot==0;slot+=1
+ check(g.SaveValidation.campaign_valid(g,old,g.SAVE_FIELDS),"legacy exact HP maxima remain accepted before conversion")
+ var file=FileAccess.open(g.save_path,FileAccess.WRITE);file.store_string(JSON.stringify(old));file.close()
+ var loaded=State.new();loaded.save_path=g.save_path
+ check(loaded.load_game(),"legacy phantom formation loads without discarding the battle")
+ for actors in [loaded.units,loaded.battle_rewind.starts[1].units]:
+  for u in actors:
+   if not P.is_phantom(u):continue
+   var expected=int(g.Items.data().promotion_bases[str(int(u.class_id))].max_hp)-4
+   check(u.max_hp==expected and u.hp==(0 if u.dead else expected-7),"live and rewind phantoms preserve wounds/deaths after HP reduction: "+str(u.id))
+ var once=phantom_hp_state(loaded)
+ check(loaded.save_game() and loaded.load_game(),"converted phantom checkpoint saves and reloads")
+ check(phantom_hp_state(loaded)==once,"phantom HP conversion never repeats on save/reload")
+ check(loaded.Rewind.commit(loaded) and loaded.turn==2,"loaded phantom history remains usable for rewind")
+ for u in loaded.units:
+  if P.is_phantom(u):check(u.max_hp==int(g.Items.data().promotion_bases[str(int(u.class_id))].max_hp)-4,"rewind cannot restore former phantom HP: "+str(u.id))
 func _initialize():
  var source_hash=FileAccess.get_sha256(SOURCE)
  for progress in [0,5,6,11,12]:
@@ -73,10 +105,21 @@ func _initialize():
  g=fresh(5);c=g.find_unit("mireille");g.Rewind.reset(g);cast(g);g.next_phase();g.next_phase()
  check(g.Rewind.commit(g) and P.uses(g,g.find_unit("mireille"))==5 and not g.flags.phantom_maps.has("202") and g.units.all(func(u):return not P.is_phantom(u)),"rewind restores HP, bodies, skill and shared map budget together")
  g=fresh(0);c=g.find_unit("mireille")
- # Native spell effect and body minima remain runtime-derived.
+ # All professions use player minima with only the phantom HP reduction.
  check(g.Items.cost(45)==10,"spell menu and real cost share10HP")
- var falcon=P.body(g,c,5);check(falcon.max_hp==40 and falcon.strength==15 and falcon.skill==1 and falcon.speed==5 and falcon.defence==12 and falcon.move==8 and falcon.resistance==0,"falcon uses player minima and zero personal resistance")
+ var falcon=P.body(g,c,5);check(falcon.max_hp==36 and falcon.hp==36 and falcon.strength==15 and falcon.skill==1 and falcon.speed==5 and falcon.defence==12 and falcon.move==8 and falcon.resistance==0,"falcon uses player minima minus4HP and zero personal resistance")
  check(P.body(g,c,10).resistance==15,"swordmaster keeps player class resistance bonus")
+ for cid in P.pool(3):
+  var base=g.Items.data().promotion_bases[str(cid)].duplicate(true);var u=P.body(g,c,cid)
+  check(u.max_hp==int(base.max_hp)-4 and u.hp==u.max_hp,"all phantom ranks and professions lose exactly4HP: "+str(cid))
+  for key in ["strength","skill","speed","luck","defence"]:check(u[key]==base[key],"phantom keeps "+key+" for class "+str(cid))
+  var former=u.duplicate(true);former.max_hp=base.max_hp;former.hp=int(base.max_hp)-7;former.acted=true
+  P.prepare([former]);var once=former.duplicate(true);P.prepare([former])
+  check(former.max_hp==u.max_hp and former.hp==int(u.max_hp)-7 and former.acted and former==once,"former phantom wounds and action survive one-time HP migration: "+str(cid))
+  former.max_hp=base.max_hp;former.hp=0;former.dead=true;P.prepare([former])
+  check(former.hp==0 and former.dead,"HP migration never revives fallen phantom: "+str(cid))
+  check(g.Items.data().promotion_bases[str(cid)]==base,"formal class promotion minima remain unchanged: "+str(cid))
+ legacy_hp_checkpoint()
  # Real exchange awards the summoner, never the disposable actor, exactly once.
  g=fresh(0);c=g.find_unit("mireille");var bow=g.find_unit("F22_e8");var phantom=P.body(g,c,6);phantom.id="reward_fixture";phantom.phantom_slot=0
  for offset in g.DIRECTIONS:

@@ -1,0 +1,44 @@
+{
+  "coordinate_space": "Original 320x288 actor cell pixels; hilt is the guard center, tip is the steel endpoint. Runtime converts through the actor's actual density, offset and OAM mirror.",
+  "profiles": {
+    "blue": {
+      "frame_size": [320,288],
+      "anchors": {
+        "38": {"hilt":[207,144],"tip":[273,100]},
+        "39": {"hilt":[151,190],"tip":[76,190]},
+        "40": {"hilt":[131,188],"tip":[53,188]},
+        "5": {"hilt":[173,225],"tip":[100,239]},
+        "6": {"hilt":[138,147],"tip":[81,97]},
+        "7": {"hilt":[235,133],"tip":[299,84]}
+      },
+      "motions": [
+        {"end_pose":40,"handedness":1,"normal_width":1.0,"label":"downward"},
+        {"end_pose":7,"handedness":-1,"normal_width":0.9,"label":"upward"}
+      ]
+    },
+    "red": {
+      "frame_size": [320,288],
+      "anchors": {
+        "14": {"hilt":[171,130],"tip":[127,93]},
+        "15": {"hilt":[178,133],"tip":[226,100]},
+        "19": {"hilt":[157,240],"tip":[98,248]},
+        "16": {"hilt":[157,240],"tip":[98,248]}
+      },
+      "motions": [
+        {"end_pose":16,"handedness":1,"normal_width":0.9,"label":"downward"},
+        {"end_pose":16,"handedness":1,"normal_width":1.0,"label":"downward"}
+      ]
+    },
+    "silver": {
+      "frame_size": [320,288],
+      "anchors": {
+        "13": {"hilt":[137,226],"tip":[35,240]},
+        "12": {"hilt":[137,226],"tip":[35,240]}
+      },
+      "motions": [
+        {"end_pose":12,"handedness":1,"normal_width":0.9,"label":"downward"},
+        {"end_pose":12,"handedness":1,"normal_width":1.0,"label":"downward"}
+      ]
+    }
+  }
+}

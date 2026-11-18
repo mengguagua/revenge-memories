@@ -38,8 +38,9 @@ func run() -> void:
 		check(g.flags.east_recruit_ready.get(str(guard.id),false) and not g.party.has(str(guard.id)),str(spec[1])+" living guard earns only post-battle invitation eligibility")
 		var casualty=fixture(spec[0]);var fallen=casualty.find_unit(spec[1]);fallen.hp=0;casualty.story_on_death(fallen);casualty.ChapterTwo.on_victory(casualty);casualty.recruit(str(fallen.id))
 		check(casualty.roster[str(fallen.id)].dead and not casualty.flags.east_recruit_ready.get(str(fallen.id),false) and not casualty.party.has(str(fallen.id)),str(spec[1])+" guard death remains permanent and cannot be recruited")
-		var civilian=g.find_unit("fishers" if spec[0]==203 else "islanders")
-		var civilian_action=g.ai_action(civilian)
-		check(civilian.get("no_counter",false) and civilian_action.destination==State.pos(civilian) and str(civilian_action.target).is_empty(),"ordinary civilians retain noncombatant behavior")
+		if spec[0]==203:check(g.find_unit("fishers").is_empty(),"reef villagers remain in scenery rather than a combat unit")
+		else:
+			var civilian=g.find_unit("islanders");var civilian_action=g.ai_action(civilian)
+			check(civilian.get("no_counter",false) and civilian_action.destination==State.pos(civilian) and str(civilian_action.target).is_empty(),"ordinary islanders retain noncombatant behavior")
 	var report={"scope":"Directed original-stat guard/counter/idle checks; targeted enemy adjacency fixtures, not natural play victories","checks":checks.size(),"passed":failures.is_empty(),"failures":failures}
 	var f=FileAccess.open("res://reports/chapter2/guard-npc-check.json",FileAccess.WRITE);f.store_string(JSON.stringify(report,"  "));f.close();print("GUARD_NPC ",JSON.stringify(report));quit(0 if failures.is_empty() else 1)

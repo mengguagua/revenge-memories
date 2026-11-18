@@ -1,0 +1,81 @@
+{
+  "scope": "Independent art/animation preview only. Production gameplay, AI and saves untouched.",
+  "passed": true,
+  "design_approval": "user confirmed, then requested animation/effects preview",
+  "timing": {
+    "duration": 1.2,
+    "first_motion": 0.04,
+    "release": 0.3,
+    "impact": 0.6,
+    "center_status": 0.68,
+    "idle_restored": 0.96
+  },
+  "preview_rule_checks": 11,
+  "browser": {
+    "surface": "CUA / IAB",
+    "desktop_width": 1280,
+    "actual_mobile_iframe_width": 390,
+    "horizontal_overflow": false,
+    "button_and_detail_content_overflow": false,
+    "foot_center": "damage8; physical defence8→7; move4 unchanged",
+    "mounted_center": "damage5; move7→6; defence12 unchanged",
+    "outer_rider": "damage only; no status; move7 unchanged",
+    "third_cost": "HP40→35; hit penalty15 percentage points",
+    "center_countdown": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "self_countdown": [
+      2,
+      1,
+      0,
+      0
+    ],
+    "full_animation_end": "1.20 / 1.20 s; play button restored",
+    "audio_loaded": [
+      "draw",
+      "release",
+      "flight",
+      "impact"
+    ],
+    "audio_scheduled_seconds": [
+      0.04,
+      0.3,
+      0.36,
+      0.6
+    ],
+    "audio_errors": [],
+    "runtime_errors": [],
+    "native_1x_and_integer_2x": true
+  },
+  "pixel_fx": {
+    "native_frame": [
+      88,
+      120
+    ],
+    "fps": 30,
+    "frames": 23,
+    "layers": [
+      "back",
+      "front"
+    ],
+    "edge_touches": false,
+    "last_frame_empty": true
+  },
+  "body": {
+    "accepted_map_body_reused": true,
+    "poses": 6,
+    "horse_lower_pixels_fixed": true
+  },
+  "audio_scope": "Reused already generated local Stable Audio3 stems; no new model inference or API call. Four WAVs checked for levels and clipping.",
+  "source_references": [
+    "source/assets.json",
+    "source/audio.json",
+    "source/action-mapping.json",
+    "source/checks.json",
+    "source/pixel-audio-checks.json"
+  ],
+  "limits": "A composited preview cannot validate production targeting, AI, save compatibility or device runtime."
+}

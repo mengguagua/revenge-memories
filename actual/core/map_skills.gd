@@ -77,11 +77,15 @@ static func preview(g,id:String,center:Vector2i,facing:Vector2i=Vector2i.RIGHT)-
 	result.hp_before=int(actor.hp);result.hp_after=int(actor.hp)-int(spec.cost)
 	for target in g.units:
 		if target.get("side","")!="enemy" or int(target.get("hp",0))<=0 or target.get("hidden",false) or target.get("event_object",false) or not result.cells.has(g.pos(target)):continue
-		var defence=Items.magic_defence(target) if spec.magic else Rules._defence(target)+Items.physical_defence_bonus(target,actor)
+		var target_context=g.combatant_at(target,g.pos(target))
+		var defence=Items.magic_defence(target_context) if spec.magic else Rules._defence(target_context)+Items.physical_defence_bonus(target_context,actor)
 		if spec.male and spec.advanced:defence-=floori(defence*.25)
 		var bonus=4 if spec.magic and spec.advanced and g.pos(target)==center else 0
 		var blocked=Rules.attack_blocked(actor,target)
 		var damage=0 if blocked else clampi(int(actor.strength)+int(spec.power)+bonus-defence,1,60)
+		if damage>0:
+			if Rules.Traits.has(actor,"dawn") and not Rules.Traits.humanoid(target):damage=mini(120,damage+3)
+			if Rules.Traits.has(actor,"warrior") and Rules.Traits.humanoid(target):damage=mini(120,damage+2)
 		var before=int(target.hp)
 		result.targets.append({"id":str(target.id),"unit":target.duplicate(true),"position":target.position.duplicate(),
 			"hp_before":before,"hp_after":maxi(0,before-damage),"damage":mini(before,damage),
@@ -120,6 +124,7 @@ static func apply(g,id:String,center:Vector2i,facing:Vector2i=Vector2i.RIGHT)->D
 	receipt.hp_after=int(actor.hp)
 	if receipt.opens_hook_bridge:g.ChapterTwo.interact(g,"reserve_bridge")
 	g.mark_wait(id);g.selected_id="";g.Cover.refresh(g)
+	if Rules.Traits.canto(actor)>0 and int(actor.hp)>0 and not receipt.targets.is_empty() and g.battle_outcome=="":actor.trait_canto_pending=Rules.Traits.canto(actor)
 	var log=str(actor.name_zh)+"释放"+str(receipt.name)
 	if not receipt.targets.is_empty():log+="，命中"+str(receipt.targets.size())+"名敌人"
 	if receipt.opens_hook_bridge:log+="，钩索拉下了备用梯"

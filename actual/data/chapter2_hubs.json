@@ -335,19 +335,19 @@
     },
     "H23": {
       "node": 19,
-      "title": "押送舰旁 · 救护栈桥",
+      "title": "押送舰 · 救护甲板",
       "hint": "安置伤者，问舵手当年的事",
       "biome": "sea",
       "floor": [
+        "~~~~~~==~~~~~~",
+        "~~~~~====~~~~~",
         "~~~========~~~",
-        "~============~",
-        "~============~",
-        "~============~",
-        "~============~",
-        "~============~",
-        "~============~",
         "~~==========~~",
-        "~~~~~~=~~~~~~~"
+        "~~==========~~",
+        "~~==========~~",
+        "~~==========~~",
+        "~~~========~~~",
+        "~~~========~~~"
       ],
       "spawn": [
         6,
@@ -362,17 +362,12 @@
           "action": "prisoners_treat",
           "position": [
             3,
-            4
+            6
           ],
-          "name": "伤者安置处",
-          "sprite": "medicine_wagon",
+          "name": "薇娅的舵手",
+          "sprite": "actor",
           "source": 0,
-          "text": "",
-          "sprite_path": "res://assets/battle_tiles/modules/medicine_wagon.png",
-          "footprint": [
-            2,
-            1
-          ]
+          "text": ""
         },
         {
           "action": "lord",
@@ -402,8 +397,8 @@
         {
           "name": "captain_cabin",
           "position": [
-            1,
-            0
+            3,
+            3
           ],
           "footprint": [
             3,
@@ -415,27 +410,14 @@
         {
           "name": "hatch",
           "position": [
-            10,
-            0
+            9,
+            3
           ],
           "footprint": [
             2,
             2
           ],
           "sprite_path": "res://assets/chapter2/modules/hatch.png",
-          "blocking": true
-        },
-        {
-          "name": "rail_h",
-          "position": [
-            9,
-            7
-          ],
-          "footprint": [
-            4,
-            1
-          ],
-          "sprite_path": "res://assets/chapter2/modules/rail_h.png",
           "blocking": true
         },
         {
@@ -452,32 +434,6 @@
           "blocking": true
         },
         {
-          "name": "rail_h",
-          "position": [
-            5,
-            0
-          ],
-          "footprint": [
-            4,
-            1
-          ],
-          "sprite_path": "res://assets/chapter2/modules/rail_h.png",
-          "blocking": true
-        },
-        {
-          "name": "rail_v",
-          "position": [
-            0,
-            2
-          ],
-          "footprint": [
-            1,
-            4
-          ],
-          "sprite_path": "res://assets/chapter2/modules/rail_v.png",
-          "blocking": true
-        },
-        {
           "name": "rowboat",
           "position": [
             12,
@@ -489,6 +445,32 @@
           ],
           "sprite_path": "res://assets/chapter2/modules/rowboat.png",
           "blocking": false
+        },
+        {
+          "name": "mast",
+          "position": [
+            7,
+            2
+          ],
+          "footprint": [
+            2,
+            4
+          ],
+          "sprite_path": "res://assets/chapter2/modules/mast.png",
+          "blocking": true
+        },
+        {
+          "name": "medicine_wagon",
+          "position": [
+            2,
+            5
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "sprite_path": "res://assets/battle_tiles/modules/medicine_wagon.png",
+          "blocking": true
         }
       ]
     },
@@ -546,7 +528,7 @@
             10,
             5
           ],
-          "name": "旧船员",
+          "name": "渔民",
           "sprite": "actor",
           "source": 7,
           "text": ""

@@ -202,6 +202,7 @@ static func start(g, id: int) -> bool:
 		if participants.size() >= g.battle_data.player_positions.size():break
 		var u: Dictionary = g.roster[str(member)].duplicate(true)
 		g.Cover.clear(u)
+		preload("res://core/progression_traits.gd").clear_map(u)
 		u.position = g.battle_data.player_positions[participants.size()].duplicate()
 		u.player_slot = participants.size();u.hp = int(u.max_hp);u.acted = false;u.side = "player";u.route = g.route
 		u.no_experience = true;u.no_drop = true;u.erase("weapon_index")

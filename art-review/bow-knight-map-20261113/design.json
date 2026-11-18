@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "date": "2026-11-13",
+  "scope": "用户已确认文字规则；本轮制作独立动画与特效预览，未接入正式战斗",
+  "skill": {
+    "key": "bow_knight_cross_rain",
+    "name": "十字箭雨",
+    "eligibility": {
+      "side": "player",
+      "class_id": 20,
+      "class_name": "弓骑士",
+      "other_bow_classes": false
+    },
+    "targeting": {
+      "confirmed_by_user": true,
+      "distance": "曼哈顿距离：横向格数＋纵向格数",
+      "center_distance_min": 1,
+      "center_distance_max": 7,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "cell_count_before_map_edges": 5,
+      "furthest_damaged_cell_distance": 8,
+      "clip_outer_cells_to_center_reach": false,
+      "clip_to_map_bounds": true,
+      "center_can_be_empty_if_other_cells_contain_enemy": true,
+      "friendly_damage": false,
+      "no_enemy_in_entire_area": "不可确认，不扣HP、不消耗次数和行动"
+    },
+    "damage": {
+      "confirmed_by_user": true,
+      "formula": "max(5, 施放者基础攻击力－目标当前有效物防)",
+      "attacker_stat": "strength；含永久成长及进阶，不加入武器威力或装备攻击加成",
+      "target_defence": "含当前装备与临时物防修正",
+      "weapon_might": false,
+      "weapon_hit": false,
+      "weapon_critical": false,
+      "weapon_effectiveness": false,
+      "weapon_special_effects": false,
+      "target_hits": 1,
+      "critical_or_follow_up": false,
+      "counterattack": false,
+      "damage_same_for_all_uses": true,
+      "resolution_default": "沿用现有MAP确定性结算；剧情无敌和不可伤害对象保护优先于最低5伤害",
+      "actual_hp_loss": "不超过目标剩余HP",
+      "examples_base_attack_16": [
+        {
+          "target_defence": 8,
+          "damage": 8
+        },
+        {
+          "target_defence": 14,
+          "damage": 5
+        },
+        {
+          "target_defence": 24,
+          "damage": 5
+        }
+      ]
+    },
+    "center_status": {
+      "center_only_confirmed_by_user": true,
+      "outer_four_cells_status": false,
+      "target": "中心格存活且可受影响的敌方战斗单位",
+      "application_chance_percent": 100,
+      "order": "先按施加新状态前的有效物防结算本次伤害，再为中心格存活目标施加状态",
+      "turns": 3,
+      "mounted": {
+        "name": "迟缓",
+        "move_delta": -1,
+        "move_min": 1,
+        "defence_delta": 0
+      },
+      "other": {
+        "name": "破甲",
+        "physical_defence_delta": -1,
+        "physical_defence_min": 0,
+        "move_delta": 0
+      },
+      "mounted_identity": "按当前单位实际坐骑身份，不按移动速度、飞行能力或复用的底层职业编号猜测",
+      "mounted_examples": [
+        "骑兵",
+        "骑士",
+        "大骑士",
+        "弓骑士",
+        "天马骑士",
+        "隼骑士"
+      ],
+      "non_mounted_examples": [
+        "士兵",
+        "重装兵",
+        "壁垒卫士",
+        "石翼兽",
+        "骸翼兽",
+        "其它无坐骑角色或怪物"
+      ],
+      "class_id_caveat": "敌方3/5号分别为石翼兽/骸翼兽，不因复用友方天马/隼骑士编号而获得迟缓；它们适用破甲",
+      "repeat_application": "同一状态不叠加数值，刷新至3回合；与其它来源的加减属性正常计算",
+      "expiry_example": "第N回合施加显示3；N+1显示2；N+2显示1；N+3己方阶段开始移除。包含紧接的3次敌方阶段。"
+    },
+    "usage": {
+      "limit": 3,
+      "scope": "每场战斗，每名弓骑士独立计数",
+      "consumes_action": true,
+      "hp_after_payment_min": 1,
+      "tiers": [
+        {
+          "use": 1,
+          "hp_cost": 0
+        },
+        {
+          "use": 2,
+          "hp_cost": 4
+        },
+        {
+          "use": 3,
+          "hp_cost": 5,
+          "self_status": {
+            "name": "失准",
+            "hit_delta_percentage_points": -15,
+            "turns": 2
+          }
+        }
+      ],
+      "self_penalty_timing": "第三次MAP结算后施加；后续普通攻击和反击命中率减15个百分点，例如80%变65%；命中率最低0%",
+      "self_penalty_expiry": "第N回合显示2；N+1显示1；N+2己方阶段开始恢复",
+      "repeat_use_hp_example": "满血40且中途不治疗：40→40→36→31",
+      "failure_or_cancel": "不扣HP、不消耗次数和行动"
+    },
+    "status_details_design": {
+      "enemy": [
+        "状态图标及3/2/1倒计时",
+        "破甲：物防−1，或迟缓：移动−1",
+        "来源：十字箭雨"
+      ],
+      "caster": [
+        "失准图标及2/1倒计时",
+        "基础命中−15个百分点"
+      ],
+      "outer_targets": "只有伤害数字，不显示本技能状态图标"
+    }
+  },
+  "name_audit": {
+    "result": "既有MAP均有名称，无未命名技能；保持既有名称，新增弓骑士名为十字箭雨",
+    "entries": [
+      {
+        "key": "hunapu_base",
+        "owner": "胡纳普／战士",
+        "name": "破阵",
+        "status": "已接入",
+        "source": "actual/core/map_skills.gd"
+      },
+      {
+        "key": "hunapu_advanced",
+        "owner": "胡纳普／破晓勇士／持剑",
+        "name": "破晓·破阵",
+        "status": "已接入",
+        "source": "actual/core/map_skills.gd"
+      },
+      {
+        "key": "hunapu_bow",
+        "owner": "胡纳普／破晓勇士／持弓",
+        "name": "破晓·破阵",
+        "status": "已接入；同技能持弓演出，共用次数，不另造名称",
+        "source": "actual/core/map_skills.gd"
+      },
+      {
+        "key": "eileen_base",
+        "owner": "艾琳／女魔剑士",
+        "name": "焰环",
+        "status": "已接入",
+        "source": "actual/core/map_skills.gd"
+      },
+      {
+        "key": "eileen_advanced",
+        "owner": "艾琳／引光剑使",
+        "name": "引光·焰环",
+        "status": "已接入",
+        "source": "actual/core/map_skills.gd"
+      },
+      {
+        "key": "healer",
+        "owner": "疗愈师",
+        "name": "愈护之环",
+        "status": "已接入",
+        "source": "actual/core/healing_map_skills.gd"
+      },
+      {
+        "key": "saint",
+        "owner": "济世术师",
+        "name": "济世·愈护之环",
+        "status": "已接入",
+        "source": "actual/core/healing_map_skills.gd"
+      },
+      {
+        "key": "bastion",
+        "owner": "壁垒卫士",
+        "name": "镇阵·战吼",
+        "status": "独立设计预览；正式游戏尚未接入",
+        "source": "art-review/bastion-map-20261113/README.md"
+      },
+      {
+        "key": "bow_knight_cross_rain",
+        "owner": "弓骑士",
+        "name": "十字箭雨",
+        "status": "文字规则已确认；独立动画预览"
+      }
+    ]
+  },
+  "assumptions_for_review": [
+    "附加效果未指定概率，按中心格符合条件的存活敌人100%施加",
+    "同名状态刷新时长，不把物防或移动反复减成−2、−3",
+    "命中代价按减15个百分点，第三次MAP结算后生效；MAP沿用已有确定性结算",
+    "按当前MAP回合约定，状态在对应己方阶段开始到期"
+  ],
+  "approved": "2026-11-13"
+}

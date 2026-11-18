@@ -58,3 +58,9 @@
 版本 `20261113-102549` 已切换上线，上一版本 `20261104-113043` 保留。新增三语专题、27张无损WebP、3段点击播放的PC演示；视频进入已有统一影像浏览器。服务器107个公开文件SHA-256校验通过，公网34个更新资源与本地一致；三段新视频Range均返回206并命中Cloudflare缓存。Nginx、DNS与TLS配置保持。
 
 报告：`../reports/latest-assets-20261113.json`、`../reports/latest-browser-20261113.json`、`../reports/latest-public-20261113.json`。回滚记录：`/srv/www/revenge-web/backups/20261113-102549-previous.txt`。切换前检查current仍指向本版本，再采用原子符号链接切回上一版本。
+
+### 同日 · 幻影专题 · 20261113-142503
+
+新增 `#phantom-magic` 中英日专题、三个等级的点击播放预览、9张PC画面与14张职业肖像。首页直达入口指向专题，原有更新仍保留。133个服务器公开文件校验通过，公网30个更新资源与本地SHA-256一致，三段新视频Range均返回206并命中缓存。上一版本 `20261113-102549` 保留。
+
+未改动Nginx、DNS和TLS。报告：`../reports/deployment-phantom-20261113.json`、`../reports/phantom-public-20261113.json`、`../reports/phantom-browser-20261113.json`。回滚记录：`/srv/www/revenge-web/backups/20261113-142503-previous.txt`。

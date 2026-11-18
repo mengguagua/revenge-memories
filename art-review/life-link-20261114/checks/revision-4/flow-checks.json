@@ -1,0 +1,117 @@
+{
+  "world": {
+    "view": "world",
+    "hotspots": [],
+    "errors": []
+  },
+  "committed": {
+    "enabled": true,
+    "pair": [
+      "hunapu",
+      "daan"
+    ]
+  },
+  "map": {
+    "view": "map",
+    "pair": [
+      "hunapu",
+      "daan"
+    ],
+    "fixture": false,
+    "hotspots": [
+      "map-unit-hunapu",
+      "map-unit-daan",
+      "map-detail-card"
+    ]
+  },
+  "shadow": {
+    "background": "rgba(0, 0, 0, 0)",
+    "focused": true,
+    "shadow": "none"
+  },
+  "full": {
+    "id": "daan",
+    "hp": 23,
+    "max": 23,
+    "linked": true,
+    "state": "linked",
+    "partner": {
+      "id": "hunapu",
+      "name": "胡纳普",
+      "hp": 31,
+      "max": 31
+    },
+    "linkArea": {
+      "x": 109,
+      "y": 94,
+      "w": 64,
+      "h": 28
+    },
+    "reviewFixture": false
+  },
+  "lowBattle": {
+    "hp": [
+      20,
+      1
+    ],
+    "nativeErrors": [],
+    "errors": []
+  },
+  "lowH": {
+    "id": "hunapu",
+    "hp": 20,
+    "max": 31,
+    "linked": true,
+    "state": "linked",
+    "partner": {
+      "id": "daan",
+      "name": "达恩",
+      "hp": 1,
+      "max": 23
+    },
+    "linkArea": {
+      "x": 109,
+      "y": 94,
+      "w": 64,
+      "h": 28
+    },
+    "reviewFixture": true
+  },
+  "lowD": {
+    "id": "daan",
+    "hp": 1,
+    "max": 23,
+    "linked": true,
+    "state": "linked",
+    "partner": {
+      "id": "hunapu",
+      "name": "胡纳普",
+      "hp": 20,
+      "max": 31
+    },
+    "linkArea": {
+      "x": 109,
+      "y": 94,
+      "w": 64,
+      "h": 28
+    },
+    "reviewFixture": true
+  },
+  "unlinked": {
+    "id": "mireille",
+    "hp": 18,
+    "max": 18,
+    "linked": false,
+    "state": "none",
+    "partner": null,
+    "linkArea": {
+      "x": 109,
+      "y": 94,
+      "w": 64,
+      "h": 28
+    },
+    "reviewFixture": true
+  },
+  "allErrors": [],
+  "logs": []
+}

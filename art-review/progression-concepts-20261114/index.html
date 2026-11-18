@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>角色进阶 · 三套设计稿</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0a1425;--surface:#142541;--text:#e6efff;--muted:#adbed7;--blue:#7dbbff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+    a{color:#b4d8ff;text-underline-offset:4px}
+    a:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 5px #8cc4ff55;border-radius:6px}
+    header{max-width:1280px;margin:auto;padding:40px 28px 24px}
+    .eyebrow{margin:0 0 8px;color:var(--blue);font-size:13px;letter-spacing:.12em}
+    h1{margin:0 0 12px;font-size:clamp(24px,4vw,36px);line-height:1.3}
+    header p{margin:8px 0;max-width:900px;color:var(--muted)}
+    .nav{position:sticky;top:0;z-index:2;background:#0a1425ed;backdrop-filter:blur(12px);box-shadow:0 5px 20px #0003}
+    nav{max-width:1280px;margin:auto;padding:14px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    nav a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 22px;background:#22436b;color:var(--text);text-decoration:none;border-radius:8px;box-shadow:0 3px 0 #07101e}
+    nav a:hover{background:#315a8a}
+    nav span{font-size:13px;color:var(--muted);margin-left:auto}
+    main{max-width:1760px;margin:auto;padding:28px}
+    .gallery{display:grid;grid-template-columns:1fr;gap:40px;max-width:1064px;margin:auto}
+    article{scroll-margin-top:90px;min-width:0}
+    .caption{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 4px 12px}
+    h2{margin:0;font-size:24px;line-height:1.4}
+    .caption a{font-size:14px;white-space:nowrap}
+    .draft{display:block;background:#10203a;border-radius:10px;overflow:hidden;box-shadow:0 10px 32px #0004}
+    .draft img{width:100%;height:auto;display:block}
+    article p{margin:10px 4px 0;color:var(--muted);font-size:13px}
+    .notes{max-width:1064px;margin:44px auto 0;padding:24px;background:var(--surface);border-radius:12px}
+    .notes p{margin:0 0 12px;color:var(--muted)}
+    summary{cursor:pointer;min-height:44px;padding:8px 0;color:var(--text)}
+    .reference{display:block;width:100%;height:auto;margin-top:14px;background:#101e35;border-radius:8px}
+    footer{max-width:1064px;margin:0 auto;padding:16px 28px 36px;color:#8195b2;font-size:12px}
+    @media(min-width:1600px){.gallery{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.caption{align-items:center}h2{font-size:22px}}
+    @media(max-width:600px){header{padding:26px 18px 18px}nav{padding:12px 18px;gap:10px}nav a{padding:8px 16px}nav span{display:none}main{padding:20px 12px}.gallery{gap:30px}.caption{padding-left:6px;padding-right:6px}h2{font-size:22px}.notes{padding:18px}.caption a{font-size:13px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">角色进阶 / 设计确认 / 2026.11.14</p>
+    <h1>三套进阶界面设计稿</h1>
+    <p>每套上半部分为进阶预览，下半部分为特性选择。保持蓝色主调，以现有角色预览和特性图标为基准，比较布局与信息层次。</p>
+    <p>请按本页的方案编号确认，也可指定要组合的部分。确认后再修改游戏代码；接入时直接使用现有角色与图标原素材。</p>
+  </header>
+  <div class="nav">
+    <nav aria-label="设计稿导航">
+      <a href="#design-1">方案 1</a>
+      <a href="#design-2">方案 2</a>
+      <a href="#design-3">方案 3</a>
+      <span>点设计稿查看原尺寸</span>
+    </nav>
+  </div>
+  <main>
+    <div class="gallery">
+      <article id="design-1">
+        <div class="caption"><h2>方案 1</h2><a href="design-1.webp" target="_blank" rel="noopener">查看原尺寸 ↗</a></div>
+        <a class="draft" href="design-1.webp" target="_blank" rel="noopener" aria-label="打开方案 1 原尺寸设计稿"><img src="design-1.webp" width="1024" height="1536" alt="方案 1：进阶预览与特性选择设计稿"></a>
+        <p>上：进阶预览　下：特性选择</p>
+      </article>
+      <article id="design-2">
+        <div class="caption"><h2>方案 2</h2><a href="design-2.webp" target="_blank" rel="noopener">查看原尺寸 ↗</a></div>
+        <a class="draft" href="design-2.webp" target="_blank" rel="noopener" aria-label="打开方案 2 原尺寸设计稿"><img src="design-2.webp" width="1024" height="1536" alt="方案 2：进阶预览与特性选择设计稿"></a>
+        <p>上：进阶预览　下：特性选择</p>
+      </article>
+      <article id="design-3">
+        <div class="caption"><h2>方案 3</h2><a href="design-3.webp" target="_blank" rel="noopener">查看原尺寸 ↗</a></div>
+        <a class="draft" href="design-3.webp" target="_blank" rel="noopener" aria-label="打开方案 3 原尺寸设计稿"><img src="design-3.webp" width="1024" height="1536" alt="方案 3：进阶预览与特性选择设计稿"></a>
+        <p>上：进阶预览　下：特性选择</p>
+      </article>
+    </div>
+    <div class="notes">
+      <p>本页是静态视觉设计稿。现有规则继续保留：进阶时二选一，选定后不可修改。图中文字用于说明排版，最终数值与文案以已确认的游戏规则为准。</p>
+      <details>
+        <summary>查看接入时复用的角色与图标原素材</summary>
+        <img class="reference" src="source/reuse-reference.png" width="1440" height="720" alt="从现有资源提取的士兵、重装兵预览与特性图标原素材" loading="lazy">
+      </details>
+    </div>
+  </main>
+  <footer>本轮仅新增设计确认文件，未修改游戏代码。三个候选以本页编号为准，早先未正确带入参考的误稿已排除。</footer>
+</body>
+</html>

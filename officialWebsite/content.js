@@ -665,3 +665,245 @@ extraCopy.ja.faqThreeA="PC画像とエンジンのデモはゲームから収録
 Object.assign(extraCopy.en,{latestSword:"Sword · impact",latestBow:"Bow · impact",latestFire:"Fireball · impact",latestThunder:"Thunder · impact"});
 Object.assign(extraCopy.zh,{latestSword:"剑技 · 命中",latestBow:"弓箭 · 命中",latestFire:"火球 · 命中",latestThunder:"雷电 · 命中"});
 Object.assign(extraCopy.ja,{latestSword:"剣 · 命中",latestBow:"弓 · 命中",latestFire:"火球 · 命中",latestThunder:"雷撃 · 命中"});
+
+// Phantom spell: current campaign rules and native PC previews.
+const phantomCopy={
+  "en": {
+    "phantomEyebrow": "SPECIAL MAGIC · PHANTOM",
+    "phantomTitle": "Call in the phantoms.<br>Reinforce the front line.",
+    "phantomIntro": "Spend HP to summon temporary allies of different professions. Armoured soldiers, archers and flying knights join the field—and fight on their own.",
+    "phantomWatch": "Watch the summon",
+    "phantomChoose": "Choose a Phantom spell rank",
+    "phantomRank": "Spell rank",
+    "phantomCount": "Up to {n} phantoms",
+    "phantomRank1": "The first reinforcements",
+    "phantomRank2": "A broader formation",
+    "phantomRank3": "A company of six",
+    "phantomRank1Body": "Summon up to two phantoms from the basic physical professions. A small force can give a thin front line some much-needed support.",
+    "phantomRank2Body": "After six successful casts, the next cast can summon up to four. The pool expands, with at least one advanced profession when a legal placement is available.",
+    "phantomRank3Body": "After twelve successful casts, the next cast can summon up to six. The first selection comes from the final-tier pool, subject to legal terrain.",
+    "phantomProgress1": "Available when learned",
+    "phantomProgress2": "6 successful casts to unlock",
+    "phantomProgress3": "12 successful casts to unlock",
+    "phantomGrowthNote": "Mastery belongs to each caster. Every six successful casts unlock the next rank, up to rank 3; the stronger effect begins on the following cast. Training-field practice does not add permanent mastery.",
+    "phantomCost": "10 HP",
+    "phantomCostBody": "The caster must have more than 10 HP. Casting also spends their action.",
+    "phantomBudget": "Once per map",
+    "phantomBudgetBody": "All casters share a single use on each map. Choose the moment your formation needs help.",
+    "phantomAutomatic": "Allies with their own orders",
+    "phantomAutomaticBody": "New phantoms wait on their birth turn. On later turns, they act automatically after your own units finish their orders.",
+    "phantomExperience": "Experience returns to the summoner",
+    "phantomExperienceBody": "Experience from their attacks and counters goes to their summoner while that caster can still fight. Phantoms do not level up themselves.",
+    "phantomLifetime": "A temporary fighting force",
+    "phantomLifetimeBody": "Phantoms stay until defeated, their summoner falls, or the map ends. They use separate slots from your regular company.",
+    "phantomSpaceNote": "Professions are chosen with variety in mind. Each obeys its terrain rules; fewer legal spaces can reduce the number summoned. No space means no HP or action is spent.",
+    "phantomRosterEyebrow": "14 PROFESSIONS · DISTINCT PHANTOM PORTRAITS",
+    "phantomRosterTitle": "Many roles.<br>One spectral company.",
+    "phantomRosterBody": "A dark visor and cyan eyes mark each phantom. Choose a portrait to explore the professions available as the spell grows.",
+    "phantomSelectClass": "Choose a phantom profession",
+    "phantomClassRank": "Joins the pool at rank {n}",
+    "phantomClassNote": "The actual formation is chosen when the spell is cast. This preview shows the available profession pool.",
+    "phantomFormation": "View summoned formation",
+    "phantomSummoning": "Summoning in progress",
+    "phantomSpellInfo": "In-game spell description",
+    "phantomFootage": "PC GAME ENGINE DEMO · SPELL RANK FIXTURE",
+    "phantomCapture": "PC BUILD · PHANTOM SPELL CAPTURE",
+    "phantomVideoNote": "Fresh PC engine captures from a genuine learned-spell checkpoint, with spell mastery set to each rank for the preview. Click to play; no autoplay.",
+    "phantomMore": "Explore more battlefield updates ↓",
+    "phantomHeroLink": "Discover Phantom magic ↗",
+    "phantomBrowse": "The first two videos are mobile recordings. Continue along the strip for PC images, MAP, critical strikes, environments, mechanical enemies and Phantom summoning. Click a video to play."
+  },
+  "zh": {
+    "phantomEyebrow": "特殊魔法 · 幻影",
+    "phantomTitle": "召来幻影，<br>补上战线。",
+    "phantomIntro": "付出生命，召唤不同职业的临时友军。重装兵、弓箭手与飞行骑士出现在身旁，以自动行动加入战斗。",
+    "phantomWatch": "观看幻影召唤",
+    "phantomChoose": "选择幻影法术等级",
+    "phantomRank": "法术等级",
+    "phantomCount": "最多 {n} 名幻影",
+    "phantomRank1": "最初的援军",
+    "phantomRank2": "展开更多阵形",
+    "phantomRank3": "六名幻影，一同应战",
+    "phantomRank1Body": "从基础物理职业中召唤最多两名幻影，为兵力不足的战线添上援手。",
+    "phantomRank2Body": "成功施放六次后，下次可召唤最多四名。职业池扩大，有合法落点时，至少包含一名进阶职业。",
+    "phantomRank3Body": "成功施放十二次后，下次可召唤最多六名。优先从终阶职业中选择第一名，仍须遵守地形落点规则。",
+    "phantomProgress1": "学会后即可使用",
+    "phantomProgress2": "成功施放 6 次后解锁",
+    "phantomProgress3": "成功施放 12 次后解锁",
+    "phantomGrowthNote": "熟练度由施法者分别积累，每成功施放六次提升一级，最高三级；新等级效果从下次施法开始。训练场演练不累计永久熟练度。",
+    "phantomCost": "消耗 10 HP",
+    "phantomCostBody": "生命须高于 10 才能施放，同时消耗施法者的本次行动。",
+    "phantomBudget": "每地图全队一次",
+    "phantomBudgetBody": "所有施法者共用一次机会，把它留给最需要援军的时候。",
+    "phantomAutomatic": "自动行动的临时友军",
+    "phantomAutomaticBody": "新生幻影当回合待机；从下一己方阶段结束时开始，在你完成指令后自动行动。",
+    "phantomExperience": "战斗经验，返还召唤者",
+    "phantomExperienceBody": "幻影攻击或反击所得的经验，交给仍能作战的召唤者。幻影自身不会升级。",
+    "phantomLifetime": "同行至战场落幕",
+    "phantomLifetimeBody": "幻影被击败、召唤者倒下或地图结束时离场；它们拥有独立名额，不挤占正式同伴的位置。",
+    "phantomSpaceNote": "召唤时优先选择不同职业，每种职业遵守各自的地形规则。合法空位不足时，数量会减少；完全没有落点时，不消耗 HP 与行动。",
+    "phantomRosterEyebrow": "14 种职业 · 独立幻影肖像",
+    "phantomRosterTitle": "不同的职责，<br>同一支幻影队伍。",
+    "phantomRosterBody": "暗色面罩，青色眼光。点击肖像，查看随着法术成长加入召唤池的职业。",
+    "phantomSelectClass": "选择幻影职业",
+    "phantomClassRank": "法术 {n} 级起加入职业池",
+    "phantomClassNote": "实际阵容在施法时选出；这里展示可用职业，并非手动指定召唤阵容。",
+    "phantomFormation": "查看召唤后的阵形",
+    "phantomSummoning": "幻影生成瞬间",
+    "phantomSpellInfo": "游戏内法术说明",
+    "phantomFootage": "PC 游戏引擎演示 · 法术等级预览",
+    "phantomCapture": "PC 版本 · 幻影法术画面",
+    "phantomVideoNote": "重新采集自已学会幻影的真实关卡存档；为预览三个等级，分别设置了对应熟练度。视频点击后才播放，不自动播放。",
+    "phantomMore": "继续浏览战场新内容 ↓",
+    "phantomHeroLink": "看看特殊魔法「幻影」 ↗",
+    "phantomBrowse": "前两段为移动端实机录屏，继续横向浏览 PC 截图、MAP、必杀、环境、傀儡与幻影召唤。视频只在点击后播放。"
+  },
+  "ja": {
+    "phantomEyebrow": "特殊魔法 · 幻影",
+    "phantomTitle": "幻影を呼び、<br>戦線を支える。",
+    "phantomIntro": "HPを使い、異なる兵種の一時的な味方を召喚。重装兵、弓兵、空を駆ける騎士たちが、自動行動で戦いに加わります。",
+    "phantomWatch": "幻影の召喚を見る",
+    "phantomChoose": "幻影魔法のレベルを選ぶ",
+    "phantomRank": "魔法レベル",
+    "phantomCount": "最大{n}体の幻影",
+    "phantomRank1": "最初の援軍",
+    "phantomRank2": "広がる布陣",
+    "phantomRank3": "6体の幻影とともに",
+    "phantomRank1Body": "基本の物理兵種から最大2体を召喚。手薄な戦線を小さな援軍が支えます。",
+    "phantomRank2Body": "6回の成功で、次の召喚から最大4体に。出現可能な地形があれば、少なくとも1体は上級兵種になります。",
+    "phantomRank3Body": "12回の成功で、次の召喚から最大6体に。最初の1体を最終段階の兵種から選びます。地形の条件も適用されます。",
+    "phantomProgress1": "習得後から使用可能",
+    "phantomProgress2": "6回の成功で解放",
+    "phantomProgress3": "12回の成功で解放",
+    "phantomGrowthNote": "熟練度は術者ごとに記録され、6回成功するたびに1レベル上昇。最大レベルは3で、新しい効果は次の使用から適用されます。訓練場では永続的な熟練度は増えません。",
+    "phantomCost": "10 HPを消費",
+    "phantomCostBody": "HPが10より多いときに使用でき、術者の行動も消費します。",
+    "phantomBudget": "全員で各マップ1回",
+    "phantomBudgetBody": "すべての術者で1回の使用を共有。援軍が必要な場面を見極めましょう。",
+    "phantomAutomatic": "自ら動く一時的な味方",
+    "phantomAutomaticBody": "出現したターンは待機。次の自軍フェイズ終了時から、通常の味方への指示の後に自動で行動します。",
+    "phantomExperience": "経験値は召喚者へ",
+    "phantomExperienceBody": "攻撃や反撃で得た戦闘経験値は、戦える状態の召喚者に渡ります。幻影自身は成長しません。",
+    "phantomLifetime": "戦場限りの仲間",
+    "phantomLifetimeBody": "撃破、召喚者の戦闘不能、またはマップ終了で消えます。通常の仲間とは別の枠で出現します。",
+    "phantomSpaceNote": "異なる兵種が優先され、それぞれの地形条件に従います。空き地が不足すると数は減少。出現場所がなければHPや行動は消費しません。",
+    "phantomRosterEyebrow": "14兵種 · 専用の幻影ポートレート",
+    "phantomRosterTitle": "異なる役目を持つ、<br>幻影の一団。",
+    "phantomRosterBody": "暗い面頬に青緑の眼光。肖像を選ぶと、魔法の成長とともに加わる兵種を確認できます。",
+    "phantomSelectClass": "幻影の兵種を選ぶ",
+    "phantomClassRank": "魔法レベル{n}から出現候補に",
+    "phantomClassNote": "実際の編成は使用時に選ばれます。このプレビューは出現候補の一覧です。",
+    "phantomFormation": "召喚後の布陣を見る",
+    "phantomSummoning": "幻影が現れる瞬間",
+    "phantomSpellInfo": "ゲーム内の魔法説明",
+    "phantomFootage": "PC版エンジンのデモ · 魔法レベル別プレビュー",
+    "phantomCapture": "PC版 · 幻影魔法の画面",
+    "phantomVideoNote": "幻影を習得済みの実際のセーブからPC版を新たに収録。3段階の紹介用に熟練度を設定しています。動画はクリック後にのみ再生します。",
+    "phantomMore": "ほかの戦場の新要素へ ↓",
+    "phantomHeroLink": "特殊魔法「幻影」を見る ↗",
+    "phantomBrowse": "最初の二本はモバイル実機映像。その先にPC画像、MAP、必殺、環境、機械人形、幻影召喚があります。動画はクリック後に再生します。"
+  }
+};
+for(const lang of Object.keys(extraCopy)){Object.assign(extraCopy[lang],phantomCopy[lang]);extraCopy[lang].mediaBrowseHelp=phantomCopy[lang].phantomBrowse;}
+export const phantomProfessions=[
+  {
+    "id": 1,
+    "rank": 1,
+    "zh": "骑兵",
+    "en": "Cavalier",
+    "ja": "騎兵"
+  },
+  {
+    "id": 6,
+    "rank": 1,
+    "zh": "士兵",
+    "en": "Soldier",
+    "ja": "兵士"
+  },
+  {
+    "id": 8,
+    "rank": 1,
+    "zh": "佣兵",
+    "en": "Mercenary",
+    "ja": "傭兵"
+  },
+  {
+    "id": 12,
+    "rank": 1,
+    "zh": "弓箭手",
+    "en": "Archer",
+    "ja": "弓兵"
+  },
+  {
+    "id": 3,
+    "rank": 1,
+    "zh": "天马骑士",
+    "en": "Pegasus Knight",
+    "ja": "天馬騎士"
+  },
+  {
+    "id": 4,
+    "rank": 2,
+    "zh": "骑士",
+    "en": "Knight",
+    "ja": "騎士"
+  },
+  {
+    "id": 2,
+    "rank": 2,
+    "zh": "重装兵",
+    "en": "Heavy Infantry",
+    "ja": "重装兵"
+  },
+  {
+    "id": 9,
+    "rank": 2,
+    "zh": "剑士",
+    "en": "Swordsman",
+    "ja": "剣士"
+  },
+  {
+    "id": 13,
+    "rank": 2,
+    "zh": "狙击手",
+    "en": "Sniper",
+    "ja": "狙撃手"
+  },
+  {
+    "id": 5,
+    "rank": 2,
+    "zh": "隼骑士",
+    "en": "Falcon Knight",
+    "ja": "隼騎士"
+  },
+  {
+    "id": 7,
+    "rank": 3,
+    "zh": "大骑士",
+    "en": "Grand Knight",
+    "ja": "大騎士"
+  },
+  {
+    "id": 22,
+    "rank": 3,
+    "zh": "壁垒卫士",
+    "en": "Bastion Guard",
+    "ja": "城塞の守衛"
+  },
+  {
+    "id": 10,
+    "rank": 3,
+    "zh": "剑豪",
+    "en": "Swordmaster",
+    "ja": "剣豪"
+  },
+  {
+    "id": 20,
+    "rank": 3,
+    "zh": "弓骑士",
+    "en": "Bow Knight",
+    "ja": "弓騎士"
+  }
+];
+export const phantomRanks=[1,2,3];
+export const phantomDurations={"1": "00:05", "2": "00:07", "3": "00:09"};

@@ -87,6 +87,7 @@ var combat: Dictionary = {}
 var combat_poses: Dictionary = {}
 var combat_offsets: Dictionary = {}
 var combat_hp: Dictionary = {}
+var combat_life_link: Dictionary = {}
 var combat_fades: Dictionary = {}
 var combat_hit_id := ""
 var combat_hit_time := 0.0
@@ -726,7 +727,7 @@ func _unit_action_menu() -> void:
 	if not Items.spells(unit).is_empty():
 		items.append("魔法")
 		actions.append("magic")
-	if game.living("player").any(func(other): return Inventory.can_exchange(unit, other)):
+	if game.living("player").any(func(other): return Inventory.exchange_available(unit, other)):
 		items.append("交换装备")
 		actions.append("exchange")
 	items.append("待机")
@@ -818,7 +819,7 @@ func _menu_action(action: String, _context: String) -> void:
 				_continue_world()
 		"exchange":
 			var source = game.find_unit(game.selected_id)
-			var members = game.living("player").filter(func(unit): return Inventory.can_exchange(source, unit))
+			var members = game.living("player").filter(func(unit): return Inventory.exchange_available(source, unit))
 			_open_menu("exchange", members.map(func(unit): return unit.name_zh), members.map(func(unit): return "exchange:" + str(unit.id)), Vector2(64, 64))
 		"end_turn": _enemy_phase()
 		"assault": _auto_player(false)
@@ -1331,6 +1332,10 @@ func _animate_ranged_strike(event: Dictionary, _sprite: Dictionary) -> void:
 
 func _contact(event: Dictionary) -> void:
 	var target_id = str(event.defender)
+	combat_life_link=event.get("life_link",{}).duplicate(true)
+	if not combat_life_link.is_empty():
+		combat_life_link.target=target_id;combat_life_link.target_before=int(event.hp_before);combat_life_link.target_after=int(event.hp_after)
+		combat_hp[str(combat_life_link.unit)]=int(combat_life_link.hp_before)
 	if not bool(event.get("visual_only", false)) and not bool(event.get("feedback_only",false)):
 		game.commit_strike(event)
 	if battle_animation!=null and battle_animation.cinema!=null and battle_animation.cinema.accepts_contact(event):
@@ -1399,9 +1404,17 @@ func _contact(event: Dictionary) -> void:
 func _combat_hp_tick(id: String, hp: int, show_hp := true) -> void:
 	if show_hp:
 		combat_hp[id] = hp
+		_sync_life_link_hp(id,hp)
 	audio.play_sfx("hp_tick")
 	queue_redraw()
 	await _wait(1.0 / 60.0988)
+
+func _sync_life_link_hp(id:String,hp:int)->void:
+	if combat_life_link.is_empty() or str(combat_life_link.target)!=id:return
+	var loss=int(combat_life_link.target_before)-int(combat_life_link.target_after)
+	if loss<=0:return
+	var progress=clampf(float(int(combat_life_link.target_before)-hp)/loss,0,1)
+	combat_hp[str(combat_life_link.unit)]=int(combat_life_link.hp_before)-ceili(int(combat_life_link.damage)*progress)
 
 func set_touch_fast_forward(pressed: bool) -> void:
 	# This dedicated touch action never emits a confirmation key.
@@ -2258,12 +2271,23 @@ func _draw_combat(show_status:bool=true) -> void:
 		return
 	if battle_animation.cinema.active and battle_animation.cinema.draw():
 		return
+	_draw_combat_hud()
+	if not combat_message.is_empty():
+		_center_text(combat_message, Rect2(16, 24, 224, 24), Color.WHITE, false)
+	draw_set_transform(_canvas_offset())
+
+func _draw_combat_hud() -> void:
+	var attacker=game.find_unit(str(combat.attacker))
+	var defender=game.find_unit(str(combat.defender))
+	var player=attacker if attacker.side=="player" else defender
+	var enemy=defender if attacker.side=="player" else attacker
 	# Source HUD includes Japanese labels and rules inside its colored texture.
 	# Use the clean panel's fixed-size corners instead of stretching those pixels.
 	for i in range(2):
 		var unit = enemy if i == 0 else player
 		var other = player if i == 0 else enemy
 		var x = 12 + i * 128
+		if i==1 and has_method("_draw_life_link_combat_hud") and call("_draw_life_link_combat_hud",unit,other,x):continue
 		_panel(Rect2(i * 128, 128, 128, 112))
 		safe_panels[-1] = Rect2(x, 138, 104, 94)
 		_draw_combat_health_header(unit, Vector2(x, 138))
@@ -2298,9 +2322,6 @@ func _draw_combat(show_status:bool=true) -> void:
 		else:
 			_text("无法反击", Vector2(x, 204))
 			_text(defence_label + str(shown_defence), Vector2(x, 220))
-	if not combat_message.is_empty():
-		_center_text(combat_message, Rect2(16, 24, 224, 24), Color.WHITE, false)
-	draw_set_transform(_canvas_offset())
 
 func _draw_combat_health_header(unit: Dictionary, at: Vector2) -> void:
 	_text(str(unit.name_zh), at)
@@ -2312,6 +2333,8 @@ func _draw_combat_health_row(unit: Dictionary, at: Vector2, ally: bool, bottom: 
 	_draw_health(int(combat_hp.get(str(unit.id),unit.hp)),int(unit.max_hp),at,"ally" if ally else "enemy")
 
 func _draw_cinema_health(at: Vector2) -> void:
+	if has_method("_life_link_combat_active") and call("_life_link_combat_active"):
+		draw_set_transform(at.round()-Vector2(0,128));_draw_combat_hud();draw_set_transform(_canvas_offset());return
 	var attacker: Dictionary = game.find_unit(str(combat.attacker))
 	var defender: Dictionary = game.find_unit(str(combat.defender))
 	var ally := attacker if attacker.side == "player" else defender
@@ -2405,10 +2428,20 @@ func _draw_result() -> void:
 		_center_text("Z / ENTER", Rect2(32, 168, 192, 32), Color.WHITE, false)
 
 func _menu_capacity() -> int:
+	if _menu_has_hints():return 5
 	return (9 if menu_items.size()>10 else 10) if get_meta("phone",false) else 10
 
 func _menu_row_height() -> int:
+	if _menu_has_hints():return 32
 	return 20 if get_meta("phone",false) else 16
+
+func _menu_item_enabled(_index: int) -> bool:return true
+func _menu_item_hint(_index: int) -> String:return ""
+func _menu_item_color(index: int) -> Color:return Color.WHITE if _menu_item_enabled(index) else Color("848c98")
+func _menu_has_hints() -> bool:
+	for i in range(menu_items.size()):
+		if not _menu_item_hint(i).is_empty():return true
+	return false
 
 func _move_menu_selection(step: int) -> void:
 	if menu_items.is_empty():return
@@ -2476,8 +2509,17 @@ func _draw_menu() -> void:
 	_panel(rect)
 	for i in range(menu_scroll, mini(menu_scroll + capacity, menu_items.size())):
 		var row = _menu_row_rect(i-menu_scroll)
-		if phone:_center_text(str(menu_items[i]),Rect2(row.position+Vector2(18,0),row.size-Vector2(20,0)))
-		else:_text(str(menu_items[i]), rect.position + Vector2(28, 18 + (i - menu_scroll) * 16))
+		var color=_menu_item_color(i)
+		var hint=_menu_item_hint(i)
+		var label=Rect2(row.position+Vector2(18,0),row.size-Vector2(20,0))
+		if not hint.is_empty():
+			_center_text(str(menu_items[i]),Rect2(label.position+Vector2(0,3),Vector2(label.size.x,12)),color)
+			var width=call("_small_text_width",hint) if has_method("_small_text_width") else _text_width(hint)
+			var at=Vector2(label.get_center().x-float(width)/2,row.position.y+20).round()
+			if has_method("_small_text"):call("_small_text",hint,at,color)
+			else:_text(hint,at,color)
+		elif phone or _menu_has_hints():_center_text(str(menu_items[i]),label,color)
+		else:_text(str(menu_items[i]),rect.position+Vector2(28,18+(i-menu_scroll)*16),color)
 	var selected_row = _menu_row_rect(menu_selected-menu_scroll)
 	_draw_menu_arrow(Vector2(rect.position.x+12,selected_row.get_center().y-4))
 	if menu_items.size() > capacity:

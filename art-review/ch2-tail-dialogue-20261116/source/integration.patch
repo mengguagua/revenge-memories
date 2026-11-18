@@ -1,0 +1,246 @@
+--- before/main.gd
++++ actual/core/main.gd
+@@ -389,6 +389,10 @@
+ 		world_actor=Vector2(world_path[-1][0],world_path[-1][1])*16;game.travel_to(node);world_path=[];busy=false;game.save_game()
+ 
+ func _menu_action(action: String,context: String) -> void:
++	if action=="new:world" and context=="hub_exit" and preload("res://core/chapter2_tail_story.gd").needs_departure(hub_controller):
++		_clear_menu()
++		await preload("res://core/chapter2_tail_story.gd").say(hub_controller,preload("res://core/chapter2_tail_story.gd").rows("H23","起航前往"),"ch2:leave_h23","H23:departure")
++		return
+ 	if context=="mechanical_part":
+ 		mechanical_target_part=action.trim_prefix("mechanical:part:") if action.begins_with("mechanical:part:") else (game.Mechanical.part_key(game.find_unit(mechanical_target_id)) if action=="mechanical:part" else "")
+ 		mechanical_target_confirmed=true;_clear_menu();ui_mode="target";queue_redraw();return
+@@ -462,6 +466,11 @@
+ 	if action.begins_with("interact:"):
+ 		var id=action.substr(9)
+ 		var options=game.interactions_for(game.find_unit(game.selected_id)).filter(func(o):return str(o.id)==id)
++		if not options.is_empty() and options[0].get("kind","")=="ch2_talk":
++			if game.interact(id):
++				_clear_menu();await _play_story_events()
++				if view=="battle" and not game.selected_id.is_empty():_unit_action_menu()
++			return
+ 		if not options.is_empty() and options[0].get("kind","")=="breakable":
+ 			await play_pages([{"speaker":"战场提示","text":str(options[0].confirm_text)}],"battle","",false)
+ 			_open_menu("breakable_confirm",["确认破坏","返回"],["breakable:commit:"+id,"cover:cancel"],Vector2(48,92));return
+@@ -1068,6 +1077,7 @@
+ 	if plot_pages.is_empty():return
+ 	var line=str(plot_pages[plot_index].text)
+ 	if int(dialogue_reveal)<line.length():dialogue_reveal=line.length();return
++	preload("res://core/chapter2_tail_story.gd").page_read(game,plot_pages[plot_index])
+ 	plot_index+=1;dialogue_reveal=0.0
+ 	if plot_index<plot_pages.size():
+ 		if plot_persistent:game.flags.active_plot.index=plot_index;game.save_game()
+--- before/story_hub.gd
++++ actual/core/story_hub.gd
+@@ -193,6 +193,16 @@
+ 	ui.audio.play_music("village")
+ 	if checkpoint:ui.game.save_game()
+ 	ui.queue_redraw()
++	if room in ["H25","H26"]:call_deferred("_chapter_two_arrival")
++
++func _chapter_two_arrival(after_chart: bool=false) -> void:
++	if after_chart:
++		# A completion callback runs before play_pages releases its busy state.
++		# Wait for that frame; the following scene remains automatic on reload.
++		while ui!=null and room=="H26" and (ui.busy or ui.view=="plot"):
++			await ui.get_tree().process_frame
++	if ui==null:return
++	await preload("res://core/chapter2_tail_story.gd").arrival(self)
+ 
+ func obj(action: String,at: Array,name: String,sprite: String,source: int=0,text: String="",footprint: Vector2i=Vector2i.ONE) -> void:
+ 	objects.append({"action":action,"position":at,"name":name,"sprite":sprite,"source":source,"text":text,"footprint":[footprint.x,footprint.y]})
+@@ -405,6 +415,7 @@
+ 	return (room=="H08" and g.stage_cleared(111)) if id=="beck" else (room=="H09" and g.can_invite_hervi()) if id=="hervi" else false
+ 
+ func finish_story(callback: String) -> void:
++	if preload("res://core/chapter2_tail_story.gd").finish(self,callback):return
+ 	if callback=="prometheus_maintenance":
+ 		preload("res://core/prometheus_story.gd").accept(ui.game);return
+ 	if callback.begins_with("late_invite:"):
+@@ -752,6 +763,8 @@
+ 	ui.busy=was_busy
+ 
+ func _east_action(key: String) -> void:
++	if preload("res://core/chapter2_tail_story.gd").supports(key):
++		await preload("res://core/chapter2_tail_story.gd").hub_action(self,key);return
+ 	if key=="east_promotions" or key.begins_with("promote_"):
+ 		ui.field_notes.open_promotions();return
+ 	var g=ui.game
+--- before/game_state.gd
++++ actual/core/game_state.gd
+@@ -5,6 +5,7 @@
+ const ChapterFour = preload("res://core/chapter4_rules.gd")
+ const ChapterThree = preload("res://core/chapter3_rules.gd")
+ const ChapterTwo = preload("res://core/chapter2_rules.gd")
++const ChapterTwoStory = preload("res://core/chapter2_tail_story.gd")
+ const Equipment = preload("res://core/equipment_supply.gd")
+ const Casualties = preload("res://core/casualty_rules.gd")
+ const EnemyRoles = preload("res://core/campaign_enemy_roles.gd")
+@@ -274,6 +275,7 @@
+ 	for u in units:Mechanical.prepare(u)
+ 	Mechanical.refresh(self,false)
+ 	ChapterTwo.initialize(self)
++	ChapterTwoStory.prepare(self)
+ 	if chapter==5:ChapterFive.initialize(self)
+ 	elif chapter==4:ChapterFour.initialize(self)
+ 	else:ChapterThree.initialize(self)
+@@ -316,6 +318,7 @@
+ 	EnemyExperience.prepare(stage_id,units)
+ 	ChapterTwo.restore_s21_combatants(self)
+ 	ChapterTwo.prepare_f22_prisoners(stage_id,units)
++	ChapterTwoStory.restore(self)
+ 	cursor=pos(find_unit(leader_id()));victory_rewards.clear();ShipInterception.prepare(self,units,true);ShipInterception.restore(self);Battlefield.restore(self);Cover.refresh(self)
+ 	_refresh_chapter_one_opening()
+ 	if chapter>=2:
+@@ -793,6 +796,7 @@
+ 		if pos(unit)==Vector2i(battle_data.training_target[0],battle_data.training_target[1]):result.append(battle_data.objects[0])
+ 		return result
+ 	result.append_array(Battlefield.interactions_for(self,unit))
++	result.append_array(ChapterTwoStory.interactions(self,unit))
+ 	if stage_id>=400 and stage_id<500:result.append_array(ChapterFour.extra_interactions(self,unit))
+ 	elif stage_id>=300:result.append_array(ChapterThree.extra_interactions(self,unit))
+ 	for obj in battle_data.objects:
+@@ -824,6 +828,7 @@
+ 	var actor=find_unit(selected_id);var choices=interactions_for(actor)
+ 	if not choices.any(func(o):return str(o.id)==id):return false
+ 	var object=choices.filter(func(o):return str(o.id)==id)[0]
++	if str(object.get("kind",""))=="ch2_talk":return ChapterTwoStory.interact(self,id)
+ 	if str(object.get("kind",""))=="breakable":return Battlefield.interact(self,id)
+ 	if str(object.get("kind",""))=="visit":
+ 		var reward=int(object.get("reward_item",0));var receipt={}
+@@ -1191,6 +1196,7 @@
+ 	ShipInterception.restore(self)
+ 	ChapterTwo.restore_s21_combatants(self)
+ 	ChapterTwo.restore_f22_dialogue(self)
++	ChapterTwoStory.restore(self)
+ 	# Both loading and rewinding rebuild mutable geometry from the same quest.
+ 	for o in battle_data.objects:
+ 		if stage_id==211 and o.id=="S21_visit_0":
+--- before/chapter2_rules.gd
++++ actual/core/chapter2_rules.gd
+@@ -302,6 +302,7 @@
+ 			g.flags.islanders_survived=not _all_dead(_units_of_kind(g,"islanders"))
+ 		205:
+ 			g.flags.pesa_defeated=true
++			g.flags.ch2_harbor_pilot_alive=_alive(g,"sailors1")
+ 			if g.campaign.scenes.has("D22_DEFEAT"):g.queue_pages(g.campaign.scenes.D22_DEFEAT,"D22-DEFEAT")
+ 		206:g.flags.east_boats_arrived=_boats(g).filter(func(b):return int(b.hp)>0 and bool(b.arrived)).size()
+ 		211:
+@@ -311,7 +312,10 @@
+ 			_award_s21_full_rescue(g)
+ 		212:
+ 			g.flags.old_sailor_rescued=_alive(g,"old_sailor") and g.flags.quest.evacuated.has("old_sailor");g.flags.sailor_rescued=g.flags.old_sailor_rescued
+-			g.flags.carlo_promise_completed=g.flags.old_sailor_rescued and g.speaker_alive("卡洛")
++			if g.flags.get("ch2_s22_revision",0)==1:
++				g.flags.ch2_s22_carlo_helped=g.party.has("carlo") and g.speaker_alive("卡洛")
++				g.flags.carlo_promise_completed=false # The handover callback completes the promise.
++			else:g.flags.carlo_promise_completed=g.flags.old_sailor_rescued and g.speaker_alive("卡洛")
+ 			g.flags.relics_recovered=true
+ 	if g.stage_id==205:
+ 		for enemy in g.living("enemy"):enemy.side="neutral";enemy.surrendered=true;enemy.no_counter=true
+--- before/late_battle_dialogue.gd
++++ actual/core/late_battle_dialogue.gd
+@@ -1,7 +1,9 @@
+ extends RefCounted
+ const L=preload("res://core/late_dialogue.gd")
++const Tail=preload("res://core/chapter2_tail_story.gd")
+ const FALLBACKS={"米蕾":"船医","莉莎":"甲板护卫","卡洛":"固定舵手","洛德":"引航者","罗恩":"舵手","希雅":"留守骑士","蕾娜":"城外军官","达恩":"居民","兰斯":"运输工","芙拉":"工匠","奥托":"村民"}
+ static func begin(g,code:String)->Array:
++ if code in ["F23","F24","F25","F26","S22"]:return Tail.opening(g,code)
+  var rows=L.lines(code,"开场")
+  if code in ["F23","F25","M32","F32","F33","F42","F51"]:rows+=L.lines(code,"开场",1)
+  if code=="F21":
+@@ -39,6 +41,7 @@
+   if not g.speaker_alive("卡洛"):rows[4]=L.lines(code,"开场",1)[1]
+  return rows
+ static func ending(g,code:String)->Array:
++ if code in ["F23","F24","F25","F26","S22"]:return Tail.ending(g,code)
+  var index=0
+  if code=="F23" and not g.speaker_alive("罗恩"):index=1
+  if code=="F25":index=1
+@@ -60,6 +63,7 @@
+  return L.narrative(rows)
+ static func resolve(g,original:Array,key:String)->Array:
+  if g.chapter<2 or key.is_empty():return original
++ if Tail.handles(g,key):return Tail.resolve(g,key)
+  var code=str(g.battle_data.get("code",""));var rows=[];var found=true
+  if not L.data().has(code):return original
+  if code=="F44" and not g.Mechanical.is_prometheus(g.find_unit(str(g.battle_data.boss_id))):return original
+--- before/portrait_library.gd
++++ actual/core/portrait_library.gd
+@@ -55,6 +55,8 @@
+ 	var text=str(page.get("text","")).replace("\n","")
+ 	return str(data().get("dialogue_emotions",{}).get(text,""))
+ static func speaker(game, name: String, emotion: String="") -> Dictionary:
++	if name in ["持弓的渔民","女骑士"]:return entry("roan" if name=="持弓的渔民" else "shia")
++	if name=="军港引航者":return entry("sailor")
+ 	if name=="薇娅的舵手":return entry("old_sailor")
+ 	if name == "舰队首领" and game.stage_id == 202:
+ 		var commander = game.find_unit("F22_boss")
+--- before/campaign_save_validation.gd
++++ actual/core/campaign_save_validation.gd
+@@ -602,6 +602,7 @@
+ 	return true
+ 
+ static func _campaign_flags(game, flags: Dictionary, stage: Dictionary) -> bool:
++	if not preload("res://core/chapter2_tail_story.gd").valid_flags(flags):return false
+ 	if not preload("res://core/life_link_rules.gd").valid(game,flags):return false
+ 	if flags.has("phantom_training"):
+ 		if not flags.phantom_training is Dictionary:return false
+--- before/完整台词汇总.md
++++ docs2/完整台词汇总.md
+@@ -4,7 +4,7 @@
+ 
+ 序章前旁白、序章与第一章正文采用用户确认稿。第二章至结局沿用场景与关卡编号，主线、支线、人物缺席与傀儡结果按游戏状态触发。运行文本收录于 `actual/data/dialogue_ch2_5.json`。
+ 
+-2026-11-16 第二章后半段校订稿：范围为F23至第二章收束，含S22与沿途据点。新同伴先以现场行动出现，首次靠近后可主动“对话”结识，战后自动补齐未谈的介绍与主线信息。艾琳得知母亲死讯后的低落，通过途中反应和同伴照应逐步变化；裴萨败亡后仍有停顿，不以一句安慰结束悲伤。本次仅修改台词文档，待用户对照复核，尚未同步运行文本。
++2026-11-16 第二章后半段校订稿：范围为F23至第二章收束，含S22与沿途据点。新同伴先以现场行动出现，首次靠近后可主动“对话”结识，战后自动补齐未谈的介绍与主线信息。艾琳得知母亲死讯后的低落，通过途中反应和同伴照应逐步变化；裴萨败亡后仍有停顿，不以一句安慰结束悲伤。已于2026-11-16按用户确认接入实机，运行台词由`actual/data/dialogue_ch2_tail.json`提供，含H23前往礁岛的必经衔接；第三至第五章及D26保持原版。
+ 
+ 2026-11-07 接入说明：普罗米修斯的救人与拦人从第二章铺垫；凯尔参与强迁的基本事实移到第三章主线；第四章停塔保留迁居、减供和分粮的代价；第五章承接两种祭所结果。钥匙不能强制关掉普罗米修斯，自愿检修与最终击毁分别记载。关键内容随必经事件播放，不依赖招募、营火谈话或可选支线。
+ 
+@@ -1768,7 +1768,7 @@
+ 
+ 罗恩的遇难不解释为养伤、不补招募，也不丢失主线航路信息。
+ 
+-来源：[本关数据](../actual/data/stages/F23.json)及第2章实际事件控制器；上述相识、战后与情绪段落为本轮待复核校订稿，尚未接入。
++来源：[本关数据](../actual/data/stages/F23.json)及第2章实际事件控制器；上述相识、战后与情绪段落已于2026-11-16接入实机。
+ 
+ ### H24 · 礁岛 · 渔村岸边
+ 
+@@ -1972,7 +1972,7 @@
+ 
+ > 旁白：战后整理出圣枪，已收入本队行囊，可在部队整备中分配。
+ 
+-来源：[本关数据](../actual/data/stages/S22.json)及第2章实际事件控制器；人物初谈与互斥后日谈为本轮待复核校订稿。
++来源：[本关数据](../actual/data/stages/S22.json)及第2章实际事件控制器；人物初谈与互斥后日谈已于2026-11-16接入实机。
+ 
+ 接续：海洞完成后回H24报告，后续改用对应的生还／遇难短句；卡洛与希雅的R05仍在H25或H26按条件触发，不强制完成本支线。
+ 
+@@ -2098,7 +2098,7 @@
+ 
+ > 旁白：战后整理出投枪、钢盾，已收入本队行囊，可在部队整备中分配。
+ 
+-来源：[本关数据](../actual/data/stages/F24.json)及第2章实际事件控制器；初谈、补介绍与安置段为本轮待复核校订稿。
++来源：[本关数据](../actual/data/stages/F24.json)及第2章实际事件控制器；初谈、补介绍与安置段已于2026-11-16接入实机。
+ 
+ ### H25 · 海灯岛 · 航灯院
+ 
+@@ -2438,7 +2438,7 @@
+ 
+ 这里不写报仇后的欢呼、释然或立刻振作；下一程的目的在看过航图、听过伤情后才逐步形成。
+ 
+-来源：[本关数据](../actual/data/stages/F25.json)及第2章实际事件控制器；本轮补写的反应与战后段为待复核台本。
++来源：[本关数据](../actual/data/stages/F25.json)及第2章实际事件控制器；本轮补写的反应与战后段已于2026-11-16接入实机。
+ 
+ ### H26 · 潮狩军港 · 神教仓院
+ 
+@@ -2674,7 +2674,7 @@
+ 
+ 艾琳比刚到礁岛时能主动开口、托付同伴，但这里仍不是“走出了悲伤”的结论；她是在逐渐处理眼前的事。
+ 
+-来源：[本关数据](../actual/data/stages/F26.json)及第2章实际事件控制器；本轮情绪与配合对白待复核。
++来源：[本关数据](../actual/data/stages/F26.json)及第2章实际事件控制器；本轮情绪与配合对白已于2026-11-16接入实机。
+ 
+ ### H27 · 现在 · 海峡城广场外
+ 

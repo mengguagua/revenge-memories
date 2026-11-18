@@ -3,6 +3,7 @@ extends "res://core/legacy_main.gd"
 const EnvironmentBorder = preload("res://core/environment_border.gd")
 const MapAmbient = preload("res://core/map_ambient.gd")
 var map_ambient = MapAmbient.new()
+var world_ambient = preload("res://core/world_ambient.gd").new()
 const BattlePanels = preload("res://core/battle_panel_layout.gd")
 const SpellInfo=preload("res://core/spell_info.gd")
 const Portraits = preload("res://core/portrait_library.gd")
@@ -15,6 +16,7 @@ const HubCaption = preload("res://core/hub_caption_layout.gd")
 const StoryIntro = preload("res://core/story_intro.gd")
 const PrologueScene = preload("res://core/prologue_scene.gd")
 const M15Scene = preload("res://core/m15_scene.gd")
+const ReefRestScene=preload("res://core/reef_rest_scene.gd")
 const HeroMapAnimation=preload("res://core/map_skill_animation.gd")
 const HookBridge=preload("res://core/hook_bridge.gd")
 var hero_map_animation
@@ -22,7 +24,11 @@ var map_facing:=Vector2i.RIGHT
 var story_intro
 var prologue_scene
 var m15_scene
+var reef_rest_scene
 var field_notes
+var story_memories
+var life_link_screen
+var memory_plot_context:Dictionary={}
 const OVERVIEW_IMAGE = preload("res://assets/world_tiles/formal-world-overview.png")
 var chapter_one_world_climate: Dictionary = {}
 var chapter_three_world_environment: Dictionary = {}
@@ -85,7 +91,10 @@ func _ready() -> void:
 	story_intro=StoryIntro.new(self)
 	prologue_scene=PrologueScene.new(self)
 	m15_scene=M15Scene.new(self)
+	reef_rest_scene=ReefRestScene.new(self)
 	field_notes=load("res://core/field_notes.gd").new(self)
+	story_memories=load("res://core/story_memories.gd").new(self)
+	life_link_screen=load("res://core/life_link_screen.gd").new(self)
 	hero_map_animation=HeroMapAnimation.new(self)
 	world_actor=Vector2(world.nodes["1"].position[0],world.nodes["1"].position[1])*16
 	if get_viewport() is Window:
@@ -102,13 +111,20 @@ func _resize_window_viewport() -> void:
 	if window.content_scale_size!=logical:window.content_scale_size=logical
 
 func _process(delta: float) -> void:
+	if life_link_screen!=null and life_link_screen.active():
+		elapsed+=delta;game.play_seconds+=delta;queue_redraw();return
+	if story_memories!=null and story_memories.active():
+		elapsed+=delta;game.play_seconds+=delta;story_memories.process(delta);queue_redraw();return
 	if recruitment_paused():
 		queue_redraw();return
 	if view=="story_intro" and story_intro!=null:story_intro.process(delta)
 	if prologue_scene!=null and prologue_scene.active:prologue_scene.process(delta)
 	if m15_scene!=null and m15_scene.active:m15_scene.process(delta)
+	if reef_rest_scene!=null:reef_rest_scene.process(delta)
 	if view not in ["title","journal","journal_confirm"]:game.play_seconds+=delta
 	if journey!=null:journey.saved_left=maxf(0.0,journey.saved_left-delta)
+	if view=="battle" and not busy and not batch_running and ui_mode=="inspect" and not game.canto_actor().is_empty():
+		var u=game.canto_actor();game.selected_id=str(u.id);game.cursor=game.pos(u);ui_mode="trait_canto";queue_redraw()
 	super._process(delta)
 	if view=="overview" and held_direction!=Vector2i.ZERO:
 		repeat_timer-=delta
@@ -127,6 +143,7 @@ func _process(delta: float) -> void:
 		if world_step>=world_path.size()-1:
 			game.travel_to(world_destination);world_path=[];busy=false;game.mode="world";game.save_game()
 		queue_redraw()
+	_maybe_trait_choice()
 	_maybe_training_unlock()
 
 func _maybe_training_unlock() -> void:
@@ -147,6 +164,10 @@ func _footer_shift() -> Vector2:
 	return Vector2(0,get_viewport_rect().size.y-240-_canvas_offset().y)
 
 func _mouse_accept(point: Vector2) -> void:
+	if life_link_screen!=null and life_link_screen.active():life_link_screen.mouse(point-_canvas_offset());return
+	if view=="battle" and ui_mode=="trait_canto" and not busy:
+		game.cursor=_battle_screen_cell(point-_canvas_offset());_accept();return
+	if story_memories!=null and story_memories.active():story_memories.mouse(point-_canvas_offset());return
 	if recruitment_paused():return
 	var local=point-_canvas_offset()
 	if view=="field_notes":field_notes.mouse(local);return
@@ -171,6 +192,7 @@ func _mouse_accept(point: Vector2) -> void:
 			if journey.title_button(i).has_point(local):title_selected=i;_accept();return
 		return
 	if _status_open() and not busy and menu_items.is_empty():
+		if life_link_screen!=null and life_link_screen.detail_click(local):return
 		if _status_members().size()>1:
 			if Rect2(16,20,24,20).has_point(local):_cycle_status(-1);return
 			if Rect2(216,20,24,20).has_point(local):_cycle_status(1);return
@@ -239,6 +261,15 @@ func _begin_existing_battle() -> void:
 	super._begin_existing_battle()
 
 func _accept() -> void:
+	if life_link_screen!=null and life_link_screen.active():life_link_screen.accept();return
+	if not busy and (view=="village_status" or (view=="battle" and ui_mode=="status")):
+		var u=game.find_unit(status_id) if view=="battle" else game.roster.get(status_id,{})
+		if not game.Traits.summary(u).is_empty():field_notes.open_trait_info(status_id);return
+	if view=="battle" and ui_mode=="trait_canto" and not busy:
+		_complete_trait_canto();return
+	if story_memories!=null and story_memories.active():story_memories.accept();return
+	if not menu_items.is_empty() and not _menu_item_enabled(menu_selected):
+		_notice("无法穿戴，当前装备与职业不适配",2.5);return
 	if view=="battle" and game.phase=="player" and ui_mode=="target" and not busy and menu_items.is_empty() and not target_ids.is_empty():
 		var id=str(target_ids[target_index]);var enemy=game.find_unit(id)
 		if game.Mechanical.is_puppet(enemy) and game.Mechanical.part_keys(enemy).any(func(key):return game.Mechanical.valid_part(enemy,key)):
@@ -271,6 +302,8 @@ func _accept() -> void:
 	if view=="ending":
 		if not menu_items.is_empty():
 			var action=str(menu_actions[menu_selected]);var context=menu_context;_clear_menu();_menu_action(action,context);return
+		var memory_ending:Dictionary=ending_pages[ending_index]
+		preload("res://core/story_memory_rules.gd").record(game,[{"speaker":str(memory_ending.title),"text":str(memory_ending.text)}],preload("res://core/story_memory_rules.gd").context(self,"ending",""))
 		if ending_index+1<ending_pages.size():
 			ending_index+=1;game.flags.ending_index=ending_index;game.save_game()
 		else:
@@ -309,6 +342,12 @@ func _accept() -> void:
 	super._accept()
 
 func _direction(direction: Vector2i) -> void:
+	if life_link_screen!=null and life_link_screen.active():life_link_screen.direction(direction);return
+	if view=="battle" and ui_mode=="trait_canto" and not busy:
+		var cell=game.cursor+direction
+		if game.in_bounds(cell):game.cursor=cell;_focus_battle(cell);queue_redraw()
+		return
+	if story_memories!=null and story_memories.active():story_memories.direction(direction);return
 	if view=="battle" and ui_mode=="target" and menu_items.is_empty():mechanical_target_confirmed=false;mechanical_target_part=""
 	if view=="field_notes":field_notes.direction(direction);return
 	if recruitment_paused():return
@@ -354,6 +393,10 @@ func _travel(node: int) -> void:
 		world_actor=Vector2(world_path[-1][0],world_path[-1][1])*16;game.travel_to(node);world_path=[];busy=false;game.save_game()
 
 func _menu_action(action: String,context: String) -> void:
+	if action=="new:world" and context=="hub_exit" and preload("res://core/chapter2_tail_story.gd").needs_departure(hub_controller):
+		_clear_menu()
+		await preload("res://core/chapter2_tail_story.gd").say(hub_controller,preload("res://core/chapter2_tail_story.gd").rows("H23","起航前往"),"ch2:leave_h23","H23:departure")
+		return
 	if context=="mechanical_part":
 		mechanical_target_part=action.trim_prefix("mechanical:part:") if action.begins_with("mechanical:part:") else (game.Mechanical.part_key(game.find_unit(mechanical_target_id)) if action=="mechanical:part" else "")
 		mechanical_target_confirmed=true;_clear_menu();ui_mode="target";queue_redraw();return
@@ -427,6 +470,11 @@ func _menu_action(action: String,context: String) -> void:
 	if action.begins_with("interact:"):
 		var id=action.substr(9)
 		var options=game.interactions_for(game.find_unit(game.selected_id)).filter(func(o):return str(o.id)==id)
+		if not options.is_empty() and options[0].get("kind","")=="ch2_talk":
+			if game.interact(id):
+				_clear_menu();await _play_story_events()
+				if view=="battle" and not game.selected_id.is_empty():_unit_action_menu()
+			return
 		if not options.is_empty() and options[0].get("kind","")=="breakable":
 			await play_pages([{"speaker":"战场提示","text":str(options[0].confirm_text)}],"battle","",false)
 			_open_menu("breakable_confirm",["确认破坏","返回"],["breakable:commit:"+id,"cover:cancel"],Vector2(48,92));return
@@ -470,9 +518,9 @@ func _menu_action(action: String,context: String) -> void:
 		"new:camp":_open_camp_menu()
 		"new:equipment":
 			await play_pages([
-				{"speaker":"提示","text":"每人携带一件装备：武器、盾或戒指共用一个位置。职业相容时自动生效；空手仍可使用职业的普通武器。"},
+				{"speaker":"提示","text":"每人有一个装备栏，武器、盾和戒指共用。只有适配职业才能穿戴；空手仍可使用职业的普通武器。"},
 				{"speaker":"提示","text":"铜、铁级剑枪弓供对应职业使用。法器只增强已学会的攻击法术，不改变治疗、射程或生命消耗。"},
-				{"speaker":"提示","text":"在部队整备中选择交换装备或装备行囊，可交换、存放和领取。战中只能与相邻队员交换，发起者会结束行动。"},
+				{"speaker":"提示","text":"不适配的选择置灰并提示无法穿戴，装备详情会列出适配职业。交换须双方都能穿戴收到的装备；战中只能与相邻队员交换，发起者会结束行动。"},
 				{"speaker":"提示","text":"状态页底部显示当前装备；左右方向键切换本队成员。装备没有耐久，不必另按装备按钮。"}],view)
 		"new:prepare":
 			if game.return_to_preparation():_continue_world();_notice("已重置本战，保留此前进度")
@@ -486,6 +534,7 @@ func _menu_action(action: String,context: String) -> void:
 			if game.ChapterTwo.finish_s21_early(game):await _show_result()
 		"new:goal":
 			var text=str(game.battle_data.goal)
+			text+="\n"+game.BattleTurns.rule()
 			if not game.exit_marker().is_empty():text+="\n出口有旗标。"+("菜单" if get_meta("phone",false) else "S菜单")+"可定位出口与首领。"
 			else:text+="\n首领有橙色旗标。"+("菜单" if get_meta("phone",false) else "S菜单")+"可定位首领。"
 			if game.battle_data.code=="M15":text+="\n科兰第6回合半血撤离，最晚第8回合；沿东侧栈道尽头封住北门退路。"
@@ -672,6 +721,9 @@ func _draw_healing_map_forecast(value:Dictionary)->void:
 	presentation_audit.hero_map_forecast={"panel":rect,"rows":rows,"valid":value.valid,"target_count":value.targets.size(),"support":true}
 
 func _open_system_menu() -> void:
+	if life_link_screen!=null and life_link_screen.active():life_link_screen.cancel();return
+	if not game.canto_actor().is_empty():_notice("请先完成游斗，或返回结束移动");return
+	if story_memories!=null and story_memories.active():story_memories.cancel();return
 	if view=="field_notes":return
 	if equipment_screen!=null and equipment_screen.active():return
 	if view in ["plot","title","journal","journal_confirm"]:return
@@ -680,16 +732,14 @@ func _open_system_menu() -> void:
 	if view=="battle" and not busy and not batch_running and not game.selected_id.is_empty() and ui_mode in ["action","move","target","support_target","warp","map_target"]:
 		game.cancel_move();ui_mode="inspect";_clear_menu()
 		if hero_map_animation!=null:hero_map_animation.forecast={}
-	if view=="world" and not busy and game.can_switch_route():
-		_open_menu("world_system",["部队整备","当前任务","切换队伍","世界全图","保存进度","返回标题"],["new:camp","new:tasks","new:switch","new:overview","new:save","title"],Vector2(40,56));return
 	if view=="world" and not busy:
-		_open_menu("world_system",["部队整备","当前任务","世界全图","保存进度","返回标题"],["new:camp","new:tasks","new:overview","new:save","title"],Vector2(48,64));return
+		story_memories.open_settings();return
 	super._open_system_menu()
 	if view=="battle" and menu_context=="system" and not menu_items.is_empty():
 		var save_index=menu_actions.find("save")
 		if save_index>=0:menu_actions.remove_at(save_index);menu_items.remove_at(save_index)
 		var end_index=menu_actions.find("end_turn")
-		if end_index>=0:menu_items[end_index]="结束回合（第%d回合）" % game.turn
+		if end_index>=0:menu_items[end_index]="结束回合（%s）" % game.BattleTurns.label(game.turn)
 		menu_items.insert(1,"回溯到上回合（剩余%d次）" % game.Rewind.remaining(game));menu_actions.insert(1,"new:rewind")
 		if game.ChapterTwo.can_finish_s21_early(game):
 			menu_items.insert(1,"结算救援");menu_actions.insert(1,"new:s21_finish_rescue")
@@ -703,6 +753,7 @@ func _open_system_menu() -> void:
 		menu_items.append("保存并返回主菜单");menu_actions.append("new:battle_title")
 
 func _show_status() -> void:
+	if story_memories!=null and story_memories.active():return
 	if view=="field_notes":return
 	if equipment_screen!=null and equipment_screen.active():equipment_screen.toggle_details();return
 	if view in ["plot","overview","chapter_end","title","journal","journal_confirm"]:return
@@ -733,6 +784,8 @@ func _camp_members(action: String, except_id: String = "") -> void:
 			menu_items[i]=str(unit.name_zh)+" · "+game.HeroProfessions.name(unit)+(" 濒死" if game.is_dying(unit) else "")
 
 func _camp_action(action: String) -> void:
+	if action.begins_with("trade_second:") and not game.can_exchange_items(camp_first,action.get_slice(":",1)):
+		_notice("无法穿戴，双方装备与职业不适配",2.5);return
 	if action=="save":journey.open("save");return
 	if action=="withdraw":
 		var grouped=Items.inventory_groups(game.convoy.get(game.route,[]))
@@ -748,6 +801,31 @@ func _camp_action(action: String) -> void:
 		if index>=0:equipment_screen.selected=index;equipment_screen.accept()
 		return
 	super._camp_action(action)
+
+func _equipment_action_enabled(action: String) -> bool:
+	if action.begins_with("camp:trade_second:"):
+		return game.can_exchange_items(camp_first,action.get_slice(":",2))
+	if action.begins_with("exchange:"):
+		return Inventory.can_exchange(game.find_unit(game.selected_id),game.find_unit(action.get_slice(":",1)))
+	if action in ["new","discard_old"] and view in ["loot","loot_confirm"]:
+		var pending: Array=game.flags.get("pending_loot",[])
+		return not pending.is_empty() and Inventory.loot_can_equip(game,pending[0])
+	return true
+
+func _menu_item_enabled(index: int) -> bool:
+	return index>=0 and index<menu_actions.size() and _equipment_action_enabled(str(menu_actions[index]))
+
+func _menu_item_hint(index: int) -> String:
+	return "" if _menu_item_enabled(index) else "无法穿戴"
+
+func _menu_item_color(index: int) -> Color:
+	if view=="battle" and menu_context=="system" and str(menu_actions[index])=="end_turn" and game.BattleTurns.urgent(game.turn):return Color("ff8d88")
+	return super._menu_item_color(index)
+
+func _loot_accept() -> void:
+	var action=loot_choice if view=="loot_confirm" and str(menu_actions[menu_selected])!="cancel" else str(menu_actions[menu_selected])
+	if not _equipment_action_enabled(action):_notice("无法穿戴，当前职业不适配",2.5);return
+	super._loot_accept()
 
 func _small_text_width(text: String) -> float:
 	var width=0.0
@@ -834,8 +912,10 @@ func _hub_caption_protected() -> Array:
 			var sprite=_party_hub_sprite(object,graphics.village_sprites.get(str(int(object.source)),graphics.village_sprites["1"]))
 			protected.append(Rect2(at-Vector2(sprite.tile_origin[0],sprite.tile_origin[1]),Vector2(sprite.frame_size[0],sprite.frame_size[1])/maxf(1.0,float(sprite.get("native_density",1)))).grow(4))
 		else:
-			var texture=_tex(str(object.get("sprite_path","res://assets/battle_tiles/modules/"+str(object.sprite)+".png")))
-			protected.append(Rect2(at-Vector2(0,texture.get_height()-16),texture.get_size()).grow(4))
+			if hub_controller.treasure.is_chest(object):protected.append(Rect2(at-Vector2(0,8),Vector2(16,24)).grow(4))
+			else:
+				var texture=_tex(str(object.get("sprite_path","res://assets/battle_tiles/modules/"+str(object.sprite)+".png")))
+				protected.append(Rect2(at-Vector2(0,texture.get_height()-16),texture.get_size()).grow(4))
 		if game.hub_position+hub_controller.facing==Vector2i(object.position[0],object.position[1]):protected.append(Rect2(at+Vector2(0,-12),Vector2(16,16)))
 	var hero=_personal_hub_sprite(graphics.village_sprites["2" if game.route=="celica" else "1"])
 	var hero_size=Vector2(hero.frame_size[0],hero.frame_size[1])/maxf(1.0,float(hero.get("native_density",1)));var origin=hub_controller.ORIGIN-Vector2(hero.tile_origin[0],hero.tile_origin[1])
@@ -901,6 +981,7 @@ func _play_prometheus_revival() -> void:
 
 func _play_story_events() -> void:
 	var was_busy=busy;busy=true
+	await _play_phase_recoveries()
 	while not game.story_events.is_empty():
 		var event: Dictionary=game.story_events.pop_front()
 		if game.stage_id==105 and not str(event.get("m15_scene","")).is_empty():
@@ -908,6 +989,21 @@ func _play_story_events() -> void:
 			while m15_scene.active:await get_tree().process_frame
 		else:await play_pages(event.get("pages",[]),view,str(event.get("callback","")))
 	busy=was_busy;game.save_game()
+
+func _play_phase_recoveries() -> void:
+	# Consume before awaiting. Saving/reloading and repeated story drains cannot
+	# heal twice or replay an old phase; this never writes to an actor's HP.
+	var receipts=game.phase_recoveries.duplicate(true);game.phase_recoveries.clear()
+	if receipts.is_empty() or view!="battle" or not game.battle_outcome.is_empty():return
+	var previous_camera=battle_camera
+	var previous_mode=ui_mode;ui_mode="phase_recovery"
+	for receipt in receipts:
+		var unit=game.find_unit(str(receipt.id))
+		if unit.is_empty() or int(unit.hp)<=0 or unit.get("hidden",false):continue
+		await map_effects.play_program(10,unit,"heal")
+	battle_camera=previous_camera
+	ui_mode=previous_mode
+	queue_redraw()
 
 func _run_ai_unit(unit:Dictionary,gather:bool=false) -> void:
 	# The turn/whisper must precede the real northbound move. ai_action() also
@@ -922,25 +1018,30 @@ func play_pages(pages: Array,return_view: String,callback: String="",persist:boo
 	# Keep the successful invitation frame for the entire cue, even when
 	# ordinary animation waits are accelerated. Do not leave busy latched.
 	while recruitment_paused():await get_tree().process_frame
-	plot_pages.clear()
+	reef_rest_scene.reset();plot_pages.clear()
 	for page in pages:
 		plot_pages.append_array(_paginate_plot(page))
 	if plot_pages.is_empty():busy=previous_busy;return
 	plot_index=0;plot_return=return_view;plot_callback=callback;plot_finished=false;dialogue_reveal=0.0
 	plot_persistent=persist
-	if persist:game.flags.active_plot={"pages":plot_pages,"index":0,"return":return_view,"callback":callback}
+	memory_plot_context=preload("res://core/story_memory_rules.gd").context(self,return_view,callback)
+	if persist:game.flags.active_plot={"pages":plot_pages,"index":0,"return":return_view,"callback":callback,"memory_context":memory_plot_context}
 	view="plot"
 	if persist:game.save_game()
 	while not plot_finished:await get_tree().process_frame
 	busy=previous_busy
 
 func _resume_plot() -> void:
+	reef_rest_scene.reset()
 	plot_persistent=true
 	var p: Dictionary=game.flags.active_plot
+	memory_plot_context=p.get("memory_context",preload("res://core/story_memory_rules.gd").context(self,str(p["return"]),str(p.get("callback","")))).duplicate(true)
 	plot_pages=PostbattleNpcs.refresh_saved_dialogue(game,p.pages);plot_index=int(p.index);plot_return=p["return"];plot_callback=p.get("callback","")
 	plot_finished=false;dialogue_reveal=0.0;view="plot";_reflow_plot()
 
 func _speaker_portrait(speaker: String,emotion: String="") -> Dictionary:
+	# The central comic already contains both faces in their battle-map designs.
+	if reef_rest_scene!=null and reef_rest_scene.applies():return {}
 	if speaker in NARRATOR_SPEAKERS:return {}
 	return Portraits.speaker(game,speaker,emotion)
 
@@ -984,11 +1085,17 @@ func _reflow_plot() -> void:
 func _advance_plot() -> void:
 	if plot_pages.is_empty():return
 	var line=str(plot_pages[plot_index].text)
+	if reef_rest_scene!=null and reef_rest_scene.silent():dialogue_reveal=line.length()
 	if int(dialogue_reveal)<line.length():dialogue_reveal=line.length();return
+	if reef_rest_scene!=null and reef_rest_scene.consume_advance():return
+	preload("res://core/chapter2_tail_story.gd").page_read(game,plot_pages[plot_index])
 	plot_index+=1;dialogue_reveal=0.0
+	if reef_rest_scene!=null:reef_rest_scene.sync()
 	if plot_index<plot_pages.size():
 		if plot_persistent:game.flags.active_plot.index=plot_index;game.save_game()
 		return
+	preload("res://core/story_memory_rules.gd").record(game,plot_pages,memory_plot_context)
+	memory_plot_context={}
 	view=plot_return
 	if plot_persistent:game.flags.erase("active_plot")
 	plot_finished=true
@@ -998,6 +1105,15 @@ func _advance_plot() -> void:
 
 func _draw() -> void:
 	draw_set_transform(_canvas_offset())
+	if reef_rest_scene!=null and reef_rest_scene.applies():
+		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear()
+		reef_rest_scene.draw()
+		if not reef_rest_scene.silent():_draw_plot()
+		return
+	if life_link_screen!=null and life_link_screen.active():
+		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear();life_link_screen.draw();return
+	if story_memories!=null and story_memories.active():
+		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear();story_memories.draw();return
 	if m15_scene!=null and m15_scene.active and view in ["m15_scene","plot"]:
 		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear()
 		m15_scene.draw()
@@ -1079,6 +1195,7 @@ func _draw_ocean(origin: Vector2) -> void:
 func _draw_nature_props(props: Array,origin: Vector2,tint: Color=Color.WHITE) -> void:
 	for p in EnvironmentBorder.visible_props(props,nature_sprites,origin,_visible_native_rect()):
 		var sprite: Dictionary=nature_sprites[str(p.key)]
+		if view=="world" and world_ambient.tree(self,p,sprite,origin,tint):continue
 		if map_ambient.draw_tree(self,p,sprite,origin,tint):continue
 		var at=Vector2(p.position[0],p.position[1])+origin
 		var dimensions=p.get("size",sprite.size)
@@ -1294,6 +1411,7 @@ func _draw_second_chapter_world_cell(atlas: Texture2D,id: int,origin: Vector2,ce
 func _draw_second_chapter_world(visual: Dictionary,origin: Vector2,skip_cells: Dictionary={}) -> void:
 	var atlas=_tex(str(visual.atlas));var bounds=_visible_native_rect().grow(16)
 	for layer_index in range(visual.layers.size()):
+		if layer_index==visual.layers.size()-1:world_ambient.surface(self,origin)
 		var layer=visual.layers[layer_index]
 		for y in range(layer.size()):
 			if y*16+origin.y<bounds.position.y or y*16+origin.y>bounds.end.y:continue
@@ -1332,11 +1450,14 @@ func _draw_world() -> void:
 		for node in world.nodes.values():
 			if node.get("symbol","")=="camp" and actor_cell==Vector2i(node.position[0],node.position[1]):occupied_camps[actor_cell]=true
 	var visual=_world_visual_data()
+	if game.chapter==2:visual=world_ambient.reef_visual(visual,world)
 	if _world_has_eastern_blackday():_draw_second_chapter_world(visual,origin,occupied_camps)
 	else:
 		_draw_layers(visual.layers.slice(0,visual.layers.size()-1),32,_tex(visual.atlas),origin)
+		world_ambient.surface(self,origin)
 		_draw_layers([visual.layers.back()],32,_tex(visual.atlas),origin,Color.WHITE,occupied_camps)
 		_draw_nature_props(visual.get("natural_props",[]),origin)
+	world_ambient.air(self,origin)
 	var sp: Dictionary=graphics.map_units.class_11_ally if game.route=="celica" else graphics.map_units.class_21_ally
 	var class_actor=PartySprites.sprite("world",game.roster.get(game.leader_id(),{}),game.chapter)
 	if class_actor.is_empty():class_actor=PartySprites.sprite("map",game.roster.get(game.leader_id(),{}),game.chapter)
@@ -1348,6 +1469,7 @@ func _draw_world() -> void:
 	if sp.directions.has("left"):flip_=false
 	var world_frame=PartySprites.Reviewed.travel_frame(sp,walk_direction,elapsed,not world_path.is_empty())
 	_draw_frame(sp,world_frame,world_actor+origin-Vector2(tile_origin[0],tile_origin[1]),flip_)
+	if story_memories!=null and story_memories.active():return
 	for n in game.world_neighbors():
 		var p=_oriented_route(n)
 		if p.size()<2:continue
@@ -1400,6 +1522,12 @@ func _personal_hub_sprite(original: Dictionary) -> Dictionary:
 
 func _party_hub_sprite(object: Dictionary,original: Dictionary) -> Dictionary:
 	var action := str(object.get("action", ""))
+	var roster_actor=PostbattleNpcs.actor(game,object)
+	if not roster_actor.is_empty() and str(roster_actor.get("id","")) not in ["hunapu","eileen"]:
+		var idle:Dictionary=PartySprites.Reviewed.metadata().maps.get(PartySprites.Reviewed.key(roster_actor),{}).get("tactical-idle",{})
+		if CampaignArt.valid(idle):return idle.duplicate(true)
+	if game.hub_record=="H23" and action in ["prisoners_treat","captives_route"]:
+		return PostbattleNpcs.compact_hub("miner_foreman" if action=="prisoners_treat" else "village_man")
 	if (game.hub_record == "H06" and action == "treat") or (game.hub_record == "H22" and action == "s21_report"):
 		return PartySprites.Reviewed.metadata().maps["18_ally"]["tactical-idle"].duplicate(true)
 	if game.hub_record=="H21":
@@ -1417,14 +1545,14 @@ func _party_hub_sprite(object: Dictionary,original: Dictionary) -> Dictionary:
 	var civilian=PostbattleNpcs.hub(game,object)
 	if CampaignArt.valid(civilian):return civilian
 	var id=str(object.get("action",""))
-	if id=="transport":return CampaignArt.map_or(PartySprites.Reviewed.metadata().maps["14_ally"]["tactical-idle"],"hub",{"id":id,"class_id":14,"side":"player"})
+	if id=="transport":return PostbattleNpcs.compact_hub("village_man")
 	if id=="fula" and game.hub_record=="H02":
 		var actor:Dictionary=game.roster.get("fula",game.characters.fula)
 		return CampaignArt.map_or(PartySprites.Reviewed.metadata().maps[PartySprites.Reviewed.key(actor)]["tactical-idle"],"hub",actor).duplicate(true)
 	if id=="hervi" and game.hub_record=="H09":return CampaignArt.map_or(PartySprites.Reviewed.metadata().maps["15_ally"]["tactical-idle"],"hub",{"id":id,"class_id":15,"side":"player"})
 	if id=="staff" and game.hub_record=="H09":return CampaignArt.map_or(PartySprites.Reviewed.metadata().maps["18_ally"]["tactical-idle"],"hub",{"id":id,"class_id":18,"side":"player"})
 	if id=="guard" or str(object.get("name","")) in ["教团守卫","教团兵","教团守军"]:
-		var guard: Dictionary=PartySprites.data().get("story_npc_profiles",{}).get("guard",{}).get("hub",{})
+		var guard:Dictionary=PartySprites.data().get("story_npc_profiles",{}).get("guard",{}).get("hub",{})
 		if CampaignArt.valid(guard):return guard
 	if not game.characters.has(id):
 		id=""
@@ -1434,7 +1562,7 @@ func _party_hub_sprite(object: Dictionary,original: Dictionary) -> Dictionary:
 	# Do not infer profession from source=5: civilians and captains reuse it too.
 	if id.is_empty() and str(object.get("name",""))=="投降兵":
 		return PartySprites.sprite("hub",{"class_id":6,"side":"player"},game.chapter)
-	if id.is_empty():return CampaignArt.map_sprite("hub",{"class_id":14,"side":"player","neutral":true,"id":str(object.get("name",""))})
+	if id.is_empty():return PostbattleNpcs.compact_hub("village_man")
 	var art=PartySprites.sprite("hub",game.roster.get(id,game.characters[id]),game.chapter)
 	return art if CampaignArt.valid(art) else CampaignArt.map_sprite("hub",game.roster.get(id,game.characters[id]))
 
@@ -1465,6 +1593,13 @@ func _map_unit_sprite(unit: Dictionary) -> Dictionary:
 		var cycle:Dictionary=art.direction_cycles[facing]
 		art.native_cycle=cycle.frames
 		art.cycle_ticks=cycle.ticks
+	var clasp_palette=preload("res://core/reef_clasp_palette.gd")
+	if clasp_palette.applies(game.stage_id,unit):
+		art=art.duplicate(true)
+		var palette_key=str(art.path)+":reef_clasp_mottled"+(":spent" if unit.get("acted",false) else ":ready")
+		if not textures.has(palette_key):textures[palette_key]=ImageTexture.create_from_image(clasp_palette.image(_tex(art.path).get_image(),art,bool(unit.get("acted",false))))
+		art.path=palette_key
+		return art
 	if not unit.get("acted",false):return art
 	var enemy=unit.get("side","")=="enemy"
 	var key=str(art.path)+(":enemy_rest" if enemy else ":rest")
@@ -1571,6 +1706,10 @@ func _draw_preview() -> void:
 	var distance=absi(game.pos(attacker).x-game.pos(defender).x)+absi(game.pos(attacker).y-game.pos(defender).y)
 	attacker=Rules.attack_context(attacker,distance)
 	var reply=Rules.default_counter(game.combatant_at(defender,game.pos(defender)),distance)
+	attacker.trait_initiator=true;reply.trait_initiator=false
+	for v in [attacker,reply]:
+		v.trait_initial_half=int(v.hp)*2<=int(v.max_hp)
+		v.trait_isolated_target=not game.living(str(v.side)).any(func(o):return o.id!=v.id and game.Traits.dist(v,o)==1)
 	var part_selected=mechanical_target_confirmed and mechanical_target_id==str(defender.id) and game.Mechanical.valid_part(defender,mechanical_target_part)
 	var placement=_attack_preview_placement();battle_preview_audit=placement
 	if not placement.valid:return
@@ -1601,6 +1740,7 @@ func _draw_preview() -> void:
 		unit.triangle_attack=Rules.combat_support(unit,other,game.living(str(unit.side)),distance)
 		other.story_invulnerable=Rules.boss_guard(other,game.turn)
 		var stats=Rules.attack_stats(unit,other,game.terrain_avoid(game.pos(other)))
+		stats.damage=game.Traits.damage(unit,other,int(stats.damage),distance)
 		var guard=game.Cover.guard_for(game,other)
 		var shared=mini(int(guard.get("hp",0)),ceili(float(stats.damage)/2.0)) if not guard.is_empty() else 0
 		stats.damage-=shared
@@ -1610,7 +1750,7 @@ func _draw_preview() -> void:
 		var lines=["生命%d/%d"%[int(unit.hp),int(unit.max_hp)],"攻击无效" if blocked else ("伤害"+str(stats.damage)+" 命中"+str(stats.hit)+"%" if can_attack else "无法反击"),"不能造成伤害" if blocked else ("必杀"+str(stats.critical)+"%" if can_attack else "超出攻击范围")]
 		if i==1 and part_selected:lines[0]="%s%d/%d"%[game.Mechanical.part_name(defender,false,mechanical_target_part),game.Mechanical.part_hp(defender,mechanical_target_part),game.Mechanical.part_max(defender,mechanical_target_part)]
 		if i==1 and can_attack and not blocked:lines[2]+=" "+Rules.weapon_name(unit)
-		if shared>0 and can_attack and not blocked:lines[2]="首击掩护分担"+str(shared)
+		if shared>0 and can_attack and not blocked:lines[2]="首击掩护分担"+str(maxi(0,shared-3) if game.Traits.has(guard,"guard") else shared)
 		if i==0 and game.Knockback.capable(game,unit):
 			var push=game.Knockback.preview(game,unit,other)
 			battle_preview_audit.knockback=push
@@ -1845,6 +1985,15 @@ func _draw_terrain_card() -> void:
 
 func _draw_battle() -> void:
 	super._draw_battle()
+	if ui_mode=="trait_canto":
+		var u=game.canto_actor()
+		if not u.is_empty():
+			for cell in game.reachable(u).costs:
+				if game.can_stop(u,cell):draw_rect(Rect2(_battle_cell_screen(cell),Vector2(16,16)),Color(.25,.8,.7,.25))
+			var banner=Rect2(12,8,232,36)
+			_panel(banner);_center_text("游斗：选择落点 · 返回结束",banner.grow(-10))
+			presentation_audit.canto_banner={"panel":banner,"safe":banner.grow(-10),"material":graphics.panel.path}
+		return
 	if hero_map_animation!=null and hero_map_animation.active:
 		hero_map_animation.draw();return
 	if ui_mode=="map_target":_draw_map_forecast();return
@@ -1892,6 +2041,8 @@ func _draw_exit_direction() -> void:
 	_panel(rect);_small_text(text,rect.position+Vector2(10,10),Color(.76,1,.82))
 
 func _input(event: InputEvent) -> void:
+	if life_link_screen!=null and life_link_screen.active():life_link_screen.input(event);return
+	if story_memories!=null and story_memories.active():story_memories.input(event);return
 	if recruitment_paused():return
 	if prologue_scene!=null and prologue_scene.active and view in ["prologue_scene","plot"]:
 		if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_Z,KEY_ENTER,KEY_SPACE]:_accept()
@@ -1917,7 +2068,9 @@ func _input(event: InputEvent) -> void:
 	super._input(event)
 
 func _notification(what: int) -> void:
-	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:overview_mouse_drag=false
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
+		overview_mouse_drag=false
+		if story_memories!=null:story_memories.clear_motion()
 	super._notification(what)
 
 func _overview_area() -> Rect2:
@@ -1961,6 +2114,12 @@ func _draw_chapter_end() -> void:
 	_center_text("确认打开菜单",Rect2(24,186,208,16))
 
 func _cancel() -> void:
+	if life_link_screen!=null and life_link_screen.active():life_link_screen.cancel();return
+	if view=="battle" and ui_mode=="trait_canto" and not busy:
+		var u=game.canto_actor()
+		if not u.is_empty():game.finish_canto(game.pos(u))
+		ui_mode="inspect";_finish_turn_action();return
+	if story_memories!=null and story_memories.active():story_memories.cancel();return
 	if view=="battle" and menu_context=="mechanical_part":_clear_menu();mechanical_target_confirmed=false;ui_mode="target";queue_redraw();return
 	if view=="battle" and ui_mode=="target":mechanical_target_confirmed=false;mechanical_target_part=""
 	if view in ["camp_status","village_status"] and not busy and not batch_running and menu_items.is_empty():
@@ -2015,13 +2174,14 @@ func _draw_status(unit: Dictionary) -> void:
 	_text("等级%d 经验%d"%[int(unit.level),int(unit.get("exp",0))],Vector2(96,72))
 	_text("生命%d/%d"%[int(unit.hp),int(unit.max_hp)],Vector2(96,88))
 	_draw_health(int(unit.hp),int(unit.max_hp),Vector2(96,104),"enemy" if enemy else "ally")
+	if life_link_screen!=null:life_link_screen.draw_detail(unit)
 	var strong_turns=game.MapSkills.StrongBody.remaining(unit,int(game.turn))
 	if strong_turns>0:
 		_draw_strong_body_icon(Vector2(212,82),strong_turns)
 		_small_text("强身 "+str(strong_turns)+"回合 · 物防+2",Vector2(96,114),Color("a9dfb6"))
 	var equipped=StatusStats.stats(game.combatant_at(unit,game.pos(unit)) if view=="battle" else unit)
 	presentation_audit.status_stats=equipped;presentation_audit.status_unit=str(unit.id)
-	var stats = [["攻击",equipped.power],["技巧",int(unit.skill)],
+	var stats = [["攻击",equipped.power],["技巧",game.Traits.skill(unit)],
 		["速度",equipped.speed],["幸运",equipped.luck],
 		["物防",equipped.defence],["魔防",equipped.resistance],
 		["移动",equipped.move],["训练" if advanced else "射程",int(unit.get("magic_level",0)) if advanced else StatusStats.range_name(equipped.reach)]]
@@ -2048,11 +2208,24 @@ func _draw_status(unit: Dictionary) -> void:
 		_center_text("不撤离 · 生命核可复苏一次" if game.Mechanical.is_prometheus(unit) else "仅剩傀儡撤离 · 移动%d→%d"%[game.Mechanical.base_move(unit),game.Mechanical.base_move(unit)+3],Rect2(24,210,208,12))
 		return
 	_center_text(footer,Rect2(24,190 if advanced else 206,208,14))
-	if advanced:_center_text(game.HeroProfessions.summary(unit),Rect2(24,206,208,14))
+	if advanced:
+		if not game.Traits.summary(unit).is_empty():field_notes.progression.art.surfaces.clear();field_notes.progression.art.icon_audit.clear();field_notes.progression.art.status_traits(unit,Rect2(24,205,208,16));presentation_audit.status_trait_icons=field_notes.progression.art.icon_audit.duplicate(true)
+		else:_center_text(game.HeroProfessions.summary(unit),Rect2(24,206,208,14))
+	elif not game.Traits.summary(unit).is_empty():field_notes.progression.art.surfaces.clear();field_notes.progression.art.icon_audit.clear();field_notes.progression.art.status_traits(unit,Rect2(24,189,208,16));presentation_audit.status_trait_icons=field_notes.progression.art.icon_audit.duplicate(true)
 	elif unit.get("water_slow",false):_center_text("水滞 · 速度－1",Rect2(24,190,208,14))
 	elif enemy and str(unit.get("behavior","")) in ["guard","guard_exit"]:
 		var reply=Rules.default_counter(unit,3)
 		_center_text("远反："+Rules.weapon_name(reply)+" "+StatusStats.range_name(Rules.attack_range(reply))+"格",Rect2(24,190,208,14))
+
+func _life_link_combat_active()->bool:
+	if life_link_screen==null or combat.is_empty():return false
+	for id in [str(combat.get("attacker","")),str(combat.get("defender",""))]:
+		var unit=game.find_unit(id)
+		if unit.get("side","")=="player" and not game.LifeLink.partner(game,unit,false).is_empty():return true
+	return false
+
+func _draw_life_link_combat_hud(unit:Dictionary,other:Dictionary,x:float)->bool:
+	return life_link_screen!=null and life_link_screen.draw_combat(unit,other,x)
 
 func _draw_mechanical_part_meter(unit:Dictionary,x:float)->void:
 	var keys=game.Mechanical.part_keys(unit);var bounds=[]
@@ -2092,3 +2265,28 @@ func _draw_ending() -> void:
 	_center_text(str(page.title),Rect2(24,107,208,20),Color(.94,.88,.67))
 	_center_text(str(page.text),Rect2(24,134,208,68))
 	_center_text("确认继续 · %d/%d"%[ending_index+1,ending_pages.size()],Rect2(24,208,208,14))
+
+func _maybe_trait_choice()->void:
+	if held_direction!=Vector2i.ZERO or (view=="hub" and hub_controller!=null and hub_controller.motion_left>0):return
+	if busy or batch_running or view not in ["world","hub"] or not menu_items.is_empty() or not game.story_events.is_empty() or game.flags.has("active_plot") or not world_path.is_empty():return
+	var p=game.trait_pending()
+	if not p.is_empty():field_notes.open_pending(str(p.id),str(p.node))
+func _finish_turn_action()->void:
+	if not game.canto_actor().is_empty():
+		game.save_game();return
+	super._finish_turn_action()
+func _complete_trait_canto()->void:
+	var u=game.canto_actor()
+	if u.is_empty():ui_mode="inspect";return
+	if not game.can_stop(u,game.cursor) or not game.reachable(u).costs.has(game.cursor):_notice("请选择游斗范围内的空位");return
+	var path=game.path_to(u,game.cursor)
+	if not path.is_empty():await _animate_move(u,path)
+	game.finish_canto(game.pos(u));ui_mode="inspect";_finish_turn_action()
+
+func _animate_move(unit:Dictionary,path:Array,open_action:bool=false)->void:
+	if path.size()>1:unit.trait_moved=true
+	await super._animate_move(unit,path,open_action)
+
+func _enemy_phase()->void:
+	if not game.canto_actor().is_empty():busy=false;batch_running=false;return
+	await super._enemy_phase()

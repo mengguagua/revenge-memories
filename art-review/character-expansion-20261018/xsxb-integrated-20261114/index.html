@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三职业剑光 · 剑轨校准实机对照</title><link rel="stylesheet" href="review.css?v=5"></head>
+<body><main>
+<header>
+  <a class="back" href="../index.html">← 角色重绘 · 全动作对照</a>
+  <p class="eyebrow">XSXB COMPLETE EFFECT · IN GAME</p>
+  <div class="heading"><h1>三职业剑光 · 实机对照</h1><span class="badge">柔光 · 剑轨已校准</span></div>
+  <p class="intro">按实际剑柄、剑尖和挥剑方向校准。破晓与引光已确认；剑豪进一步柔化白光，银白主线加入少量暗橙余光。走向与持续时间保留，必杀维持原样。</p>
+</header>
+<nav id="cases" class="cases" aria-label="选择实机样例"></nav>
+<section class="panel" aria-labelledby="caseTitle">
+  <div class="heading case-heading"><div><h2 id="caseTitle">正在加载样例</h2><p id="subtitle"></p></div><span id="palette" class="palette"></span></div>
+  <div class="pair">
+    <figure><figcaption><strong>接入前</strong><span>原有攻击特效</span></figcaption><div class="stage"><div class="stage-inner"><canvas id="before" width="512" height="256" aria-label="接入前实际战斗"></canvas></div></div></figure>
+    <figure><figcaption><strong>当前效果</strong><span id="effectLabel">XSXB 完整效果</span></figcaption><div class="stage"><div class="stage-inner"><canvas id="after" width="512" height="256" aria-label="当前实际战斗"></canvas></div></div></figure>
+  </div>
+  <div class="toolbar">
+    <button id="play" type="button" class="primary">播放一次</button><button id="replay" type="button">从头重播</button>
+    <div class="steps"><button id="previous" type="button">← 前一帧</button><button id="next" type="button">后一帧 →</button></div>
+    <label>速度<select id="speed"><option value="1">正常</option><option value="0.5">½ 慢放</option><option value="0.25">¼ 慢放</option></select></label>
+    <label>画面<select id="view"><option value="focus">战斗特写</option><option value="phone">完整手机</option></select></label>
+    <label>倍率<select id="zoom"><option value="fit">适应画框</option><option value="1">原生 1 倍</option><option value="2" selected>2 倍</option><option value="3">3 倍</option></select></label>
+  </div>
+  <p id="playbackNote" class="status">整段实录包含准备、挥剑、扣血和收势；默认只播放一次。</p>
+  <div class="timeline"><div class="timeline-label"><label for="seek">整段实录时间轴</label><output id="readout">加载中…</output></div><input id="seek" type="range" min="0" max="1" step="1" value="0">
+  <div class="moments"><button data-moment="firstAt" type="button">第一段剑光</button><button data-moment="secondAt" type="button">第二段剑光</button><button data-moment="contact" type="button">命中时刻</button><button data-moment="tailAt" type="button">粒子尾迹</button><label><input id="loop" type="checkbox">循环整段实录</label></div></div>
+  <p id="status" class="status" role="status">正在加载 Godot 实机录制。</p>
+</section>
+<section class="notes"><p><strong>两边均为实际游戏渲染。</strong>剑光按各角色的剑身位置、长度和转向对齐；收势后，余辉在挥过的位置淡出。完整 XSXB 的三层材质与粒子保留。</p><p>破晓上挑的第二道仍稍弱，一次攻击、一次结算；必杀保持原样。<a href="qa/direction-actual-anchors.png">查看五段斩击的剑身轴线核对图</a>（青色为剑身轴线，金色为剑尖）。</p></section>
+<details class="panel details"><summary>完整手机画面与检查记录</summary><p>左为接入前，右为接入后。Godot 4.7.1 后台运行实际手机界面录制，含原有战斗声音；这是本地引擎运行画面，未更新 iPhone。</p>
+<video id="player" controls playsinline preload="auto" muted aria-label="接入前后完整手机实机同步视频"></video>
+<nav class="links"><a id="movie" href="#">打开本组完整视频</a><a href="qa/direction.json">五段剑轨检查记录</a><a href="index-before-softening.html">早期 XSXB · 未优化记录</a><a href="qa/softening.json">柔光与两段时序检查</a><a href="qa/production.json">六组实机检查</a><a href="qa/logic.json">定向逻辑检查</a><a href="../xsxb-slash-20261114/index-v3.html">保留的 V3 完整离线样板</a><a href="README.md">来源与接入说明</a></nav></details>
+<footer>2026-11-14 · 本地实机接入 · 蓝／红／银白</footer>
+</main><script src="data.js?v=5"></script><script src="review.js?v=5"></script></body></html>

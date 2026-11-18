@@ -1,7 +1,9 @@
 extends RefCounted
 const L=preload("res://core/late_dialogue.gd")
+const Tail=preload("res://core/chapter2_tail_story.gd")
 const FALLBACKS={"米蕾":"船医","莉莎":"甲板护卫","卡洛":"固定舵手","洛德":"引航者","罗恩":"舵手","希雅":"留守骑士","蕾娜":"城外军官","达恩":"居民","兰斯":"运输工","芙拉":"工匠","奥托":"村民"}
 static func begin(g,code:String)->Array:
+ if code in ["F23","F24","F25","F26","S22"]:return Tail.opening(g,code)
  var rows=L.lines(code,"开场")
  if code in ["F23","F25","M32","F32","F33","F42","F51"]:rows+=L.lines(code,"开场",1)
  if code=="F21":
@@ -39,6 +41,7 @@ static func begin(g,code:String)->Array:
   if not g.speaker_alive("卡洛"):rows[4]=L.lines(code,"开场",1)[1]
  return rows
 static func ending(g,code:String)->Array:
+ if code in ["F23","F24","F25","F26","S22"]:return Tail.ending(g,code)
  var index=0
  if code=="F23" and not g.speaker_alive("罗恩"):index=1
  if code=="F25":index=1
@@ -60,6 +63,7 @@ static func ending(g,code:String)->Array:
  return L.narrative(rows)
 static func resolve(g,original:Array,key:String)->Array:
  if g.chapter<2 or key.is_empty():return original
+ if Tail.handles(g,key):return Tail.resolve(g,key)
  var code=str(g.battle_data.get("code",""));var rows=[];var found=true
  if not L.data().has(code):return original
  if code=="F44" and not g.Mechanical.is_prometheus(g.find_unit(str(g.battle_data.boss_id))):return original
@@ -100,6 +104,8 @@ static func resolve(g,original:Array,key:String)->Array:
  return L.pages(g,rows,FALLBACKS)
 
 static func after_action(g)->void:
+ if g.stage_id==203:
+  Tail.observe_reef_clasp(g);return
  if g.stage_id!=206 or g.flags.get("seen_F26-OWL-CHASE",false):return
  for u in g.units:
   if not g.Mechanical.is_owl(u) or int(u.hp)<=0 or u.get("escaped",false):continue

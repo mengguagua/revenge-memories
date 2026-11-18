@@ -19,8 +19,8 @@ func run():
 	g.new_game()
 	g.save_path = "/private/tmp/revenge-balance-hero-unused.json"
 	var result = {"trade_probe": [], "compatibility": [], "matchups": [], "healing": [], "spell_budgets": []}
-	# Trading intentionally permits carrying an incompatible weapon. Its combat
-	# effects must be checked independently of permitted ownership.
+	# Admission rejects incompatible trades. Formula defenses also remain safe
+	# for a synthetic malformed record that did not pass through an inventory UI.
 	var rider = g._initial_character("lance")
 	var caster = g._initial_character("eileen")
 	g.HeroProfessions.apply(caster)
@@ -34,8 +34,9 @@ func run():
 	g.mode = "battle"
 	g.phase = "player"
 	var trade = g.Inventory.exchange(g, "lance", "eileen")
-	check(trade and caster.item_id == 10 and rider.item_id == 60, "battle trade can still carry incompatible equipment")
-	check(rider.acted and not caster.acted, "trade costs the initiator's action without refreshing or consuming the recipient's action")
+	check(not trade and caster.item_id == 60 and rider.item_id == 10, "battle trade rejects incompatible equipment without mutation")
+	check(not rider.acted and not caster.acted, "rejected trade spends neither participant's action")
+	caster.item_id=10
 	var enemy = g.stages[534].enemies.filter(func(u):return str(u.id)=="J54_boss")[0].duplicate(true)
 	for id in [23, 24, 25, 26, 27]:
 		caster.weapon_index = id

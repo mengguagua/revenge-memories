@@ -5,6 +5,7 @@ const ChapterFive = preload("res://core/chapter5_rules.gd")
 const ChapterFour = preload("res://core/chapter4_rules.gd")
 const ChapterThree = preload("res://core/chapter3_rules.gd")
 const ChapterTwo = preload("res://core/chapter2_rules.gd")
+const ChapterTwoStory = preload("res://core/chapter2_tail_story.gd")
 const Equipment = preload("res://core/equipment_supply.gd")
 const Casualties = preload("res://core/casualty_rules.gd")
 const EnemyRoles = preload("res://core/campaign_enemy_roles.gd")
@@ -21,12 +22,14 @@ const HeroProfessions = preload("res://core/hero_professions.gd")
 const Armaments = preload("res://core/story_armaments.gd")
 const Accessories = preload("res://core/story_accessories.gd")
 const Cover = preload("res://core/cover_rules.gd")
+const LifeLink = preload("res://core/life_link_rules.gd")
 const Knockback = preload("res://core/knockback_rules.gd")
 const Battlefield = preload("res://core/battlefield_tactics.gd")
 const Training = preload("res://core/training_rules.gd")
 const MapSkills = preload("res://core/map_skills.gd")
 const VisitBuildings = preload("res://core/visit_buildings.gd")
 const Rewind = preload("res://core/battle_rewind.gd")
+const BattleTurns = preload("res://core/battle_turns.gd")
 const M15Story = preload("res://core/m15_story.gd")
 const Mechanical=preload("res://core/mechanical_puppets.gd")
 const ShipInterception=preload("res://core/ship_interception.gd")
@@ -45,6 +48,7 @@ var play_seconds := 0.0
 var _escort_hint_stamp:Array=[]
 var _escort_hint_value:=""
 var battle_rewind:Dictionary={}
+var phase_recoveries:Array=[] # Presentation receipts only; HP is already committed.
 
 func _init() -> void:
 	var original_classes=read_json("res://data/legacy/campaign.json").get("classes",{}).duplicate(true)
@@ -119,8 +123,23 @@ func treat_member(id: String) -> Dictionary:
 	return Casualties.treat(self,id)
 
 func exchange_items(first_id: String,second_id: String) -> bool:
-	if not can_deploy(roster.get(first_id,{})) or not can_deploy(roster.get(second_id,{})):return false
+	if not can_exchange_items(first_id,second_id):return false
 	return super.exchange_items(first_id,second_id)
+
+func can_exchange_items(first_id: String,second_id: String) -> bool:
+	if first_id==second_id or not party.has(first_id) or not party.has(second_id):return false
+	var first: Dictionary=roster.get(first_id,{})
+	var second: Dictionary=roster.get(second_id,{})
+	return can_deploy(first) and can_deploy(second) and Items.exchange_compatible(first,second)
+
+func promote_unit(id: String,class_id: int,story: bool=false,trait_id:String="") -> Dictionary:
+	var node=str(class_id)
+	if Traits.data().has(node) and not Traits.valid_choice(node,trait_id):return {"valid":false,"reason":"请同时选择进阶特性"}
+	var result=super.promote_unit(id,class_id,story)
+	if result.get("valid",false) and Traits.data().has(node):
+		Traits.choose(roster[id],node,trait_id);result.unit=roster[id]
+	if result.get("valid",false):Inventory.reconcile_equipment(self)
+	return result
 
 func equipment_preview(member_id: String,index: int) -> Dictionary:
 	if mode not in ["world","hub"] or not party.has(member_id) or not roster.has(member_id):return {}
@@ -215,6 +234,7 @@ func start_battle(id: int=101,_groups: Array=[],_from_hub: bool=false) -> bool:
 	if chapter==3 and (not flags.get("D31_done",false) or str(stages.get(id,{}).get("route",""))!=route):return false
 	if not stages.has(id) or stage_cleared(id) or int(stages[id].node)!=world_node:return false
 	if int(stages[id].get("chapter",2 if id>=200 else 1))!=chapter:return false
+	phase_recoveries.clear()
 	stage_id=id;battle_data=stages[id].duplicate(true);encounter_groups=[]
 	if chapter>=2:
 		story_events.clear();flags.erase("active_plot")
@@ -238,6 +258,7 @@ func start_battle(id: int=101,_groups: Array=[],_from_hub: bool=false) -> bool:
 		u.erase("weapon_index");u.route=owner;units.append(u);slot+=1
 		Cover.clear(u)
 		MapSkills.clear(u)
+		Traits.clear_map(u)
 		Mechanical.end_action(u)
 	for i in range(battle_data.enemies.size()):
 		var u: Dictionary=battle_data.enemies[i].duplicate(true);u.enemy_slot=i;units.append(u)
@@ -254,6 +275,7 @@ func start_battle(id: int=101,_groups: Array=[],_from_hub: bool=false) -> bool:
 	for u in units:Mechanical.prepare(u)
 	Mechanical.refresh(self,false)
 	ChapterTwo.initialize(self)
+	ChapterTwoStory.prepare(self)
 	if chapter==5:ChapterFive.initialize(self)
 	elif chapter==4:ChapterFour.initialize(self)
 	else:ChapterThree.initialize(self)
@@ -268,8 +290,10 @@ func start_battle(id: int=101,_groups: Array=[],_from_hub: bool=false) -> bool:
 	if battle_data.has("enemy_role_hint"):queue_lines(str(battle_data.enemy_role_hint),str(battle_data.code)+"-ENEMY-ROLES")
 	ShipInterception.queue_duty(self)
 	Battlefield.initialize(self)
+	LifeLink.prepare_battle(self)
 	battle_start_snapshot=_capture_battle_start();Rewind.reset(self);return true
 func retry_battle() -> bool:
+	phase_recoveries.clear()
 	if Training.active(self):return Training.retry(self)
 	if battle_start_snapshot.is_empty():return false
 	var previous_map_revision=str(battle_data.get("tactical_review_version","0.2.0"))
@@ -293,6 +317,9 @@ func retry_battle() -> bool:
 	battle_settled=false;battle_outcome="";phase="player";turn=1;kills=0;mode="battle";selected_id="";flags.erase("active_plot")
 	EnemyExperience.prepare(stage_id,units)
 	ChapterTwo.restore_s21_combatants(self)
+	ChapterTwo.prepare_f22_prisoners(stage_id,units)
+	ChapterTwo.restore_f23_camp(self)
+	ChapterTwoStory.restore(self)
 	cursor=pos(find_unit(leader_id()));victory_rewards.clear();ShipInterception.prepare(self,units,true);ShipInterception.restore(self);Battlefield.restore(self);Cover.refresh(self)
 	_refresh_chapter_one_opening()
 	if chapter>=2:
@@ -488,7 +515,7 @@ func _campaign_ai_action(unit: Dictionary,gather: bool=false) -> Dictionary:
 		var third_override=ChapterThree.ai_action(self,unit)
 		if not third_override.is_empty():return third_override
 	if stage_id>=200:
-		var override=ChapterTwo.ai_action(self,unit)
+		var override=ChapterTwo.ai_action(self,unit,gather)
 		if not override.is_empty():return override
 	if unit.has("quest_kind"):
 		if bool(unit.get("locked",false)) or str(unit.quest_kind)=="witness":return {"destination":pos(unit),"target":""}
@@ -548,9 +575,16 @@ func commit_strike(event: Dictionary) -> void:
 		Cover.clear(guard)
 		super.commit_strike({"attacker":str(event.attacker),"defender":str(cover.unit),"hp_after":int(cover.hp_after)})
 		log_lines.append(str(guard.get("name_zh","同伴"))+"掩护分担"+str(int(cover.damage))+"伤害")
+	LifeLink.commit(self,event)
 	Cover.refresh(self)
 	Mechanical.refresh(self)
 	preload("res://core/late_battle_dialogue.gd").after_action(self)
+
+func plan_life_link_damage(target:Dictionary,damage:int,shadow:Dictionary,affected:Array=[])->Dictionary:
+	return LifeLink.split(self,target,damage,shadow,affected)
+
+func adjust_battle_experience(unit:Dictionary,gain:int)->int:
+	return LifeLink.experience(self,unit,gain)
 
 func plan_cover_damage(target:Dictionary,damage:int,shadow:Dictionary)->Dictionary:
 	return Cover.split(self,target,damage,shadow)
@@ -561,13 +595,17 @@ func cover_targets(actor:Dictionary)->Array:
 func begin_cover(target_id:String)->bool:
 	return Cover.start(self,find_unit(selected_id),target_id)
 
-func apply_tactical_damage(source:Dictionary,target:Dictionary,damage:int,kind:String)->Dictionary:
+func apply_tactical_damage(source:Dictionary,target:Dictionary,damage:int,kind:String,affected:Array=[])->Dictionary:
 	if int(target.get("hp",0))<=0:return {}
 	var cover=Cover.split(self,target,maxi(0,damage),{})
 	var remaining=int(cover.get("remaining_damage",maxi(0,damage)))
+	var link={}
+	if cover.is_empty() and source.get("side","")=="enemy" and kind in ["physical","magic"]:
+		link=LifeLink.split(self,target,remaining,{},affected)
+		remaining=int(link.get("remaining_damage",remaining))
 	var before=int(target.hp)
 	var event={"attacker":str(source.id),"defender":str(target.id),"hit":true,"critical":false,
-		"damage":mini(before,remaining),"hp_before":before,"hp_after":maxi(0,before-remaining),"cover":cover,
+		"damage":mini(before,remaining),"hp_before":before,"hp_after":maxi(0,before-remaining),"cover":cover,"life_link":link,
 		"kind":kind,"source_hp_before":int(source.hp),"source_hp_after":int(source.hp)}
 	commit_strike(event)
 	return event
@@ -575,7 +613,8 @@ func apply_tactical_damage(source:Dictionary,target:Dictionary,damage:int,kind:S
 func use_support(caster_id:String,spell_id:int,target_id:String="",destination:Vector2i=Vector2i(-1,-1))->Dictionary:
 	if spell_id==45:return Phantoms.cast(self,find_unit(caster_id))
 	var result=super.use_support(caster_id,spell_id,target_id,destination)
-	if not result.is_empty():Mechanical.end_action(find_unit(caster_id))
+	if not result.is_empty():
+		Traits.end_action(find_unit(caster_id));Mechanical.end_action(find_unit(caster_id))
 	if not result.is_empty() and not Training.active(self) and str(result.action) in ["recover","physic","fortify"]:
 		var caster=find_unit(caster_id);var restored=0
 		for change in result.changed:restored+=maxi(0,int(change.get("after",0))-int(change.get("before",0)))
@@ -597,6 +636,7 @@ func _summon(caster:Dictionary,class_id:int,count:int,spec:Dictionary={}) -> Arr
 
 func mark_wait(id: String) -> void:
 	super.mark_wait(id);var u=find_unit(id)
+	Traits.end_action(u)
 	Mechanical.end_action(u)
 	Mechanical.refresh(self)
 	preload("res://core/late_battle_dialogue.gd").after_action(self)
@@ -619,17 +659,26 @@ func mark_wait(id: String) -> void:
 		if int(flags.quest.burn_streak)==1:queue_lines("战场提示：敌方已在粮仓门前点火一次。若敌方连续两次在粮仓门前点火，战斗失败。／胡纳普：快拦住拿火把的人，别让火烧进粮仓！","M12-BURN")
 	check_outcome()
 func next_phase() -> void:
+	if not canto_actor().is_empty():return
 	if not battle_outcome.is_empty():return
+	phase_recoveries.clear()
+	if BattleTurns.exceeded(turn):_fail("超过40回合，未能及时完成战场目标");return
+	# Stop before applying turn 41 healing, reinforcements or other phase effects.
+	# All player/NPC and enemy actions in turn 40 have already completed.
+	if phase=="enemy" and turn>=BattleTurns.LIMIT:
+		turn+=1;phase="player";_fail("超过40回合，未能及时完成战场目标");return
+	if phase=="player":
+		for u in living("player"):Traits.end_action(u)
 	MapSkills.expire_after_player_phase(self)
 	if Training.active(self):
-		Training.before_phase(self);super.next_phase();MapSkills.StrongBody.expire_at_player_start(self);Cover.refresh(self,phase=="player");check_outcome();Rewind.record(self);return
+		Training.before_phase(self);_advance_phase();MapSkills.StrongBody.expire_at_player_start(self);Cover.refresh(self,phase=="player");check_outcome();Rewind.record(self);return
 	ChapterTwo.before_phase(self)
 	if not battle_outcome.is_empty():return
 	var object_hp={}
 	for unit in units:
 		if unit.get("event_object",false):object_hp[str(unit.id)]=int(unit.hp)
 	Mechanical.phase_end(self)
-	super.next_phase()
+	_advance_phase()
 	MapSkills.StrongBody.expire_at_player_start(self)
 	Cover.refresh(self,phase=="player")
 	for id in object_hp:find_unit(id).hp=object_hp[id]
@@ -662,6 +711,19 @@ func next_phase() -> void:
 	preload("res://core/late_battle_dialogue.gd").after_action(self)
 	Rewind.record(self)
 	check_outcome()
+
+func _advance_phase() -> void:
+	var recovery_before={}
+	for unit in living("enemy" if phase=="player" else "player"):
+		if unit.get("event_object",false) or unit.get("dead",false):continue
+		var cell=pos(unit)
+		if in_bounds(cell) and int(battle_data.map.tiles[cell.y*int(battle_data.map.width)+cell.x])==218:
+			recovery_before[str(unit.id)]=int(unit.hp)
+	super.next_phase()
+	for id in recovery_before:
+		var unit=find_unit(id);var before=int(recovery_before[id])
+		if int(unit.hp)>before:
+			phase_recoveries.append({"id":id,"before":before,"after":int(unit.hp),"heal":int(unit.hp)-before})
 
 func visit_fronts(object: Dictionary) -> Array:
 	var points: Array=object.get("approaches",[object.approach] if object.has("approach") else [])
@@ -735,6 +797,7 @@ func interactions_for(unit: Dictionary) -> Array:
 		if pos(unit)==Vector2i(battle_data.training_target[0],battle_data.training_target[1]):result.append(battle_data.objects[0])
 		return result
 	result.append_array(Battlefield.interactions_for(self,unit))
+	result.append_array(ChapterTwoStory.interactions(self,unit))
 	if stage_id>=400 and stage_id<500:result.append_array(ChapterFour.extra_interactions(self,unit))
 	elif stage_id>=300:result.append_array(ChapterThree.extra_interactions(self,unit))
 	for obj in battle_data.objects:
@@ -755,7 +818,7 @@ func interactions_for(unit: Dictionary) -> Array:
 func interact(id: String) -> bool:
 	var actor=find_unit(selected_id)
 	var result=_campaign_interact(id)
-	if result and actor.get("acted",false):Mechanical.end_action(actor);Mechanical.refresh(self)
+	if result and actor.get("acted",false):Traits.end_action(actor);Mechanical.end_action(actor);Mechanical.refresh(self)
 	return result
 
 func _campaign_interact(id: String) -> bool:
@@ -766,6 +829,7 @@ func _campaign_interact(id: String) -> bool:
 	var actor=find_unit(selected_id);var choices=interactions_for(actor)
 	if not choices.any(func(o):return str(o.id)==id):return false
 	var object=choices.filter(func(o):return str(o.id)==id)[0]
+	if str(object.get("kind",""))=="ch2_talk":return ChapterTwoStory.interact(self,id)
 	if str(object.get("kind",""))=="breakable":return Battlefield.interact(self,id)
 	if str(object.get("kind",""))=="visit":
 		var reward=int(object.get("reward_item",0));var receipt={}
@@ -829,6 +893,8 @@ func _campaign_interact(id: String) -> bool:
 	actor.acted=true;selected_id="";check_outcome();return true
 
 func check_outcome() -> String:
+	if mode=="battle" and battle_outcome.is_empty() and BattleTurns.exceeded(turn):return _fail("超过40回合，未能及时完成战场目标")
+	LifeLink.refresh(self)
 	_mechanical_victory_context=true
 	var result=_campaign_check_outcome()
 	_mechanical_victory_context=false
@@ -954,6 +1020,7 @@ func complete_battle() -> bool:
 		var persistent: Dictionary=unit.duplicate(true)
 		Cover.clear(persistent)
 		MapSkills.clear(persistent)
+		Traits.clear_map(persistent)
 		persistent.dead=false;persistent.acted=false;Casualties.initialize_unit(persistent)
 		roster[str(unit.id)]=persistent
 	_award_m15_full_rescue()
@@ -991,6 +1058,8 @@ func finish_exchange(exchange: Dictionary) -> Dictionary:
 	if not phantom_reward.is_empty():reward=phantom_reward
 	var initiator=find_unit(str(exchange.get("attacker","")))
 	if Mechanical.is_owl(initiator) and Mechanical.active(initiator,"engine") and int(initiator.hp)>0 and phase==initiator.side and not exchange.get("events",[]).is_empty():initiator.mechanical_canto_pending=true
+	Traits.end_action(initiator)
+	if Traits.canto(initiator)>0 and phase=="player" and int(initiator.get("hp",0))>0 and battle_outcome=="" and not exchange.get("events",[]).is_empty():initiator.trait_canto_pending=Traits.canto(initiator)
 	Mechanical.end_action(find_unit(str(exchange.get("attacker",""))))
 	Mechanical.refresh(self)
 	preload("res://core/late_battle_dialogue.gd").after_action(self)
@@ -1052,6 +1121,7 @@ func load_game() -> bool:
 		Casualties.migrate(s)
 		if not SaveValidation.campaign_valid(self,s,SAVE_FIELDS):return false
 	HeroProfessions.upgrade_checkpoint(s)
+	Inventory.reconcile_checkpoint(s)
 	if not SaveValidation.campaign_valid(self,s,SAVE_FIELDS):return false
 	for key in SAVE_FIELDS:
 		if key in ["hub_position","cursor","move_origin"]:set(key,Vector2i(s[key][0],s[key][1]))
@@ -1096,8 +1166,13 @@ func load_game() -> bool:
 	var beck_changed=MineEscort.applies(self,find_unit("beck")) and str(find_unit("beck").get("quest_kind",""))=="witness"
 	for actors in [units,battle_start_snapshot.get("units",[])]:
 		EnemyBalance.prepare(stage_id,actors);MineEscort.prepare(self,actors)
+		Phantoms.prepare(actors)
+		ChapterTwo.prepare_f22_prisoners(stage_id,actors)
 	ShipInterception.prepare(self,battle_start_snapshot.get("units",[]),true)
-	for start in battle_rewind.get("starts",[]):EnemyBalance.prepare(stage_id,start.units)
+	for start in battle_rewind.get("starts",[]):
+		EnemyBalance.prepare(stage_id,start.units)
+		Phantoms.prepare(start.units)
+		ChapterTwo.prepare_f22_prisoners(stage_id,start.units)
 	_prepare_prison_rescue(units,bool(flags.get("quest",{}).get("objects",{}).get("M13_door_0",false)))
 	_prepare_prison_rescue(battle_start_snapshot.get("units",[]))
 	_refresh_chapter_one_opening()
@@ -1117,11 +1192,15 @@ func load_game() -> bool:
 	return true
 
 func _restore_battle_geometry() -> void:
+	phase_recoveries.clear()
+	ChapterTwo.prepare_f22_prisoners(stage_id,units)
+	ChapterTwo.restore_f23_camp(self)
 	EnemyExperience.prepare_stage(battle_data)
 	EnemyExperience.prepare(stage_id,units)
 	ShipInterception.restore(self)
 	ChapterTwo.restore_s21_combatants(self)
 	ChapterTwo.restore_f22_dialogue(self)
+	ChapterTwoStory.restore(self)
 	# Both loading and rewinding rebuild mutable geometry from the same quest.
 	for o in battle_data.objects:
 		if stage_id==211 and o.id=="S21_visit_0":
@@ -1241,3 +1320,38 @@ func receive_equipment(item_id: int,auto_equip: bool=true) -> Dictionary:
 
 func give_item(item_id: int) -> bool:
 	return bool(receive_equipment(item_id).valid)
+
+func combatant_at(unit:Dictionary,cell:Vector2i)->Dictionary:
+	return Traits.context(self,super.combatant_at(unit,cell),cell)
+func move_selected(destination:Vector2i)->bool:
+	var u=find_unit(selected_id);var moved=super.move_selected(destination)
+	if moved and destination!=move_origin:u.trait_moved=true
+	return moved
+func cancel_move()->void:
+	var u=find_unit(selected_id)
+	super.cancel_move()
+	if not u.is_empty():u.trait_moved=false
+func trait_pending()->Dictionary:
+	if mode not in ["world","hub"]:return {}
+	for id in party:
+		var u:Dictionary=roster.get(id,{})
+		if can_deploy(u) and not Traits.missing(u).is_empty():return {"id":id,"node":Traits.missing(u)[0]}
+	return {}
+func commit_trait(id:String,node:String,key:String)->bool:
+	if mode not in ["world","hub"] or not party.has(id) or not can_deploy(roster.get(id,{})):return false
+	var u:Dictionary=roster[id]
+	if not node in Traits.missing(u):return false
+	var old=u.duplicate(true)
+	if not Traits.choose(u,node,key):return false
+	if not save_game():roster[id]=old;return false
+	return true
+func canto_actor()->Dictionary:
+	if mode!="battle" or phase!="player" or battle_outcome!="":return {}
+	for u in living("player"):
+		if int(u.get("trait_canto_pending",0))>0:return u
+	return {}
+func finish_canto(destination:Vector2i)->bool:
+	var u=canto_actor()
+	if u.is_empty() or not can_stop(u,destination) or not reachable(u).costs.has(destination):return false
+	u.position=[destination.x,destination.y];u.erase("trait_canto_pending");selected_id="";cursor=destination
+	Cover.refresh(self);return true

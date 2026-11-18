@@ -26,7 +26,7 @@ static func stats(unit: Dictionary) -> Dictionary:
 	var actor=automatic(unit);var index=Rules.weapon_index(actor);var profile=Items.weapon_profile(actor,index)
 	var target={"side":"enemy","class_id":6,"character_id":128,"hp":52,"max_hp":52,"strength":0,"skill":0,"speed":0,"luck":0,"defence":0,"resistance":0,"item_id":0}
 	var forecast=Rules.attack_stats(actor,target,0);var reach=Rules.attack_range(actor)
-	var power=int(profile.get("fixed_power",Rules.attack_strength(actor)+int(profile.get("might",0))))
+	var power=int(profile.get("fixed_power",Rules.attack_strength(actor)+int(profile.get("might",0))))+(1 if Rules.Traits.has(actor,"raider") and not actor.get("trait_near_ally",true) else 0)
 	if not forecast.can_attack:power=0
 	return {"power":power,"hit":int(forecast.hit) if forecast.can_attack else 0,"critical":int(forecast.critical) if forecast.can_attack else 0,
 		"speed":Rules.attack_speed(actor),"defence":Rules._defence(actor)+Items.physical_defence_bonus(actor),"resistance":Items.magic_defence(actor),
@@ -45,9 +45,9 @@ static func compare(unit: Dictionary,target_id: int,classes: Dictionary) -> Dict
 			"before_text":old_text,"after_text":new_text,"delta_text":("+" if delta>0 else "")+str(delta)+suffix if delta!=0 else "不变"})
 	var compatible=Items.can_use(after,target_id);var reason="适配 · 可装备"
 	if not compatible:
-		reason="不适配 · 当前职业无法使用"
-		if target_id in [17,18]:reason="不适配 · 仅"+str(Items.item(target_id).personal_name_zh)+"可使用"
-		elif int(unit.class_id)==6 and target_id in [4,7]:reason="不适配 · 士兵无法使用该枪"
+		reason="无法穿戴 · 当前职业不适配"
+		if target_id in [17,18]:reason="无法穿戴 · 仅"+str(Items.item(target_id).personal_name_zh)+"可使用"
+		elif int(unit.class_id)==6 and target_id in [4,7]:reason="无法穿戴 · 士兵无法使用该枪"
 	return {"compatible":compatible,"can_equip":compatible,"reason":reason,"target_id":target_id,"held_id":int(unit.get("item_id",0)),
 		"name":str(unit.name_zh),"class_name":profession_name(unit,classes),"current_name":held_name(unit),"target_name":str(Items.item(target_id).get("name_zh","未知装备")),
 		"before":before_stats,"after":after_stats,"rows":rows,"current_description":description(unit),"target_description":description(after)}

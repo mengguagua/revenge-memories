@@ -1,0 +1,98 @@
+{
+  "scope": "Independent art/animation preview only. Production gameplay, AI and saves untouched.",
+  "passed": true,
+  "design_approval": "user confirmed, then requested animation/effects preview",
+  "timing": {
+    "duration": 2.6,
+    "first_motion": 0.04,
+    "release": 0.48,
+    "flight_apex_approx": 1.11,
+    "impact": 1.78,
+    "center_status": 1.9,
+    "idle_restored": 2.42,
+    "fx_clean_end": 2.48
+  },
+  "preview_rule_checks": 17,
+  "browser": {
+    "surface": "CUA / IAB",
+    "desktop_width": 755,
+    "actual_mobile_iframe_width": 390,
+    "horizontal_overflow": false,
+    "button_and_detail_content_overflow": false,
+    "foot_center": "damage8; physical defence8→7; move4 unchanged",
+    "mounted_center": "damage5; move7→6; defence12 unchanged",
+    "outer_rider": "damage only; no status; move7 unchanged",
+    "third_cost": "HP40→35; hit penalty15 percentage points",
+    "center_countdown": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "self_countdown": [
+      2,
+      1,
+      0,
+      0
+    ],
+    "full_animation_end": "2.60 / 2.60 s; play button restored",
+    "audio_loaded": [
+      "draw",
+      "release",
+      "flight",
+      "fall",
+      "impact"
+    ],
+    "audio_scheduled_seconds": [
+      0.04,
+      0.48,
+      0.56,
+      1.38,
+      1.78
+    ],
+    "audio_errors": [],
+    "runtime_errors": [],
+    "native_1x_and_integer_2x": true,
+    "visual_checkpoints": [
+      0.75,
+      1.12,
+      1.55,
+      1.82
+    ],
+    "current_revision_note": "Earlier status/countdown checks retained; this revision changes visual timeline and effects. Targeted physics, playback and layout checks repeated."
+  },
+  "pixel_fx": {
+    "native_frame": [
+      256,
+      144
+    ],
+    "fps": 60,
+    "frames": 121,
+    "layers": [
+      "back",
+      "front"
+    ],
+    "edge_touches": false,
+    "last_frame_empty": true,
+    "one_continuous_group": true,
+    "constant_gravity": 280,
+    "velocity_aligned_arrowheads": true,
+    "origin_alignment_error_pixels": 0.354
+  },
+  "body": {
+    "accepted_map_body_reused": true,
+    "poses": 6,
+    "horse_lower_pixels_fixed": true
+  },
+  "audio_scope": "Reused local Stable Audio3 stems, adding one downward-flight cue from the existing arrow-flight stem. Five scheduled WAV cues checked for clipping.",
+  "source_references": [
+    "source/assets.json",
+    "source/audio.json",
+    "source/action-mapping.json",
+    "source/checks.json",
+    "source/pixel-audio-checks.json"
+  ],
+  "limits": "A composited preview cannot validate production targeting, AI, save compatibility or device runtime.",
+  "date": "2026-11-14",
+  "revision": "parabola-v2"
+}

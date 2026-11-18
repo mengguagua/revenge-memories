@@ -7,6 +7,7 @@ static var _armaments: Dictionary = {}
 static var _accessories: Dictionary = {}
 const Body = preload("res://core/innate_attacks.gd")
 const StrongBody=preload("res://core/strong_body.gd")
+const Traits=preload("res://core/progression_traits.gd")
 const HeroProfessions = preload("res://core/hero_professions.gd")
 
 static func armaments() -> Dictionary:
@@ -121,6 +122,30 @@ static func can_use(unit: Dictionary, item_id: int) -> bool:
 		return cid in [12, 13, 20] or (cid == 21 and bool(unit.get("promoted", unit.get("alm_promoted", false))))
 	return cid in [11, 15, 16, 17, 18, 19] and item_id in spells(unit)
 
+static func exchange_compatible(first: Dictionary, second: Dictionary) -> bool:
+	# An empty slot is valid for either participant; both incoming items must fit.
+	return (int(second.get("item_id",0))==0 or can_use(first,int(second.item_id))) and (int(first.get("item_id",0))==0 or can_use(second,int(first.item_id)))
+
+static func equipment_compatibility(item_id: int, classes: Dictionary) -> String:
+	var entry=item(item_id)
+	if entry.is_empty():return "适配职业：无。"
+	if entry.has("personal_character_id"):
+		return "适配限制：仅限"+str(entry.personal_name_zh)+"穿戴，转职后仍为其专用装备。"
+	var names: Array[String]=[]
+	var allowed=0
+	for cid in range(1,23):
+		var actor={"class_id":cid,"side":"player","character_id":0,"hp":255,"magic_flags":255}
+		if not can_use(actor,item_id):continue
+		allowed+=1
+		var label=str(classes.get(str(cid),{}).get("name_zh","未知职业"))
+		if not names.has(label):names.append(label)
+		if cid==11 and not names.has("引光剑使"):names.append("引光剑使")
+		if cid==21 and not names.has("破晓勇士"):names.append("破晓勇士")
+	if allowed==22:return "适配职业：全职业。"
+	var promoted={"class_id":21,"side":"player","character_id":1,"hp":255,"magic_flags":255,"promoted":true}
+	if can_use(promoted,item_id) and not names.has("破晓勇士"):names.append("破晓勇士")
+	return "适配职业："+("、".join(names) if not names.is_empty() else "无")+"。"
+
 static func weapon_profile(unit: Dictionary, weapon_id: int) -> Dictionary:
 	var profile := item(weapon_id)
 	if Body.is_body(unit):return profile
@@ -143,6 +168,9 @@ static func cost(spell_id: int) -> int:
 
 static func cost_for(unit: Dictionary, spell_id: int) -> int:
 	var base := cost(spell_id)
+	if Traits.has(unit,"light") and spell_id in spells(unit):
+		var innate=1 if base>0 and spell_id>=23 and spell_id<=46 and not is_support(spell_id) else 0
+		return maxi(0,base-innate-1)
 	if base > 0 and spell_id >= 23 and spell_id <= 46 and not is_support(spell_id) and spell_id in spells(unit) and HeroProfessions.advanced(unit) and str(unit.id)=="eileen":
 		return maxi(1,base-1)
 	return base
@@ -161,10 +189,10 @@ static func support_effect(caster: Dictionary, target: Dictionary, spell_id: int
 		"hp_cost": 0, "heal": 0, "repeat_heal": 0, "repeat_cost": 0,
 		"all_allies": false, "summon_class": 0, "summon_count": 0, "expel": false,
 		"target": str(info.get("target", ""))}
-	if not is_support(spell_id) or int(caster.get("hp", 0)) <= cost(spell_id):
+	if not is_support(spell_id) or int(caster.get("hp", 0)) <= cost_for(caster,spell_id):
 		return result
 	result.valid = true
-	result.hp_cost = cost(spell_id)
+	result.hp_cost = cost_for(caster,spell_id)
 	var missing := maxi(0, int(target.get("max_hp", 0)) - int(target.get("hp", 0)))
 	var strength := int(caster.get("strength", 0))
 	match str(info.action):
@@ -175,10 +203,10 @@ static func support_effect(caster: Dictionary, target: Dictionary, spell_id: int
 			result.heal = mini(missing, strength)
 			# Recover alone can heal twice: random 0..99 < native luck+speed,
 			# enough HP remains to pay a second cost, target remains injured.
-			if str(info.action) == "recover" and roll < int(caster.get("luck", 0)) + int(caster.get("speed", 0)) and int(caster.get("hp", 0)) > cost(spell_id) * 2:
+			if str(info.action) == "recover" and roll < int(caster.get("luck", 0)) + int(caster.get("speed", 0)) and int(caster.get("hp", 0)) > cost_for(caster,spell_id) * 2:
 				result.repeat_heal = mini(maxi(0, missing - int(result.heal)), strength)
 				if result.repeat_heal > 0:
-					result.repeat_cost = cost(spell_id)
+					result.repeat_cost = cost_for(caster,spell_id)
 		"fortify":
 			result.all_allies = true
 			result.heal = mini(missing, strength)
@@ -197,6 +225,8 @@ static func support_effect(caster: Dictionary, target: Dictionary, spell_id: int
 			result.expel = _enemy(target) and int(target.get("class_id", 0)) in [3, 5, 11, 17] and (roll & 15) < strength
 		"warp":
 			result.valid = int(target.get("hp", 0)) > 0 and not bool(target.get("dead", false))
+	if result.valid and str(info.action) in ["recover","physic","fortify"]:
+		result.heal=mini(maxi(0,missing-int(result.repeat_heal)),int(result.heal)+Traits.support_bonus(caster,target,str(info.action)!="fortify"))
 	return result
 
 static func summon_spec(caster: Dictionary, bounded_roll: int) -> Dictionary:
@@ -229,7 +259,7 @@ static func effective_against(weapon_id: int, defender: Dictionary, profile: Dic
 	return group > 0 and int(defender.get("class_id", 0)) in data().effectiveness_classes.get(str(group), [])
 
 static func physical_defence_bonus(unit: Dictionary, attacker: Dictionary = {}) -> int:
-	var bonus=StrongBody.bonus(unit)
+	var bonus=StrongBody.bonus(unit)+Traits.physical(unit)
 	if Body.is_body(unit):return Body.armour(unit)+bonus
 	var id := int(unit.get("item_id", 0))
 	if id == 51:
@@ -240,7 +270,7 @@ static func physical_defence_bonus(unit: Dictionary, attacker: Dictionary = {}) 
 
 static func magic_defence(unit: Dictionary) -> int:
 	var bonus=int(accessories().items.get(str(int(unit.get("item_id",0))),{}).get("magic_defence_bonus",0))
-	return int(unit.get("resistance", unit.get("magic_defence", 0))) + bonus + Body.Mechanical.armour_bonus(unit)
+	return int(unit.get("resistance", unit.get("magic_defence", 0))) + bonus + Body.Mechanical.armour_bonus(unit)+Traits.resistance(unit)
 
 static func effective_luck(unit: Dictionary) -> int:
 	return 40 if int(unit.get("item_id", 0)) == 55 else int(unit.get("luck", 0))
@@ -250,6 +280,7 @@ static func effective_speed(unit: Dictionary) -> int:
 	return maxi(0,base-(1 if unit.get("water_slow",false) else 0))
 
 static func movement(unit: Dictionary) -> int:
+	if int(unit.get("trait_canto_pending",0))>0:return int(unit.trait_canto_pending)
 	var amount=int(unit.get("move", 4)) + (5 if int(unit.get("item_id", 0)) == 56 else 0)
 	return maxi(1,amount-2) if int(unit.get("map_fatigue_until_turn",0))>0 or int(unit.get("map_move_penalty_until_turn",0))>0 else amount
 

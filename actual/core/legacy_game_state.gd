@@ -3,6 +3,7 @@ const ExperienceAward=preload("res://core/campaign_experience.gd")
 
 # The game runs on native data and state, never on a ROM/6502 emulator.
 # Canonical source coordinates are stored as [x,y] for JSON save compatibility.
+const Traits=preload("res://core/progression_traits.gd")
 const Rules = preload("res://core/combat_rules.gd")
 const ArrowPlatforms = preload("res://core/arrow_platforms.gd")
 const Items = preload("res://core/item_rules.gd")
@@ -466,7 +467,7 @@ func use_support(caster_id: String, spell_id: int, target_id: String = "", desti
 				if str(unit.id) == caster_id:
 					continue
 				var before = int(unit.hp)
-				unit.hp = mini(int(unit.max_hp), before + int(caster.strength))
+				unit.hp = mini(int(unit.max_hp), before + int(caster.strength)+Traits.support_bonus(caster,unit,false))
 				result.changed.append({"id": unit.id, "before": before, "after": unit.hp})
 		"warp":
 			target.position = [destination.x, destination.y]
@@ -525,6 +526,7 @@ func exchange_items(first_id: String, second_id: String) -> bool:
 	var b = roster[second_id]
 	if bool(a.get("dead", false)) or bool(b.get("dead", false)):
 		return false
+	if not Items.exchange_compatible(a,b):return false
 	var item = int(a.get("item_id", 0))
 	a.item_id = int(b.get("item_id", 0))
 	b.item_id = item
@@ -975,6 +977,10 @@ func plan_combat(attacker_id: String, defender_id: String, target_part:String=""
 		if int(unit.get("character_id", 0)) == 167:
 			unit.weapon_index = Rules.boss_weapon(unit, frame_counter)
 		unit.story_invulnerable = Rules.boss_guard(unit, turn)
+	virtual_a.trait_initiator=true;virtual_b.trait_initiator=false
+	for v in [virtual_a,virtual_b]:
+		v.trait_initial_half=int(v.hp)*2<=int(v.max_hp)
+		v.trait_isolated_target=not living(str(v.side)).any(func(o):return o.id!=v.id and Traits.dist(v,o)==1)
 	virtual_a.triangle_attack = Rules.combat_support(virtual_a, virtual_b, living(str(virtual_a.side)), distance)
 	virtual_b.triangle_attack = Rules.combat_support(virtual_b, virtual_a, living(str(virtual_b.side)), distance)
 	var initial_a: Dictionary = virtual_a.duplicate(true)
@@ -989,7 +995,7 @@ func plan_combat(attacker_id: String, defender_id: String, target_part:String=""
 	for role in Rules.strike_sequence(initial_a, initial_b, distance):
 		var stats = stats_a if role == "attacker" else stats_b
 		var hit_roll = random_bounded(100)
-		var critical_roll = random_bounded(100) if int(stats.critical) > 0 else 100
+		var critical_roll = random_bounded(100) if int(stats.critical) > 0 or Traits.has(initial_a if role=="attacker" else initial_b,"focus") else 100
 		rolls.append({"role": role, "hit_roll": hit_roll, "critical_roll": critical_roll,
 			"hit": hit_roll < int(stats.hit), "critical": hit_roll < int(stats.hit) and critical_roll <= int(stats.critical)})
 	var duma = initial_b if int(initial_b.get("character_id", 0)) == 167 else initial_a
@@ -1002,7 +1008,8 @@ func plan_combat(attacker_id: String, defender_id: String, target_part:String=""
 			player_rolls[i].hit = safe.hits[i]
 			player_rolls[i].critical = safe.criticals[i]
 	var events: Array = []
-	var guard_shadow: Dictionary = {}
+	var guard_shadow: Dictionary = {str(virtual_a.id):virtual_a,str(virtual_b.id):virtual_b}
+	var strike_counts={"attacker":0,"defender":0}
 	for roll in rolls:
 		var role: String = roll.role
 		var source = virtual_a if role == "attacker" else virtual_b
@@ -1014,10 +1021,16 @@ func plan_combat(attacker_id: String, defender_id: String, target_part:String=""
 		if not Rules.can_attack(source, distance):
 			continue
 		if Rules.Body.Mechanical.is_puppet(source):source=Rules.attack_context(source,distance,role=="defender")
-		var stats = Rules.attack_stats(source,Rules.Body.Mechanical.defence_context(target,part_key),terrain_avoid(pos(target))) if Rules.Body.Mechanical.is_puppet(source) else (stats_a if role == "attacker" else stats_b)
-		if Rules.Body.Mechanical.is_puppet(source):
+		var stats = Rules.attack_stats(source,Rules.Body.Mechanical.defence_context(target,part_key),terrain_avoid(pos(target))) if Rules.Body.Mechanical.is_puppet(source) else (stats_a if role=="attacker" else stats_b).duplicate(true)
+		if Traits.has(source,"practice"):
+			var frozen=(initial_a if role=="attacker" else initial_b).duplicate(true);frozen.trait_skill=int(source.get("trait_skill",0))
+			stats=Rules.attack_stats(frozen,Rules.Body.Mechanical.defence_context(initial_b if role=="attacker" else initial_a,part_key),terrain_avoid(pos(target)))
+		var chance=mini(100,int(stats.critical)+1) if int(stats.critical)>0 else 0
+		if strike_counts[role]>0 and Traits.has(source,"focus"):chance=mini(100,chance+5)
+		strike_counts[role]+=1
+		if int(initial_a.get("character_id",0))!=167 and int(initial_b.get("character_id",0))!=167:
 			roll.hit=int(roll.hit_roll)<int(stats.hit)
-			roll.critical=bool(roll.hit) and int(roll.critical_roll)<=int(stats.critical)
+			roll.critical=bool(roll.hit) and int(roll.critical_roll)<chance
 		var source_before := int(source.hp)
 		var initial_target = initial_b if role == "attacker" else initial_a
 		var target_for_effect = Rules.Body.Mechanical.defence_context(target.duplicate(true),part_key)
@@ -1034,10 +1047,19 @@ func plan_combat(attacker_id: String, defender_id: String, target_part:String=""
 		if Rules.weapon_index(source) == 34 and bool(roll.hit):
 			damage = maxi(0, (int(target.hp) if part_key.is_empty() else Rules.Body.Mechanical.part_hp(target,part_key)) - 1)
 		damage=Rules.fatigue_damage(source,damage)
+		if damage>0:
+			damage=Traits.damage(source,target,damage,distance)
+			source.trait_landed=true
+			if Traits.has(target,"rear") and not target.get("trait_initiator",true):target.trait_rear_used=true
+		if bool(roll.hit) and int(effect.self_damage)==0 and Traits.has(source,"practice"):source.trait_skill=mini(10,int(source.get("trait_skill",0))+1)
 		var cover: Dictionary = {}
 		if has_method("plan_cover_damage"):
 			cover = call("plan_cover_damage", target, damage, guard_shadow)
 			if not cover.is_empty(): damage = int(cover.remaining_damage)
+		var life_link:Dictionary={}
+		if cover.is_empty() and part_key.is_empty() and int(effect.self_damage)==0 and source.side=="enemy" and has_method("plan_life_link_damage"):
+			life_link=call("plan_life_link_damage",target,damage,guard_shadow)
+			damage=int(life_link.get("remaining_damage",damage))
 		var part_before=Rules.Body.Mechanical.part_hp(target,part_key) if not part_key.is_empty() else 0
 		damage = mini(part_before if not part_key.is_empty() else int(target.hp), damage)
 		var healing = mini(damage, int(source.max_hp) - int(source.hp) + int(effect.hp_cost)) if Rules.weapon_index(source) == 42 else 0
@@ -1048,11 +1070,12 @@ func plan_combat(attacker_id: String, defender_id: String, target_part:String=""
 		if water_slow:target.water_slow=true
 		source.hp = clampi(int(source.hp) - int(effect.hp_cost) - int(effect.self_damage) + healing, 0, int(source.max_hp))
 		var strike_event={"attacker": str(source.id), "defender": str(target.id), "hit": bool(roll.hit),
-			"critical": bool(effect.critical), "damage": damage, "hp_before": before,
+			"critical": bool(effect.critical), "critical_chance":chance,"trait_followup":strike_counts[role]>1, "damage": damage, "hp_before": before,
 			"hp_after": int(target.hp), "hit_roll": roll.hit_roll, "critical_roll": roll.critical_roll,
 			"distance": distance, "weapon_index": Rules.weapon_index(source), "ranged": Rules.weapon_index(source) in [1, 20, 21, 22],
 			"source_hp_before": source_before, "source_hp_after": int(source.hp), "hp_cost": int(effect.hp_cost),
-			"self_damage": int(effect.self_damage), "heal": healing, "cover": cover,
+			"self_damage": int(effect.self_damage), "heal": healing, "cover": cover,"life_link":life_link,
+			"trait_skill_after":int(source.get("trait_skill",0)),"trait_rear_used":bool(target.get("trait_rear_used",false)),
 			"target_part":part_key,"part_hp_before":part_before,"part_hp_after":Rules.Body.Mechanical.part_hp(target,part_key) if not part_key.is_empty() else 0,"water_slow_applied":water_slow}
 		Rules.Body.Mechanical.revive_event(target,strike_event)
 		Rules.Body.Mechanical.reflect(strike_event,source,target)
@@ -1067,8 +1090,10 @@ func commit_strike(event: Dictionary) -> void:
 	var source = find_unit(str(event.attacker))
 	if not source.is_empty() and event.has("source_hp_after"):
 		source.hp = int(event.source_hp_after)
+		if event.has("trait_skill_after") and Traits.has(source,"practice"):source.trait_skill=int(event.trait_skill_after)
 	var target = find_unit(str(event.defender))
 	if not target.is_empty():
+		if event.get("trait_rear_used",false):target.trait_rear_used=true
 		var alive = int(target.hp) > 0
 		target.hp = int(event.hp_after)
 		if alive and int(target.hp) == 0 and target.side == "enemy":
@@ -1128,6 +1153,7 @@ func next_phase() -> void:
 		turn += 1
 	for unit in living(phase):
 		unit.acted = false
+		unit.trait_moved=false;unit.trait_stationary=false;unit.trait_rear_used=false;unit.trait_action_done=false
 		var cell = pos(unit)
 		var raw_tile = int(battle_data.map.tiles[cell.y * int(battle_data.map.width) + cell.x])
 		var adjacent_saint = living(phase).any(func(other): return str(other.id) != str(unit.id) and int(other.class_id) == 17 and absi(pos(other).x - cell.x) + absi(pos(other).y - cell.y) == 1)

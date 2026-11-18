@@ -117,6 +117,7 @@ static func resolve_loot(game, choice: String) -> bool:
 	var recipient: Dictionary = game.find_unit(str(record.unit_id))
 	if recipient.is_empty(): recipient = game.roster.get(str(record.unit_id), {})
 	var replace := choice in ["new", "discard_old"]
+	if replace and not loot_can_equip(game,record):return false
 	var displaced := int(recipient.get("item_id", 0)) if replace else int(record.item_id)
 	if choice in ["discard_new", "discard_old"]: displaced = 0
 	if replace and (recipient.is_empty() or int(recipient.get("hp", 0)) <= 0): return false
@@ -129,13 +130,21 @@ static func resolve_loot(game, choice: String) -> bool:
 	game.flags.pending_loot = queue
 	return true
 
-static func can_exchange(first: Dictionary, second: Dictionary) -> bool:
+static func loot_can_equip(game, record: Dictionary) -> bool:
+	var recipient: Dictionary=game.find_unit(str(record.get("unit_id","")))
+	if recipient.is_empty():recipient=game.roster.get(str(record.get("unit_id","")),{})
+	return not recipient.is_empty() and _formal(recipient) and int(recipient.get("hp",0))>0 and Items.can_use(recipient,int(record.get("item_id",0)))
+
+static func exchange_available(first: Dictionary, second: Dictionary) -> bool:
 	if not _formal(first) or not _formal(second) or str(first.get("id", "")) == str(second.get("id", "")): return false
 	if int(first.get("hp", 0)) <= 0 or int(second.get("hp", 0)) <= 0 or bool(first.get("acted", false)): return false
 	if int(first.get("item_id", 0)) == 0 and int(second.get("item_id", 0)) == 0: return false
 	var a: Array = first.get("position", [-100, -100])
 	var b: Array = second.get("position", [100, 100])
 	return absi(int(a[0]) - int(b[0])) + absi(int(a[1]) - int(b[1])) == 1
+
+static func can_exchange(first: Dictionary, second: Dictionary) -> bool:
+	return exchange_available(first,second) and Items.exchange_compatible(first,second)
 
 static func exchange(game, first_id: String, second_id: String) -> bool:
 	if game.mode != "battle" or game.phase != "player": return false
@@ -146,11 +155,41 @@ static func exchange(game, first_id: String, second_id: String) -> bool:
 	first.item_id = int(second.get("item_id", 0))
 	second.item_id = held
 	first.acted = true
+	preload("res://core/progression_traits.gd").end_action(first)
 	if game.has_method("plan_cover_damage"):game.Cover.refresh(game)
 	_sync(game, first)
 	_sync(game, second)
 	game.selected_id = ""
 	return true
+
+static func reconcile_checkpoint(state: Dictionary) -> void:
+	# Each timeline keeps its own inventory: live state, retry and rewind must
+	# never return their copies to the same bag or manufacture extra equipment.
+	var roster: Dictionary=state.get("roster",{})
+	var convoy: Dictionary=state.get("convoy",{})
+	var live={}
+	if state.get("mode","") in ["battle","victory","defeat"]:
+		for unit in state.get("units",[]):
+			if _formal(unit):live[str(unit.id)]=unit
+	for route in ["alm","celica"]:
+		if not convoy.has(route):continue
+		for id in state.get("parties",{}).get(route,[]):
+			if not roster.has(id):continue
+			var member: Dictionary=live.get(str(id),roster[id])
+			var held=int(member.get("item_id",0))
+			if held>0 and not Items.can_use(member,held):
+				# Existing gear is preserved even if manual storage is full.
+				convoy[route].append(held)
+				member.item_id=0;member.erase("weapon_index")
+				roster[id].item_id=0;roster[id].erase("weapon_index")
+			if int(roster[id].get("item_id",0))>0 and not Items.can_use(roster[id],int(roster[id].item_id)):
+				roster[id].item_id=int(member.get("item_id",0));roster[id].erase("weapon_index")
+	var snapshot: Dictionary=state.get("battle_start_snapshot",{})
+	if not snapshot.is_empty():reconcile_checkpoint(snapshot)
+	for start in state.get("battle_rewind",{}).get("starts",[]):reconcile_checkpoint(start)
+
+static func reconcile_equipment(game) -> void:
+	reconcile_checkpoint({"roster":game.roster,"units":game.units,"convoy":game.convoy,"parties":game.parties,"mode":game.mode})
 
 static func retreat_destination(game) -> int:
 	if not bool(game.flags.get("inventory_enemy_initiated", false)):
@@ -243,6 +282,7 @@ static func _persist_participants(game) -> void:
 			persistent.acted = false
 			persistent.erase("map_uses");persistent.erase("map_fatigue_until_turn")
 			persistent.erase("map_move_penalty_until_turn");persistent.erase("strong_body_until_turn")
+			preload("res://core/progression_traits.gd").clear_map(persistent)
 			game.roster[str(unit.id)] = persistent
 		elif str(unit.get("side", "")) == "enemy" and int(unit.get("hp", 0)) <= 0 and not bool(unit.get("temporary", false)):
 			defeated[_enemy_key(unit)] = true

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Native original FE2 combat, with source-derived physical/magic/item rules.
 ## Tables/provenance: data/rules_full.json. No runtime ROM or emulator.
+const Traits=preload("res://core/progression_traits.gd")
 const Body = preload("res://core/innate_attacks.gd")
 const Items = preload("res://core/item_rules.gd")
 const COMBAT_EXPERIENCE_CAP=180
@@ -96,7 +97,7 @@ static func attack_range(unit: Dictionary) -> Vector2i:
 	elif int(Items.item(index).get("target_flags", 0)) & 4:
 		maximum = 2
 	if bool(unit.get("guard_counter",false)):maximum=maxi(maximum,3)
-	return Vector2i(1, maximum)
+	return Vector2i(1, maximum+(1 if Traits.has(unit,"crossfire") and unit.get("trait_bow_ally",false) and index in [1,20,21,22] else 0))
 
 
 static func in_attack_range(unit: Dictionary, distance: int) -> bool:
@@ -119,12 +120,13 @@ static func attack_stats(attacker: Dictionary, defender: Dictionary, defender_av
 	var strength := attack_strength(attacker)
 	var effective := Items.effective_against(index, defender, weapon)
 	if effective:
-		might *= 3
+		might *= 2 if index==26 else 3
 	var falcon_bonus := not _enemy(attacker) and _class_id(attacker) == 5 and _enemy(defender) and _class_id(defender) in [3, 5, 11, 17, 18]
 	if falcon_bonus:
 		strength *= 3
 		might = 0 # L09832F: original falcon formula uses tripled STR only.
 	var power := int(weapon.get("fixed_power", strength + might))
+	if Traits.has(attacker,"raider") and not attacker.get("trait_near_ally",true):power+=1
 	var defence := Items.magic_defence(defender) if magical else _defence(defender) + Items.physical_defence_bonus(defender, attacker)
 	if Body.Mechanical.is_owl(attacker) and Body.Mechanical.active(attacker,"engine") and not magical:defence=maxi(0,defence-2)
 	var damage := clampi(power - defence + (5 if bool(attacker.get("triangle_attack", false)) else 0), 1, 60)
@@ -132,14 +134,20 @@ static func attack_stats(attacker: Dictionary, defender: Dictionary, defender_av
 	if magical and index != 15:
 		hit = 10 if int(defender.get("item_id", 0)) == 52 else clampi(int(weapon.get("hit", 0)) - Items.effective_luck(defender) - Items.effective_speed(defender), 0, 100)
 	else:
-		hit = clampi(int(attacker.get("skill", 0)) + int(weapon.get("hit", 0)) - defender_avoid - defender_speed, 0, 100)
-	# Trading may carry an incompatible lance. Its guaranteed hit belongs to
+		hit = clampi(Traits.skill(attacker) + int(weapon.get("hit", 0)) - defender_avoid - defender_speed, 0, 100)
+	# Legacy or malformed input may carry an incompatible lance. Its guaranteed hit belongs to
 	# a legal lance strike, never the holder's default attack or selected magic.
 	if index == 10 and Items.can_use(attacker, 10):
 		hit = 100
 	if bool(weapon.get("certain",false)):hit=100
 	elif Body.Mechanical.is_cyclops(defender) and Body.Mechanical.active(defender,"eye") and not (index==10 and Items.can_use(attacker,10)):hit=floori(float(hit)/2.0)
-	var critical := (int(attacker.get("skill", 0)) + Items.effective_luck(attacker)) >> 1
+	if attacker.get("trait_initiator",true):
+		if index in [1,20,21,22] and Traits.has(attacker,"aim") and not attacker.get("trait_moved",false):hit+=15
+		if index>=23 and (Traits.has(attacker,"study") or Traits.has(attacker,"calm")):hit+=10
+	elif index in [1,20,21,22] and Traits.has(attacker,"watch"):hit+=15
+	if index in [1,20,21,22] and Traits.has(attacker,"warrior"):hit+=10
+	hit=clampi(hit,0,100)
+	var critical := (Traits.skill(attacker) + Items.effective_luck(attacker)) >> 1
 	critical = (critical + int(weapon.get("critical", 0))) >> 1
 	if _enemy(attacker) and not _class_id(attacker) in [10, 8, 9, 3]:
 		critical = 0
@@ -248,6 +256,7 @@ static func default_counter(unit: Dictionary, distance: int = 1) -> Dictionary:
 	# L098AF5 and L069BD9: mage counters use Fire; priestess uses a sword
 	# at melee and Fire at distance. Clerics use Nosferatu when learned.
 	var copy := unit.duplicate(true)
+	copy.trait_initiator=false
 	copy.erase("weapon_index")
 	if _enemy(copy) and str(copy.get("behavior","")) in ["guard","guard_exit"]:
 		copy.guard_counter=not bool(copy.get("counter_uses_weapon_range",false))
@@ -265,6 +274,9 @@ static func default_counter(unit: Dictionary, distance: int = 1) -> Dictionary:
 
 static func weapon_name(unit:Dictionary, attack_index:int=-1) -> String:
 	var index=weapon_index(unit) if attack_index<0 else attack_index
+	# The enemy revenant already uses its unarmed claw animation and normal
+	# physical profile. Name that action without changing damage or inventing gear.
+	if unit.get("side",unit.get("team",""))=="enemy" and _class_id(unit)==11 and index==0 and int(unit.get("item_id",0))==0:return "爪击"
 	# Copper/iron weapons share a base attack ID, but their real profile keeps
 	# the equipped item's name. A counter-only weapon/spell keeps its own name.
 	var profile=Items.weapon_profile(unit,index)

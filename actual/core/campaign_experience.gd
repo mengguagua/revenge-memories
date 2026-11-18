@@ -3,6 +3,7 @@ extends RefCounted
 const Rules=preload("res://core/combat_rules.gd")
 const Progression=preload("res://core/unit_progression.gd")
 static func award(game, unit: Dictionary, gain: int) -> Dictionary:
+	if game.has_method("adjust_battle_experience"):gain=game.adjust_battle_experience(unit,gain)
 	var before=int(unit.get("exp",0));var level=int(unit.level)
 	var result={"unit":str(unit.id),"gain":gain,"exp_before":before,"level_before":level,"leveled":false,"growths":{},"learned":[],"levels_gained":0,"level_steps":[],"victory_training":true}
 	unit.exp=before+gain

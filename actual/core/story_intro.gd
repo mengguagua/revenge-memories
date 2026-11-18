@@ -3,7 +3,7 @@ extends RefCounted
 ## Character offsets survive changes in width without skipping any source text.
 const SCRIPT_PATH="res://data/story_intro.json"
 const LETTERS_PER_SECOND=30.0
-const TEXT_REVISION=2
+const TEXT_REVISION=3
 const ORIGINAL_SCENE_STARTS=[0,32,85,121]
 var ui
 var scenes:Array=[]
@@ -87,6 +87,9 @@ func accept() -> void:
 	if index>=rows.size():
 		ui.game.flags.erase("story_intro_pending");ui.game.flags.erase("story_intro_offset");ui.game.flags.erase("story_intro_index")
 		ui.game.flags.erase("story_intro_text_revision")
+		var memory_pages=[]
+		for scene_entry in scenes:memory_pages.append({"speaker":"旁白","text":str(scene_entry.text)})
+		preload("res://core/story_memory_rules.gd").record(ui.game,memory_pages,{"room":"P00","return":"hub","callback":"intro"})
 		ui.game.flags.story_intro_done=true;ui.hub_controller.enter_room("P00");return
 	var next=int(rows[index].scene)
 	if next!=scene:previous_scene=scene;scene=next;fade=0

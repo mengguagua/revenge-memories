@@ -4,6 +4,7 @@ const Items=preload("res://core/item_rules.gd")
 const Experience=preload("res://core/campaign_experience.gd")
 const COST=10
 const LIMIT=6
+const HP_REDUCTION=4
 const BASIC=[1,6,8,12,3]
 const ADVANCED=[4,2,9,13,5]
 const FINAL=[7,22,10,20,5]
@@ -28,6 +29,7 @@ static func pool(level:int)->Array:
 
 static func body(g,caster:Dictionary,cid:int)->Dictionary:
 	var unit:Dictionary=Items.data().promotion_bases[str(cid)].duplicate(true)
+	unit.max_hp=maxi(1,int(unit.max_hp)-HP_REDUCTION)
 	unit.merge({"class_id":cid,"character_id":35,"name_id":35,"name_zh":"幻影","class":g.catalog.classes[str(cid)].key,
 		"level":1,"exp":0,"hp":int(unit.max_hp),"item_id":0,"magic_flags":0,"raw_magic_flags":0,
 		"resistance":15 if cid==10 else 0,"personal_resistance":0,"move":int(Items.data().class_move[cid-1]),
@@ -35,6 +37,17 @@ static func body(g,caster:Dictionary,cid:int)->Dictionary:
 		"phantom":true,"temporary":true,"controllable":false,"no_experience":true,"no_drop":true,
 		"acted":true,"dead":false,"ai_flags":68,"raw_ai_flags":68,"phantom_born_turn":int(g.turn)},true)
 	return unit
+
+static func prepare(actors:Array)->void:
+	# Accept only the former exact class maximum; repeated loads cannot stack
+	# the reduction. Keep wounds, deaths and action state in older journals.
+	for unit in actors:
+		if not is_phantom(unit) or not pool(3).has(int(unit.get("class_id",0))):continue
+		var old_max=int(Items.data().promotion_bases[str(int(unit.class_id))].max_hp)
+		if int(unit.get("max_hp",0))!=old_max:continue
+		var maximum=maxi(1,old_max-HP_REDUCTION);var old_hp=int(unit.get("hp",0))
+		unit.max_hp=maximum
+		unit.hp=0 if old_hp<=0 else clampi(old_hp+maximum-old_max,1,maximum)
 
 static func reason(g,caster:Dictionary)->String:
 	if not formal(g,caster):return "仅正式队员可施放幻影"
@@ -112,7 +125,9 @@ static func valid_unit(g,unit:Dictionary)->bool:
 	if not pool(3).has(int(unit.class_id)) or int(unit.level)!=1 or int(unit.get("exp",0))!=0 or int(unit.get("item_id",0))!=0:return false
 	if not g.characters.has(str(unit.get("summoner_id",""))) or unit.get("personal_resistance")!=0 or unit.get("resistance")!=(15 if int(unit.class_id)==10 else 0):return false
 	var base:Dictionary=Items.data().promotion_bases[str(int(unit.class_id))]
-	for key in ["max_hp","strength","skill","speed","luck","defence"]:
+	# Older checkpoints are validated before prepare() converts their HP.
+	if unit.get("max_hp")!=base.max_hp and unit.get("max_hp")!=maxi(1,int(base.max_hp)-HP_REDUCTION):return false
+	for key in ["strength","skill","speed","luck","defence"]:
 		if unit.get(key)!=base[key]:return false
 	if unit.get("move")!=Items.data().class_move[int(unit.class_id)-1]:return false
 	if not g.SaveValidation._integer(unit.get("phantom_born_turn"),1,2147483647):return false

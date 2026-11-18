@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生命链接 · 已接入实机</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b141c;color:#eae6d8;font:16px/1.65 system-ui,sans-serif}main{max-width:1480px;margin:auto;padding:32px 24px}h1{font-size:32px;margin:4px 0 12px}h2{font-size:21px;margin:30px 0 12px}p{color:#afbec8;margin:8px 0}a{color:#e5c78b}button{background:#203143;color:#eee8d2;border:0;border-radius:5px;padding:12px 19px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#45555e;color:#f4d491}button:focus-visible{outline:0;box-shadow:0 0 8px #d6ba80}nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}figure{margin:0;background:#111e29;border-radius:6px;padding:12px}img{display:block;width:100%;height:auto;image-rendering:pixelated;background:#000}figcaption{color:#b7c4cb;padding:10px 4px 2px;font-size:14px}footer{margin-top:34px;padding-top:16px;border-top:1px solid #314451;font-size:14px}.note{padding:14px 18px;background:#142533;border-radius:6px}small{color:#a8b8c4}@media(max-width:760px){main{padding:22px 14px}.grid{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+<main><small>复仇与回忆 · 2026.11.14 · Godot 原生渲染截图</small><h1>生命链接已接入实机</h1>
+<p>此页展示接入后的游戏代码运行结果；采用隔离测试存档，未覆盖玩家存档。点击截图可查看原图。</p>
+<p class="note">设置内选“开启”→“角色链接”→选两人并确认一次。战斗中逐次分担，双方血条同步扣减；详情保留链接状态、同伴姓名与数字HP。分担框仅显示姓名和原有HP格子。</p>
+<nav aria-label="查看设备"><button data-profile="pc" aria-pressed="true">电脑</button><button data-profile="wide" aria-pressed="false">宽屏手机</button><button data-profile="compact" aria-pressed="false">常规手机</button></nav>
+<div id="gallery"></div>
+<footer><p id="check-count">专项规则、原有掩护、实机界面与交互检查见记录。</p>
+<p>旧经验回归脚本的15项断言失败及职业27查表错误，用接入前代码复测结果相同，已记录为既有问题。</p>
+<p><a href="rules.json" target="_blank">规则检查</a> · <a href="native-checks.json" target="_blank">实机检查</a> · <a href="existing-experience-baseline.json" target="_blank">旧测试基线对照</a> · <a href="assets.json" target="_blank">截图尺寸与无损压缩</a> · <a href="../">返回HTML交互设计稿</a></p>
+<p>这是实机截图对照页。历史HTML交互稿继续使用模拟数据，不读取或修改游戏存档。</p></footer></main>
+<script>
+const sections=[['设置与选人',[['settings','原有设置 · 保留两列'],['disabled','关闭 · 角色链接置灰'],['picker','选人 · 点选两名同伴'],['picker-page2','第二页 · 已选同伴保留'],['enabled','确认一次 · 开启生效'],['world','大世界 · 无新增设置按钮']]],['战斗地图详情',[['detail-hunapu','胡纳普 · 链接状态、达恩与数字HP'],['detail-daan','达恩 · 可点击姓名互相跳转']]],['战斗血条与原有动画',[['combat-before','命中前 · 31HP双行格子边界检查'],['combat-contact','扣血过程 · 两条血条同一时钟'],['combat-after','命中后 · 各分担5HP'],['critical-hud','原有必杀镜头 · 保留链接血条']]]];
+for(const [title,items] of sections){const section=document.createElement('section');const h=document.createElement('h2');h.textContent=title;section.append(h);const grid=document.createElement('div');grid.className='grid';for(const [key,caption] of items){const f=document.createElement('figure');const a=document.createElement('a');a.href='pc-'+key+'.webp';a.target='_blank';const img=document.createElement('img');img.dataset.scene=key;img.src=a.href;img.alt=caption;img.loading='lazy';a.append(img);const c=document.createElement('figcaption');c.textContent=caption;f.append(a,c);grid.append(f)}section.append(grid);document.querySelector('#gallery').append(section)}
+document.querySelectorAll('[data-profile]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-profile]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('img[data-scene]').forEach(im=>{im.src=b.dataset.profile+'-'+im.dataset.scene+'.webp';im.parentElement.href=im.src})}));
+fetch('native-checks.json').then(r=>r.json()).then(r=>document.querySelector('#check-count').textContent='专项规则32项、原有掩护29项、实机界面与交互'+r.checks.length+'项通过。');
+</script></html>

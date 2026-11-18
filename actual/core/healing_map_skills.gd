@@ -37,7 +37,7 @@ static func preview(g,id:String,center:Vector2i)->Dictionary:
 	result.cells=[center];result.hp_before=int(actor.hp);result.hp_after=int(actor.hp)-int(spec.cost)
 	var target=g.unit_at(center)
 	if not targetable(target,id):result.reason="请选择其他存活的战斗友军";return result
-	var before=int(target.hp);var after=mini(int(target.max_hp),before+int(spec.heal))
+	var before=int(target.hp);var after=mini(int(target.max_hp),before+int(spec.heal)+(4 if preload("res://core/progression_traits.gd").has(target,"holy") else 0))
 	if after==before and StrongBody.remaining(target,int(g.turn))>=2:result.reason="目标生命已满且强身无需刷新";return result
 	result.targets=[{"id":str(target.id),"unit":target.duplicate(true),"position":target.position.duplicate(),"hp_before":before,"hp_after":after,"heal":after-before,"strong_body_before":StrongBody.remaining(target,int(g.turn)),"strong_body_after":2}]
 	result.valid=true;result.reason="";return result

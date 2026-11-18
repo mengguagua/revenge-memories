@@ -1,0 +1,105 @@
+{
+  "scope": "Only composited design fixture; current class-20 ally map sprite",
+  "actor_id": "bow_knight_demo",
+  "class_id": 20,
+  "card_or_skill": "十字箭雨",
+  "source_art": "actual/assets/character-art-sync-20261024/professions-class-20-ally-maps-tactical-idle.png",
+  "weapon": "弓；不参与伤害加成",
+  "poses": [
+    {
+      "at": 0,
+      "pose": 0,
+      "action": "原待机"
+    },
+    {
+      "at": 0.04,
+      "pose": 1,
+      "action": "举弓"
+    },
+    {
+      "at": 0.18,
+      "pose": 2,
+      "action": "拉弦"
+    },
+    {
+      "at": 0.33,
+      "pose": 3,
+      "action": "满弓，约65度仰射"
+    },
+    {
+      "at": 0.48,
+      "pose": 4,
+      "action": "离弦；武器上的箭交接为同一组外置箭"
+    },
+    {
+      "at": 0.74,
+      "pose": 5,
+      "action": "低弓收势；继续呈现空中箭矢"
+    },
+    {
+      "at": 2.42,
+      "pose": 0,
+      "action": "待机恢复"
+    }
+  ],
+  "release": 0.48,
+  "rain_start": 0.48,
+  "impact": 1.78,
+  "centre_status": 1.9,
+  "duration": 2.6,
+  "hit_events_per_target": 1,
+  "taunt_or_extra_damage": false,
+  "horse_anchor_fixed": true,
+  "unchanged_lower_pixel_region": [
+    16,
+    74,
+    96,
+    38
+  ],
+  "revision": "2026-11-14 ballistic revision2",
+  "ballistics": {
+    "start": [
+      58,
+      93
+    ],
+    "g": 280,
+    "flight_seconds": 1.3,
+    "single_continuous_group": true,
+    "arrow_heading": "atan2(vy,vx)，随抛物线切线旋转",
+    "nocked_tip": [
+      58.25,
+      93.25
+    ],
+    "nocked_angle_degrees": -65,
+    "targets": [
+      [
+        166,
+        100
+      ],
+      [
+        166,
+        84
+      ],
+      [
+        182,
+        100
+      ],
+      [
+        166,
+        116
+      ],
+      [
+        150,
+        100
+      ]
+    ],
+    "apex_seconds_approx": 1.11
+  },
+  "effects": [
+    "下降段延长且沿轨迹的风痕",
+    "五格同步接触碎光",
+    "沿箭矢入射方向保留短暂箭杆",
+    "脚边扩散尘圈",
+    "命中碎屑飞散"
+  ]
+}

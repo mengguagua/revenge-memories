@@ -1,0 +1,246 @@
+--- art-review/story-memories-20261113/source/runtime-before/main.gd	2026-11-13 16:49:55
++++ actual/core/main.gd	2026-11-13 17:04:41
+@@ -23,6 +23,8 @@
+ var prologue_scene
+ var m15_scene
+ var field_notes
++var story_memories
++var memory_plot_context:Dictionary={}
+ const OVERVIEW_IMAGE = preload("res://assets/world_tiles/formal-world-overview.png")
+ var chapter_one_world_climate: Dictionary = {}
+ var chapter_three_world_environment: Dictionary = {}
+@@ -86,6 +88,7 @@
+ 	prologue_scene=PrologueScene.new(self)
+ 	m15_scene=M15Scene.new(self)
+ 	field_notes=load("res://core/field_notes.gd").new(self)
++	story_memories=load("res://core/story_memories.gd").new(self)
+ 	hero_map_animation=HeroMapAnimation.new(self)
+ 	world_actor=Vector2(world.nodes["1"].position[0],world.nodes["1"].position[1])*16
+ 	if get_viewport() is Window:
+@@ -102,6 +105,8 @@
+ 	if window.content_scale_size!=logical:window.content_scale_size=logical
+ 
+ func _process(delta: float) -> void:
++	if story_memories!=null and story_memories.active():
++		elapsed+=delta;game.play_seconds+=delta;story_memories.process(delta);queue_redraw();return
+ 	if recruitment_paused():
+ 		queue_redraw();return
+ 	if view=="story_intro" and story_intro!=null:story_intro.process(delta)
+@@ -147,6 +152,7 @@
+ 	return Vector2(0,get_viewport_rect().size.y-240-_canvas_offset().y)
+ 
+ func _mouse_accept(point: Vector2) -> void:
++	if story_memories!=null and story_memories.active():story_memories.mouse(point-_canvas_offset());return
+ 	if recruitment_paused():return
+ 	var local=point-_canvas_offset()
+ 	if view=="field_notes":field_notes.mouse(local);return
+@@ -239,6 +245,7 @@
+ 	super._begin_existing_battle()
+ 
+ func _accept() -> void:
++	if story_memories!=null and story_memories.active():story_memories.accept();return
+ 	if not menu_items.is_empty() and not _menu_item_enabled(menu_selected):
+ 		_notice("无法穿戴，当前装备与职业不适配",2.5);return
+ 	if view=="battle" and game.phase=="player" and ui_mode=="target" and not busy and menu_items.is_empty() and not target_ids.is_empty():
+@@ -273,6 +280,8 @@
+ 	if view=="ending":
+ 		if not menu_items.is_empty():
+ 			var action=str(menu_actions[menu_selected]);var context=menu_context;_clear_menu();_menu_action(action,context);return
++		var memory_ending:Dictionary=ending_pages[ending_index]
++		preload("res://core/story_memory_rules.gd").record(game,[{"speaker":str(memory_ending.title),"text":str(memory_ending.text)}],preload("res://core/story_memory_rules.gd").context(self,"ending",""))
+ 		if ending_index+1<ending_pages.size():
+ 			ending_index+=1;game.flags.ending_index=ending_index;game.save_game()
+ 		else:
+@@ -311,6 +320,7 @@
+ 	super._accept()
+ 
+ func _direction(direction: Vector2i) -> void:
++	if story_memories!=null and story_memories.active():story_memories.direction(direction);return
+ 	if view=="battle" and ui_mode=="target" and menu_items.is_empty():mechanical_target_confirmed=false;mechanical_target_part=""
+ 	if view=="field_notes":field_notes.direction(direction);return
+ 	if recruitment_paused():return
+@@ -674,6 +684,7 @@
+ 	presentation_audit.hero_map_forecast={"panel":rect,"rows":rows,"valid":value.valid,"target_count":value.targets.size(),"support":true}
+ 
+ func _open_system_menu() -> void:
++	if story_memories!=null and story_memories.active():story_memories.cancel();return
+ 	if view=="field_notes":return
+ 	if equipment_screen!=null and equipment_screen.active():return
+ 	if view in ["plot","title","journal","journal_confirm"]:return
+@@ -682,10 +693,8 @@
+ 	if view=="battle" and not busy and not batch_running and not game.selected_id.is_empty() and ui_mode in ["action","move","target","support_target","warp","map_target"]:
+ 		game.cancel_move();ui_mode="inspect";_clear_menu()
+ 		if hero_map_animation!=null:hero_map_animation.forecast={}
+-	if view=="world" and not busy and game.can_switch_route():
+-		_open_menu("world_system",["部队整备","当前任务","切换队伍","世界全图","保存进度","返回标题"],["new:camp","new:tasks","new:switch","new:overview","new:save","title"],Vector2(40,56));return
+ 	if view=="world" and not busy:
+-		_open_menu("world_system",["部队整备","当前任务","世界全图","保存进度","返回标题"],["new:camp","new:tasks","new:overview","new:save","title"],Vector2(48,64));return
++		story_memories.open_settings();return
+ 	super._open_system_menu()
+ 	if view=="battle" and menu_context=="system" and not menu_items.is_empty():
+ 		var save_index=menu_actions.find("save")
+@@ -705,6 +714,7 @@
+ 		menu_items.append("保存并返回主菜单");menu_actions.append("new:battle_title")
+ 
+ func _show_status() -> void:
++	if story_memories!=null and story_memories.active():return
+ 	if view=="field_notes":return
+ 	if equipment_screen!=null and equipment_screen.active():equipment_screen.toggle_details();return
+ 	if view in ["plot","overview","chapter_end","title","journal","journal_confirm"]:return
+@@ -953,7 +963,8 @@
+ 	if plot_pages.is_empty():busy=previous_busy;return
+ 	plot_index=0;plot_return=return_view;plot_callback=callback;plot_finished=false;dialogue_reveal=0.0
+ 	plot_persistent=persist
+-	if persist:game.flags.active_plot={"pages":plot_pages,"index":0,"return":return_view,"callback":callback}
++	memory_plot_context=preload("res://core/story_memory_rules.gd").context(self,return_view,callback)
++	if persist:game.flags.active_plot={"pages":plot_pages,"index":0,"return":return_view,"callback":callback,"memory_context":memory_plot_context}
+ 	view="plot"
+ 	if persist:game.save_game()
+ 	while not plot_finished:await get_tree().process_frame
+@@ -962,6 +973,7 @@
+ func _resume_plot() -> void:
+ 	plot_persistent=true
+ 	var p: Dictionary=game.flags.active_plot
++	memory_plot_context=p.get("memory_context",preload("res://core/story_memory_rules.gd").context(self,str(p["return"]),str(p.get("callback","")))).duplicate(true)
+ 	plot_pages=PostbattleNpcs.refresh_saved_dialogue(game,p.pages);plot_index=int(p.index);plot_return=p["return"];plot_callback=p.get("callback","")
+ 	plot_finished=false;dialogue_reveal=0.0;view="plot";_reflow_plot()
+ 
+@@ -1014,6 +1026,8 @@
+ 	if plot_index<plot_pages.size():
+ 		if plot_persistent:game.flags.active_plot.index=plot_index;game.save_game()
+ 		return
++	preload("res://core/story_memory_rules.gd").record(game,plot_pages,memory_plot_context)
++	memory_plot_context={}
+ 	view=plot_return
+ 	if plot_persistent:game.flags.erase("active_plot")
+ 	plot_finished=true
+@@ -1023,6 +1037,8 @@
+ 
+ func _draw() -> void:
+ 	draw_set_transform(_canvas_offset())
++	if story_memories!=null and story_memories.active():
++		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear();story_memories.draw();return
+ 	if m15_scene!=null and m15_scene.active and view in ["m15_scene","plot"]:
+ 		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear()
+ 		m15_scene.draw()
+@@ -1373,6 +1389,7 @@
+ 	if sp.directions.has("left"):flip_=false
+ 	var world_frame=PartySprites.Reviewed.travel_frame(sp,walk_direction,elapsed,not world_path.is_empty())
+ 	_draw_frame(sp,world_frame,world_actor+origin-Vector2(tile_origin[0],tile_origin[1]),flip_)
++	if story_memories!=null and story_memories.active():return
+ 	for n in game.world_neighbors():
+ 		var p=_oriented_route(n)
+ 		if p.size()<2:continue
+@@ -1917,6 +1934,7 @@
+ 	_panel(rect);_small_text(text,rect.position+Vector2(10,10),Color(.76,1,.82))
+ 
+ func _input(event: InputEvent) -> void:
++	if story_memories!=null and story_memories.active():story_memories.input(event);return
+ 	if recruitment_paused():return
+ 	if prologue_scene!=null and prologue_scene.active and view in ["prologue_scene","plot"]:
+ 		if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_Z,KEY_ENTER,KEY_SPACE]:_accept()
+@@ -1942,7 +1960,9 @@
+ 	super._input(event)
+ 
+ func _notification(what: int) -> void:
+-	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:overview_mouse_drag=false
++	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
++		overview_mouse_drag=false
++		if story_memories!=null:story_memories.clear_motion()
+ 	super._notification(what)
+ 
+ func _overview_area() -> Rect2:
+@@ -1986,6 +2006,7 @@
+ 	_center_text("确认打开菜单",Rect2(24,186,208,16))
+ 
+ func _cancel() -> void:
++	if story_memories!=null and story_memories.active():story_memories.cancel();return
+ 	if view=="battle" and menu_context=="mechanical_part":_clear_menu();mechanical_target_confirmed=false;ui_mode="target";queue_redraw();return
+ 	if view=="battle" and ui_mode=="target":mechanical_target_confirmed=false;mechanical_target_part=""
+ 	if view in ["camp_status","village_status"] and not busy and not batch_running and menu_items.is_empty():
+
+--- art-review/story-memories-20261113/source/runtime-before/phone_shell.gd	2026-11-13 16:49:55
++++ actual/core/phone_shell.gd	2026-11-13 16:53:50
+@@ -29,6 +29,7 @@
+ var last_size := Vector2.ZERO
+ var last_context := ""
+ var map_contacts: Dictionary = {}
++var memory_pointer_id := -999
+ var layout_probe_active := false
+ var control_visual_state: Array = []
+ signal layout_probe_completed(report: Dictionary)
+@@ -114,6 +115,13 @@
+ func _layout() -> void:
+ 	last_size = get_viewport_rect().size
+ 	safe_area = _available_area()
++	last_context=_control_context()
++	if last_context=="memory_reading":
++		pixel_scale=maxi(1,floori(safe_area.size.y/240.0))
++		var logical=Vector2i(floori(safe_area.size.x/pixel_scale),floori(safe_area.size.y/pixel_scale))
++		game_view.size=logical*pixel_scale;game_view.size_2d_override=logical
++		game_rect=Rect2((safe_area.get_center()-Vector2(game_view.size)/2).floor(),game_view.size)
++		_build_buttons();queue_redraw();return
+ 	pixel_scale = maxi(1, floori(safe_area.size.y / 240.0))
+ 	while pixel_scale > 1 and safe_area.size.x / pixel_scale < 256+LEFT_RAIL+RIGHT_RAIL: pixel_scale -= 1
+ 	var width = clampi(floori(safe_area.size.x / pixel_scale) - LEFT_RAIL-RIGHT_RAIL, 256, 512)
+@@ -127,6 +135,7 @@
+ 
+ func _control_context() -> String:
+ 	if game_ui==null:return "general"
++	if game_ui.story_memories!=null and game_ui.story_memories.immersive():return "memory_reading"
+ 	if game_ui.view=="combat":return "combat"
+ 	if game_ui.view=="overview":return "overview"
+ 	return "battle" if game_ui.view=="battle" else "general"
+@@ -135,7 +144,7 @@
+ 	var context=_control_context()
+ 	if context==last_context:return
+ 	# A finger that confirmed an attack cannot become a held speed gesture.
+-	_release_all();last_context=context;_build_buttons()
++	_release_all();_layout()
+ 
+ func _add_button(key:int,rect:Rect2,text_:String="",arrow:String="") -> void:
+ 	rect.position=rect.position.round()
+@@ -148,6 +157,7 @@
+ 
+ func _build_buttons() -> void:
+ 	buttons.clear()
++	if last_context=="memory_reading":return
+ 	var size=safe_area.size/pixel_scale
+ 	var left_end=(game_rect.position.x-safe_area.position.x)/pixel_scale
+ 	var right_begin=(game_rect.end.x-safe_area.position.x)/pixel_scale
+@@ -221,6 +231,16 @@
+ 
+ func _finger(index: int, position_: Vector2, pressed: bool, drag: bool=false) -> void:
+ 	_sync_controls()
++	if last_context=="memory_reading":
++		if not pressed:
++			if memory_pointer_id==index:
++				game_ui.story_memories.pointer((position_-game_rect.position)/pixel_scale-game_ui._canvas_offset(),false)
++				memory_pointer_id=-999
++			contacts.erase(index);blocked_contacts.erase(index);_sync_controls();queue_redraw();return
++		if blocked_contacts.has(index):return
++		if not drag and memory_pointer_id==-999 and game_rect.has_point(position_):memory_pointer_id=index
++		if memory_pointer_id==index:game_ui.story_memories.pointer((position_-game_rect.position)/pixel_scale-game_ui._canvas_offset(),pressed,drag)
++		queue_redraw();return
+ 	if not pressed:
+ 		_release_finger(index);contacts.erase(index);blocked_contacts.erase(index);map_contacts.erase(index);queue_redraw();return
+ 	if not contacts.has(index):
+@@ -263,7 +283,8 @@
+ 	var keys=[]
+ 	for key in fingers.values():
+ 		if not keys.has(key):keys.append(key)
+-	fingers.clear();map_contacts.clear()
++	fingers.clear();map_contacts.clear();memory_pointer_id=-999
++	if game_ui.story_memories!=null:game_ui.story_memories.clear_motion()
+ 	for key in keys:_send(int(key),false)
+ 	game_ui.set_touch_fast_forward(false);game_ui.held_direction=Vector2i.ZERO
+ 	for index in contacts:blocked_contacts[index]=true
+@@ -282,6 +303,8 @@
+ 	elif event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION:
+ 		if event.button_index == MOUSE_BUTTON_LEFT:
+ 			_finger(-1,event.position,event.pressed);get_viewport().set_input_as_handled()
++	elif event is InputEventMouseMotion and memory_pointer_id==-1:
++		_finger(-1,event.position,true,true);get_viewport().set_input_as_handled()
+ 	elif event is InputEventKey:
+ 		game_ui._input(event);get_viewport().set_input_as_handled()
+ 

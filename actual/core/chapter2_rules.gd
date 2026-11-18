@@ -4,6 +4,28 @@ const S21_RESCUE_EXP := 20
 const S21_NODE := 33
 const MOORING_NODE := 18
 
+static func prepare_f22_prisoners(stage: int,actors: Array) -> void:
+	if stage!=202:return
+	for unit in actors:
+		if str(unit.get("id","")) not in ["prisoners_0","prisoners_1","prisoners_2"]:continue
+		if int(unit.get("rescue_stats_revision",0))>=1:continue
+		unit.strength=4;unit.speed=4;unit.rescue_stats_revision=1
+
+static func restore_f23_camp(g) -> void:
+	if g.stage_id!=203:return
+	# The villagers shelter in the cottages. Remove the former person-shaped
+	# camp target from live, retry and rewind state without redeploying anyone.
+	var groups=[g.units,g.battle_data.get("npc_units",[])]
+	if int(g.battle_start_snapshot.get("stage_id",0))==203:groups.append(g.battle_start_snapshot.get("units",[]))
+	if int(g.battle_rewind.get("stage",0))==203:
+		for start in g.battle_rewind.get("starts",[]):groups.append(start.units)
+	for actors in groups:
+		for i in range(actors.size()-1,-1,-1):
+			if str(actors[i].get("id",""))=="fishers":actors.remove_at(i)
+	if g.selected_id=="fishers":g.selected_id=""
+	for field in ["goal","tactical_notes","visual_notes","before","during","after"]:
+		g.battle_data[field]=g.stages[203][field].duplicate(true) if g.stages[203][field] is Array else g.stages[203][field]
+
 static func at_s21(g) -> bool:
 	return g.chapter == 2 and g.world_node == S21_NODE
 
@@ -50,6 +72,7 @@ static func allowed_nodes(g) -> Array[int]:
 
 static func initialize(g) -> void:
 	if g.stage_id<200:return
+	restore_f23_camp(g)
 	g.flags.quest.beacon_since=-1;g.flags.quest.beacon_contested=false
 	g.flags.quest.boats=[]
 	for raw in g.battle_data.get("event_boats",[]):
@@ -67,7 +90,14 @@ static func free_spawn(g,u: Dictionary,at: Vector2i) -> Vector2i:
 			if g.in_bounds(n) and not seen.has(n):seen[n]=true;queue.append(n)
 	return Vector2i(-1,-1)
 
-static func ai_action(g,u: Dictionary) -> Dictionary:
+static func ai_action(g,u: Dictionary,gather:bool=false) -> Dictionary:
+	if g.stage_id==203 and u.side=="enemy" and str(u.id) in ["F23_boss","F23_e9","F23_e10"] and g.turn>=2:
+		# Turn-based departure also applies to older journals. Keep the sentry
+		# weapon/counter rules without persisting an alert across a rewind.
+		var advancing=u.duplicate(true);advancing.guard_alerted=true
+		return g.CampaignTactics.action(g,advancing,gather)
+	var roan=preload("res://core/reef_roan_support.gd")
+	if roan.applies(g,u):return roan.action(g,u,gather)
 	if bool(u.get("battle_guard",false)) and u.side=="player":
 		# Volunteer guards protect their existing posts. Class, weapon, counter
 		# and HP costs use ordinary combat; they never chase enemies off-island.
@@ -259,7 +289,6 @@ static func check_outcome(g) -> String:
 			if ready and g.phase=="player" and _units_of_kind(g,"prisoner").any(func(u):return int(u.hp)>0 and u.side=="player" and not u.get("locked",false) and not u.get("hidden",false) and not u.get("acted",false)):
 				q.pending_friendly_actions=true;ready=false
 		203:
-			if _all_dead(_units_of_kind(g,"camp")):return g._fail("渔民营地陷落")
 			ready=g.living("enemy").is_empty()
 		204:
 			if _beacon_enemy(g).is_empty():q.beacon_since=-1;q.beacon_contested=false
@@ -295,6 +324,7 @@ static func on_victory(g) -> void:
 			g.flags.islanders_survived=not _all_dead(_units_of_kind(g,"islanders"))
 		205:
 			g.flags.pesa_defeated=true
+			g.flags.ch2_harbor_pilot_alive=_alive(g,"sailors1")
 			if g.campaign.scenes.has("D22_DEFEAT"):g.queue_pages(g.campaign.scenes.D22_DEFEAT,"D22-DEFEAT")
 		206:g.flags.east_boats_arrived=_boats(g).filter(func(b):return int(b.hp)>0 and bool(b.arrived)).size()
 		211:
@@ -304,7 +334,10 @@ static func on_victory(g) -> void:
 			_award_s21_full_rescue(g)
 		212:
 			g.flags.old_sailor_rescued=_alive(g,"old_sailor") and g.flags.quest.evacuated.has("old_sailor");g.flags.sailor_rescued=g.flags.old_sailor_rescued
-			g.flags.carlo_promise_completed=g.flags.old_sailor_rescued and g.speaker_alive("卡洛")
+			if g.flags.get("ch2_s22_revision",0)==1:
+				g.flags.ch2_s22_carlo_helped=g.party.has("carlo") and g.speaker_alive("卡洛")
+				g.flags.carlo_promise_completed=false # The handover callback completes the promise.
+			else:g.flags.carlo_promise_completed=g.flags.old_sailor_rescued and g.speaker_alive("卡洛")
 			g.flags.relics_recovered=true
 	if g.stage_id==205:
 		for enemy in g.living("enemy"):enemy.side="neutral";enemy.surrendered=true;enemy.no_counter=true
@@ -333,10 +366,10 @@ static func status(g) -> Array[String]:
 			result.append("获救者每次己方行动结束走两格，附近有敌人时停下。")
 			if q.get("pending_friendly_actions",false):result.append("三名普通俘虏已经撤离，等待本轮其余获救者行动结束后结算。")
 		203:
-			var camp=g.find_unit("fishers")
-			result.append("清除全部魔物并保护渔民营地；仅击败首领不算胜利。")
-			result.append("剩余魔物：%d；营地：%d/%d。" % [g.living("enemy").size(),int(camp.get("hp",0)),int(camp.get("max_hp",0))])
+			result.append("清除岸上全部魔物，为伤者清出安全的落脚处；仅击败首领不算胜利。")
+			result.append("剩余魔物：%d。村民已躲进西南沙滩旁的小屋。" % g.living("enemy").size())
 			result.append("罗恩存活可在渔村招募；他的阵亡不影响长者提供航路。")
+			result.append("罗恩第2回合起跟在队伍后方支援；低于半血时停止主动攻击并后退。")
 		204:
 			result.append("保住航灯至第6己方回合，并击败首领。当前第%d回合；首领：%s。" % [g.turn,boss_state])
 			result.append("警告：敌人占住航灯，下一己方回合开始前必须夺回！" if q.get("beacon_contested",false) else "航灯尚未失守。敌军连续占据一整回合才会失败。")

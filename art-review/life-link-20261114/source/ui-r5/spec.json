@@ -1,0 +1,119 @@
+{
+  "status": "preview_only_pending_user_confirmation",
+  "date": "2026-11-14",
+  "game_code_modified": false,
+  "setting": {
+    "default": false,
+    "entry": "world settings only",
+    "enable": "draft On -> select two -> confirm once; only then committed",
+    "disable": "Off immediately disables and clears world pair",
+    "cancel": "selection Return and modal Return never submit pending On or replacement pair",
+    "world_editable": true,
+    "battle_snapshot_locked": true
+  },
+  "pair": {
+    "maximum_pairs": 1,
+    "members": 2,
+    "optional": false,
+    "distance_limit": false,
+    "action_cost": false,
+    "change_during_battle": false,
+    "eligible": "living deployed permanent player members",
+    "selection_location": "world settings",
+    "persist_across_maps": true,
+    "automatic_map_entry_prompt": false
+  },
+  "damage": {
+    "stage": "after original target defence/mitigation/critical, before HP cap",
+    "partner_share": "min(floor(damage/2), max(0, partner_hp-1))",
+    "target_share": "damage-partner_share",
+    "partner_defence_applied_again": false,
+    "recursive_transfer": false,
+    "one_hp": "pause only the ability to absorb for partner; healing above 1 resumes",
+    "target_may_reach_zero": true,
+    "multi_hit": "recompute per hit",
+    "area_hits_both": "no sharing in that wave",
+    "cover": "effective cover first; this hit does not invoke life link",
+    "scope": "enemy direct attacks, counters and skills; exclude costs, self harm, reflection, terrain/ongoing damage, story HP edits",
+    "pair_ends": "one member reaches 0 or leaves battle; no replacement"
+  },
+  "experience": {
+    "hidden_from_player": true,
+    "multiplier": 0.9,
+    "activation": "committed enabled setting at battle entry; draft On has no effect",
+    "scope": "all deployed player members, not just linked pair",
+    "sources": [
+      "combat",
+      "support",
+      "battle_end"
+    ],
+    "outside_battle_rewards": "unchanged in proposed first version",
+    "rounding": "carry fractional remainder per character across eligible awards",
+    "player_receipt": "actual gain only; no penalty text, comparison value or badge",
+    "preview_example": {
+      "base": 20,
+      "enabled": 18,
+      "disabled": 20
+    }
+  },
+  "state": {
+    "save_load": "retain battle setting, pair, HP and fractional EXP remainder",
+    "rewind": "restore recorded battle state and fractional EXP remainder",
+    "retry": "use world configured pair; no automatic selection prompt"
+  },
+  "approval_required_before_game_implementation": true,
+  "ui": {
+    "settings_columns": 2,
+    "modal_action": "角色链接",
+    "modal_action_enabled": "draft On only",
+    "picker_return": "返回",
+    "picker_confirm": "commit once and return to modal; no secondary confirmation",
+    "entry": "settings only; entering a map never auto-enables or opens selector",
+    "world": "configured pair may be changed at any time outside battle",
+    "hud": "two standard primary panels; sharer short panel directly below allied primary; avatar/name/HP only",
+    "removed_labels": [
+      "敌方",
+      "直接受击",
+      "链接同伴"
+    ],
+    "experience_ui": "no extra page or penalty copy",
+    "world_settings_entry": "original entry and style unchanged; removed added world button",
+    "battle_review": "current runtime source/style and prior proposal compared; prior proposal drawing unchanged",
+    "map_details": {
+      "entry": "battle map unit or original-style unit card",
+      "state": "linked, unlinked or link ended",
+      "partner": "name and numeric current/max HP; clicking switches detail to partner",
+      "editing": "no pair configuration entry in battle",
+      "shadow": "none on linked partner in normal, hover or keyboard focus"
+    },
+    "review_examples": "website review fixtures only; never commit world settings"
+  },
+  "animation": {
+    "source": "actual/data/animation_runtime/reviewed.json + reviewed.bin",
+    "enemy": "class 6 enemy normal lance attack",
+    "frames": 219,
+    "fps": 60.0988,
+    "contact_tick": 82,
+    "contact_seconds_with_preview_lead": 1.644419921862,
+    "origin_and_flip": "preserve native frame offsets and enemy facing/OAM correction",
+    "members": "only enemy and direct target enter battle scene; linked partner remains in HUD",
+    "damage": "one receipt per real hit; shared loss has no second attack; replays/seeks restore same receipt",
+    "controls": [
+      "play",
+      "pause/resume",
+      "seek",
+      "inspect impact"
+    ],
+    "multi_hit": "second contact uses HP from first; partner at 1 stops absorbing",
+    "area_case": "simultaneous HP wave over original map; no invented lance area attack",
+    "dying": "direct target can reach zero and fades out; link ends"
+  },
+  "revision": 4,
+  "art": {
+    "mode": "built-in image_gen; new raster material set",
+    "source": "source/ui-r3/original-ui-atlas.png",
+    "designs": "assets/design-r3",
+    "pixel_checks": "native, integer 2x, phone layouts, dark/light alpha edges",
+    "scaling": "fixed corner slices with tiled edges/center; paired portrait and crest components keep aspect ratio"
+  }
+}

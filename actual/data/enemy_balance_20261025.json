@@ -1,5 +1,5 @@
 {
-  "revision": 13,
+  "revision": 19,
   "stages": {
     "102": {
       "M12_e1": {
@@ -1462,6 +1462,354 @@
               "drop_chance": 0,
               "no_drop": true,
               "counter_uses_weapon_range": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "revision": 14,
+      "stages": {
+        "202": {
+          "F22_e8": {
+            "before": {
+              "strength": 8
+            },
+            "after": {
+              "strength": 10
+            }
+          },
+          "F22_e9": {
+            "before": {
+              "strength": 8
+            },
+            "after": {
+              "strength": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "revision": 15,
+      "stages": {
+        "203": {
+          "F23_e9": {
+            "before": {
+              "class_id": 2,
+              "class": "knight",
+              "name_zh": "重装兵",
+              "class_name_zh": "重装兵"
+            },
+            "after": {
+              "class_id": 17,
+              "class": "bonewalker",
+              "name_zh": "骸卫",
+              "class_name_zh": "骸卫"
+            }
+          },
+          "F23_e10": {
+            "before": {
+              "class_id": 2,
+              "class": "knight",
+              "name_zh": "重装兵",
+              "class_name_zh": "重装兵"
+            },
+            "after": {
+              "class_id": 17,
+              "class": "bonewalker",
+              "name_zh": "骸卫",
+              "class_name_zh": "骸卫"
+            }
+          }
+        }
+      }
+    },
+    {
+      "revision": 16,
+      "reason": "2026-11-17 F23 only: ordinary monsters level +2, strength +1 and max HP +2; boss strength 13, max HP 34. Preserve HP deficit, deaths, position and actions.",
+      "stages": {
+        "203": {
+          "F23_boss": {
+            "before": {
+              "strength": 11,
+              "max_hp": 29
+            },
+            "after": {
+              "strength": 13,
+              "max_hp": 34
+            }
+          },
+          "F23_e1": {
+            "before": {
+              "level": 3,
+              "strength": 9,
+              "max_hp": 23
+            },
+            "after": {
+              "level": 5,
+              "strength": 10,
+              "max_hp": 25
+            }
+          },
+          "F23_e2": {
+            "before": {
+              "level": 3,
+              "strength": 9,
+              "max_hp": 23
+            },
+            "after": {
+              "level": 5,
+              "strength": 10,
+              "max_hp": 25
+            }
+          },
+          "F23_e3": {
+            "before": {
+              "level": 3,
+              "strength": 9,
+              "max_hp": 23
+            },
+            "after": {
+              "level": 5,
+              "strength": 10,
+              "max_hp": 25
+            }
+          },
+          "F23_e4": {
+            "before": {
+              "level": 3,
+              "strength": 9,
+              "max_hp": 23
+            },
+            "after": {
+              "level": 5,
+              "strength": 10,
+              "max_hp": 25
+            }
+          },
+          "F23_e5": {
+            "before": {
+              "level": 3,
+              "strength": 9,
+              "max_hp": 23
+            },
+            "after": {
+              "level": 5,
+              "strength": 10,
+              "max_hp": 25
+            }
+          },
+          "F23_e6": {
+            "before": {
+              "level": 3,
+              "strength": 8,
+              "max_hp": 21
+            },
+            "after": {
+              "level": 5,
+              "strength": 9,
+              "max_hp": 23
+            }
+          },
+          "F23_e7": {
+            "before": {
+              "level": 3,
+              "strength": 8,
+              "max_hp": 21
+            },
+            "after": {
+              "level": 5,
+              "strength": 9,
+              "max_hp": 23
+            }
+          },
+          "F23_e8": {
+            "before": {
+              "level": 3,
+              "strength": 8,
+              "max_hp": 21
+            },
+            "after": {
+              "level": 5,
+              "strength": 9,
+              "max_hp": 23
+            }
+          },
+          "F23_e9": {
+            "before": {
+              "level": 3,
+              "strength": 9,
+              "max_hp": 26
+            },
+            "after": {
+              "level": 5,
+              "strength": 10,
+              "max_hp": 28
+            }
+          },
+          "F23_e10": {
+            "before": {
+              "level": 3,
+              "strength": 9,
+              "max_hp": 26
+            },
+            "after": {
+              "level": 5,
+              "strength": 10,
+              "max_hp": 28
+            }
+          }
+        }
+      }
+    },
+    {
+      "revision": 17,
+      "reason": "2026-11-17 follow-up: F23 boss level 7 and resistance +1 (7 to 8); keep strength 13 and HP 34.",
+      "stages": {
+        "203": {
+          "F23_boss": {
+            "before": {
+              "level": 5,
+              "resistance": 7
+            },
+            "after": {
+              "level": 7,
+              "resistance": 8
+            }
+          }
+        }
+      }
+    },
+    {
+      "revision": 18,
+      "reason": "F23_e4 only: story clasp-carrier max HP 25 to 34; preserve every other stat and existing HP deficit/death in saved live, retry and rewind state.",
+      "stages": {
+        "203": {
+          "F23_e4": {
+            "before": {
+              "max_hp": 25
+            },
+            "after": {
+              "max_hp": 34
+            }
+          }
+        }
+      }
+    },
+    {
+      "revision": 19,
+      "reason": "2026-11-17 F23 follow-up: all 11 monsters including boss and clasp-carrier gain strength +1 and max HP +2; preserve existing HP deficit, deaths and actions in saved live, retry and rewind state.",
+      "stages": {
+        "203": {
+          "F23_boss": {
+            "before": {
+              "strength": 13,
+              "max_hp": 34
+            },
+            "after": {
+              "strength": 14,
+              "max_hp": 36
+            }
+          },
+          "F23_e1": {
+            "before": {
+              "strength": 10,
+              "max_hp": 25
+            },
+            "after": {
+              "strength": 11,
+              "max_hp": 27
+            }
+          },
+          "F23_e2": {
+            "before": {
+              "strength": 10,
+              "max_hp": 25
+            },
+            "after": {
+              "strength": 11,
+              "max_hp": 27
+            }
+          },
+          "F23_e3": {
+            "before": {
+              "strength": 10,
+              "max_hp": 25
+            },
+            "after": {
+              "strength": 11,
+              "max_hp": 27
+            }
+          },
+          "F23_e4": {
+            "before": {
+              "strength": 10,
+              "max_hp": 34
+            },
+            "after": {
+              "strength": 11,
+              "max_hp": 36
+            }
+          },
+          "F23_e5": {
+            "before": {
+              "strength": 10,
+              "max_hp": 25
+            },
+            "after": {
+              "strength": 11,
+              "max_hp": 27
+            }
+          },
+          "F23_e6": {
+            "before": {
+              "strength": 9,
+              "max_hp": 23
+            },
+            "after": {
+              "strength": 10,
+              "max_hp": 25
+            }
+          },
+          "F23_e7": {
+            "before": {
+              "strength": 9,
+              "max_hp": 23
+            },
+            "after": {
+              "strength": 10,
+              "max_hp": 25
+            }
+          },
+          "F23_e8": {
+            "before": {
+              "strength": 9,
+              "max_hp": 23
+            },
+            "after": {
+              "strength": 10,
+              "max_hp": 25
+            }
+          },
+          "F23_e9": {
+            "before": {
+              "strength": 10,
+              "max_hp": 28
+            },
+            "after": {
+              "strength": 11,
+              "max_hp": 30
+            }
+          },
+          "F23_e10": {
+            "before": {
+              "strength": 10,
+              "max_hp": 28
+            },
+            "after": {
+              "strength": 11,
+              "max_hp": 30
             }
           }
         }

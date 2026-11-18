@@ -1,0 +1,1569 @@
+{
+  "runtime_implemented": true,
+  "rules": {
+    "checks": 129,
+    "errors": [],
+    "passed": true
+  },
+  "capture": {
+    "background_guard": true,
+    "checks": [
+      "source checkpoint loads",
+      "actual world menu opens new settings",
+      "pc-settings: all text inside content-safe regions",
+      "pc-reader: all text inside content-safe regions",
+      "pc-ending-reader: all text inside content-safe regions",
+      "PC genuine multi-page ending starts bitmap page-turn effect",
+      "pc-turn-00: all text inside content-safe regions",
+      "pc-turn-01: all text inside content-safe regions",
+      "pc-turn-02: all text inside content-safe regions",
+      "pc-turn-03: all text inside content-safe regions",
+      "pc-turn-04: all text inside content-safe regions",
+      "pc-turn-05: all text inside content-safe regions",
+      "pc-turn-06: all text inside content-safe regions",
+      "pc-turn-final: all text inside content-safe regions",
+      "pc-catalog: all text inside content-safe regions",
+      "pc-minimum-reader: all text inside content-safe regions",
+      "All unlocked stories, complete captions and catalog text fit at four native viewport sizes",
+      "source checkpoint loads",
+      "wide-settings: all text inside content-safe regions",
+      "wide: settings retains original eight rail buttons",
+      "wide-reader: all text inside content-safe regions",
+      "wide: reader hides rails and fills safe area",
+      "wide: integer-scaled immersive viewport has expected size",
+      "wide-ending-reader: all text inside content-safe regions",
+      "wide: tap waits for finger release",
+      "wide: one touch advances exactly one page and starts bitmap effect",
+      "wide: emulated release cannot double advance",
+      "wide-turn-00: all text inside content-safe regions",
+      "wide-turn-01: all text inside content-safe regions",
+      "wide-turn-02: all text inside content-safe regions",
+      "wide-turn-03: all text inside content-safe regions",
+      "wide-turn-04: all text inside content-safe regions",
+      "wide-turn-05: all text inside content-safe regions",
+      "wide-turn-06: all text inside content-safe regions",
+      "wide-turn-final: all text inside content-safe regions",
+      "wide: right swipe goes back once",
+      "wide-catalog: all text inside content-safe regions",
+      "wide: catalog keeps rails hidden",
+      "wide: exit restores exact original viewport and rail buttons",
+      "wide: restored controls have no overlaps",
+      "wide-restored: all text inside content-safe regions",
+      "source checkpoint loads",
+      "compact-settings: all text inside content-safe regions",
+      "compact: settings retains original eight rail buttons",
+      "compact-reader: all text inside content-safe regions",
+      "compact: reader hides rails and fills safe area",
+      "compact: integer-scaled immersive viewport has expected size",
+      "compact-ending-reader: all text inside content-safe regions",
+      "compact: tap waits for finger release",
+      "compact: one touch advances exactly one page and starts bitmap effect",
+      "compact: emulated release cannot double advance",
+      "compact-turn-00: all text inside content-safe regions",
+      "compact-turn-01: all text inside content-safe regions",
+      "compact-turn-02: all text inside content-safe regions",
+      "compact-turn-03: all text inside content-safe regions",
+      "compact-turn-04: all text inside content-safe regions",
+      "compact-turn-05: all text inside content-safe regions",
+      "compact-turn-06: all text inside content-safe regions",
+      "compact-turn-final: all text inside content-safe regions",
+      "compact: right swipe goes back once",
+      "compact-catalog: all text inside content-safe regions",
+      "compact: catalog keeps rails hidden",
+      "compact: exit restores exact original viewport and rail buttons",
+      "compact: restored controls have no overlaps",
+      "compact-restored: all text inside content-safe regions",
+      "source checkpoint remains byte-for-byte unchanged"
+    ],
+    "errors": [],
+    "jobs": [
+      {
+        "audit": {},
+        "engine_layout_errors": [],
+        "name": "pc-settings",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 74.0), S: (181.0, 108.0)]",
+          "book": "[P: (-79.0, 32.0), S: (414.0, 172.0)]",
+          "entry": "memory-014",
+          "image_size": "(608.0, 512.0)",
+          "page": 0,
+          "pages": 1,
+          "picture": "[P: (-52.0, 42.0), S: (150.0, 127.0)]",
+          "picture_area": "[P: (-69.0, 42.0), S: (185.0, 127.0)]",
+          "turning": false,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-reader",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 74.0), S: (181.0, 108.0)]",
+          "book": "[P: (-79.0, 32.0), S: (414.0, 172.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 0,
+          "pages": 31,
+          "picture": "[P: (-69.0, 53.0), S: (185.0, 105.0)]",
+          "picture_area": "[P: (-69.0, 42.0), S: (185.0, 127.0)]",
+          "turning": false,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-ending-reader",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 74.0), S: (181.0, 108.0)]",
+          "book": "[P: (-79.0, 32.0), S: (414.0, 172.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 31,
+          "picture": "[P: (-69.0, 53.0), S: (185.0, 105.0)]",
+          "picture_area": "[P: (-69.0, 42.0), S: (185.0, 127.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-turn-00",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 74.0), S: (181.0, 108.0)]",
+          "book": "[P: (-79.0, 32.0), S: (414.0, 172.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 31,
+          "picture": "[P: (-69.0, 53.0), S: (185.0, 105.0)]",
+          "picture_area": "[P: (-69.0, 42.0), S: (185.0, 127.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-turn-01",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 74.0), S: (181.0, 108.0)]",
+          "book": "[P: (-79.0, 32.0), S: (414.0, 172.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 31,
+          "picture": "[P: (-69.0, 53.0), S: (185.0, 105.0)]",
+          "picture_area": "[P: (-69.0, 42.0), S: (185.0, 127.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-turn-02",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 74.0), S: (181.0, 108.0)]",
+          "book": "[P: (-79.0, 32.0), S: (414.0, 172.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 31,
+          "picture": "[P: (-69.0, 53.0), S: (185.0, 105.0)]",
+          "picture_area": "[P: (-69.0, 42.0), S: (185.0, 127.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-turn-03",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 74.0), S: (181.0, 108.0)]",
+          "book": "[P: (-79.0, 32.0), S: (414.0, 172.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 31,
+          "picture": "[P: (-69.0, 53.0), S: (185.0, 105.0)]",
+          "picture_area": "[P: (-69.0, 42.0), S: (185.0, 127.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-turn-04",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 74.0), S: (181.0, 108.0)]",
+          "book": "[P: (-79.0, 32.0), S: (414.0, 172.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 31,
+          "picture": "[P: (-69.0, 53.0), S: (185.0, 105.0)]",
+          "picture_area": "[P: (-69.0, 42.0), S: (185.0, 127.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-turn-05",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 74.0), S: (181.0, 108.0)]",
+          "book": "[P: (-79.0, 32.0), S: (414.0, 172.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 31,
+          "picture": "[P: (-69.0, 53.0), S: (185.0, 105.0)]",
+          "picture_area": "[P: (-69.0, 42.0), S: (185.0, 127.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-turn-06",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 74.0), S: (181.0, 108.0)]",
+          "book": "[P: (-79.0, 32.0), S: (414.0, 172.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 31,
+          "picture": "[P: (-69.0, 53.0), S: (185.0, 105.0)]",
+          "picture_area": "[P: (-69.0, 42.0), S: (185.0, 127.0)]",
+          "turning": false,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-turn-final",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "catalog_index": 40,
+          "category": "main",
+          "chapter": -1,
+          "count": 41,
+          "offset": 38,
+          "rows": 3,
+          "view": "memory_catalog"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-catalog",
+        "pixels": [
+          426,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 90.0), S: (96.0, 92.0)]",
+          "book": "[P: (6.0, 32.0), S: (244.0, 172.0)]",
+          "entry": "memory-040",
+          "image_size": "(256.0, 168.0)",
+          "page": 0,
+          "pages": 2,
+          "picture": "[P: (16.0, 73.0), S: (100.0, 65.0)]",
+          "picture_area": "[P: (16.0, 42.0), S: (100.0, 127.0)]",
+          "turning": false,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "name": "pc-minimum-reader",
+        "pixels": [
+          256,
+          240
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {},
+        "engine_layout_errors": [],
+        "logical_size": "(364.0, 240.0)",
+        "name": "wide-settings",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 55.0), S: (243.0, 147.0)]",
+          "book": "[P: (-141.0, 13.0), S: (538.0, 211.0)]",
+          "entry": "memory-014",
+          "image_size": "(608.0, 512.0)",
+          "page": 0,
+          "pages": 1,
+          "picture": "[P: (-106.0, 23.0), S: (197.0, 166.0)]",
+          "picture_area": "[P: (-131.0, 23.0), S: (247.0, 166.0)]",
+          "turning": false,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(550.0, 279.0)",
+        "name": "wide-reader",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 55.0), S: (243.0, 147.0)]",
+          "book": "[P: (-141.0, 13.0), S: (538.0, 211.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 0,
+          "pages": 15,
+          "picture": "[P: (-131.0, 36.0), S: (247.0, 140.0)]",
+          "picture_area": "[P: (-131.0, 23.0), S: (247.0, 166.0)]",
+          "turning": false,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(550.0, 279.0)",
+        "name": "wide-ending-reader",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 55.0), S: (243.0, 147.0)]",
+          "book": "[P: (-141.0, 13.0), S: (538.0, 211.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 15,
+          "picture": "[P: (-131.0, 36.0), S: (247.0, 140.0)]",
+          "picture_area": "[P: (-131.0, 23.0), S: (247.0, 166.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(550.0, 279.0)",
+        "name": "wide-turn-00",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 55.0), S: (243.0, 147.0)]",
+          "book": "[P: (-141.0, 13.0), S: (538.0, 211.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 15,
+          "picture": "[P: (-131.0, 36.0), S: (247.0, 140.0)]",
+          "picture_area": "[P: (-131.0, 23.0), S: (247.0, 166.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(550.0, 279.0)",
+        "name": "wide-turn-01",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 55.0), S: (243.0, 147.0)]",
+          "book": "[P: (-141.0, 13.0), S: (538.0, 211.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 15,
+          "picture": "[P: (-131.0, 36.0), S: (247.0, 140.0)]",
+          "picture_area": "[P: (-131.0, 23.0), S: (247.0, 166.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(550.0, 279.0)",
+        "name": "wide-turn-02",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 55.0), S: (243.0, 147.0)]",
+          "book": "[P: (-141.0, 13.0), S: (538.0, 211.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 15,
+          "picture": "[P: (-131.0, 36.0), S: (247.0, 140.0)]",
+          "picture_area": "[P: (-131.0, 23.0), S: (247.0, 166.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(550.0, 279.0)",
+        "name": "wide-turn-03",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 55.0), S: (243.0, 147.0)]",
+          "book": "[P: (-141.0, 13.0), S: (538.0, 211.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 15,
+          "picture": "[P: (-131.0, 36.0), S: (247.0, 140.0)]",
+          "picture_area": "[P: (-131.0, 23.0), S: (247.0, 166.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(550.0, 279.0)",
+        "name": "wide-turn-04",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 55.0), S: (243.0, 147.0)]",
+          "book": "[P: (-141.0, 13.0), S: (538.0, 211.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 15,
+          "picture": "[P: (-131.0, 36.0), S: (247.0, 140.0)]",
+          "picture_area": "[P: (-131.0, 23.0), S: (247.0, 166.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(550.0, 279.0)",
+        "name": "wide-turn-05",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 55.0), S: (243.0, 147.0)]",
+          "book": "[P: (-141.0, 13.0), S: (538.0, 211.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 15,
+          "picture": "[P: (-131.0, 36.0), S: (247.0, 140.0)]",
+          "picture_area": "[P: (-131.0, 23.0), S: (247.0, 166.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(550.0, 279.0)",
+        "name": "wide-turn-06",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 55.0), S: (243.0, 147.0)]",
+          "book": "[P: (-141.0, 13.0), S: (538.0, 211.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 15,
+          "picture": "[P: (-131.0, 36.0), S: (247.0, 140.0)]",
+          "picture_area": "[P: (-131.0, 23.0), S: (247.0, 166.0)]",
+          "turning": false,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(550.0, 279.0)",
+        "name": "wide-turn-final",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "catalog_index": 40,
+          "category": "main",
+          "chapter": -1,
+          "count": 41,
+          "offset": 37,
+          "rows": 4,
+          "view": "memory_catalog"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(550.0, 279.0)",
+        "name": "wide-catalog",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "catalog_index": 40,
+          "category": "main",
+          "chapter": -1,
+          "count": 41,
+          "offset": 37,
+          "rows": 4,
+          "view": "memory_catalog"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(364.0, 240.0)",
+        "name": "wide-restored",
+        "pixels": [
+          2556,
+          1179
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {},
+        "engine_layout_errors": [],
+        "logical_size": "(258.0, 240.0)",
+        "name": "compact-settings",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 69.0), S: (190.0, 118.0)]",
+          "book": "[P: (-88.0, 27.0), S: (432.0, 182.0)]",
+          "entry": "memory-014",
+          "image_size": "(608.0, 512.0)",
+          "page": 0,
+          "pages": 1,
+          "picture": "[P: (-62.0, 37.0), S: (162.0, 137.0)]",
+          "picture_area": "[P: (-78.0, 37.0), S: (194.0, 137.0)]",
+          "turning": false,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(444.0, 250.0)",
+        "name": "compact-reader",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 69.0), S: (190.0, 118.0)]",
+          "book": "[P: (-88.0, 27.0), S: (432.0, 182.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 0,
+          "pages": 27,
+          "picture": "[P: (-78.0, 50.0), S: (194.0, 110.0)]",
+          "picture_area": "[P: (-78.0, 37.0), S: (194.0, 137.0)]",
+          "turning": false,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(444.0, 250.0)",
+        "name": "compact-ending-reader",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 69.0), S: (190.0, 118.0)]",
+          "book": "[P: (-88.0, 27.0), S: (432.0, 182.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 27,
+          "picture": "[P: (-78.0, 50.0), S: (194.0, 110.0)]",
+          "picture_area": "[P: (-78.0, 37.0), S: (194.0, 137.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(444.0, 250.0)",
+        "name": "compact-turn-00",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 69.0), S: (190.0, 118.0)]",
+          "book": "[P: (-88.0, 27.0), S: (432.0, 182.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 27,
+          "picture": "[P: (-78.0, 50.0), S: (194.0, 110.0)]",
+          "picture_area": "[P: (-78.0, 37.0), S: (194.0, 137.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(444.0, 250.0)",
+        "name": "compact-turn-01",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 69.0), S: (190.0, 118.0)]",
+          "book": "[P: (-88.0, 27.0), S: (432.0, 182.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 27,
+          "picture": "[P: (-78.0, 50.0), S: (194.0, 110.0)]",
+          "picture_area": "[P: (-78.0, 37.0), S: (194.0, 137.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(444.0, 250.0)",
+        "name": "compact-turn-02",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 69.0), S: (190.0, 118.0)]",
+          "book": "[P: (-88.0, 27.0), S: (432.0, 182.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 27,
+          "picture": "[P: (-78.0, 50.0), S: (194.0, 110.0)]",
+          "picture_area": "[P: (-78.0, 37.0), S: (194.0, 137.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(444.0, 250.0)",
+        "name": "compact-turn-03",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 69.0), S: (190.0, 118.0)]",
+          "book": "[P: (-88.0, 27.0), S: (432.0, 182.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 27,
+          "picture": "[P: (-78.0, 50.0), S: (194.0, 110.0)]",
+          "picture_area": "[P: (-78.0, 37.0), S: (194.0, 137.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(444.0, 250.0)",
+        "name": "compact-turn-04",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 69.0), S: (190.0, 118.0)]",
+          "book": "[P: (-88.0, 27.0), S: (432.0, 182.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 27,
+          "picture": "[P: (-78.0, 50.0), S: (194.0, 110.0)]",
+          "picture_area": "[P: (-78.0, 37.0), S: (194.0, 137.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(444.0, 250.0)",
+        "name": "compact-turn-05",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 69.0), S: (190.0, 118.0)]",
+          "book": "[P: (-88.0, 27.0), S: (432.0, 182.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 27,
+          "picture": "[P: (-78.0, 50.0), S: (194.0, 110.0)]",
+          "picture_area": "[P: (-78.0, 37.0), S: (194.0, 137.0)]",
+          "turning": true,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(444.0, 250.0)",
+        "name": "compact-turn-06",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "body": "[P: (142.0, 69.0), S: (190.0, 118.0)]",
+          "book": "[P: (-88.0, 27.0), S: (432.0, 182.0)]",
+          "entry": "memory-050",
+          "image_size": "(562.0, 320.0)",
+          "page": 1,
+          "pages": 27,
+          "picture": "[P: (-78.0, 50.0), S: (194.0, 110.0)]",
+          "picture_area": "[P: (-78.0, 37.0), S: (194.0, 137.0)]",
+          "turning": false,
+          "view": "memory_reader"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(444.0, 250.0)",
+        "name": "compact-turn-final",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "catalog_index": 40,
+          "category": "main",
+          "chapter": -1,
+          "count": 41,
+          "offset": 38,
+          "rows": 3,
+          "view": "memory_catalog"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(444.0, 250.0)",
+        "name": "compact-catalog",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      },
+      {
+        "audit": {
+          "catalog_index": 40,
+          "category": "main",
+          "chapter": -1,
+          "count": 41,
+          "offset": 38,
+          "rows": 3,
+          "view": "memory_catalog"
+        },
+        "engine_layout_errors": [],
+        "logical_size": "(258.0, 240.0)",
+        "name": "compact-restored",
+        "pixels": [
+          1334,
+          750
+        ],
+        "text_errors": []
+      }
+    ],
+    "passed": true,
+    "source": "res://reports/full-playtest-20261023/ch5/current/current-ending-complete.json",
+    "source_sha256": "d02a96fc72db1927e7ec8fa63305c0eb69b81179ad26f7bc58d883d5212b8654",
+    "visible_windows": false
+  },
+  "layout": {
+    "errors": [],
+    "measured_entries": 352,
+    "viewports": [
+      [
+        256,
+        240
+      ],
+      [
+        426,
+        240
+      ],
+      [
+        550,
+        279
+      ],
+      [
+        444,
+        250
+      ]
+    ]
+  },
+  "route_settings": {
+    "checks": [
+      {
+        "eight_rows_fit": true,
+        "engine_errors": [],
+        "name": "pc-route-settings"
+      },
+      {
+        "eight_rows_fit": true,
+        "engine_errors": [],
+        "name": "compact-route-settings"
+      }
+    ],
+    "errors": [],
+    "passed": true,
+    "source_unchanged": true
+  },
+  "illustrations": {
+    "background_guard": true,
+    "jobs": [
+      {
+        "id": "H06",
+        "source": "res://reports/chapter1-climate-20261022/side/hubs/H06.json",
+        "source_unchanged": true
+      },
+      {
+        "id": "H31",
+        "source": "res://reports/chapter3-environment-20261023/hubs/H31.json",
+        "source_unchanged": true
+      },
+      {
+        "id": "H48",
+        "source": "res://reports/chapter4-environment-20261023/hubs/H48.json",
+        "source_unchanged": true
+      }
+    ]
+  },
+  "scope": "Godot actual scenes in guarded background; phone shell/safe-area rendering, no iPhone install or device update",
+  "legacy_archive": "Verified event summaries; new completed dialogue records exact resolved text, current timeline and outcomes. No inferred private conversations.",
+  "style_alignment": {
+    "background_guard": true,
+    "checks": [
+      "read-only source loads",
+      "pc-settings: typography and content-safe areas",
+      "pc: panel inside viewport",
+      "pc: bitmap icon safe area 0",
+      "pc: bitmap icon safe area 1",
+      "pc: settings rows never overlap",
+      "pc: bitmap icon safe area 2",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: bitmap icon safe area 3",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: bitmap icon safe area 4",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: bitmap icon safe area 5",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: bitmap icon safe area 6",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: settings rows never overlap",
+      "pc: return button centered",
+      "pc-catalog: typography and content-safe areas",
+      "pc: chapter sidebar remains left of story list",
+      "pc: complete story rows visible",
+      "pc: removed extra paging buttons",
+      "pc: keyboard selects chapters",
+      "pc: category and chapter filtering",
+      "pc: return-to-book touch target works",
+      "pc: chapter list touch-scroll works without choosing a story",
+      "pc: story list scrolls to keyboard selection",
+      "pc-catalog-side: typography and content-safe areas",
+      "pc-catalog-background: typography and content-safe areas",
+      "read-only source loads",
+      "minimum-settings: typography and content-safe areas",
+      "minimum: panel inside viewport",
+      "minimum: bitmap icon safe area 0",
+      "minimum: bitmap icon safe area 1",
+      "minimum: settings rows never overlap",
+      "minimum: bitmap icon safe area 2",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: bitmap icon safe area 3",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: bitmap icon safe area 4",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: bitmap icon safe area 5",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: bitmap icon safe area 6",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: settings rows never overlap",
+      "minimum: return button centered",
+      "minimum-catalog: typography and content-safe areas",
+      "minimum: chapter sidebar remains left of story list",
+      "minimum: complete story rows visible",
+      "minimum: removed extra paging buttons",
+      "minimum: keyboard selects chapters",
+      "minimum: category and chapter filtering",
+      "minimum: return-to-book touch target works",
+      "minimum: chapter list touch-scroll works without choosing a story",
+      "minimum: story list scrolls to keyboard selection",
+      "minimum-catalog-side: typography and content-safe areas",
+      "minimum-catalog-background: typography and content-safe areas",
+      "read-only source loads",
+      "wide-settings: typography and content-safe areas",
+      "wide: panel inside viewport",
+      "wide: bitmap icon safe area 0",
+      "wide: bitmap icon safe area 1",
+      "wide: settings rows never overlap",
+      "wide: bitmap icon safe area 2",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: bitmap icon safe area 3",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: bitmap icon safe area 4",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: bitmap icon safe area 5",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: bitmap icon safe area 6",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: settings rows never overlap",
+      "wide: return button centered",
+      "wide-catalog: typography and content-safe areas",
+      "wide: chapter sidebar remains left of story list",
+      "wide: complete story rows visible",
+      "wide: removed extra paging buttons",
+      "wide: keyboard selects chapters",
+      "wide: category and chapter filtering",
+      "wide: return-to-book touch target works",
+      "wide: chapter list touch-scroll works without choosing a story",
+      "wide: story list scrolls to keyboard selection",
+      "wide: catalog still hides control rails",
+      "wide-catalog-side: typography and content-safe areas",
+      "wide-catalog-background: typography and content-safe areas",
+      "wide: settings restores original rails and viewport",
+      "wide: two-route checkpoint loads",
+      "wide-route-settings: typography and content-safe areas",
+      "wide route: panel inside viewport",
+      "wide route: bitmap icon safe area 0",
+      "wide route: bitmap icon safe area 1",
+      "wide route: settings rows never overlap",
+      "wide route: bitmap icon safe area 2",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: bitmap icon safe area 3",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: bitmap icon safe area 4",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: bitmap icon safe area 5",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: bitmap icon safe area 6",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: bitmap icon safe area 7",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: settings rows never overlap",
+      "wide route: return button centered",
+      "wide: two-route source remains unchanged",
+      "read-only source loads",
+      "compact-settings: typography and content-safe areas",
+      "compact: panel inside viewport",
+      "compact: bitmap icon safe area 0",
+      "compact: bitmap icon safe area 1",
+      "compact: settings rows never overlap",
+      "compact: bitmap icon safe area 2",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: bitmap icon safe area 3",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: bitmap icon safe area 4",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: bitmap icon safe area 5",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: bitmap icon safe area 6",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: settings rows never overlap",
+      "compact: return button centered",
+      "compact-catalog: typography and content-safe areas",
+      "compact: chapter sidebar remains left of story list",
+      "compact: complete story rows visible",
+      "compact: removed extra paging buttons",
+      "compact: keyboard selects chapters",
+      "compact: category and chapter filtering",
+      "compact: return-to-book touch target works",
+      "compact: chapter list touch-scroll works without choosing a story",
+      "compact: story list scrolls to keyboard selection",
+      "compact: catalog still hides control rails",
+      "compact-catalog-side: typography and content-safe areas",
+      "compact-catalog-background: typography and content-safe areas",
+      "compact: settings restores original rails and viewport",
+      "compact: two-route checkpoint loads",
+      "compact-route-settings: typography and content-safe areas",
+      "compact route: panel inside viewport",
+      "compact route: bitmap icon safe area 0",
+      "compact route: bitmap icon safe area 1",
+      "compact route: settings rows never overlap",
+      "compact route: bitmap icon safe area 2",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: bitmap icon safe area 3",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: bitmap icon safe area 4",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: bitmap icon safe area 5",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: bitmap icon safe area 6",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: bitmap icon safe area 7",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: settings rows never overlap",
+      "compact route: return button centered",
+      "compact: two-route source remains unchanged",
+      "source checkpoint remains unchanged"
+    ],
+    "errors": [],
+    "images": [
+      {
+        "audit": {
+          "button_style": "flat",
+          "columns": 1,
+          "items": 7,
+          "panel": "[P: (7.0, 7.0), S: (242.0, 225.0)]",
+          "return_centered": true,
+          "view": "memory_settings"
+        },
+        "errors": [],
+        "name": "pc-settings",
+        "pixels": [
+          426,
+          240
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 1,
+          "category": "main",
+          "chapter": -1,
+          "chapters": "[P: (-66.0, 95.0), S: (80.0, 111.0)]",
+          "count": 41,
+          "layout": "chapter-sidebar",
+          "list": "[P: (24.0, 115.0), S: (294.0, 91.0)]",
+          "offset": 0,
+          "panel": "[P: (-80.0, 5.0), S: (416.0, 230.0)]",
+          "rows": 2,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "pc-catalog",
+        "pixels": [
+          426,
+          240
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 0,
+          "category": "side",
+          "chapter": -1,
+          "chapters": "[P: (-66.0, 95.0), S: (80.0, 111.0)]",
+          "count": 9,
+          "layout": "chapter-sidebar",
+          "list": "[P: (24.0, 115.0), S: (294.0, 91.0)]",
+          "offset": 0,
+          "panel": "[P: (-80.0, 5.0), S: (416.0, 230.0)]",
+          "rows": 2,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "pc-catalog-side",
+        "pixels": [
+          426,
+          240
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 0,
+          "category": "background",
+          "chapter": -1,
+          "chapters": "[P: (-66.0, 95.0), S: (80.0, 111.0)]",
+          "count": 40,
+          "layout": "chapter-sidebar",
+          "list": "[P: (24.0, 115.0), S: (294.0, 91.0)]",
+          "offset": 0,
+          "panel": "[P: (-80.0, 5.0), S: (416.0, 230.0)]",
+          "rows": 2,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "pc-catalog-background",
+        "pixels": [
+          426,
+          240
+        ]
+      },
+      {
+        "audit": {
+          "button_style": "flat",
+          "columns": 1,
+          "items": 7,
+          "panel": "[P: (8.0, 7.0), S: (240.0, 225.0)]",
+          "return_centered": true,
+          "view": "memory_settings"
+        },
+        "errors": [],
+        "name": "minimum-settings",
+        "pixels": [
+          256,
+          240
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 1,
+          "category": "main",
+          "chapter": -1,
+          "chapters": "[P: (19.0, 95.0), S: (60.0, 111.0)]",
+          "count": 41,
+          "layout": "chapter-sidebar",
+          "list": "[P: (89.0, 115.0), S: (144.0, 91.0)]",
+          "offset": 0,
+          "panel": "[P: (5.0, 5.0), S: (246.0, 230.0)]",
+          "rows": 2,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "minimum-catalog",
+        "pixels": [
+          256,
+          240
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 0,
+          "category": "side",
+          "chapter": -1,
+          "chapters": "[P: (19.0, 95.0), S: (60.0, 111.0)]",
+          "count": 9,
+          "layout": "chapter-sidebar",
+          "list": "[P: (89.0, 115.0), S: (144.0, 91.0)]",
+          "offset": 0,
+          "panel": "[P: (5.0, 5.0), S: (246.0, 230.0)]",
+          "rows": 2,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "minimum-catalog-side",
+        "pixels": [
+          256,
+          240
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 0,
+          "category": "background",
+          "chapter": -1,
+          "chapters": "[P: (19.0, 95.0), S: (60.0, 111.0)]",
+          "count": 40,
+          "layout": "chapter-sidebar",
+          "list": "[P: (89.0, 115.0), S: (144.0, 91.0)]",
+          "offset": 0,
+          "panel": "[P: (5.0, 5.0), S: (246.0, 230.0)]",
+          "rows": 1,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "minimum-catalog-background",
+        "pixels": [
+          256,
+          240
+        ]
+      },
+      {
+        "audit": {
+          "button_style": "flat",
+          "columns": 2,
+          "items": 7,
+          "panel": "[P: (-42.0, 21.0), S: (340.0, 197.0)]",
+          "return_centered": true,
+          "view": "memory_settings"
+        },
+        "errors": [],
+        "name": "wide-settings",
+        "pixels": [
+          2556,
+          1179
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 1,
+          "category": "main",
+          "chapter": -1,
+          "chapters": "[P: (-128.0, 76.0), S: (80.0, 150.0)]",
+          "count": 41,
+          "layout": "chapter-sidebar",
+          "list": "[P: (-38.0, 96.0), S: (418.0, 130.0)]",
+          "offset": 0,
+          "panel": "[P: (-142.0, -14.0), S: (540.0, 269.0)]",
+          "rows": 3,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "wide-catalog",
+        "pixels": [
+          2556,
+          1179
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 0,
+          "category": "side",
+          "chapter": -1,
+          "chapters": "[P: (-128.0, 76.0), S: (80.0, 150.0)]",
+          "count": 9,
+          "layout": "chapter-sidebar",
+          "list": "[P: (-38.0, 96.0), S: (418.0, 130.0)]",
+          "offset": 0,
+          "panel": "[P: (-142.0, -14.0), S: (540.0, 269.0)]",
+          "rows": 3,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "wide-catalog-side",
+        "pixels": [
+          2556,
+          1179
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 0,
+          "category": "background",
+          "chapter": -1,
+          "chapters": "[P: (-128.0, 76.0), S: (80.0, 150.0)]",
+          "count": 40,
+          "layout": "chapter-sidebar",
+          "list": "[P: (-38.0, 96.0), S: (418.0, 130.0)]",
+          "offset": 0,
+          "panel": "[P: (-142.0, -14.0), S: (540.0, 269.0)]",
+          "rows": 3,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "wide-catalog-background",
+        "pixels": [
+          2556,
+          1179
+        ]
+      },
+      {
+        "audit": {
+          "button_style": "flat",
+          "columns": 2,
+          "items": 8,
+          "panel": "[P: (-42.0, 9.0), S: (340.0, 221.0)]",
+          "return_centered": true,
+          "view": "memory_settings"
+        },
+        "errors": [],
+        "name": "wide-route-settings",
+        "pixels": [
+          2556,
+          1179
+        ]
+      },
+      {
+        "audit": {
+          "button_style": "flat",
+          "columns": 1,
+          "items": 7,
+          "panel": "[P: (7.0, 7.0), S: (242.0, 225.0)]",
+          "return_centered": true,
+          "view": "memory_settings"
+        },
+        "errors": [],
+        "name": "compact-settings",
+        "pixels": [
+          1334,
+          750
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 1,
+          "category": "main",
+          "chapter": -1,
+          "chapters": "[P: (-75.0, 90.0), S: (80.0, 121.0)]",
+          "count": 41,
+          "layout": "chapter-sidebar",
+          "list": "[P: (15.0, 110.0), S: (312.0, 101.0)]",
+          "offset": 0,
+          "panel": "[P: (-89.0, 0.0), S: (434.0, 240.0)]",
+          "rows": 2,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "compact-catalog",
+        "pixels": [
+          1334,
+          750
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 0,
+          "category": "side",
+          "chapter": -1,
+          "chapters": "[P: (-75.0, 90.0), S: (80.0, 121.0)]",
+          "count": 9,
+          "layout": "chapter-sidebar",
+          "list": "[P: (15.0, 110.0), S: (312.0, 101.0)]",
+          "offset": 0,
+          "panel": "[P: (-89.0, 0.0), S: (434.0, 240.0)]",
+          "rows": 2,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "compact-catalog-side",
+        "pixels": [
+          1334,
+          750
+        ]
+      },
+      {
+        "audit": {
+          "catalog_index": 0,
+          "category": "background",
+          "chapter": -1,
+          "chapters": "[P: (-75.0, 90.0), S: (80.0, 121.0)]",
+          "count": 40,
+          "layout": "chapter-sidebar",
+          "list": "[P: (15.0, 110.0), S: (312.0, 101.0)]",
+          "offset": 0,
+          "panel": "[P: (-89.0, 0.0), S: (434.0, 240.0)]",
+          "rows": 2,
+          "view": "memory_catalog"
+        },
+        "errors": [],
+        "name": "compact-catalog-background",
+        "pixels": [
+          1334,
+          750
+        ]
+      },
+      {
+        "audit": {
+          "button_style": "flat",
+          "columns": 1,
+          "items": 8,
+          "panel": "[P: (7.0, 6.0), S: (242.0, 228.0)]",
+          "return_centered": true,
+          "view": "memory_settings"
+        },
+        "errors": [],
+        "name": "compact-route-settings",
+        "pixels": [
+          1334,
+          750
+        ]
+      }
+    ],
+    "passed": true,
+    "visible_windows": false
+  },
+  "style_preview_browser": {
+    "wide_catalog_loaded": true,
+    "wide_settings_loaded": true,
+    "compact_catalog_loaded": true,
+    "overflow": false,
+    "console_errors": [],
+    "temporary_viewport_reset": true
+  }
+}

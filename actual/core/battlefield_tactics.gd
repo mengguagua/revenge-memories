@@ -146,13 +146,16 @@ static func apply_special(g, actor: Dictionary, action_data: Dictionary) -> Dict
 		g.queue_lines("战场提示："+str(intent.name)+"准备被打乱，本次攻击取消。")
 		return result
 	# Targets are the announced cells, never a newly selected substitute target.
+	var affected=g.living("player").filter(func(u):return not u.get("locked",false) and not u.get("event_object",false) and intent.cells.any(func(p):return _point(p)==g.pos(u))).map(func(u):return str(u.id))
 	for target in g.living("player").duplicate():
 		if target.get("locked",false) or target.get("event_object",false) or not intent.cells.any(func(p):return _point(p)==g.pos(target)):continue
 		var defence=Items.magic_defence(target) if str(intent.kind)=="magic" else int(target.get("defence",0))+Items.physical_defence_bonus(target,actor)
 		var damage=maxi(1,int(intent.power)-defence)
 		var before=int(target.hp)
-		var actual=g.apply_tactical_damage(actor,target,damage,str(intent.kind))
+		var actual=g.apply_tactical_damage(actor,target,damage,str(intent.kind),affected)
 		_record_change(result.changed,str(target.id),before,int(target.hp),actual)
+		var link:Dictionary=actual.get("life_link",{})
+		if not link.is_empty():_record_change(result.changed,str(link.unit),int(link.hp_before),int(link.hp_after),actual)
 		var cover:Dictionary=actual.get("cover",{})
 		if not cover.is_empty():
 			var guard=g.find_unit(str(cover.unit))

@@ -8,6 +8,13 @@ const GREEN=Color("aed6bd")
 const WARNING=Color("efbd9e")
 const PAGE_ROWS=3
 var ui
+var progression
+var trait_node=""
+var trait_choice=0
+var trait_pending=false
+var standalone_pending=false
+var info_nodes=[]
+var info_index=0
 var art
 var mode="tasks"
 var return_view="world"
@@ -22,7 +29,8 @@ var body_crops={}
 var bodies=[]
 var text_surfaces=[]
 
-func _init(owner):ui=owner;art=load("res://core/journey_art.gd").new(ui)
+func _init(owner):
+	ui=owner;art=load("res://core/journey_art.gd").new(ui);progression=load("res://core/progression_screen.gd").new(self)
 func width():return minf(368,ui._visible_native_rect().size.x-16)
 func compact():return width()<320
 func centered(size:Vector2)->Rect2:return Rect2((ui._visible_native_rect().get_center()-size/2).floor(),size)
@@ -42,35 +50,82 @@ func confirm_rect():return centered(Vector2(minf(288,width()),194))
 func open_tasks():
 	return_view=ui.view;mode="tasks";page=0;record=Tasks.entry(ui.game);_open()
 func open_promotions():
-	return_view="hub";selected=0;message="";_list();_open()
+	standalone_pending=false;return_view="hub";selected=0;message="";_list();_open()
 func _open():ui._clear_menu();ui.view="field_notes";ui.busy=false;ui.held_direction=Vector2i.ZERO;ui.queue_redraw()
 func _list():
 	mode="list";entries=[]
 	for id in ui.game.party:
+		for node in ui.game.Traits.missing(ui.game.roster[id]):entries.append({"id":id,"target":-2,"node":node})
 		var options=Review.choices(ui.game.roster[id])
 		if options.is_empty():entries.append({"id":id,"target":-1})
 		for o in options:entries.append({"id":id,"target":int(o.class_id)})
 	selected=clampi(selected,0,maxi(0,entries.size()-1))
 func _detail():
 	if entries.is_empty():return
-	var e=entries[selected];record=Review.preview(ui.game,e.id,e.target);mode="preview";choice=0
+	var e=entries[selected]
+	if e.has("node"):open_pending(e.id,e.node);return
+	record=Review.preview(ui.game,e.id,e.target);mode="preview";choice=0;trait_pending=false
+func open_pending(id:String,node:String):
+	standalone_pending=ui.view in ["world","hub"]
+	return_view=ui.view if ui.view in ["world","hub"] else return_view
+	record={"id":id};trait_node=node;trait_choice=0;trait_pending=true;choice=0;mode="traits";_open()
+func open_trait_info(id:String):
+	var u=ui.game.find_unit(id) if ui.game.mode=="battle" else ui.game.roster.get(id,{})
+	info_nodes=ui.game.Traits.nodes(u).filter(func(n):return u.get("progression_traits",{}).has(n))
+	if info_nodes.is_empty():return
+	return_view=ui.view;record={"id":id};info_index=0;choice=0;_info_node();mode="trait_read";_open()
+func _info_node():
+	trait_node=info_nodes[info_index]
+	var u=ui.game.find_unit(str(record.id)) if ui.game.mode=="battle" else ui.game.roster[str(record.id)]
+	for i in range(2):
+		if ui.game.Traits.has(u,str(ui.game.Traits.data()[trait_node].choices[i].id)):trait_choice=i
 func direction(d:Vector2i):
+	if mode=="trait_read":info_index=posmod(info_index+(d.x if d.x!=0 else d.y),info_nodes.size());_info_node();ui.queue_redraw();return
+	if mode=="traits":
+		if d.x!=0:trait_choice=1-trait_choice
+		else:choice=1-choice
+		ui.queue_redraw();return
+	if mode=="trait_confirm":choice=1-choice;ui.queue_redraw();return
 	if mode=="list":selected=posmod(selected+(d.x if d.x!=0 else d.y),maxi(1,entries.size()))
 	elif mode in ["preview","confirm"]:choice=1-choice
 	elif mode=="tasks":page=clampi(page+(d.x if d.x!=0 else d.y),0,journal_pages()-1)
 	ui.queue_redraw()
 func accept():
+	if mode=="trait_read":cancel();return
+	if mode=="traits":
+		if choice==1:cancel()
+		else:mode="trait_confirm";choice=1
+		ui.queue_redraw();return
+	if mode=="trait_confirm":
+		if choice==1:mode="traits";choice=0
+		else:
+			var key=str(ui.game.Traits.data()[trait_node].choices[trait_choice].id)
+			var ok=ui.game.commit_trait(str(record.id),trait_node,key) if trait_pending else Review.commit(ui.game,record,key).get("valid",false)
+			message="特性已永久选定" if ok else "保存失败，尚未执行选择"
+			if ok and trait_pending and standalone_pending:
+				ui.view=return_view;ui.held_direction=Vector2i.ZERO;ui.notice_time=0
+			elif not ok:mode="traits";choice=0;ui._notice(message)
+			else:_list()
+		ui.queue_redraw();return
 	if mode=="tasks":cancel();return
 	if mode=="list":_detail()
 	elif mode=="preview":
 		if choice==1 or not record.valid:_list()
-		else:mode="confirm";choice=0
+		else:
+			trait_node=str(record.target);trait_choice=0;trait_pending=false;choice=0
+			mode="traits" if ui.game.Traits.data().has(trait_node) else "confirm"
 	elif mode=="confirm":
 		if choice==0:mode="preview"
 		else:
 			var result=Review.commit(ui.game,record);message=str(result.reason);_list()
 	ui.queue_redraw()
 func cancel():
+	if mode=="trait_read":ui.view=return_view;ui.queue_redraw();return
+	if mode=="trait_confirm":mode="traits";choice=0;ui.queue_redraw();return
+	if mode=="traits":
+		if trait_pending:_list()
+		else:mode="preview"
+		ui.queue_redraw();return
 	if mode=="confirm":mode="preview"
 	elif mode=="preview":_list()
 	else:ui.view=return_view;ui.held_direction=Vector2i.ZERO
@@ -85,6 +140,7 @@ func page_button(index:int):
 	var r=list_rect() if mode=="list" else journal_safe()
 	return Rect2(r.position.x+(8 if index==0 else r.size.x-56),r.end.y-38 if mode=="list" else r.end.y-20,48,22)
 func mouse(at:Vector2):
+	if mode!="tasks":progression.mouse(at);ui.queue_redraw();return
 	if mode=="list":
 		for n in range(PAGE_ROWS):
 			if row_rect(n).has_point(at):
@@ -171,9 +227,9 @@ func draw_body(actor:Dictionary,r:Rect2,tag:String):
 		body_crops[key]=im.get_region(Rect2i(origin,fs)).get_used_rect()
 	var crop:Rect2i=body_crops[key]
 	if not crop.has_area():return
-	var scale_=minf(r.size.x/crop.size.x,r.size.y/crop.size.y)
+	var scale_=minf((r.size.x-2)/crop.size.x,(r.size.y-2)/crop.size.y)
 	var size=Vector2(crop.size)*scale_
-	var at=Vector2(r.get_center().x-size.x/2,r.end.y-size.y)
+	var at=Vector2(r.get_center().x-size.x/2,r.end.y-1-size.y).floor()
 	ui.draw_texture_rect_region(ui._tex(sprite.path),Rect2(at,size),Rect2(Vector2(origin+crop.position),Vector2(crop.size)))
 	bodies.append({"tag":tag,"class_id":actor.class_id,"path":sprite.path,"frame":frame,"bounds":Rect2(at,size),"safe":r})
 
@@ -232,6 +288,7 @@ func draw_confirmation():
 		var b=button(i);art.panel(b,choice==i);text_surfaces.append(b.grow(-8));label("返回预览" if i==0 else "确认进阶",b.grow(-8),false,art.INK)
 
 func draw():
+	if mode!="tasks":progression.draw();return
 	art.audit.clear();bodies.clear();text_surfaces.clear();backdrop()
 	match mode:
 		"tasks":draw_journal()

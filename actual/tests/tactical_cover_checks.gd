@@ -49,6 +49,8 @@ func run():
 	g.next_phase();check(not a.has("cover_target"),"cover expires at next player phase")
 	a.acted=false;b.acted=true;g.selected_id=a.id;g.begin_cover(b.id)
 	var partner=g.living("player").filter(func(u):return not u.get("neutral",false) and u.id!=a.id and u.id!=b.id)[0]
+	# Use universally compatible equipment; this probe isolates spent-target cover.
+	partner.item_id=48;b.item_id=49
 	b.position=[10,13];partner.position=[11,13]
 	check(g.Inventory.exchange(g,partner.id,b.id),"ready partner may exchange with a spent covered target")
 	b.position=[7,13]

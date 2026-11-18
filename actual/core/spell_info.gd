@@ -46,7 +46,7 @@ static func describe(game,caster:Dictionary,id:int)->Dictionary:
 			info.availability=unavailable if not unavailable.is_empty() else "本次可生成%d名 · 当回合待机"%game.Phantoms.plan(game,caster,false).size()
 	else:
 		var preview=actor(caster,id);var profile=Items.weapon_profile(preview,id);var reach=Rules.attack_range(preview)
-		if id==26:info.effect="对指定魔物特效，伤害按魔防"
+		if id==26:info.effect="对指定魔物威力×2，按魔防"
 		elif id==34:info.effect="命中后将目标生命降至1"
 		elif id==42:info.effect="按实际造成的伤害吸取生命"
 		info.stats="威力%d 基础命中%d 重量%d"%[int(profile.get("might",0)),int(profile.get("hit",0)),int(profile.get("weight",0))]

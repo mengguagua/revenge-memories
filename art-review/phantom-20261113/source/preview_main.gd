@@ -1,5 +1,10 @@
 extends "res://core/main.gd"
 var phantom_recorder
+var portrait_compare_legacy=false
+func _unit_portrait(unit:Dictionary)->Dictionary:
+ if portrait_compare_legacy and game.Phantoms.is_phantom(unit):
+  var previous=unit.duplicate();previous.erase("phantom");return super._unit_portrait(previous)
+ return super._unit_portrait(unit)
 var phantom_queue_checks=[]
 func _run_ai_unit(unit:Dictionary,gather:bool=false)->void:
  var tracking=game.Phantoms.is_phantom(unit) and int(unit.hp)>0 and not unit.acted

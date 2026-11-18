@@ -10,6 +10,7 @@ const CriticalCinema=preload("res://core/critical_cinema.gd")
 const Counter = preload("res://core/counter_animation.gd")
 const MechanicalArt=preload("res://core/mechanical_art.gd")
 const ReviewFx = preload("res://core/reviewed_battle_fx.gd")
+const XsxbSlash = preload("res://core/xsxb_slash.gd")
 const FIELD := Rect2(0, 0, 256, 128)
 const FPS := 60.0988
 const EFFECT_PATH := "res://data/legacy/full_animation_effects.json"
@@ -32,6 +33,7 @@ var active_event: Dictionary = {}
 var contact_calls := 0
 var cinema
 var review_fx: ReviewFx
+var xsxb
 var _reaction_actor := ""
 var _reaction_frame: Dictionary = {}
 var _review_trail: Array[Dictionary] = []
@@ -40,8 +42,10 @@ func _init(owner) -> void:
 	_ui_ref = weakref(owner)
 	cinema=CriticalCinema.new(owner)
 	review_fx = ReviewFx.new(owner)
+	xsxb = XsxbSlash.new(owner)
 
 func reset() -> void:
+	xsxb.reset()
 	if cinema!=null:cinema.reset()
 	review_fx.reset()
 	_review_trail.clear()
@@ -324,6 +328,8 @@ func play(event: Dictionary) -> void:
 	var chosen = selection(event)
 	var id = str(event.attacker)
 	var recipe := ReviewFx.puppet_plan(str(chosen.puppet_fx),chosen.variant) if chosen.has("puppet_fx") else ReviewFx.battle_plan(str(chosen.get("key","")),event)
+	xsxb.prepare(actor,event,chosen)
+	recipe = xsxb.filtered_recipe(recipe)
 	review_fx.reset()
 	_review_trail.clear()
 	if not recipe.is_empty():
@@ -401,6 +407,7 @@ func play(event: Dictionary) -> void:
 	review_fx.reset()
 	_review_trail.clear()
 	if ui.audio.has_method("finish_combat_sfx"):ui.audio.finish_combat_sfx()
+	xsxb.reset()
 	ui.queue_redraw()
 	await ui._wait(0.18)
 
@@ -419,6 +426,7 @@ func clipped_region(graphic: Dictionary, frame: int, at: Vector2, flip: bool) ->
 
 func _draw_frame(graphic: Dictionary, frame: int, at: Vector2, flip: bool, color: Color) -> void:
 	if bool(graphic.get("missing", false)): return
+	frame = int(graphic.get("xsxb_frame",frame))
 	if int(graphic.get("frames",0))==1:frame=0
 	var region = clipped_region(graphic, frame, at, flip)
 	if region.is_empty(): return
@@ -442,7 +450,7 @@ func _draw_review_trail(unit: Dictionary, graphic: Dictionary) -> void:
 		var at := base+offset
 		if flip and int(old.frame)<int(graphic.get("source_oam_frame_count",0)):
 			at+=_vec(graphic.get("oam_flip_origin_offset",[0,0]))
-		_draw_frame(graphic,int(old.frame),at,flip,Color(.63,.75,.8,float(style[1])))
+		_draw_frame(xsxb.actor_graphic(graphic,int(old.frame)),int(old.frame),at,flip,Color(.63,.75,.8,float(style[1])))
 
 func _actor_offset(id: String) -> Vector2:
 	if id == _reaction_actor and not _reaction_frame.is_empty():
@@ -481,6 +489,8 @@ func draw_actors() -> void:
 		color.a = float(ui.combat_fades.get(id, 1.0)) * alpha
 		if str(ui.combat_hit_id) == id and float(ui.combat_hit_time) > 0.0 and int(float(ui.elapsed) * 30.0) % 2 == 0:
 			color = Color(0.35, 0.35, 0.35, color.a)
+		if id == str(active_event.get("attacker","")):
+			graphic = xsxb.actor_graphic(graphic,frame)
 		_draw_frame(graphic, frame, at, flip, color)
 	if not review_fx.replaces_native():
 		_draw_effects(effects,true)

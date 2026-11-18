@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>普通剑斩 · XSXB 两段刀光 V2</title>
+<link rel="stylesheet" href="review.css">
+</head>
+<body>
+<main>
+<header>
+  <a class="back" href="../index.html">← 角色重绘 · 全动作对照</a>
+  <div class="heading"><div><p class="eyebrow">WEAPON MOTION STUDY · V2</p><h1>普通剑斩 · 两段刀光</h1></div><span class="badge">V2 离线样板 · 未接入</span></div>
+  <p class="intro">胡纳普 · 未进阶 · 铜剑。第一段保留原刀弧，第二段改为分股主体、亮刃和逐层碎散。</p>
+</header>
+
+<section class="panel" aria-label="同步刀光对照">
+  <div class="pair">
+    <figure><figcaption><strong>现有刀光</strong><span>当前 Godot 实机画面</span></figcaption><div class="stage"><canvas id="current" width="256" height="128" aria-label="现有刀光动画"></canvas></div></figure>
+    <figure><figcaption><strong>XSXB V2 · 两段刀光</strong><span>首段保留 · 第二段重做</span></figcaption><div class="stage"><canvas id="candidate" width="256" height="128" aria-label="候选刀光动画"></canvas></div></figure>
+  </div>
+  <div class="toolbar">
+    <button id="play" class="primary" type="button">同步播放</button>
+    <button id="replay" type="button">重播挥剑</button>
+    <div class="steps"><button id="previous" type="button" aria-label="前一帧">← 前一帧</button><button id="next" type="button" aria-label="后一帧">后一帧 →</button></div>
+    <label>速度<select id="speed"><option value="1">正常</option><option value="0.5">½ 慢放</option><option value="0.25">¼ 慢放</option></select></label>
+    <label>像素倍率<select id="zoom"><option value="2">2 倍 · 手机显示参考</option><option value="1">原生 1 倍</option><option value="3">3 倍 · 细看</option></select></label>
+  </div>
+  <div class="timeline"><label for="seek">共同时间轴</label><output id="readout">加载中…</output><input id="seek" type="range" min="0" max="1" value="0" step="1"><div class="moments"><button id="release" type="button">第一段</button><button id="second" type="button">第二段</button><button id="contact" type="button">命中</button><button id="recover" type="button">消散</button><label class="loop"><input id="loop" type="checkbox" checked>循环挥剑片段</label></div></div>
+  <p id="status" class="status" role="status">正在加载无损对照帧。</p>
+</section>
+
+<section class="notes"><p><strong>保留两段的节奏。</strong>第一段是人物挥下时的原刀弧，第二段是接在其后的命中余势；同一次攻击仍只结算一次。人物、位移、残影、受击与扣血共用原实机录制。</p><p>上一版过度压缩成单条细弧，已保留归档。V2 在原生像素下重做第二段的厚薄、分股、高光与消散；请用第一段／第二段按钮分别检查。</p></section>
+
+<details class="panel secondary"><summary>完整手机画面与制作说明</summary>
+  <p>左为当前效果，右为离线合成候选。使用项目现有手机界面的 Godot 后台渲染，非 iPhone 录屏；本页预览无声。</p>
+  <video id="full" controls loop muted playsinline preload="metadata" aria-label="完整手机画面左右对照"><source src="media-v2/comparison.mp4" type="video/mp4"></video>
+  <div class="technical"><p>V2 使用上游实际的分股、碎羽和双层纹理生成器，按128 × 32逻辑纹理规格烘焙，再在256 × 128战斗区直接绘制。第二段含主体、内部分股、高光与少量沿轨迹飞散的金属碎光。</p><p>这是二维离线适配；当前游戏代码、资源与存档保持原样，未安装三维插件。</p><nav><a href="qa/native-backgrounds.png">原生尺寸与深浅底检查</a><a href="qa/keyframes.png">两段关键帧对照</a><a href="source/recipe-v2.json">V2 制作配方</a><a href="qa/verification.json">检查记录</a><a href="v1/index.html">上一版 V1 · 已否决</a><a href="https://github.com/sparklecatta-lang/XSXB-Slash">XSXB-Slash · MIT</a></nav></div>
+</details>
+<footer>2026-11-14 · V2 两段刀光修订 · 等待视觉确认</footer>
+</main>
+<script src="data-v2.js"></script><script src="review-v2.js"></script>
+</body></html>

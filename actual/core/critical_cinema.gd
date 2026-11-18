@@ -120,6 +120,7 @@ func on_contact(value:Dictionary)->void:
 	var id := str(value.defender)
 	if ui.instant_mode:
 		ui.combat_hp[id]=int(value.hp_after)
+		ui._sync_life_link_hp(id,int(value.hp_after))
 		if int(value.hp_after)<=0:ui.combat_fades[id]=0.0
 	else:
 		_drain_health(id,int(value.hp_before),int(value.hp_after),_token)
@@ -279,11 +280,12 @@ func draw()->bool:
 	if not active:return false
 	var ui=_ui();var canvas=ui.get_viewport_rect();var show=_ease((elapsed-.08)/.29)*(1.-_ease((elapsed-(duration()-.35))/.31))
 	if show<=0:return false
-	var stage := Vector2(canvas.size.x,canvas.size.y-66.0)
+	var footer=114.0 if ui.has_method("_life_link_combat_active") and ui._life_link_combat_active() else 64.0
+	var stage := Vector2(canvas.size.x,canvas.size.y-footer-2.0)
 	var scale=minf((stage.x-16)/640.,(stage.y-12)/360.)*(.91+.09*show);var size=Vector2(640,360)*scale;var area=Rect2(canvas.position+(stage-size)/2,size)
 	ui.draw_set_transform(Vector2.ZERO);ui.draw_rect(canvas,Color(0.01,.025,.04,show*.71))
 	for spread in [6,4,2]:ui.draw_rect(area.grow(spread),Color(0,0,0,show*.13))
 	ui.draw_rect(area.grow(1),Color(.43,.51,.54,show));_draw_scene(area.position,scale,show)
 	ui.draw_set_transform(Vector2.ZERO);ui.draw_rect(Rect2(area.position,Vector2(area.size.x,1)),Color(.72,.69,.58,show))
-	ui._draw_cinema_health(Vector2(canvas.get_center().x-128.0,canvas.end.y-64.0))
+	ui._draw_cinema_health(Vector2(canvas.get_center().x-128.0,canvas.end.y-footer))
 	return true

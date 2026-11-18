@@ -1,0 +1,23 @@
+{
+  "passed": false,
+  "reason": "Archived test fixture no longer matches the test’s stated precondition; this is present in the raw fixture before loading any code.",
+  "expected": {
+    "lord_position": [
+      3,
+      17
+    ],
+    "acted": false,
+    "evacuated_count": 3
+  },
+  "actual_raw_fixture": {
+    "lord_position": [
+      3,
+      19
+    ],
+    "acted": true,
+    "side": "evacuated",
+    "evacuated_count": 4
+  },
+  "fixture": "actual/reports/chapter2/play/natural-F22-victory-save.json",
+  "action": "Preserved existing fixture and restored the test’s pre-existing report; excluded this obsolete scenario from passing claims."
+}

@@ -56,9 +56,11 @@ static func split(g,target:Dictionary,damage:int,shadow:Dictionary)->Dictionary:
 		shadow[str(guard.id)]=guard.duplicate(true);guard=shadow[str(guard.id)]
 	var before=int(guard.hp)
 	var shared=mini(before,ceili(float(damage)/2.0))
+	var absorbed=shared
+	if preload("res://core/progression_traits.gd").has(guard,"guard"):shared=maxi(0,shared-3)
 	guard.hp=before-shared;clear(guard)
 	return {"unit":str(guard.id),"target":str(target.id),"damage":shared,
-		"hp_before":before,"hp_after":int(guard.hp),"remaining_damage":damage-shared}
+		"hp_before":before,"hp_after":int(guard.hp),"remaining_damage":damage-absorbed}
 
 static func description(g,unit:Dictionary)->String:
 	if unit.has("cover_target"):

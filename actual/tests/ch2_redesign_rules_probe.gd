@@ -115,8 +115,8 @@ func objectives():
  for id in ["prisoners_0","prisoners_1","prisoners_2"]:evacuate_at(g,id,g.battle_data.exit)
  check(g.check_outcome()=="","F22 three evacuated still needs commander");boss_dead(g);check(g.check_outcome()=="victory","F22 three ordinary prisoners plus captain wins")
  g=setup("F22");g.find_unit("prisoners_1").hp=0;check(g.check_outcome()=="defeat","F22 any ordinary prisoner death makes three impossible")
- g=setup("F23");boss_dead(g);check(g.check_outcome()=="","F23 boss alone not enough");clear_enemies(g);check(g.check_outcome()=="victory","F23 all monsters cleared and camp alive wins")
- g=setup("F23");g.find_unit("fishers").hp=0;check(g.check_outcome()=="defeat","F23 camp destruction fails")
+ g=setup("F23");boss_dead(g);check(g.check_outcome()=="","F23 boss alone not enough");clear_enemies(g);check(g.check_outcome()=="victory","F23 all monsters cleared wins")
+ g=setup("F23");check(g.find_unit("fishers").is_empty() and g.check_outcome()=="","F23 has no obsolete camp unit or missing-target defeat")
  g=setup("F24");boss_dead(g);g.turn=5;check(g.check_outcome()=="","F24 cannot finish before six");g.turn=6;g.phase="enemy";check(g.check_outcome()=="","F24 waits player phase");g.phase="player";check(g.check_outcome()=="victory","F24 six player phase plus boss wins")
  g=setup("F24");var attacker=g.find_unit("F24_e4");attacker.position=g.battle_data.targets[0].duplicate();g.turn=2;g.phase="player"
  g.ChapterTwo.after_phase(g);check(g.battle_outcome=="" and g.flags.quest.beacon_contested,"F24 initial occupation warns")
