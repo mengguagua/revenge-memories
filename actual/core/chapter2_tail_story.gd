@@ -304,14 +304,11 @@ static func hub_action(h,action:String)->void:
 			if g.flags.get("sea_chart_collected",false):await say(h,rows("H26","取回",4));return
 			var pilot=alive(g,"sailors1");var lines=[]
 			if pilot and not known(g,"sailors1"):lines+=rows("H26","取回")
-			lines+=rows("H26","取回",1)
-			# The original objective permits opening the prison after its captive
-			# dies. In that result the captain reads the confiscated documents.
-			if not pilot:lines=lines.filter(func(line):return not str(line).begins_with("军港引航者："))
-			if not pilot:
-				var source=rows("H26","取回",1)
-				var at=lines.find(source[3])
-				lines.insert(at+1,"马丁："+str(source[4]).get_slice("：",1));lines.insert(at+2,"马丁："+str(source[5]).get_slice("：",1))
+			for line in rows("H26","取回",1):
+				var row=str(line)
+				if not pilot and row.begins_with("军港引航者："):row="马丁："+row.trim_prefix("军港引航者：")
+				if not g.flags.get("ch2_h25_handover",false):row=row.replace("贝丝托我们","海灯岛有人托我们")
+				lines.append(row)
 			if member(g,"lisa"):lines+=rows("H26","取回",2)
 			lines+=rows("H26","取回",3)
 			await say(h,lines,"ch2:chart","H26:chart")
@@ -319,9 +316,10 @@ static func hub_action(h,action:String)->void:
 			await say(h,rows("H26","军港撤离",0 if member(g,"mireille") else 1),"late:harbor_patients_treated","H26:patients")
 		"east_sail_confirm":
 			if not g.flags.get("sea_chart_collected",false) or not g.flags.get("harbor_patients_treated",false):return
+			if g.flags.get("east_departure_confirmed",false):return
 			var lines=rows("H26","确认西渡")
 			if member(g,"mireille"):lines+=rows("H26","确认西渡",1)
-			await say(h,lines,"late:east_departure_confirmed","H26:departure")
+			await say(h,lines,"ch2:leave_h26","H26:departure")
 		"arrival_captain":
 			if not g.flags.get("chapter2_complete",false):await say(h,rows("H27","广场外的"))
 static func finish(h,callback:String)->bool:
@@ -362,6 +360,8 @@ static func finish(h,callback:String)->bool:
 		g.flags.ch2_reef_departure=true;h.ui._continue_world()
 	elif callback=="ch2:leave_h25":
 		g.flags.ch2_h25_handover=true;h.ui._continue_world()
+	elif callback=="ch2:leave_h26":
+		g.flags.east_departure_confirmed=true;h.ui._continue_world()
 	elif callback=="ch2:chart":
 		g.flags.sea_chart_collected=true
 		if alive(g,"sailors1"):recognize(g,"sailors1")

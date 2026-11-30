@@ -158,19 +158,24 @@ func run():
 	await finish();check(g.flags.get("islanders_settled",false) and 22 not in g.allowed_world_nodes(),"H25 directions open treatment before the route to F25")
 	text=await hub("islanders_settle");check(not text.contains("贝丝") and text.contains("傀儡机器人"),"repeat visit to the knight uses the authored reminder")
 	g=fixture(205);g.story_events.clear();g.cleared_stages.append(205);g.ChapterTwo.interact(g,"pilot_prison");g.story_events.clear()
+	g.flags.ch2_h25_handover=true
 	await attach(g);ui.hub_controller.enter_room("H26",false,false)
 	ui.hub_controller.action("chart_recover");await process_frame
-	check(words(ui.plot_pages).contains("我的同行") and words(ui.plot_pages).contains("老把礁石画错"),"H26 missed pilot talk and mother's map are both explained")
+	check(words(ui.plot_pages).contains("我以前给潮狩军领船") and words(ui.plot_pages).contains("老把礁石画错") and words(ui.plot_pages).contains("贝丝托我们"),"H26 missed pilot talk, mother's map and the H25 handover are all explained")
 	await finish();await process_frame;await finish()
 	check(g.flags.get("sea_chart_collected",false) and g.flags.get("harbor_patients_treated",false),"chart and automatic transfer report complete in sequence")
 	check(not g.flags.get("east_departure_confirmed",false),"chart does not silently close optional stages")
 	ui.hub_controller.action("ancient_departure");await process_frame
-	check(ui.menu_actions.has("hub:east_sail_confirm"),"original explicit closure confirmation is retained")
-	await hub("east_sail_confirm");check(g.flags.get("east_departure_confirmed",false) and g.party.has("mireille"),"explicit departure closes sidequests without removing Mireille")
+	check(ui.menu_actions.has("hub:east_sail_confirm") and ui.menu_items.has("确认离港"),"explicit departure choice starts with leaving the harbor")
+	await hub("east_sail_confirm")
+	var departure_text="".join(ui.plot_pages.map(func(page):return str(page.text).replace("\n","")))
+	check(departure_text.contains("几个月过去") and departure_text.contains("我先驾小船去探探石门") and departure_text.contains("最后一点退热药也用完了") and departure_text.contains("怎样才能让日光回来"),"H26 uses the approved reasons to explore, sail and ask about sunlight")
+	check(ui.view=="world" and g.flags.get("east_departure_confirmed",false) and 23 in g.allowed_world_nodes() and g.party.has("mireille"),"explicit departure returns to the world and opens F26")
 	# Dead pilot branch reads actual documents and preserves all essential clues.
-	g.flags.erase("sea_chart_collected");g.find_unit("sailors1").hp=0
+	ui.hub_controller.enter_room("H26",false,false)
+	g.flags.erase("sea_chart_collected");g.flags.erase("ch2_h25_handover");g.find_unit("sailors1").hp=0
 	text=await hub("chart_recover")
-	check(not text.contains("军港引航者：") and text.contains("禁航令") and text.contains("盐原邦研究院"),"dead harbor pilot cannot speak; captain preserves the document evidence")
+	check(not text.contains("军港引航者：") and text.contains("禁航令") and text.contains("盐原邦研究院") and text.contains("海灯岛有人托我们"),"captain preserves the document evidence and old saves can mention the handover without naming Bess")
 	# H23 chosen departure is persisted; cancel/stay never starts it.
 	g=fixture(203);g.cleared_stages.erase(203);g.story_events.clear();g.flags.F22_confirmed=true
 	await attach(g);ui.hub_controller.enter_room("H23",false,false)

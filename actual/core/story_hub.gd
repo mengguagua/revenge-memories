@@ -899,8 +899,8 @@ func _east_action(key: String) -> void:
 			if not g.stage_cleared(211):pending.append("漂泊渔船")
 			if not g.stage_cleared(212):pending.append("碎石海洞")
 			if not pending.is_empty():
-				ui._notice("西渡后不能折返。未完成支线："+"、".join(pending),6)
-			ui._open_menu("east_closure",["继续整备","确认西渡"],["close","hub:east_sail_confirm"],Vector2(44,112))
+				ui._notice("离港后关闭未完成支线："+"、".join(pending),6)
+			ui._open_menu("east_closure",["继续整备","确认离港"],["close","hub:east_sail_confirm"],Vector2(44,112))
 		"east_sail_confirm":
 			await L.say(self,L.join_groups("H26","确认西渡",[0,1]),"late:east_departure_confirmed")
 
