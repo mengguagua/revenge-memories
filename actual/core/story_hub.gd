@@ -213,7 +213,8 @@ func obj(action: String,at: Array,name: String,sprite: String,source: int=0,text
 
 func object_occupies(object: Dictionary,cell: Vector2i) -> bool:
 	var size=object.get("footprint",[1,1])
-	return Rect2i(Vector2i(object.position[0],object.position[1]),Vector2i(size[0],size[1])).has_point(cell)
+	var top=object.position[1]-(size[1]-1 if object.get("footprint_from_base",false) else 0)
+	return Rect2i(Vector2i(object.position[0],top),Vector2i(size[0],size[1])).has_point(cell)
 
 func direction(d: Vector2i) -> void:
 	if ui.busy or motion_left>0.0:return
@@ -261,6 +262,13 @@ func action(key: String) -> void:
 		ui.field_notes.open_promotions();return
 	if key=="treatment":
 		_open_treatment();return
+	if key=="resistance_spring":
+		if room=="H25":_open_resistance_spring()
+		return
+	if key.begins_with("east_spring_"):
+		var result: Dictionary = g.ChapterTwo.claim_lighthouse_spring(g,key.trim_prefix("east_spring_"))
+		if result.valid:_configure_east_room()
+		ui._notice(str(result.message),4);return
 	if key.begins_with("treat_choose_"):
 		var id=key.substr(13)
 		ui._open_menu("treatment_confirm",["救治"+str(g.roster[id].name_zh)+"（消耗1份）","返回"],["hub:treat_confirm_"+id,"hub:treatment"],Vector2(24,88));return
@@ -271,6 +279,10 @@ func action(key: String) -> void:
 		else:ui._notice(str(result.reason),6)
 		return
 	if g.party.has(key) and g.is_dying(g.roster.get(key,{})):
+		if g.chapter==2 and ((room=="H24" and key=="roan") or (room=="H25" and key=="shia")):
+			await g.ChapterTwoStory.hub_action(self,key);return
+		if g.chapter==2 and room=="H23" and key=="lord":
+			await L.say(self,L.lines("H23","洛德的",0));return
 		if g.chapter>=2:
 			await L.say(self,["医者："+str(g.roster[key].name_zh)+"还在养伤，我们会照看。","界面提示：这位同伴暂不能出阵，可在部队状态查看伤情。"]);return
 		await ui.play_pages([{"speaker":"医者","text":str(g.roster[key].name_zh)+"仍在队伍中，由我们照护，暂时不能出阵。可在部队状态查看伤情。"}],"hub");return
@@ -427,7 +439,9 @@ func finish_story(callback: String) -> void:
 		var prefix="fourth_recruit_" if id=="celine" else "third_recruit_"
 		ui._open_menu("recruit",["邀请同行","留在安置处"],["hub:"+prefix+id,"close"],Vector2(36,88));return
 	if callback.begins_with("late:"):
-		L.finish(self,callback);return
+		var old:=L.finish(self,callback)
+		if not old.is_empty():ui.promotion_ceremony.start(old,ui.game.roster[str(old.id)])
+		return
 	# The callback is saved with the dialogue, so resuming its final page still
 	# records the first conversation and restores the invitation choice.
 	if callback.begins_with("companion_invite:"):
@@ -466,11 +480,26 @@ func open_system_menu() -> void:
 		ui._open_menu("hub_system",["部队整备","切换队伍","保存进度","返回标题"],["new:camp","new:switch","new:save","title"],Vector2(48,64));return
 	ui._open_menu("hub_system",["部队整备","保存进度","返回标题"],["new:camp","new:save","title"],Vector2(48,72))
 
+func _open_resistance_spring() -> void:
+	var g = ui.game
+	var labels: Array = []
+	var actions: Array = []
+	if g.ChapterTwo.lighthouse_spring_remaining(g.flags)>0:
+		var claims: Dictionary = g.ChapterTwo.lighthouse_spring_claims(g.flags)
+		for id in g.party:
+			if claims.has(id) or not g.can_deploy(g.roster.get(id,{})):continue
+			labels.append(str(g.roster[id].name_zh))
+			actions.append("hub:east_spring_"+str(id))
+	labels.append("返回")
+	actions.append("close")
+	ui.notice_time=0.0
+	ui._open_menu("east_spring",labels,actions,Vector2.ZERO)
+
 func _open_treatment() -> void:
 	var g=ui.game
 	var source="church" if room=="H04" else "lighthouse" if room=="H25" else ""
 	if not (g.chapter==5 and room in ["H51","H55"]) and not (room=="H10" and g.flags.get("D33_done",false)) and (source.is_empty() or g.Casualties.SOURCES[source]!=g.route or not g.flags.get("treatment_sources",{}).get(source,false)):
-		ui._notice("先完成教堂合作或安置岛民，开放本队救治份额",6);return
+		ui._notice("先完成教堂合作或核对船只出入簿，开放本队救治份额",6);return
 	if g.treatment_remaining()<=0:ui._notice("本队救治份额已经用尽",6);return
 	var labels=[];var actions=[]
 	for id in g.party:
@@ -569,6 +598,7 @@ func draw() -> void:
 		if object_occupies(o,ui.game.hub_position+facing):ui._draw_map_indicator("down",at+Vector2(4,-18 if treasure.is_chest(o) else -8))
 	treasure.draw_effect()
 	ui._draw_map_indicator("down",ORIGIN+Vector2(6,8)*16+Vector2(4,-2))
+	if ui.menu_context=="east_spring":return
 	var text=hint
 	for o in objects:
 		if object_occupies(o,ui.game.hub_position+facing):text="确认:"+str(o.name)
@@ -599,7 +629,9 @@ func _configure_east_room() -> void:
 			var id=str(o.recruit)
 			if not ui.game.flags.get("east_recruit_ready",{}).get(id,false) and not ui.game.party.has(id):continue
 			if bool(ui.game.roster.get(id,{}).get("dead",false)):continue
-		if o.action=="resistance_spring" and ui.game.flags.get("lighthouse_spring_used",false):o.name="抗性泉 · 已用尽"
+		if o.action=="resistance_spring":
+			var remaining: int = ui.game.ChapterTwo.lighthouse_spring_remaining(ui.game.flags)
+			o.name="抗性泉 · 剩余%d次"%remaining if remaining>0 else "抗性泉 · 已用尽"
 		if o.action=="treatment":o.name=("共享救治 · 剩余" if ui.game.chapter>=3 else "救治泉 · 东队剩余")+str(ui.game.treatment_remaining())+"份"
 		if ui.game.chapter==4 and o.action=="fourth_celine" and not ui.game.flags.get("celine_ready",false):o.name="安置记录";o.sprite="orders_case"
 		if ui.game.chapter==3 and o.action in ["third_german","third_noya"]:
@@ -635,7 +667,7 @@ func _east_exit_allowed() -> bool:
 		return true
 	if room=="H21" and ui.game.flags.get("east_martin_pending",false):
 		ui._notice("先在南边跳板旁和马丁谈谈");return false
-	var guards={"H21":["east_departure_ready","先与卡洛谈谈，确认出航"],"H22":["F21_confirmed","先向马丁确认押送舰的航路"],"H23":["F22_confirmed","先在安置处照顾全部伤者"],"H24":["F23_confirmed","先向渔村长者确认岸线"],"H25":["islanders_settled","先请留守骑士安置岛民"]}
+	var guards={"H21":["east_departure_ready","先与卡洛谈谈，确认出航"],"H22":["F21_confirmed","先向马丁确认押送舰的航路"],"H23":["F22_confirmed","先在安置处照顾全部伤者"],"H24":["F23_confirmed","先向渔村长者确认岸线"],"H25":["islanders_settled","先向守灯骑士问路"]}
 	if room=="H27":ui._notice("先向广场前的守卫交涉");return false
 	if guards.has(room) and not ui.game.flags.get(guards[room][0],false):ui._notice(guards[room][1]);return false
 	return true
@@ -823,7 +855,7 @@ func _east_action(key: String) -> void:
 				await L.say(self,L.lines({"lord":"H23","roan":"H24","shia":"H25"}[key],{"lord":"洛德的","roan":"罗恩的","shia":"希雅的"}[key],group).filter(func(row):return not str(row).begins_with("界面提示：")));return
 			if not g.flags.get("east_recruit_ready",{}).get(key,false) or bool(g.roster.get(key,{}).get("dead",false)):ui._notice("这位同伴未能获救");return
 			if key=="lord" and not g.flags.get("F22_confirmed",false):ui._notice("先在安置处照顾获救伤者");return
-			if key=="shia" and not g.flags.get("islanders_settled",false):ui._notice("先安置岛民，让留守骑士接手");return
+			if key=="shia" and not g.flags.get("islanders_settled",false):ui._notice("先与留守骑士核对船只出入簿");return
 			if key=="lord":
 				var available=g.speaker_alive("洛德")
 				await L.say(self,L.lines("H23","洛德的",1 if available else 0))
@@ -838,13 +870,13 @@ func _east_action(key: String) -> void:
 		"holy_sword":_east_claim_item("F23_holy_sword_taken",16,"圣剑")
 		"holy_bow":_east_claim_item("F25_holy_bow_taken",21,"圣弓")
 		"islanders_settle":
-			if g.flags.get("islanders_settled",false):await L.say(self,L.lines("H25","安置",1));return
-			var rows=L.lines("H25","安置",0 if g.flags.get("islanders_survived",true) else 2)+L.lines("H25","灯屋")
+			if g.flags.get("islanders_settled",false):await L.say(self,L.lines("H25","核对船只出入簿",4));return
+			var rows=L.lines("H25","核对船只出入簿",0)+L.lines("H25","灯屋")
 			await L.say(self,rows,"late:islanders_settled")
 
 		"east_training":
-			if not g.flags.get("islanders_settled",false):ui._notice("先让留守骑士安置岛民");return
-			ui._open_menu("east_training",["职业进阶","法术与训练","离开"],["hub:east_promotions","hub:east_magic_info","close"],Vector2(40,80))
+			if not g.flags.get("islanders_settled",false):ui._notice(str(g.ChapterTwoStory.rows("H25","训练台")[0]).get_slice("：",1));return
+			ui._open_menu("east_training",["职业进阶","离开"],["hub:east_promotions","close"],Vector2(40,80))
 		"east_promotions":
 			var labels=[];var actions=[]
 			for id in g.party:
@@ -853,16 +885,6 @@ func _east_action(key: String) -> void:
 					labels.append(str(g.roster[id].name_zh)+"→"+str(g.catalog.classes[str(int(option.class_id))].name_zh));actions.append("hub:promote_"+str(id)+"_"+str(int(option.class_id)))
 			if labels.is_empty():ui._notice("尚无成员达到转职等级");return
 			ui._open_menu("promotion",labels,actions,Vector2(24,72))
-		"east_magic_info":
-			await L.say(self,L.lines("H25","学舍"))
-
-		"resistance_spring":
-			if g.flags.get("lighthouse_spring_used",false):ui._notice("抗性泉已经用尽，不会再次补充");return
-			var labels=[];var actions=[]
-			for id in g.party:
-				if _east_alive(id):labels.append(str(g.roster[id].name_zh)+" 抗性+1");actions.append("hub:east_spring_"+str(id))
-			ui._open_menu("east_spring",labels,actions,Vector2(40,72))
-		"r05":await _east_relation()
 		"chart_recover":
 			await L.say(self,L.lines("H26","取回",1 if g.flags.get("sea_chart_collected",false) else 0),"east_chart")
 
@@ -901,13 +923,6 @@ func _east_action(key: String) -> void:
 				await L.say(self,L.lines({"lord":"H23","roan":"H24","shia":"H25"}[id],{"lord":"洛德接受","roan":"罗恩接受","shia":"希雅接受"}[id]))
 			elif key.begins_with("promote_"):
 				var parts=key.split("_");var result=g.promote_unit(parts[1],int(parts[2]));ui._notice("转职完成" if result.get("valid",false) else "未满足转职条件")
-			elif key.begins_with("east_spring_"):
-				var id=key.substr(12)
-				if g.flags.get("lighthouse_spring_used",false) or not _east_alive(id):return
-				var u: Dictionary=g.roster[id];var current=int(u.get("resistance",0));var bonus=15 if int(u.class_id)==10 else 0
-				var personal=int(u.get("personal_resistance",current-bonus));u.personal_resistance=mini(40,personal+1);u.resistance=int(u.personal_resistance)+bonus
-				g.flags.lighthouse_spring_used=true;g.flags.lighthouse_spring_recipient=id
-				_configure_east_room();ui._notice(str(u.name_zh)+"抗性提升，泉水已用尽")
 
 func _east_claim_item(flag: String,item_id: int,label: String) -> void:
 	if ui.game.flags.get(flag,false):ui._notice("宝箱已经取空");return
@@ -921,15 +936,6 @@ func _east_claim_item(flag: String,item_id: int,label: String) -> void:
 	for object in objects:
 		var entry=treasure.definition(object)
 		if str(entry.get("flag",""))==flag:treasure.start(object);break
-
-func _east_relation() -> void:
-	var g=ui.game;var index=2;var callback=""
-	if _east_alive("carlo"):
-		if not _east_alive("shia"):index=4
-		elif g.flags.get("carlo_promise_completed",false) and not g.flags.get("R05_promise_seen",false):index=3;callback="late:R05_promise_seen,seen_R05"
-		elif not g.flags.get("seen_R05",false):index=0;callback="late:seen_R05"
-		else:index=1
-	await L.say(self,L.lines("H25","R05",index),callback)
 
 func _draw_chapel() -> void:
 	ui.draw_rect(ui._visible_native_rect(),Color("15171d"))

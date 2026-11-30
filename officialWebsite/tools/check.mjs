@@ -1,7 +1,7 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {extraCopy,companionData,chapterMaps,mapSkills,criticalClips,latestReels,puppetData,phantomRanks,phantomProfessions,phantomDurations} from '../content.js';
+import {extraCopy,companionData,chapterMaps,mapSkills,criticalClips,latestReels,puppetData,phantomRanks,phantomProfessions,phantomDurations,novemberMedia} from '../content.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const html=readFileSync(path.join(root,'index.html'),'utf8');
 const js=readFileSync(path.join(root,'app.js'),'utf8');
@@ -9,6 +9,20 @@ const prefix=js.slice(0,js.indexOf('const $=')).replace(/^import .*;\n/,'');
 const translations=Function('extraCopy',prefix+';return copy;')(extraCopy);
 const errors=[];
 const keys=Object.keys(translations.en);
+const updateReport = JSON.parse(readFileSync(path.join(root, 'reports/november-assets-20261118.json'), 'utf8'));
+if (!updateReport.background_guard || updateReport.layout_errors.length) errors.push('November PC capture failed');
+const updateAssets = new Set([...updateReport.images, ...updateReport.videos].map(asset => asset.asset));
+for (const item of novemberMedia) {
+  for (const asset of [item.poster, item.src].filter(Boolean)) {
+    if (!updateAssets.has(asset) || !existsSync(path.join(root, asset))) errors.push('Missing November media: ' + asset);
+  }
+  if (!translations.en[item.title] || !translations.en[item.kicker]) errors.push('Missing November media text: ' + item.id);
+}
+if (!updateReport.images.every(x => x.pixel_identical) || !updateReport.videos.every(x => x.delivery_streams_preserved)) errors.push('November asset integrity failed');
+const updateSection = html.slice(html.indexOf('id="november-update"'), html.indexOf('id="phantom-magic" aria-labelledby'));
+for (const [, id] of updateSection.matchAll(/data-(?:play|gallery)="([^"]+)"/g)) {
+  if (!novemberMedia.some(item => item.id === id)) errors.push('Invalid November media control: ' + id);
+}
 const phantomReport=JSON.parse(readFileSync(path.join(root,'reports/phantom-assets-20261113.json'),'utf8'));
 if(phantomRanks.length!==3||phantomProfessions.length!==14||!phantomReport.background_guard||!phantomReport.source_unchanged||phantomReport.layout_errors.length)errors.push('Phantom capture manifest incomplete');
 for(const row of phantomReport.ranks)if(row.count!==row.rank*2||row.hp_cost!==10||!row.newborn_wait)errors.push('Phantom native rules failed at rank '+row.rank);
@@ -61,7 +75,7 @@ const videoReport=JSON.parse(readFileSync(path.join(root,'reports/video-assets.j
 if(!videoReport.every(v=>v.video_and_audio_packet_hash_equal))errors.push('Video stream data changed');
 const expansion=JSON.parse(readFileSync(path.join(root,'source/captures/expansion-report.json'),'utf8'));
 if(!expansion.passed||expansion.shots.some(x=>x.layout_errors.length))errors.push('Expansion capture errors');
-const report={phantom_ranks:phantomRanks.length,phantom_professions:phantomProfessions.length,phantom_images:phantomReport.images.length,latest_reels:latestReels.length,mechanical_enemies:puppetData.length,latest_images:latestReport.images.length,critical_clips:criticalClips.length,critical_pc_images:criticalReport.images.length,critical_video_bytes:criticalReport.videos.reduce((n,x)=>n+x.bytes,0),map_skill_variants:mapSkills.length,map_capture_images:mapReport.images.length,map_video_stream_identical:mapReport.video.video_and_audio_packet_hash_equal,companion_profiles:companionData.length,chapter_maps:chapterMaps.length,expansion_captures:expansion.shots.length,passed:errors.length===0,translation_languages:Object.keys(translations),translation_keys:keys.length,html_translation_references:used.length,html_resources_checked:resources.length,pc_captures:capture.shots.length,pc_capture_text_safe:true,image_assets:images.length,image_bytes:images.reduce((s,r)=>s+r.bytes,0),videos:videoReport.map(v=>({asset:v.asset,bytes:v.bytes,stream_identical:v.video_and_audio_packet_hash_equal})),errors};
+const report={november_media:novemberMedia.length,phantom_ranks:phantomRanks.length,phantom_professions:phantomProfessions.length,phantom_images:phantomReport.images.length,latest_reels:latestReels.length,mechanical_enemies:puppetData.length,latest_images:latestReport.images.length,critical_clips:criticalClips.length,critical_pc_images:criticalReport.images.length,critical_video_bytes:criticalReport.videos.reduce((n,x)=>n+x.bytes,0),map_skill_variants:mapSkills.length,map_capture_images:mapReport.images.length,map_video_stream_identical:mapReport.video.video_and_audio_packet_hash_equal,companion_profiles:companionData.length,chapter_maps:chapterMaps.length,expansion_captures:expansion.shots.length,passed:errors.length===0,translation_languages:Object.keys(translations),translation_keys:keys.length,html_translation_references:used.length,html_resources_checked:resources.length,pc_captures:capture.shots.length,pc_capture_text_safe:true,image_assets:images.length,image_bytes:images.reduce((s,r)=>s+r.bytes,0),videos:videoReport.map(v=>({asset:v.asset,bytes:v.bytes,stream_identical:v.video_and_audio_packet_hash_equal})),errors};
 writeFileSync(path.join(root,'reports/static-checks.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
 process.exitCode=errors.length?1:0;

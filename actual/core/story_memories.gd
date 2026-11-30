@@ -51,9 +51,8 @@ func bounds()->Rect2:return ui._visible_native_rect()
 func open_settings():
  clear_motion();selected=3;ui._clear_menu();ui.view="memory_settings";ui.held_direction=Vector2i.ZERO;ui.queue_redraw()
 func settings_items()->Array:
- var rows=[["部队整备","equipment","new:camp"],["当前任务","quest","new:tasks"],["世界全图","world","new:overview"],["剧情回忆","memories","memories"],["生命链接","life-link","life_link"],["保存进度","save","new:save"],["返回标题","title","title"]]
+ var rows=[["部队整备","equipment","new:camp"],["当前任务","quest","new:tasks"],["世界全图","world","new:overview"],["剧情回忆","memories","memories"],["生命链接","life-link","life_link"],["保存进度","save","new:save"],["返回标题","title","title"],["商店","shop","new:shop"]]
  if ui.game.can_switch_route():rows.append(["切换队伍","equipment","new:switch"])
- rows.append(["返回大地图","return","close"])
  return rows
 func open_reader():
  var mark=Rules.reading(ui.game)
@@ -252,7 +251,6 @@ func accept():
   var item=settings_items()[clampi(selected,0,settings_items().size()-1)]
   if item[2]=="memories":open_reader()
   elif item[2]=="life_link":ui.life_link_screen.open()
-  elif item[2]=="close":cancel()
   else:ui.view="world";clear_motion();ui._menu_action(item[2],"world_system")
  ui.queue_redraw()
 func direction(d:Vector2i):
@@ -408,11 +406,18 @@ func draw_settings():
  var title=Rect2(r.position+Vector2(layout.edge+layout.px,layout.edge+layout.py),Vector2(r.size.x-2*(layout.edge+layout.px),layout.title))
  scaled_label("设置",title,16 if two_columns() else 12)
  var rows=settings_items()
+ var training_badge:=Rect2()
  for i in range(rows.size()):
   var b=settings_button(i);flat_row(b,i==selected)
-  ui.draw_texture(ui._tex(ASSET+"settings-icons/"+rows[i][1]+".png"),settings_icon(i).position)
-  label(rows[i][0],Rect2(b.position+Vector2(27,4),Vector2(b.size.x-54,b.size.y-8)),ui._text_width(rows[i][0])>b.size.x-54,Color("efd6a0") if i==selected else Color("d8c08d") if rows[i][2]=="close" else Color("c2cbd0"))
- audit={"view":ui.view,"panel":r,"columns":2 if two_columns() else 1,"items":rows.size(),"button_style":"flat","return_centered":true}
+  var icon_path:String=ui.shop_screen.CHEST if rows[i][2]=="new:shop" else ASSET+"settings-icons/"+rows[i][1]+".png"
+  ui.draw_texture(ui._tex(icon_path),settings_icon(i).position)
+  label(rows[i][0],Rect2(b.position+Vector2(27,4),Vector2(b.size.x-54,b.size.y-8)),ui._text_width(rows[i][0])>b.size.x-54,Color("efd6a0") if i==selected else Color("c2cbd0"))
+  if rows[i][2]=="new:camp" and ui.training_badge_available():
+   training_badge=Rect2(b.position+Vector2(b.size.x-12,5),Vector2(7,7))
+   if not b.grow(-4).encloses(training_badge) or training_badge.intersects(art.audit.back().bounds):
+    ui.layout_errors.append("Training badge overlaps settings text or border")
+   ui.draw_texture(ui._tex(ui.TRAINING_BADGE),training_badge.position)
+ audit={"view":ui.view,"panel":r,"columns":2 if two_columns() else 1,"items":rows.size(),"button_style":"flat","training_badge":training_badge}
 
 func draw_reader():
  reflow();button("返回设置",header_button(false));button("故事目录",header_button(true));var b=bounds()

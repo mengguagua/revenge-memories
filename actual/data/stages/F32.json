@@ -4921,93 +4921,7 @@
       "behavior": "guard"
     }
   ],
-  "npc_units": [
-    {
-      "id": "salt_guide",
-      "character_id": 21,
-      "slot_id": 21,
-      "key": "daan",
-      "name_ja": "レオ",
-      "name_zh": "盐路向导",
-      "class": "soldier",
-      "class_id": 6,
-      "level": 1,
-      "hp": 28,
-      "max_hp": 28,
-      "exp": 0,
-      "strength": 11,
-      "skill": 6,
-      "speed": 4,
-      "luck": 6,
-      "defence": 5,
-      "magic_flags": 0,
-      "magic_level": 0,
-      "item_id": 0,
-      "move": 2,
-      "resistance": 5,
-      "growths": {
-        "strength": 20,
-        "skill": 20,
-        "speed": 10,
-        "luck": 10,
-        "defence": 30,
-        "hp": 50
-      },
-      "raw": [
-        21,
-        12,
-        4,
-        23,
-        0,
-        11,
-        6,
-        4,
-        6,
-        4,
-        0,
-        0
-      ],
-      "provenance": [
-        {
-          "file": "src/bank008.asm",
-          "label": "L0891D2",
-          "line": 1597
-        },
-        {
-          "file": "src/bank009.asm",
-          "label": "L098EA5",
-          "line": 1984
-        },
-        {
-          "file": "src/bank015.asm",
-          "label": "L0FEE00",
-          "line": 7486
-        },
-        {
-          "file": "src/bank006.asm",
-          "label": "L068C0C",
-          "line": 1080
-        }
-      ],
-      "confidence": "source_character_slot_and_runtime_id_indexed_growth_resistance",
-      "source_character": "leo",
-      "side": "player",
-      "dead": false,
-      "acted": false,
-      "position": [
-        7,
-        24
-      ],
-      "neutral": true,
-      "temporary": true,
-      "no_experience": true,
-      "controllable": false,
-      "quest_kind": "guide",
-      "locked": false,
-      "no_counter": true,
-      "player_slot": 10
-    }
-  ],
+  "npc_units": [],
   "terrain": {
     "tile_categories": {
       "0": 0,
@@ -5873,7 +5787,7 @@
         23,
         14
       ],
-      "label": "移开干道路障",
+      "label": "移开东关路障",
       "adjacent": true,
       "sprite": "crates",
       "optional": true,
@@ -5896,7 +5810,8 @@
             2
           ]
         }
-      ]
+      ],
+      "completed_label": "东关已开"
     },
     {
       "id": "guide_notes",
@@ -5905,11 +5820,11 @@
         8,
         19
       ],
-      "label": "查看船民路线册",
+      "label": "取盐商的抄单",
       "adjacent": true,
       "sprite": "orders_case",
       "optional": true,
-      "completed_label": "路线册已取得"
+      "completed_label": "抄单已取"
     }
   ],
   "reinforcements": [],
@@ -5929,21 +5844,19 @@
       19
     ]
   ],
-  "goal": "击败封路神官，护送向导至出口；若向导遇难，须取回路线册。",
-  "before": "罗恩：这里以前是水路，现在他们把井也封了。／艾琳：先让向导穿过那条干道。",
-  "during": "向导到中央井边：莉莎：右边的术士在等我们走沙地，换一条路。",
-  "after": "艾琳：路通了。问问向导从哪进研究院，盐原的信也带上。",
+  "goal": "艾琳亲自取南侧抄单并抵达东北出口，或移开东侧路障并击败封路神官。",
+  "before": "盐商：给研究院送铜管，每一车我都抄了单。神官要收回去，说外人不能看。／封路神官：抄单一份不许留！关口的正本由我带走。／艾琳：你那份放在哪儿？／盐商：南边我家里。井后有条小路，从东北能绕出关。你若想拿正本，就要走东边路障了。／舵手：水猴傀儡在关前。边上那台独眼傀儡还在给守军治伤。",
+  "during": "艾琳：看见井了。往后面走，能绕到北关。",
+  "after": "艾琳：收货的地方写的是研究院后门。去井台，我要找在这张单上按过手印的人。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
   "visual_notes": [
-    "盐池和低岩脊围出西侧弯曲干道，中央旧井与休息格形成可辨认的停靠处；14,12附近的既有台词触发区位于干道上。",
-    "东侧直行盐盘短而开阔，路障、弓手和术士形成较危险的直线选择；西侧旧井干道与北丘小路提供有层次的接近路线。",
-    "向导从护卫后方起步，通过中央井院向北关撤离；路线册就在南侧向导住屋前，向导死亡分支仍可按原规则完成。"
+    "西侧干道绕过井台通向东北出口；东侧关卡路短，路障后有术士。南侧盐商屋存有货单。"
   ],
   "tactical_notes": [
-    "西侧旧井干道较安全；东侧盐盘较短，但会同时接近弓手和术士。优先保护向导。",
-    "向导须撤到北方出口。若向导遇难，到南侧向导住屋前取路线册，仍可继续任务。"
+    "艾琳亲自取南侧抄单并抵达东北出口，或移开东侧路障并击败封路神官。",
+    "西路以艾琳抵达出口为准，可以绕开首领。东路须开路并击败神官；走哪条路都能查到同一处交货门。"
   ],
   "visual_ground": [
     "^^^^^^^^^aaaaaaaaaaaaaaaaaaaaa",
@@ -6084,7 +5997,7 @@
       "surface": ","
     },
     {
-      "name": "向导住屋与路线册",
+      "name": "盐商住屋与货单",
       "waypoints": [
         [
           7,
@@ -6113,7 +6026,11 @@
     "conclusion": "盐地、干土路与潮池保持；东部庇护继续流失，冷暗光衔接第二章黑昼。",
     "geometry_and_rules_unchanged": true
   },
-  "enemy_role_hint": "卡洛或船团护卫：盐路前排有两名剑士，移动五格，也比普通佣兵耐法术。先守住向导经过的干道。",
-  "dialogue_revision": "2026-11-07",
-  "mechanical_revision": "story-20261107"
+  "enemy_role_hint": "卡洛或船团护卫：盐路前排有两名剑士，移动五格，也比普通佣兵耐法术。井后的干道可绕关。",
+  "dialogue_revision": "2026-11-20",
+  "mechanical_revision": "story-20261107",
+  "objective_revision": 2,
+  "retired_npcs": [
+    "salt_guide"
+  ]
 }

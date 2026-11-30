@@ -48,14 +48,18 @@ static func outcome(g,area:String,heading:String,maintenance:int,destroyed:int)-
  if value=="destroyed":return lines(area,heading,destroyed)
  # A save from before this boss existed must not invent a choice the player never made.
  return []
-static func finish(h,callback:String)->void:
+static func finish(h,callback:String)->Dictionary:
  var g=h.ui.game
+ var promoted:Dictionary={}
  for key in callback.trim_prefix("late:").split(",",false):
   g.flags[key]=true
   match key:
    "M33_confirmed":g.Armaments.claim(g,18,false)
-   "west_tower_safe":g.ChapterFour.promote_hero(g,"hunapu")
+   "west_tower_safe":promoted=g.ChapterFour.promote_hero(g,"hunapu")
    "island_handover_seen","D42_done":
-    g.ChapterFour.promote_hero(g,"eileen");g.Armaments.claim(g,17,false)
+    var old:Dictionary=g.ChapterFour.promote_hero(g,"eileen")
+    if not old.is_empty():promoted=old
+    g.Armaments.claim(g,17,false)
    "H55_letters_seen":pass
  g.ensure_treatment_sources()
+ return promoted

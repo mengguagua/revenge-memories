@@ -1579,7 +1579,10 @@ func _map_spell_feedback(caster: Dictionary, result: Dictionary) -> void:
 	busy = true
 	_focus_battle(GameState.pos(caster), true)
 	var kind = str(result.get("action", ""))
-	if kind in ["summon", "invoke", "conjure"]:
+	if kind == GameState.SeaCaveBoss.SPECIAL:
+		var minion = game.find_unit(str(result.spawned[0]))
+		await map_effects.play_altar_summon(caster, minion, str(result.spell_name), int(result.hp_cost))
+	elif kind in ["summon", "invoke", "conjure"]:
 		for id in result.get("spawned", []): map_actor_alpha[str(id)] = 0.0
 		if not bool(result.get("divide", false)): await map_effects.flash("invoke")
 		for id in result.get("spawned", []):
@@ -2044,7 +2047,7 @@ func _draw_battle() -> void:
 			draw_texture(object_texture,object_at-object_offset)
 			continue
 		var sprite = _map_unit_sprite(unit)
-		var at = moving_position - battle_camera if moving_id == str(unit.id) else _battle_cell_screen(GameState.pos(unit))
+		var at = _battle_actor_screen(unit)
 		if unit.get("surrendered",false) or unit.get("offering_surrender",false):draw_texture(_tex("res://assets/battle_tiles/modules/white_flag.png"),at-Vector2(2,8))
 		var direction = "up" if moving_direction.y < 0 else ("side" if moving_direction.x != 0 else "down")
 		var is_moving = moving_id == str(unit.id)
@@ -2056,6 +2059,8 @@ func _draw_battle() -> void:
 		if sprite.directions.has("left"): map_flip = false
 		if not is_moving and sprite.has("idle_flip"):map_flip=bool(sprite.idle_flip)
 		_draw_frame(sprite, frame, at - Vector2(tile_origin[0],tile_origin[1]), map_flip, Color(1, 1, 1, float(map_actor_alpha.get(str(unit.id), 1.0))))
+		if has_method("_draw_map_unit_states"):call("_draw_map_unit_states",unit,at)
+	_draw_battle_actor_overlays()
 	if view == "battle":
 		if ui_mode == "status":
 			_draw_status(game.find_unit(status_id))
@@ -2077,10 +2082,21 @@ func _draw_battle() -> void:
 					_draw_unit_card(unit)
 	map_effects.draw()
 	draw_set_transform(_canvas_offset())
+	map_effects.draw_caption()
 	if phase_time > 0.0 and view == "battle" and ui_mode == "inspect" and menu_items.is_empty():
 		var rect = Rect2(64, 96, 128, 48)
 		_panel(rect)
 		_center_text(phase_banner, rect.grow(-10))
+
+func _battle_actor_position(_unit:Dictionary,at:Vector2)->Vector2:
+	return at
+
+func _battle_actor_screen(unit: Dictionary) -> Vector2:
+	var at = moving_position - battle_camera if moving_id == str(unit.id) else _battle_cell_screen(GameState.pos(unit))
+	return _battle_actor_position(unit, at)
+
+func _draw_battle_actor_overlays() -> void:
+	pass
 
 func _enemy_movement_cells(unit: Dictionary) -> Array:
 	var blockers: Array = []
@@ -2437,6 +2453,7 @@ func _menu_row_height() -> int:
 
 func _menu_item_enabled(_index: int) -> bool:return true
 func _menu_item_hint(_index: int) -> String:return ""
+func _menu_item_icon(_index: int) -> Texture2D:return null
 func _menu_item_color(index: int) -> Color:return Color.WHITE if _menu_item_enabled(index) else Color("848c98")
 func _menu_has_hints() -> bool:
 	for i in range(menu_items.size()):
@@ -2450,8 +2467,11 @@ func _move_menu_selection(step: int) -> void:
 
 func _menu_rect() -> Rect2:
 	var max_width := 0.0
-	for item in menu_items:
-		max_width = maxf(max_width, _text_width(str(item)))
+	for i in range(menu_items.size()):
+		var icon := _menu_item_icon(i)
+		var width := _text_width(str(menu_items[i]))
+		if icon != null:width += icon.get_width() + 5
+		max_width = maxf(max_width, width)
 	var phone = bool(get_meta("phone",false))
 	var capacity = _menu_capacity()
 	var width = maxf(112 if phone else 88, max_width + 40)
@@ -2512,14 +2532,23 @@ func _draw_menu() -> void:
 		var color=_menu_item_color(i)
 		var hint=_menu_item_hint(i)
 		var label=Rect2(row.position+Vector2(18,0),row.size-Vector2(20,0))
-		if not hint.is_empty():
+		var icon := _menu_item_icon(i)
+		if icon != null:
+			var value := str(menu_items[i])
+			var width := _text_width(value)
+			var size := Vector2(width + 5 + icon.get_width(), maxf(_text_height(value), icon.get_height()))
+			var group := Rect2((label.get_center() - size / 2).round(), size)
+			if not label.encloses(group):layout_errors.append("Menu label and icon exceed their row: "+value)
+			_text(value, Vector2(group.position.x, roundf(row.get_center().y - _text_height(value)/2)), color)
+			draw_texture(icon, Vector2(group.position.x + width + 5, roundf(row.get_center().y - icon.get_height()/2.0)))
+		elif not hint.is_empty():
 			_center_text(str(menu_items[i]),Rect2(label.position+Vector2(0,3),Vector2(label.size.x,12)),color)
 			var width=call("_small_text_width",hint) if has_method("_small_text_width") else _text_width(hint)
 			var at=Vector2(label.get_center().x-float(width)/2,row.position.y+20).round()
 			if has_method("_small_text"):call("_small_text",hint,at,color)
 			else:_text(hint,at,color)
 		elif phone or _menu_has_hints():_center_text(str(menu_items[i]),label,color)
-		else:_text(str(menu_items[i]),rect.position+Vector2(28,18+(i-menu_scroll)*16),color)
+		else:_text(str(menu_items[i]),Vector2(rect.position.x+28,row.position.y+2),color)
 	var selected_row = _menu_row_rect(menu_selected-menu_scroll)
 	_draw_menu_arrow(Vector2(rect.position.x+12,selected_row.get_center().y-4))
 	if menu_items.size() > capacity:

@@ -68,7 +68,7 @@ func run():
 	for key in Heroes.DEFINITIONS.eileen.bases:high[key]=40
 	high.hp=15;high.item_id=56
 	check(Heroes.apply(high) and high.max_hp==40 and high.strength==40 and high.resistance==40 and high.hp==15,"higher stats and current HP never decrease")
-	check(g.Items.movement(high)==10,"equipment movement bonus remains separate from base five")
+	check(g.Items.movement(high)==5 and g.Items.effective_speed(high)==42,"speed ring adds speed without changing the profession movement")
 	for id in ["hunapu","eileen"]:
 		var wounded=g._initial_character(id);wounded.hp=0;wounded.dying=true
 		check(not Heroes.apply(wounded) and wounded.hp==0 and wounded.dying,"progression does not revive "+id)

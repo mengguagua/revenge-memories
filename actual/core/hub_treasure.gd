@@ -34,14 +34,20 @@ func process(delta:float)->void:
 		h.ui.busy=previous_busy;active.clear()
 	h.ui.queue_redraw()
 func draw_chest(object:Dictionary,at:Vector2)->void:
-	var view=hub().ui;var frame=1 if opened(object) else 0
+	draw_map_chest(hub().ui,at,opened(object))
+static func draw_map_chest(view,at:Vector2,is_open:bool)->void:
+	var frame=1 if is_open else 0
 	view.draw_texture_rect_region(view._tex(ROOT+"map-chest.png"),Rect2(at-Vector2(0,8),Vector2(16,24)),Rect2(frame*16,0,16,24))
 func draw_effect()->void:
 	if active.is_empty():return
-	var h=hub();var frame=mini(40,int(elapsed*20.0))
-	# Sheet metadata: native40x40, 7columns, pivot(20,34), 20fps.
+	var h=hub()
 	var center=h.ORIGIN+Vector2(active.position[0]*16+8,active.position[1]*16+16)
+	var frame=draw_map_effect(h.ui,center,elapsed)
+	audit={"room":active.room,"action":active.action,"elapsed":elapsed,"frame":frame,"opened":true}
+static func draw_map_effect(view,center:Vector2,time:float)->int:
+	# Sheet metadata: native40x40, 7columns, pivot(20,34), 20fps.
+	var frame=clampi(int(time*20.0),0,40)
 	var columns=7
 	var source=Rect2((frame%columns)*40,(frame/columns)*40,40,40)
-	h.ui.draw_texture_rect_region(h.ui._tex(ROOT+"map-treasure.png"),Rect2(center-Vector2(20,34),Vector2(40,40)),source)
-	audit={"room":active.room,"action":active.action,"elapsed":elapsed,"frame":frame,"opened":true}
+	view.draw_texture_rect_region(view._tex(ROOT+"map-treasure.png"),Rect2(center-Vector2(20,34),Vector2(40,40)),source)
+	return frame

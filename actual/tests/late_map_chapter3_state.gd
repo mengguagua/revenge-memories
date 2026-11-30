@@ -50,14 +50,19 @@ func run():
 		for n in b.units:
 			if n.get("locked",false):check(not b.can_attack(b.find_unit(str(b.battle_data.boss_id)),n),str(id)+" guards do not kill their held captive "+n.id)
 		kill_boss(b);check(b.check_outcome()=="",str(id)+" boss death alone cannot skip objective")
-		for o in b.battle_data.objects:use(b,str(o.id))
+		if id==306:
+			use(b,"workers_gate");use(b,"control_array");use(b,"regulation_record")
+		else:
+			for o in b.battle_data.objects:use(b,str(o.id))
 		if id==303:
 			var hero=b.find_unit("hunapu");var p=b.pos(b.find_unit("german"))+Vector2i.DOWN;hero.position=[p.x,p.y];hero.acted=false;b.selected_id=hero.id
 			check(b.interact("german_accept"),"german explicit surrender interaction")
-		if id in [301,304,305]:
-			var ids=["detained0","detained1"] if id==301 else ["dock_patients0","dock_patients1"] if id==304 else ["salt_guide"]
-			for n in ids:
+		if id==301:
+			for n in ["detained0","detained1"]:
 				var u=b.find_unit(n);u.locked=false;u.position=b.battle_data.exit.duplicate();b.mark_wait(n)
+		if id==304:
+			check(b.check_outcome()=="","F31 both yards alone do not return Eileen to Martin")
+			b.find_unit("eileen").position=b.battle_data.exit.duplicate();b.mark_wait("eileen")
 		check(b.check_outcome()=="victory",str(id)+" full contract permits victory")
 		check(b.complete_battle(),str(id)+" settlement once");var settled=b.convoy.duplicate(true)
 		check(not b.complete_battle() and settled==b.convoy,str(id)+" no duplicate rewards")
@@ -67,9 +72,12 @@ func run():
 	check(cart.position==initial,"cart waits through start of turn5")
 	g.turn=6;g.ChapterThree.after_phase(g);check(g.flags.quest.transport_index==1,"cart moves one cell after fifth enemy phase")
 	use(g,"station_w");g.turn=7;var parked=cart.position.duplicate();g.ChapterThree.after_phase(g);check(cart.position==parked,"either station stops cart")
-	g=fixture(305);g.find_unit("salt_guide").hp=0;kill_boss(g);check(g.check_outcome()=="","dead guide still needs recovered notes")
-	use(g,"guide_notes");check(g.check_outcome()=="victory","dead guide has a reachable nonblocking information branch")
-	g=fixture(312);g.find_unit("noya_brother").hp=0;kill_boss(g);use(g,"mage_barrack");use(g,"civilian_barrack");g.complete_battle()
+	g=fixture(305);use(g,"guide_notes");check(g.check_outcome()=="","salt copy must be carried to the exit")
+	g.find_unit("eileen").position=g.battle_data.exit.duplicate();g.mark_wait("eileen")
+	check(g.check_outcome()=="victory" and g.complete_battle() and g.flags.salt_papers=="copy","salt copy allows escape past a living commander")
+	g=fixture(305);kill_boss(g);check(g.check_outcome()=="","capturing the original requires opening the post")
+	use(g,"salt_barrier");check(g.check_outcome()=="victory" and g.complete_battle() and g.flags.salt_papers=="original","salt post yields original receipt")
+	g=fixture(312);g.find_unit("noya_brother").hp=0;kill_boss(g);use(g,"mage_barrack");g.complete_battle()
 	check(g.flags.chapter3_recruits.noya and not g.flags.noya_brother_survived,"sister recruit does not resurrect brother")
 	g=fixture(303);var surrendered=g.find_unit("german");surrendered.hp=0
 	var loot=g.Inventory.on_death(g,surrendered,g.find_unit("hunapu"))

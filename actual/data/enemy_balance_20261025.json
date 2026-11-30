@@ -1,5 +1,5 @@
 {
-  "revision": 19,
+  "revision": 22,
   "stages": {
     "102": {
       "M12_e1": {
@@ -1810,6 +1810,152 @@
             "after": {
               "strength": 11,
               "max_hp": 30
+            }
+          }
+        }
+      }
+    },
+    {
+      "revision": 20,
+      "reason": "S22: tune ordinary monsters and the stonewing boss; preserve wounds and casualties in active, retry and rewind units.",
+      "stages": {
+        "212": {
+          "S22_boss": {
+            "before": {
+              "level": 5,
+              "strength": 11,
+              "max_hp": 29,
+              "resistance": 7
+            },
+            "after": {
+              "level": 6,
+              "strength": 13,
+              "max_hp": 38,
+              "resistance": 8
+            }
+          },
+          "S22_e1": {
+            "before": {
+              "level": 3,
+              "strength": 9,
+              "max_hp": 23,
+              "defence": 3
+            },
+            "after": {
+              "level": 5,
+              "strength": 11,
+              "max_hp": 28,
+              "defence": 4
+            }
+          },
+          "S22_e2": {
+            "before": {
+              "level": 3,
+              "strength": 9,
+              "max_hp": 23,
+              "defence": 3
+            },
+            "after": {
+              "level": 5,
+              "strength": 11,
+              "max_hp": 28,
+              "defence": 4
+            }
+          },
+          "S22_e3": {
+            "before": {
+              "level": 3,
+              "strength": 9,
+              "max_hp": 23,
+              "defence": 3
+            },
+            "after": {
+              "level": 5,
+              "strength": 11,
+              "max_hp": 28,
+              "defence": 4
+            }
+          },
+          "S22_e4": {
+            "before": {
+              "level": 3,
+              "strength": 9,
+              "max_hp": 23,
+              "defence": 3
+            },
+            "after": {
+              "level": 5,
+              "strength": 11,
+              "max_hp": 28,
+              "defence": 4
+            }
+          },
+          "S22_e5": {
+            "before": {
+              "level": 3,
+              "strength": 8,
+              "max_hp": 21,
+              "defence": 3
+            },
+            "after": {
+              "level": 5,
+              "strength": 10,
+              "max_hp": 26,
+              "defence": 4
+            }
+          },
+          "S22_e6": {
+            "before": {
+              "level": 3,
+              "strength": 8,
+              "max_hp": 21,
+              "defence": 3
+            },
+            "after": {
+              "level": 5,
+              "strength": 10,
+              "max_hp": 26,
+              "defence": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "revision": 21,
+      "stages": {
+        "204": {
+          "F24_boss": {
+            "before": {
+              "level": 9,
+              "max_hp": 40,
+              "strength": 19,
+              "defence": 12,
+              "resistance": 6
+            },
+            "after": {
+              "level": 7,
+              "max_hp": 36,
+              "strength": 16,
+              "defence": 11,
+              "resistance": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "revision": 22,
+      "stages": {
+        "204": {
+          "F24_e10": {
+            "before": {
+              "strength": 11,
+              "speed": 3
+            },
+            "after": {
+              "strength": 10,
+              "speed": 2
             }
           }
         }

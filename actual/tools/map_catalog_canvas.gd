@@ -38,6 +38,9 @@ func _draw() -> void:
   if obj.get("kind","")=="visit":continue
   var at=origin+Vector2(obj.position[0],obj.position[1])*16
   if obj.kind=="control":_draw_camp_control_flag(at,game.stage_id==405);continue
+  if obj.get("sprite","")=="treasure_chest":
+   TreasureArt.draw_map_chest(self,at,game.flags.quest.objects.get(str(obj.id),false))
+   continue
   var name=str(obj.sprite);var path=str(obj.get("sprite_path","res://assets/battle_tiles/modules/"+name+".png"));var shelter=obj.kind=="shelter" and name=="clinic_door"
   if shelter:path="res://assets/battlefield-0.3.0/modules/tactical_house.png"
   var texture=_tex(path);var offset=Vector2(0,texture.get_height()-16)

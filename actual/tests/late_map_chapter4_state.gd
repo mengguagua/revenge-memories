@@ -40,13 +40,19 @@ func run():
   loaded.save_path=b.save_path;check(loaded.load_game(),str(id)+" battle load")
   check(loaded.retry_battle() and loaded.turn==1,str(id)+" retry restores")
   check(b.check_outcome()=="",str(id)+" no initial win")
-  for o in b.battle_data.objects:
-   if not o.get("optional",false):use(b,str(o.id))
-  if id in [401,407,412]:
-   var prefix="snow_group" if id==401 else "marsh_group" if id==407 else "island_group"
-   for i in range(2):var u=b.find_unit(prefix+str(i));u.position=b.battle_data.exit.duplicate();b.mark_wait(u.id)
+  if id==412:
+   use(b,"clinic_note");use(b,"landing")
+  else:
+   for o in b.battle_data.objects:
+    if not o.get("optional",false):use(b,str(o.id))
+  if id==401:use(b,"south_gate")
   if id==405:b.turn=6
-  if id==408:b.turn+=1
+  if id==408:
+   b.turn+=1
+   if b.ChapterFour.Prometheus.applies(b):
+    var viser=b.find_unit("F44_viser");viser.hp=0;b.ChapterFour.Prometheus.death(b,viser)
+    for enemy in b.living("enemy"):enemy.hp=0
+    b.ChapterFour.Prometheus.death(b,b.find_unit(b.battle_data.boss_id));b.flags.quest.reinforced=true
   b.find_unit(str(b.battle_data.boss_id)).hp=0
   check(b.check_outcome()=="victory",str(id)+" full objective wins")
   check(b.complete_battle(),str(id)+" settlement")
@@ -76,7 +82,7 @@ func run():
   check(not g.interact(record_id) and not g.ChapterFour.done(g,record_id),str(id)+" burned record cannot be protected again from its doorway")
   g.find_unit(str(g.battle_data.boss_id)).hp=0
   check(g.check_outcome()==("defeat" if id==406 else "victory"),str(id)+" record loss correct severity")
- g=fixture(407);g.turn=3;g.phase="enemy";g.ChapterFour.after_phase(g);check(g.units.filter(func(u):return u.has("summoner_id")).size()==3,"bounded single summon wave")
+ g=fixture(407);g.turn=4;g.phase="enemy";g.ChapterFour.after_phase(g);check(g.units.filter(func(u):return u.has("summoner_id")).size()==3,"bounded single summon wave")
  g.find_unit("F43_boss").hp=0;g.check_outcome();check(g.living("enemy").size()==9,"summoner defeat retains natural opponents only")
  g=base();var initial=g.roster.hunapu.duplicate(true);g.ChapterFour.promote_hero(g,"hunapu");check(g.roster.hunapu.level==initial.level and g.roster.hunapu.exp==initial.exp and g.roster.hunapu.hp==initial.hp,"hero progression retains experience and HP")
  var upgraded=g.roster.hunapu.duplicate(true);g.ChapterFour.promote_hero(g,"hunapu");check(g.roster.hunapu==upgraded,"hero progression once")

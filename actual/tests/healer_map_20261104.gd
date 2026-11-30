@@ -137,7 +137,7 @@ func interface():
 		ui._choose_map_skill();check(ui.ui_mode=="map_target" and ui.hero_map_animation.forecast.valid,"auto-select legal ally")
 		var before=ui.game.units.duplicate(true);ui._cancel();check(before==ui.game.units and ui.ui_mode=="action","cancel targeting costs nothing")
 		ui._choose_map_skill();ui.game.cursor=ui.game.pos(ui.game.units[1]);ui._refresh_map_forecast();await ui._play_map_skill()
-		var audit=ui.hero_map_animation.audit;check(audit.contacts.size()==1 and audit.sounds.size()==1 and audit.sounds[0].key=="rm_sfx_21","one healing contact and recovery cue")
+		var audit=ui.hero_map_animation.audit;check(audit.contacts.size()==1 and audit.sounds.size()==2 and audit.sounds[0].key=="heal-charge" and audit.sounds[1].key=="heal-resolve","one healing contact and reviewed charge/resolve cues")
 		check(not ui.busy and not ui.hero_map_animation.active and ui.map_actor_alpha.is_empty() and ui.view=="battle","short presentation returns control and restores masks")
 	ui.instant_mode=false;ui.animation_speed=1.
 	for advanced in [false,true]:

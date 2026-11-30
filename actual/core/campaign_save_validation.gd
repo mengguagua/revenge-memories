@@ -86,6 +86,7 @@ static func _body_fields(unit: Dictionary) -> bool:
 	return true
 
 static func _map_fields(unit:Dictionary)->bool:
+	if not preload("res://core/map_skill_status.gd").valid(unit):return false
 	if unit.has("map_uses") and not _integer(unit.map_uses,0,3):return false
 	for field in ["map_fatigue_until_turn","map_move_penalty_until_turn","strong_body_until_turn"]:
 		if unit.has(field) and not _integer(unit[field],0,2147483647):return false
@@ -437,7 +438,7 @@ static func campaign_valid(game, state: Dictionary, fields: Array) -> bool:
 
 static func campaign_stage(game, id: int, revision: String="") -> Dictionary:
 	var stage: Dictionary=game.stages[id]
-	if revision not in ["0.10.6-ch2","0.10.7-ch3","0.10.8-ch4","0.11.0-arrow-platforms","0.11.1-f22-clear-deck","0.2.0","0.2.1","0.3.0","0.3.1","0.3.4","0.3.5","0.3.6","0.4.0","0.5.0"] or revision==str(stage.get("tactical_review_version","0.2.0")):return stage
+	if revision not in ["0.10.6-ch2","0.10.7-ch3","0.10.8-ch4","0.11.0-arrow-platforms","0.11.1-f22-clear-deck","0.12.1-f24-beacon","0.12.2-f24-defense","0.12.3-f24-roof-lamp","0.2.0","0.2.1","0.3.0","0.3.1","0.3.4","0.3.5","0.3.6","0.4.0","0.5.0"] or revision==str(stage.get("tactical_review_version","0.2.0")):return stage
 	var path="res://data/compat/"+revision+"/"+str(stage.code)+".json"
 	if not FileAccess.file_exists(path) and revision=="0.2.0":path="res://data/compat/0.2.1/"+str(stage.code)+".json"
 	if not FileAccess.file_exists(path):return stage
@@ -602,8 +603,18 @@ static func _campaign_story(value: Variant) -> bool:
 	return true
 
 static func _campaign_flags(game, flags: Dictionary, stage: Dictionary) -> bool:
+	if not game.Shop.valid(game,flags):return false
 	if not preload("res://core/chapter2_tail_story.gd").valid_flags(flags):return false
+	if flags.has("lighthouse_spring_claims"):
+		if not flags.lighthouse_spring_claims is Dictionary:return false
+		for id in flags.lighthouse_spring_claims:
+			if not game.characters.has(id) or flags.lighthouse_spring_claims[id] != true:return false
+		if game.ChapterTwo.lighthouse_spring_claims(flags).size() > game.ChapterTwo.LIGHTHOUSE_SPRING_LIMIT:return false
 	if not preload("res://core/life_link_rules.gd").valid(game,flags):return false
+	if flags.has("port_order_revoked") and not flags.port_order_revoked is bool:return false
+	if flags.has("salt_papers") and flags.salt_papers not in ["copy","original"]:return false
+	if flags.has("s31_evidence") and flags.s31_evidence not in ["witness","counterfoil"]:return false
+	if flags.has("snow_grain") and flags.snow_grain not in ["south","store"]:return false
 	if flags.has("phantom_training"):
 		if not flags.phantom_training is Dictionary:return false
 		for id in flags.phantom_training:
@@ -688,8 +699,13 @@ static func _campaign_flags(game, flags: Dictionary, stage: Dictionary) -> bool:
 		for key in ["objects","evacuated","freed","burn_streak","reinforced","mid_done"]:
 			if not q.has(key):return false
 		if not q.objects is Dictionary or not q.evacuated is Array or not q.freed is Array:return false
+		if q.has("f24_lamp_white") and not q.f24_lamp_white is bool:return false
+		if q.has("grain_guard") and (not q.grain_guard is String or (q.grain_guard!="" and not game.characters.has(q.grain_guard))):return false
+		for fact in ["seal_witness","grain_stored"]:
+			if q.has(fact) and not q[fact] is bool:return false
 		var object_ids=[]
 		for o in stage.get("objects",[]):object_ids.append(str(o.id))
+		if stage.get("code","")=="M51":object_ids.append("port_order")
 		# Retired inspections may be present in a genuine ongoing F21 journal.
 		# They no longer have gameplay effects and are removed on restoration.
 		if str(stage.get("code",""))=="F21":object_ids.append_array(["plank_1","plank_2"])

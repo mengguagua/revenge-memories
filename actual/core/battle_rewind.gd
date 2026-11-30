@@ -65,7 +65,7 @@ static func _restore(g, s: Dictionary) -> void:
 	g.hub_record=str(s.hub_record)
 	g.battle_data=g.SaveValidation.campaign_stage(g,int(g.stage_id),str(s.map_revision)).duplicate(true)
 	g._restore_battle_geometry()
-	g.Battlefield.restore(g);g.Cover.refresh(g)
+	g.Battlefield.restore(g);g.Cover.refresh(g);g.MapSkills.Status.refresh(g)
 	g._escort_hint_stamp.clear();g.log_lines.clear()
 
 static func commit(g) -> bool:

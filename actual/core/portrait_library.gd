@@ -27,14 +27,14 @@ static func unit(game, actor: Dictionary) -> Dictionary:
 		var path="res://assets/phantom-portraits-20261113/class-%d.png"%int(actor.get("class_id",0))
 		return {"path":path,"size":[48,48],"key":"phantom_class_"+str(actor.class_id)} if ResourceLoader.exists(path) else {}
 	if bool(actor.get("campaign_final_boss",false)):return entry("vucub")
+	var id=str(actor.get("id",""))
+	if game.characters.has(id):return entry(phase_key(game,id))
 	if actor.get("side","")=="enemy" and int(actor.get("class_id",0))==17:
 		return {"path":"res://assets/monster-portraits-20261117/bonewalker.png","size":[48,48],"key":"enemy_body_17"}
 	if actor.get("side","")=="enemy" and int(actor.get("class_id",0)) in [3,5,17,18]:
 		var cid=int(actor.class_id)
 		var path="res://assets/innate-enemies-20261023/class-%d-portrait.png"%cid
 		if ResourceLoader.exists(path):return {"path":path,"size":[48,48],"key":"enemy_body_"+str(cid)}
-	var id=str(actor.get("id",""))
-	if game.characters.has(id):return entry(phase_key(game,id))
 	var region="west" if game.route=="alm" else "east"
 	if actor.get("neutral",false) or actor.side in ["neutral","evacuated"]:
 		if actor.get("quest_kind","") in ["sailor","ship"]:return entry("old_sailor" if id=="old_sailor" else "sailor")
@@ -47,7 +47,7 @@ static func unit(game, actor: Dictionary) -> Dictionary:
 	elif cid in [2,22]:role="armored"
 	elif cid in [8,9,10,14]:role="mercenary"
 	elif cid in [11,15,16,17,18,19]:role="mage"
-	var named={"M12_boss":"m12_commander","M15_boss":"korlan","F25_boss":"pesa"}
+	var named={"M12_boss":"m12_commander","M15_boss":"korlan","F24_boss":"west_armored","F25_boss":"pesa"}
 	if named.has(id):return entry(named[id])
 	return entry(region+"_"+role)
 static func dialogue_emotion(page: Dictionary) -> String:
@@ -60,7 +60,11 @@ static func speaker(game, name: String, emotion: String="") -> Dictionary:
 	if name=="费恩":return entry("old_sailor")
 	if name in ["罗恩","持弓的渔民","持弓的人"]:return entry("roan")
 	if name=="女骑士":return entry("shia")
+	if name=="留守骑士" and game.chapter==2:return {"path":"res://assets/h25-20261126/lighthouse-knight-portrait.png","size":[48,48],"key":"lighthouse_knight"}
+	if name=="潮狩军士兵":return entry("east_infantry")
+	if name=="海灯岛防卫首领":return entry("west_armored")
 	if name=="军港引航者":return entry("sailor")
+	if name=="幸存者" and game.stage_id==212:return entry("sailor")
 	if name=="薇娅的舵手":return entry("old_sailor")
 	if name == "舰队首领" and game.stage_id == 202:
 		var commander = game.find_unit("F22_boss")

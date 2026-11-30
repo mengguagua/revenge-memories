@@ -3,6 +3,62 @@ extends RefCounted
 const S21_RESCUE_EXP := 20
 const S21_NODE := 33
 const MOORING_NODE := 18
+const LIGHTHOUSE_SPRING_LIMIT := 3
+
+static func lighthouse_spring_claims(flags: Dictionary) -> Dictionary:
+	var claims: Dictionary = flags.get("lighthouse_spring_claims", {}).duplicate()
+	# Older journals already applied the gain. Count that use without applying it again.
+	if flags.get("lighthouse_spring_used", false):
+		claims[str(flags.get("lighthouse_spring_recipient", ""))] = true
+	return claims
+
+static func lighthouse_spring_remaining(flags: Dictionary) -> int:
+	return maxi(0, LIGHTHOUSE_SPRING_LIMIT - lighthouse_spring_claims(flags).size())
+
+static func claim_lighthouse_spring(g, id: String) -> Dictionary:
+	var member: Dictionary = g.roster.get(id, {})
+	if g.chapter != 2 or g.route != "celica" or g.mode != "hub" or g.hub_record != "H25" or id not in g.party or not g.can_deploy(member):
+		return {"valid":false, "message":"这名队员目前不能使用抗性泉"}
+	var claims := lighthouse_spring_claims(g.flags)
+	if claims.has(id):return {"valid":false, "message":"这名队员已经使用过抗性泉"}
+	if claims.size() >= LIGHTHOUSE_SPRING_LIMIT:return {"valid":false, "message":"抗性泉已用尽"}
+
+	var base_claims: Dictionary = g.flags.get("lighthouse_spring_claims", {})
+	var updated := member.duplicate(true)
+	var class_bonus := 15 if int(member.class_id) == 10 else 0
+	var personal := int(member.get("personal_resistance", int(member.get("resistance", 0)) - class_bonus))
+	updated.personal_resistance = mini(40, personal + 1)
+	updated.resistance = int(updated.personal_resistance) + class_bonus
+	g.roster[id] = updated
+	g.flags.lighthouse_spring_claims = base_claims.duplicate()
+	g.flags.lighthouse_spring_claims[id] = true
+	if not g.save_game():
+		g.roster[id] = member
+		if base_claims.is_empty():g.flags.erase("lighthouse_spring_claims")
+		else:g.flags.lighthouse_spring_claims = base_claims
+		return {"valid":false, "message":"保存失败，泉水未使用"}
+
+	var effect := "的个人魔防永久+1" if int(updated.personal_resistance) > personal else "的个人魔防已达上限"
+	return {"valid":true, "message":str(member.name_zh) + effect + " · 剩余%d次" % lighthouse_spring_remaining(g.flags)}
+
+static func upgrade_shia_checkpoint(state: Dictionary) -> void:
+	var checkpoints: Array = [state, state.get("battle_start_snapshot", {})]
+	checkpoints.append_array(state.get("battle_rewind", {}).get("starts", []))
+	for checkpoint in checkpoints:
+		var actors: Array = checkpoint.get("units", []).duplicate()
+		actors.append(checkpoint.get("roster", {}).get("shia", {}))
+		for unit in actors:
+			if unit.get("id") != "shia" or int(unit.get("shia_stats_revision", 0)) >= 1:continue
+			# Adjust the old base while preserving level-up gains and missing HP.
+			var floors: Dictionary = {}
+			if unit.get("promoted", false):
+				floors = preload("res://core/item_rules.gd").data().promotion_bases.get(str(int(unit.class_id)), {})
+			unit.skill = maxi(int(unit.skill) - 2, int(floors.get("skill", 0)))
+			unit.speed = maxi(int(unit.speed) - 1, int(floors.get("speed", 0)))
+			var hp_gain := clampi(52 - int(unit.max_hp), 0, 2)
+			unit.max_hp = int(unit.max_hp) + hp_gain
+			if int(unit.hp) > 0:unit.hp = int(unit.hp) + hp_gain
+			unit.shia_stats_revision = 1
 
 static func prepare_f22_prisoners(stage: int,actors: Array) -> void:
 	if stage!=202:return
@@ -66,7 +122,7 @@ static func allowed_nodes(g) -> Array[int]:
 	if g.stage_cleared(203) and g.flags.get("F23_confirmed",false):
 		nodes.append(21)
 		if g.flags.get("S22_invited",false) and (not g.flags.get("east_departure_confirmed",false) or g.stage_cleared(212)):nodes.append(34)
-	if g.stage_cleared(204) and g.flags.get("islanders_settled",false):nodes.append(22)
+	if g.stage_cleared(204) and g.flags.get("islanders_settled",false) and not g.ChapterTwoStory.h25_handover_pending(g):nodes.append(22)
 	if g.stage_cleared(205) and g.flags.get("sea_chart_collected",false) and g.flags.get("east_departure_confirmed",false):nodes.append(23)
 	return nodes
 
@@ -79,6 +135,7 @@ static func initialize(g) -> void:
 		var boat: Dictionary=raw.duplicate(true)
 		boat.path_index=0;boat.arrived=false;boat.stopped=false;boat.position=boat.path[0].duplicate()
 		g.flags.quest.boats.append(boat)
+	g.F24Lamp.sync_bonuses(g)
 
 static func free_spawn(g,u: Dictionary,at: Vector2i) -> Vector2i:
 	var seen={at:true};var queue: Array[Vector2i]=[at]
@@ -91,6 +148,7 @@ static func free_spawn(g,u: Dictionary,at: Vector2i) -> Vector2i:
 	return Vector2i(-1,-1)
 
 static func ai_action(g,u: Dictionary,gather:bool=false) -> Dictionary:
+	if g.SeaCaveBoss.applies(g,u):return g.SeaCaveBoss.action(g,u,gather)
 	if g.stage_id==203 and u.side=="enemy" and str(u.id) in ["F23_boss","F23_e9","F23_e10"] and g.turn>=2:
 		# Turn-based departure also applies to older journals. Keep the sentry
 		# weapon/counter rules without persisting an alert across a rewind.
@@ -106,6 +164,10 @@ static func ai_action(g,u: Dictionary,gather:bool=false) -> Dictionary:
 		return choice
 	if u.get("objective_role","")=="seize_beacon" and u.side=="enemy" and g.stage_id==204:
 		var beacon=Vector2i(g.battle_data.targets[0][0],g.battle_data.targets[0][1])
+		if g.F24Lamp.enabled(g) and g.F24Lamp.white(g):
+			beacon=g.F24Lamp.capture_cell(g)
+			if g.can_stop(u,beacon) and g.reachable(u).costs.has(beacon):
+				return {"destination":beacon,"target":""}
 		var old_move=int(u.move)
 		if g.pos(u)==beacon:u.move=0
 		var choice=g.TacticalAI.action(g,u,false);u.move=old_move
@@ -120,6 +182,9 @@ static func ai_action(g,u: Dictionary,gather:bool=false) -> Dictionary:
 	if bool(u.get("locked",false)) or kind in ["witness","ship","camp","islanders"]:
 		return {"destination":g.pos(u),"target":""}
 	if kind not in ["prisoner","patient","sailor"]:return {}
+	if g.stage_id==212 and kind=="sailor":
+		var retreat=g.RefugeeTactics.disengage(g,u,true)
+		if not retreat.is_empty():return retreat
 	return g._safe_escort_move(u,Vector2i(g.battle_data.exit[0],g.battle_data.exit[1]))
 
 static func after_wait(g,u: Dictionary) -> void:
@@ -143,6 +208,8 @@ static func interact(g,id: String) -> void:
 	for o in g.battle_data.objects:
 		if str(o.id)!=id:continue
 		g.flags.quest.objects[id]=true;open_object(g,o)
+		if g.stage_id==212 and id=="relics" and o.get("sprite","")=="treasure_chest":
+			g.queue_lines("旁白：找到了船员的衣物和家书。出洞后，把遗物交给渔村长者。",g.SeaCaveTides.CHEST_EVENT)
 		if o.kind in ["door","rescue"]:g.queue_lines(_mid_lines(g),str(g.battle_data.code)+"-MID")
 		if g.stage_id==205 and id=="myth_box":g.flags.quest.myth_box_secured=true
 		if g.stage_id==204 and id=="shelter":g.flags.quest.shelter_open=true
@@ -217,17 +284,23 @@ static func _beacon_enemy(g) -> Dictionary:
 	var target=g.battle_data.targets[0];var u=g.unit_at(Vector2i(target[0],target[1]))
 	return u if not u.is_empty() and u.side=="enemy" and int(u.hp)>0 else {}
 
+static func f24_defense(g) -> bool:
+	return g.stage_id==204 and int(g.battle_data.get("objective_revision",0))>=3
+
+static func beacon_needs_retake(g) -> bool:
+	return g.battle_data.get("beacon_retake",false) and not g.flags.quest.objects.get("beacon",false)
+
 static func after_phase(g) -> void:
 	if g.stage_id<200:return
-	if g.stage_id==204:
+	if g.stage_id==204 and not f24_defense(g):
 		var occupied=not _beacon_enemy(g).is_empty();g.flags.quest.beacon_contested=occupied
-		if not occupied:g.flags.quest.beacon_since=-1
+		if not occupied or beacon_needs_retake(g):g.flags.quest.beacon_since=-1
 		elif g.phase=="player":
 			if int(g.flags.quest.beacon_since)>=0 and g.turn>int(g.flags.quest.beacon_since):g._fail("航灯被敌军连续占据一整回合")
 			else:
 				g.flags.quest.beacon_since=g.turn
-				g.queue_lines("留守骑士：敌人占住航灯了！下一回合前必须把他们赶走。","F24-BEACON-WARNING")
-		if g.phase=="player" and g.turn==4:g.queue_lines(_mid_lines(g),"F24-MID")
+				g.queue_lines("战场提示：敌军占住了灯座。下一我方回合开始前夺回航灯。","F24-BEACON-WARNING")
+		if not g.battle_data.get("beacon_retake",false) and g.phase=="player" and g.turn==4:g.queue_lines(_mid_lines(g),"F24-MID")
 
 static func _alive(g,id: String) -> bool:
 	var u=g.find_unit(id);return not u.is_empty() and int(u.hp)>0
@@ -291,8 +364,20 @@ static func check_outcome(g) -> String:
 		203:
 			ready=g.living("enemy").is_empty()
 		204:
-			if _beacon_enemy(g).is_empty():q.beacon_since=-1;q.beacon_contested=false
-			ready=g.turn>=6 and g.phase=="player" and _beacon_enemy(g).is_empty()
+			if g.F24Lamp.enabled(g):
+				g.F24Lamp.update_control(g)
+				var reinforcements_arrived=g.battle_data.reinforcements.is_empty() or q.get("reinforced",false)
+				if reinforcements_arrived and g.living("enemy").is_empty():g.battle_outcome="victory"
+				return g.battle_outcome
+			elif f24_defense(g):
+				ready=not _alive(g,"F24_e5")
+			else:
+				var lamp_free=_beacon_enemy(g).is_empty()
+				if lamp_free:q.beacon_since=-1;q.beacon_contested=false
+				var white=lamp_free and not beacon_needs_retake(g)
+				if g.battle_data.get("beacon_retake",false) and white and g.turn>=4 and g.phase=="player" and not g.flags.get("seen_F24-MID",false):
+					g.queue_lines(_mid_lines(g),"F24-MID")
+				ready=g.turn>=6 and g.phase=="player" and white and q.objects.get("shelter",false)
 		205:ready=objects.get("myth_box",false) and objects.get("pilot_prison",false)
 		206:
 			if _all_dead(_boats(g)):return g._fail("居民船队全部损毁")
@@ -307,7 +392,10 @@ static func check_outcome(g) -> String:
 			ready=rescued>0 and rescued==patients.filter(func(u):return int(u.hp)>0).size() and g.living("enemy").is_empty()
 		212:
 			var sailor=g.find_unit("old_sailor")
-			ready=g.living("enemy").is_empty() and objects.get("relics",false) and (not sailor.is_empty() and (int(sailor.hp)<=0 or evacuated.has("old_sailor")))
+			var rescued=not sailor.is_empty() and (int(sailor.hp)<=0 or evacuated.has("old_sailor"))
+			if g.battle_data.get("open_shelter_route",false):
+				rescued=_units_of_kind(g,"sailor").all(func(u):return int(u.hp)<=0 or evacuated.has(str(u.id)))
+			ready=g.living("enemy").is_empty() and objects.get("relics",false) and rescued
 	if _boss_defeated(g) and ready:g.battle_outcome="victory"
 	return g.battle_outcome
 
@@ -320,8 +408,13 @@ static func on_victory(g) -> void:
 			g.flags.F22_soldiers_surrendered=not g.living("enemy").is_empty()
 		203:g.flags.east_recruit_ready.roan=_alive(g,"roan")
 		204:
-			g.flags.east_recruit_ready.shia=_alive(g,"shia")
-			g.flags.islanders_survived=not _all_dead(_units_of_kind(g,"islanders"))
+			if f24_defense(g):
+				g.flags.east_recruit_ready.shia=_alive(g,"shia") and g.flags.quest.get("ch2_talk_done",{}).get("shia",false)
+				g.flags.quest.objects.beacon=true
+				if g.F24Lamp.enabled(g):g.flags.quest.f24_lamp_white=true;g.F24Lamp.sync_bonuses(g)
+				for enemy in g.living("enemy"):
+					enemy.hidden=true
+			else:g.flags.east_recruit_ready.shia=_alive(g,"shia")
 		205:
 			g.flags.pesa_defeated=true
 			g.flags.ch2_harbor_pilot_alive=_alive(g,"sailors1")
@@ -371,9 +464,24 @@ static func status(g) -> Array[String]:
 			result.append("罗恩存活可在渔村招募；他的阵亡不影响长者提供航路。")
 			result.append("罗恩第2回合起跟在队伍后方支援；低于半血时停止主动攻击并后退。")
 		204:
+			if g.F24Lamp.enabled(g):
+				result.append("击败全部敌军。当前剩余：%d。" % g.living("enemy").size())
+				if g.turn<3 and not _boss_defeated(g):result.append("防卫首领将从第3个敌方回合起主动进攻。")
+				if not q.get("reinforced",false):result.append("东南援军将在第3敌方回合抵达。")
+				result.append("守灯人小屋：白灯。敌方移动＋1。" if g.F24Lamp.white(g) else "守灯人小屋：红灯。敌方力量、物防各＋1。")
+				result.append("在小屋正门格结束行动即可占领。艾琳可与相邻的女骑士交谈。")
+				return result
+			elif f24_defense(g):
+				var guard_state="已击退" if not _alive(g,"F24_e5") else "未击退"
+				result.append("中央石坪守军：%s。海灯岛防卫首领：%s。" % [guard_state,boss_state])
+				result.append("艾琳可与相邻的女骑士交谈。交谈不是胜利条件。")
+				return result
 			result.append("保住航灯至第6己方回合，并击败首领。当前第%d回合；首领：%s。" % [g.turn,boss_state])
-			result.append("警告：敌人占住航灯，下一己方回合开始前必须夺回！" if q.get("beacon_contested",false) else "航灯尚未失守。敌军连续占据一整回合才会失败。")
-			result.append("希雅的生死和岛民安置分别记录，战后前往灯屋交谈。")
+			if beacon_needs_retake(g):
+				result.append("登上灯座，在行动菜单选择「换回白灯」" if _beacon_enemy(g).is_empty() else "灯座被敌军占据。先击退守兵，再换回白灯。")
+			else:
+				result.append("警告：敌人占住航灯，下个我方回合前必须夺回！" if q.get("beacon_contested",false) else "守住灯座。敌军连续占据一整回合即失败。")
+			result.append("船只出入簿：%s。战后核对扣船收条。" % ("已取到" if objects.get("shelter",false) else "未取到"))
 		205:
 			result.append("击败裴萨、打开引航者牢门，并亲自确认神教箱。")
 			result.append("裴萨：%s；牢门：%s；箱子：%s。" % [boss_state,"已打开" if objects.get("pilot_prison",false) else "未打开","已确认" if objects.get("myth_box",false) else "未确认"])
@@ -392,8 +500,13 @@ static func status(g) -> Array[String]:
 			result.append("两组均靠岸，本队全体正式成员额外获得20点经验。")
 			if can_finish_s21_early(g):result.append("已达到基本目标。可继续护送，或在菜单选择结算救援。")
 		212:
-			result.append("清除洞内魔物、取遗物箱，并护送旧船员到出口。")
-			result.append("剩余魔物：%d；遗物箱：%s；船员：%s。" % [g.living("enemy").size(),"已取得" if objects.get("relics",false) else "未取得","已撤离" if evacuated.has("old_sailor") else "阵亡，将记录遗憾后日谈" if not _alive(g,"old_sailor") else "等待救援"])
+			var open_route=bool(g.battle_data.get("open_shelter_route",false))
+			result.append("清除魔物、取回遗物箱，并护送%s到出口。" % ("幸存船员" if open_route else "旧船员"))
+			if not g.SeaCaveTides.spec(g).is_empty():
+				result.append("第3回合南口涨潮，第5回合西洞口接通。涨潮时水位覆盖的单位损失5生命，并被冲向北侧陆地。")
+			if g.battle_data.has("cave_altar"):
+				result.append("首领在岩泉祭台每回合恢复5生命。前3回合会消耗5生命召唤1只飞行魔物，第4回合起主动追击。")
+			result.append("剩余魔物：%d；遗物箱：%s；费恩：%s。" % [g.living("enemy").size(),"已取得" if objects.get("relics",false) else "未取得","已撤离" if evacuated.has("old_sailor") else "阵亡" if not _alive(g,"old_sailor") else "向出口撤离" if open_route else "等待救援"])
 			result.append("船员死亡不阻断清场和取回遗物，卡洛的承诺按真实存活结果记录。")
 	return result
 

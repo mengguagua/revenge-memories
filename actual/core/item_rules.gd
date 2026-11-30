@@ -37,6 +37,7 @@ static func data() -> Dictionary:
 		# Confirmed display name; the original spell ID, cost and effect stay.
 		_rules.items[31].name_zh = "鬼火"
 		_rules.items[45].hp_cost = 10
+		_rules.items[56].effect_kind = 0
 		# Adapted display/ownership metadata overlays source IDs and numeric rules.
 		var adapted:Dictionary=armaments().items.duplicate(true)
 		adapted.merge(accessories().items)
@@ -179,6 +180,7 @@ static func is_support(spell_id: int) -> bool:
 	return str(item(spell_id).get("kind", "")) == "support"
 
 static func support_range(spell_id: int) -> Vector2i:
+	if spell_id==41:return Vector2i(1,8)
 	return Vector2i(1, 1) if spell_id in [35, 40, 43] else Vector2i(1, 255)
 
 static func support_effect(caster: Dictionary, target: Dictionary, spell_id: int, roll: int = 99) -> Dictionary:
@@ -276,13 +278,22 @@ static func effective_luck(unit: Dictionary) -> int:
 	return 40 if int(unit.get("item_id", 0)) == 55 else int(unit.get("luck", 0))
 
 static func effective_speed(unit: Dictionary) -> int:
-	var base=40 if int(unit.get("item_id", 0)) == 56 else int(unit.get("speed", 0))
+	var base=int(unit.get("speed", 0)) + (2 if int(unit.get("item_id", 0)) == 56 else 0)
 	return maxi(0,base-(1 if unit.get("water_slow",false) else 0))
+
+static func accuracy_bonus(unit: Dictionary) -> int:
+	return 10 if int(unit.get("item_id",0))==56 else 0
 
 static func movement(unit: Dictionary) -> int:
 	if int(unit.get("trait_canto_pending",0))>0:return int(unit.trait_canto_pending)
-	var amount=int(unit.get("move", 4)) + (5 if int(unit.get("item_id", 0)) == 56 else 0)
+	var amount=int(unit.get("move", 4))+preload("res://core/f24_lamp.gd").movement_bonus(unit)
+	var slow=preload("res://core/map_skill_status.gd").movement_penalty(unit)
+	if slow>0:amount=maxi(1,amount-slow)
 	return maxi(1,amount-2) if int(unit.get("map_fatigue_until_turn",0))>0 or int(unit.get("map_move_penalty_until_turn",0))>0 else amount
+
+static func equipment_recovery(id: int) -> int:
+	if int(item(id).get("effect_kind", 0)) != 10:return 0
+	return 3 if id == 16 else 5
 
 static func phase_effect(unit: Dictionary, tile_id: int, terrain_category: int = -1, adjacent_saint: bool = false) -> Dictionary:
 	# L03910F-L0391DA: recovery tile wins before poison processing.
@@ -298,9 +309,11 @@ static func phase_effect(unit: Dictionary, tile_id: int, terrain_category: int =
 	var held_id := int(unit.get("item_id", 0))
 	# Carrying an unusable weapon through trade does not activate its passive.
 	# Terrain, adjacent saints and innate class recovery remain independent.
-	var item_recovery := can_use(unit, held_id) and int(item(held_id).get("effect_kind", 0)) == 10
-	if tile_id == 218 or (adjacent_saint and not _enemy(unit)) or cid == 19 or item_recovery:
+	var carried_recovery := equipment_recovery(held_id) if can_use(unit, held_id) else 0
+	if tile_id == 218 or (adjacent_saint and not _enemy(unit)) or cid == 19:
 		amount = 5
+	elif carried_recovery > 0:
+		amount = carried_recovery
 	elif enemy_duma:
 		amount = 5 if hp >= 20 else 40
 	var healed := mini(amount, maxi(0, max_hp - hp + damage))

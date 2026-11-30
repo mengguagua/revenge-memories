@@ -79,14 +79,13 @@ static func interact(g,id:String) -> void:
   lines(g,"兰斯：投送过去的军队会把船上的人赶回海里。交出武器，留下来作证。／旧同袍：我们这一队停手。统领还在北营，不肯接受。","M42-PARLEY");return
  if id=="observation_device" and not done(g,"observatory_record"):
   lines(g,"技术员：先到东楼门前保护记录，才能核对设备参数。","F42-ORDER");return
- if id.begins_with("dry_"):
-  var index=int(id.substr(4))
-  if index>1 and not done(g,"dry_"+str(index-1)):
-   lines(g,"舵手：先确认前一处干地，后面的病人才能沿线跟上。","F43-ORDER");return
  g.flags.quest.objects[id]=true
- if g.stage_id==407 and id=="dry_2" and alive(g,"marsh_group2") and not g.flags.quest.evacuated.has("marsh_group2"):
-  var L=load("res://core/late_dialogue.gd");L.queue(g,L.lines("F43","战中交互",2),"F43-TIKO-RESCUE")
+ if g.stage_id==407 and id=="dry_3":
+  lines(g,"缇可：船尾那盏小灯还亮着。那是给病房送零件的船。／艾琳：马丁，回他们的灯！让船靠你那一边。","F43-SIGNAL")
+ if g.stage_id==407 and id in ["dry_1","dry_2"] and done(g,"dry_1") and done(g,"dry_2") and not g.flags.quest.summon_wave and not boss_down(g):
+  lines(g,"守灯兵：木栈上也黑了！北台收不到灯号了！","F43-LIGHTS-OUT")
  match id:
+  "south_gate":lines(g,"车夫：南口开了！各家的袋子分车装，别把留种的往王都送！","M41-GRAIN-SOUTH")
   "transfer_station":g.flags.transfer_cut=true;lines(g,"工匠：投送已停止。信件送往东岸，已抵达的敌军不会因此消失。","M42-CUT")
   "tower_control":lines(g,"工匠：控制室归我们了。战后到这里核对观测步骤，不能直接拆塔。","M43-CONTROL")
   "observatory_record":lines(g,"艾琳：完整记录保住了。去中央设备南面核对，再把副本交给固定信使。","F42-RECORD")
@@ -104,6 +103,15 @@ static func after_wait(g,u:Dictionary) -> void:
 static func after_phase(g) -> void:
  var q:Dictionary=g.flags.quest
  if g.phase=="player" and g.battle_data.has("burn_start") and g.turn==int(g.battle_data.burn_start)-1:lines(g,"战场提示：焚毁兵下一回合出发，目标是记录室南门。需要连续两次点火才能焚毁。",str(g.battle_data.code)+"-FIRE-WARNING")
+ if g.stage_id==401 and done(g,"rest_station"):
+  for obj in g.battle_data.objects:
+   if obj.id!="rest_station":continue
+   var guard=g.unit_at(Vector2i(obj.position[0],obj.position[1]))
+   var guard_id=str(guard.get("id","")) if guard.get("side","")=="player" and g.party.has(guard.get("id","")) and int(guard.hp)>0 else ""
+   if g.phase=="enemy":q.grain_guard=guard_id
+   elif g.phase=="player" and not q.get("grain_stored",false) and not done(g,"south_gate") and not guard_id.is_empty() and guard_id==q.get("grain_guard",""):
+    q.grain_stored=true
+    lines(g,"村民：每家的袋口都有记号，都点齐了。我留在仓里看着。","M41-GRAIN-STORED")
  if g.stage_id==405:
   for o in g.battle_data.objects:
    var u=g.unit_at(Vector2i(o.position[0],o.position[1]))
@@ -114,7 +122,7 @@ static func after_phase(g) -> void:
    else:
     q.well_since[o.id]=-1
     if not u.is_empty() and u.side=="player":q.wells[o.id]=true
- if g.stage_id==407 and g.phase=="enemy" and g.turn>=3 and not q.summon_wave and alive(g,str(g.battle_data.boss_id)):
+ if g.stage_id==407 and g.phase=="enemy" and g.turn>=int(g.battle_data.get("signal_wave_turn",4)) and not q.summon_wave and not (done(g,"dry_1") and done(g,"dry_2")) and alive(g,str(g.battle_data.boss_id)):
   q.summon_wave=true
   for i in range(3):
    if g.living("enemy").size()>=20:break
@@ -137,19 +145,10 @@ static func check_outcome(g) -> String:
    for e in g.living("enemy"):e.side="neutral";e.surrendered=true;e.no_counter=true
    g.battle_data.reinforcements=[];q.reinforced=true
    lines(g,"赫兰：我交出指挥权。／胡纳普：先照看你带来的伤兵。投降不等于此前的责任就过去了。","M44-SURRENDER")
- if g.stage_id in [401,407,412]:
-  var prefix="snow_group" if g.stage_id==401 else "marsh_group" if g.stage_id==407 else "island_group"
-  var total=2 if g.stage_id==412 else 3;var living_count=0;var evacuated=0
-  for i in range(total):
-   var id=prefix+str(i)
-   if alive(g,id):living_count+=1
-   if q.evacuated.has(id):evacuated+=1
-  if living_count<2:return g._fail("能够获救的居民不足两组")
-  ready=evacuated>=2
-  if g.stage_id==401:ready=ready and done(g,"south_gate") and done(g,"rest_station")
-  if g.stage_id==407:ready=ready and done(g,"dry_1") and done(g,"dry_2") and done(g,"dry_3")
-  if g.stage_id==412:ready=ready and done(g,"landing")
  match g.stage_id:
+  401:ready=done(g,"rest_station") and (done(g,"south_gate") or q.get("grain_stored",false))
+  407:ready=done(g,"dry_3")
+  412:ready=done(g,"clinic_note") and done(g,"landing")
   402:ready=done(g,"transfer_station")
   403:ready=done(g,"outer_court") and done(g,"tower_control")
   404:ready=done(g,"gatehouse")
@@ -179,6 +178,7 @@ static func on_victory(g) -> void:
   if u.get("neutral",false):survivors[u.id]=int(u.hp)>0
  g.flags["survivors_"+str(g.battle_data.code)]=survivors
  match g.stage_id:
+  401:g.flags.snow_grain="south" if done(g,"south_gate") else "store"
   403:g.flags.m43_seized=true
   406:g.flags.observatory_captured=true
   408:g.flags.island_loop_safe=true
@@ -188,7 +188,9 @@ static func on_victory(g) -> void:
 
 static func status(g) -> Array[String]:
  var q:Dictionary=g.flags.quest;var result:Array[String]=[str(g.battle_data.goal)]
- if g.stage_id in [401,407,412]:result.append("已撤离%d组；至少2组。居民遇敌等待，请清出连续通路；组别生死分别保存。"%q.evacuated.size())
+ if g.stage_id==401:result.append("先揭开粮仓封条。可开南口分运种粮，或让一名正式队员站在粮仓旗上守过敌方阶段。"+("仓内种粮已清点。" if q.get("grain_stored",false) else ""))
+ if g.stage_id==407:result.append("东北高台亮起回船灯即可截船。第4回合敌军行动前熄灭南、中央两处军灯，可阻止神官召来三只魔物。")
+ if g.stage_id==412:result.append("先在诊疗屋南门查航行记录，再到西南船口核对礁位。击败清洗队长。")
  if g.stage_id==405:
   result.append("北井："+("控制中" if q.wells.well_n else "失守")+"；南井："+("控制中" if q.wells.well_s else "失守")+"。至少保住一井，守至第6己方回合且击败队长。")
  if g.stage_id in [406,411]:result.append("记录已毁。" if q.record_lost else "记录已保护。" if done(g,"observatory_record") or done(g,"black_register") else "焚毁兵连续两次在门前点火才毁记录。第%d回合开始，提前一回合预告。"%int(g.battle_data.burn_start))
@@ -206,10 +208,12 @@ static func missing(g) -> Array[String]:
  if not g.flags.get("island_loop_safe",false):result.append("东队：沉没祭所，完成三点隔离试验")
  if not g.flags.get("D42_done",false):result.append("东队：沉没祭所调节庭，两岸确认信")
  return result
-static func promote_hero(g,id:String) -> void:
+static func promote_hero(g,id:String) -> Dictionary:
  var key="chapter4_promoted_"+id
- if g.flags.get(key,false):return
+ if g.flags.get(key,false):return {}
  var u:Dictionary=g.roster.get(id,{})
- if g.is_dying(u) or not g.HeroProfessions.apply(u):return
+ var old:=u.duplicate(true)
+ if g.is_dying(u) or not g.HeroProfessions.apply(u):return {}
  if id=="eileen":g.flags.eileen_local_cycle_understood=true
  g.flags[key]=true
+ return old

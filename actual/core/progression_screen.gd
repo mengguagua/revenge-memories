@@ -122,6 +122,7 @@ func draw_buttons(first:String,second:String):
   art.text(first if i==0 else second,button(i).grow(-8))
 func draw():
  art.audit.clear();art.surfaces.clear();art.surface_audit.clear();art.icon_audit.clear();f.bodies.clear()
+ art.profile_style=f.mode=="trait_read"
  var r=panel();ui.draw_rect(ui._visible_native_rect(),Color("101b30"));art.panel(r)
  var x=r.position.x;var y=r.position.y;var w=r.size.x
  if f.mode=="list":
@@ -132,10 +133,14 @@ func draw():
    if i>=f.entries.size():break
    var e=f.entries[i];var u=ui.game.roster[e.id];var row=Rect2(x+12,y+50+slot*44,w-24,42);art.panel(row,i==f.selected,"card")
    var target=Traits.data()[e.node].title if e.has("node") else f.profession_name(e.target) if e.target>0 else "查看条件"
-   label(str(u.name_zh)+" · "+str(target),row.position.x+10,row.position.y+8,row.size.x-20,12)
+   art.portrait(ui._unit_portrait(u),Rect2(row.position+Vector2(12,8),Vector2(26,26)))
+   var text_x=row.position.x+48
+   var text_w=row.size.x-60
+   label(str(u.name_zh)+" · "+str(target),text_x,row.position.y+8,text_w,12)
    var info="待选特性" if e.has("node") else f.Review.preview(ui.game,e.id,e.target).reason
-   if ui._text_width(info)>row.size.x-20:info="查看进阶条件"
-   label(info,row.position.x+10,row.position.y+22,row.size.x-20,12,art.MUTED)
+   var compact_info=ui._text_width(info)>text_w
+   if compact_info and ui._small_text_width(info)>text_w:info="查看进阶条件"
+   label(info,text_x,row.position.y+22,text_w,12,art.MUTED,compact_info)
   draw_buttons("上页","下页")
  elif f.mode=="preview":
   heading(true)
@@ -164,6 +169,7 @@ func draw():
   # This legacy mode's primary commit index is 1, unlike trait selection.
   for i in range(2):art.panel(button(i),f.choice==i,"button");art.text("返回" if i==0 else "确认进阶",button(i).grow(-8))
  audit_content()
+ art.profile_style=false
  ui.presentation_audit.field_notes={"mode":f.mode,"panel":r,"text":art.audit.duplicate(true),"trait_node":f.trait_node,"trait_choice":f.trait_choice,"icons":art.icon_audit.duplicate(true),"bodies":f.bodies.duplicate(true),"surfaces":art.surface_audit.duplicate(true)}
 func audit_content():
  for icon in art.icon_audit:

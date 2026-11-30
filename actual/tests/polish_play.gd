@@ -148,7 +148,7 @@ func run() -> void:
 		await snapshot(code+"-entry");await shot(code+"-entry")
 		if code=="M11":
 			key(KEY_S);choose("new:focus_exit");await shot(code+"-visible-exit")
-			key(KEY_S);choose("new:focus_boss");key(KEY_TAB);await shot(code+"-captain-portrait");key(KEY_X)
+			cursor_to(State.pos(ui.game.find_unit(str(ui.game.battle_data.boss_id))));key(KEY_TAB);await shot(code+"-captain-portrait");key(KEY_X)
 			var archer=ui.game.units.filter(func(u):return u.side=="enemy" and int(u.class_id)==12)[0]
 			cursor_to(State.pos(archer));key(KEY_TAB);await shot(code+"-archer-portrait");key(KEY_X)
 		var initial=ui.game.roster.duplicate(true);var turn_records=[];var action_records=[];var opening_attack=0

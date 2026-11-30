@@ -103,6 +103,12 @@ func run():
  g=fresh(204,"F24");var eye=g.find_unit("F24_e10");var victim=g.find_unit("F24_e9")
  check(M.is_cyclops(eye),"F24 approved cyclops slot")
  victim.position=[23,9];eye.position=[22,8];victim.hp=5;eye.hp=10;g.phase="enemy";M.phase_start(g)
+ check(victim.hp==5,"F24 cyclops does not heal passively")
+ var heal=g.ai_action(eye)
+ check(heal.get("special","")=="f24_cyclops_heal","F24 cyclops prioritizes its heal action")
+ var heal_cell:Vector2i=heal.get("destination",g.pos(eye))
+ eye.position=[heal_cell.x,heal_cell.y]
+ g.apply_ai_special(eye,heal)
  check(victim.hp==10 and eye.hp==10,"Eight-neighbour heal five, excludes self")
  check(g.flags.get("seen_F24-EYE-HEAL",false),"F24 introduction requires real healing")
  var attacker=g.find_unit("eileen");attacker.item_id=0;attacker.weapon_index=23

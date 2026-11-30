@@ -402,6 +402,11 @@ func play_jingle(key: String) -> void:
 	_jingle_player.play()
 	jingle_started.emit(canonical)
 
+func stop_jingle(key: String) -> void:
+	if not _jingle_active or _jingle_key != key:return
+	_jingle_player.stop()
+	_on_jingle_finished()
+
 
 func begin_touch_feedback(key: int) -> void:
 	# A touch gets one click even when its game action has no menu sound.

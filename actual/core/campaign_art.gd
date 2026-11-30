@@ -36,7 +36,7 @@ static func map_sprite(kind:String,actor:Dictionary)->Dictionary:
 static func map_or(art:Dictionary,kind:String,actor:Dictionary)->Dictionary:
 	return art if valid(art) else map_sprite(kind,actor)
 static func battle(actor:Dictionary)->Dictionary:
-	var art:Dictionary=Reviewed.metadata().battle.get(Reviewed.key(actor),{})
+	var art:Dictionary=Reviewed.battle_art(actor)
 	if valid(art):
 		var side="enemy" if actor.get("side","")=="enemy" else "ally"
 		var base:Dictionary=graphics().battle.get("class_%d_%s"%[int(actor.get("class_id",6)),side],{}).duplicate(false)

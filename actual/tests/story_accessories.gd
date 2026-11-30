@@ -55,6 +55,8 @@ func prepare(g,variant:String="success"):
 			g.mark_wait(str(u.id));check(g.flags.quest.evacuated.has(str(u.id)),"actual exit records wounded group "+str(i))
 		if variant=="one_dead":g.find_unit("royal_wounded1").hp=0
 	g.find_unit(str(g.battle_data.boss_id)).hp=0
+	if g.stage_id==501:
+		g.check_outcome();use(g,"port_order")
 func settle(g):
 	check(g.check_outcome()=="victory","existing victory condition permits result: "+str(g.stage_id))
 	check(g.complete_battle(),"real settlement: "+str(g.stage_id))

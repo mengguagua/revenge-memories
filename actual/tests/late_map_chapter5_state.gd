@@ -11,7 +11,7 @@ func base():
  var g=State.new();g.save_path=SOURCE;check(g.load_game(),"authentic chapter4 checkpoint loads")
  g.save_path="res://reports/map-polish-late-20261022/fixtures/chapter5-state-working.json";check(g.begin_chapter_five(),"chapter5 begins");return g
 func fixture(id):
- var g=base();g.flags.M51_confirmed=true;g.flags.east_network_ready=true
+ var g=base();g.flags.M51_confirmed=true;g.flags.east_network_ready=true;g.flags.F51_handover_seen=true;g.flags.H55_letters_seen=true
  if id in [502,533,534]:g.cleared_stages.append(501)
  if id in [504,511,533,534]:g.cleared_stages.append(503)
  if id in [511,533,534]:g.cleared_stages.append(504);g.flags.east_palace_gate=true;g.flags.S51_invited=true
@@ -45,11 +45,13 @@ func run():
   if id==511:
    use(b,"archive_exit");check(not b.flags.quest.objects.get("archive_exit",false),"cannot exit without record and boss")
   for o in b.battle_data.objects:
-   if o.id!="archive_exit":use(b,o.id)
+   if o.id not in ["archive_exit","port_order"]:use(b,o.id)
   if id==501:
    var u=b.find_unit("royal_wounded0");u.position=b.battle_data.exit.duplicate();b.mark_wait(u.id)
   if id==503:b.turn+=1;b.phase="player";b.ChapterFive.after_phase(b)
   b.find_unit(str(b.battle_data.boss_id)).hp=0
+  if id==501:
+   b.check_outcome();use(b,"port_order")
   if id==511:use(b,"archive_exit")
   check(b.check_outcome()=="victory",str(id)+" complete objectives win")
   check(b.complete_battle(),str(id)+" settlement once")
@@ -69,10 +71,10 @@ func run():
   check(int(damage.damage)>0,"ordinary attack harms final boss "+uid)
  var before=g.roster.duplicate(true);check(g.return_to_preparation() and g.world_node==15,"joint retry returns to real shared preparation")
  check(g.roster==g.battle_start_snapshot.roster,"preparation restores prebattle injuries and equipment")
- g=fixture(501);g.find_unit("royal_wounded0").hp=0;g.find_unit("royal_wounded1").hp=0;check(g.check_outcome()=="defeat","both wounded lost fails")
+ g=fixture(501);g.find_unit("royal_wounded0").hp=0;g.find_unit("royal_wounded1").hp=0;check(g.check_outcome()=="","both wards are optional");g.find_unit(g.battle_data.boss_id).hp=0;g.check_outcome();use(g,"port_order");check(g.check_outcome()=="victory","port order can be revoked without a ward evacuation")
  g=fixture(503);g.find_unit("repair_team0").hp=0;check(g.check_outcome()=="defeat","repair worker loss fails")
  g=fixture(534);g.find_unit("eileen").hp=0;check(g.check_outcome()=="defeat","east hero dying fails joint battle")
- g=fixture(533);var entries=preload("res://core/chapter5_endings.gd").entries(g);check(entries.size()==22,"eighteen character outcomes and four world pages")
- var ill=entries.filter(func(p):return p.title=="米蕾")[0];check(str(ill.text).contains("照护") and not str(ill.text).contains("遇难"),"persistent dying does not become death")
+ g=fixture(533);var entries=preload("res://core/chapter5_endings.gd").entries(g);check(g.characters.keys().all(func(id):return entries.any(func(e):return e.title==g.characters[id].name_zh)) and entries[-1].title=="全篇结束","all character outcomes appear before the final world page")
+ var ill=entries.filter(func(p):return p.title=="米蕾")[0];check(not str(ill.text).is_empty() and not str(ill.text).contains("遇难"),"persistent dying has a surviving ending")
  var f=FileAccess.open("res://reports/map-polish-late-20261022/fixtures/chapter5-state-checks.json",FileAccess.WRITE);f.store_string(JSON.stringify({"passed":errors.is_empty(),"checks":checks,"errors":errors,"fixture":true},"  "));f.close()
  print("CH5_STATE ",checks.size()," checks ",errors);quit(0 if errors.is_empty() else 1)

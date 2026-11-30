@@ -40,23 +40,32 @@ static func _has_cover(game,cell:Vector2i)->bool:
 		if not ally.get("neutral",false) and not ally.get("temporary",false) and _distance(cell,game.pos(ally))<=2:return true
 	return false
 
-static func disengage(game,unit:Dictionary)->Dictionary:
+static func disengage(game,unit:Dictionary,prefer_distance:bool=false)->Dictionary:
 	# Armed refugees can stop volunteering to attack when hurt, but must not
 	# then freeze on the exposed tile chosen on their previous turn.
 	var origin=game.pos(unit);var current=evaluate(game,unit,origin)
 	if int(current.incoming)<=0:return {}
 	var graph=game.reachable(unit);var best={};var best_loss=int(current.incoming);var best_cover=999
+	var enemies=game.living("enemy") if prefer_distance else []
+	var origin_distance=_nearest_enemy(game,origin,enemies)
+	var best_distance=origin_distance
 	for cell in graph.costs:
 		if cell==origin or not game.can_stop(unit,cell):continue
 		var risk=evaluate(game,unit,cell);var loss=int(risk.incoming)
-		if loss>=int(current.incoming):continue
+		var distance=_nearest_enemy(game,cell,enemies)
+		if loss>int(current.incoming) or (loss==int(current.incoming) and distance<=origin_distance):continue
 		var cover=999
 		for ally in game.living("player"):
 			if not ally.get("neutral",false) and not ally.get("temporary",false):cover=mini(cover,_distance(cell,game.pos(ally)))
-		if loss<best_loss or (loss==best_loss and cover<best_cover):
-			best_loss=loss;best_cover=cover
+		if loss<best_loss or (loss==best_loss and (distance>best_distance or (distance==best_distance and cover<best_cover))):
+			best_loss=loss;best_cover=cover;best_distance=distance
 			best={"destination":cell,"target":"","reason":"escort_disengage","risk_before":current.incoming,"risk_after":loss}
 	return best
+
+static func _nearest_enemy(game,cell:Vector2i,enemies:Array)->int:
+	var distance=999
+	for enemy in enemies:distance=mini(distance,_distance(cell,game.pos(enemy)))
+	return distance
 
 static func _distance(a: Vector2i,b: Vector2i) -> int:
 	return absi(a.x-b.x)+absi(a.y-b.y)
@@ -95,7 +104,8 @@ static func _enemy_reach(game,enemy: Dictionary,occupied: Dictionary) -> Diction
 	# A guard can leave its post when a combatant enters its threat range.
 	# Forecast its real movement rather than inviting escorts into a false
 	# safe zone. Explicit, finite deployment delays remain stationary.
-	var budget=0 if enemy.has("advance_after") and game.turn<int(enemy.advance_after) else Items.movement(enemy)
+	var advance_turn=maxi(int(enemy.get("advance_after",0)),game.CampaignTactics.boss_advance_turn(game,enemy))
+	var budget=0 if game.turn<advance_turn else Items.movement(enemy)
 	while not queue.is_empty():
 		queue.sort_custom(func(a,b):return costs[a]<costs[b])
 		var at: Vector2i=queue.pop_front()

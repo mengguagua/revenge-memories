@@ -9,10 +9,19 @@ var surfaces=[]
 var icon_audit=[]
 var surface_audit=[]
 var icon_crops={}
-func _init(owner):ui=owner
+var profile_style := false
+var profile_focus := StyleBoxFlat.new()
+func _init(owner):
+ ui=owner
+ profile_focus.bg_color=Color.TRANSPARENT
+ profile_focus.shadow_color=Color(.68,.53,.31,.40)
+ profile_focus.shadow_size=4
 func panel(r:Rect2,selected:bool=false,kind:String="panel"):
  surfaces.append(r.grow(-8))
  surface_audit.append({"bounds":r,"safe":r.grow(-8),"kind":kind,"selected":selected})
+ if profile_style:
+  _profile_panel(r,selected,kind)
+  return
  var t=ui._tex("res://assets/progression-traits-blue-20261114/"+(("button-selected" if kind=="button" else "selected") if selected else kind)+".png")
  var m=6;var sx=[0,int(t.get_width()/2),t.get_width()-m];var sy=[0,int(t.get_height()/2),t.get_height()-m]
  var dx=[r.position.x,r.position.x+m,r.end.x-m];var dy=[r.position.y,r.position.y+m,r.end.y-m]
@@ -20,7 +29,21 @@ func panel(r:Rect2,selected:bool=false,kind:String="panel"):
  for y in range(3):
   for x in range(3):
    ui.draw_texture_rect_region(t,Rect2(dx[x],dy[y],dw[x],dh[y]),Rect2(sx[x],sy[y],1 if x==1 else m,1 if y==1 else m))
+func _profile_panel(r:Rect2,selected:bool,kind:String):
+ match kind:
+  "panel":
+   ui._panel(r)
+  "card":
+   ui.draw_rect(r,Color("2b364a") if selected else Color("1d283b"))
+  "button":
+   if selected:
+    ui.draw_style_box(profile_focus,r.grow(-1))
+   ui.draw_rect(r,Color("3d4657") if selected else Color("202c40"))
 func text(value:String,r:Rect2,color:Color=INK,small:bool=false,left:bool=false):
+ if profile_style:
+  if color==GOLD:color=Color("efdfb4")
+  elif color==MUTED:color=Color("b3bdcd")
+  elif color==INK:color=Color("f1eddf")
  var safe=r
  for surface in surfaces:
   if surface.has_point(r.get_center()) and surface.get_area()<safe.get_area()+100000:
@@ -55,6 +78,13 @@ func wrapped(value:String,r:Rect2,color:Color=INK,small:bool=false,left:bool=fal
 
 func divider(x:float,y:float,width:float):
  ui.draw_line(Vector2(x,y),Vector2(x+width,y),Color("40597c"))
+
+func portrait(face:Dictionary,r:Rect2):
+ if face.is_empty():return
+ ui.draw_texture_rect(ui._tex(face.path),r,false)
+ var safe:Rect2=surfaces.back()
+ if not safe.encloses(r):ui.layout_errors.append("Progression portrait outside safe area: "+str(face.key))
+ icon_audit.append({"id":face.key,"path":face.path,"bounds":r,"slot":r,"safe":safe})
 
 func icon(spec:Dictionary,r:Rect2):
  var path=str(spec.get("icon_small" if r.size.x<24 else "icon",""))

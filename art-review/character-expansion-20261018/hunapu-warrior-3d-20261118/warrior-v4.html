@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>胡纳普 · 战士｜耳际暗发与握剑手</title>
+  <link rel="stylesheet" href="head-v2/review.css">
+  <link rel="stylesheet" href="head-v3/review.css">
+  <link rel="stylesheet" href="head-v4/review.css">
+  <script src="head-v4/review.js" defer></script>
+</head>
+<body>
+<main>
+  <nav class="trail" aria-label="当前位置"><a href="../index.html">角色重绘 · 全动作对照</a><span aria-hidden="true">／</span><span>战斗地图角色详情</span></nav>
+  <header class="mast">
+    <div><h1>胡纳普<span> · </span>战士</h1><p class="subtitle">耳际暗发与握剑手 · 第四次模型试作</p></div>
+    <div class="downloads"><a class="primary" href="head-v4/hunapu-warrior.blend" download>下载 Blender 模型 <span aria-hidden="true">↓</span></a><a class="secondary" href="head-v4/blender-stylized-head.zip" download>下载建模技能 <span aria-hidden="true">↓</span></a></div>
+  </header>
+  <section class="panel study temples" id="temples" aria-labelledby="art-title">
+    <div class="section-top"><div><h2 id="art-title">耳际与原画</h2><p class="sub" id="ear-note">看耳轮正上方和鬓角背后的两处暗发。两版模型使用同一机位与裁框。</p></div>
+      <div class="switch" aria-label="耳际对照范围"><button data-ear="ear" aria-pressed="true">耳际近看</button><button data-ear="art" aria-pressed="false">完整头部</button><button data-ear="under-ear" aria-pressed="false">隐藏外层发束</button></div></div>
+    <div class="art-strip">
+      <figure><div><img id="art-source" class="pixel" src="head-v4/media/ear-source.webp" alt="游戏拔剑原画中的耳上暗发与鬓角"></div><figcaption>游戏原画</figcaption></figure>
+      <figure><div><img id="art-old" src="head-v4/media/ear-before.webp" alt="上一版，鬓束之间裸露的头皮"></div><figcaption>上一版模型</figcaption></figure>
+      <figure><div><img id="art-new" src="head-v4/media/ear-after.webp" alt="本次，深蓝底发接到耳轮与鬓尖"></div><figcaption>本次模型</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="upper" id="turntable">
+    <article class="panel turntable" aria-labelledby="compare-title">
+      <div class="section-top"><h2 id="compare-title">同角度对照</h2><div class="switch modes" aria-label="对照部位"><button data-scope="head" aria-pressed="false">头部</button><button data-scope="body" aria-pressed="false">全身</button><button data-scope="hand" aria-pressed="true">握剑手</button><button data-scope="collar" aria-pressed="false">领口</button></div></div>
+      <div id="stage" class="paired" tabindex="0" aria-label="两版同步环视，左右方向键或横向拖动可切换角度">
+        <figure class="cell"><figcaption>上一版</figcaption><div class="model"><img id="old-image" src="head-v3/media/hand-after-03.webp" alt="上一版握剑手，展示角度 45 度" draggable="false"></div></figure>
+        <figure class="cell"><figcaption>本次修整</figcaption><div class="model"><img id="new-image" src="head-v4/media/hand-after-03.webp" alt="本次握剑手，展示角度 45 度" draggable="false"></div></figure>
+      </div>
+      <div class="transport"><button class="arrow" id="prev" aria-label="上一角度">‹</button><label class="range"><span class="sr-only">环视角度</span><input id="turn" type="range" min="0" max="23" step="1" value="3"></label><button class="arrow" id="next" aria-label="下一角度">›</button><output id="degrees" for="turn">45°</output><button id="spin" aria-pressed="false">环视</button><button id="backdrop" aria-pressed="false">深色底</button></div>
+      <div class="angle-row"><span>常看角度</span><div class="quick"><button data-angle="3" aria-pressed="true">反馈图 45°</button><button data-angle="0" aria-pressed="false">主视 0°</button><button data-angle="8" aria-pressed="false">持剑侧 120°</button><button data-angle="14" aria-pressed="false">背面 210°</button></div></div>
+    </article>
+    <aside class="panel aside" aria-labelledby="source-title"><h2 id="source-title">造型依据</h2>
+      <div class="source-pair"><figure><div><img class="pixel" src="media/reference-portrait.png" alt="第一章的胡纳普像素肖像"></div><figcaption>第一章肖像</figcaption></figure><figure><div><img class="pixel sprite" src="media/reference-sprite.png" alt="指定持盾待机帧，单手持剑斜垂"></div><figcaption>指定持盾帧</figcaption></figure></div>
+      <figure class="cutin"><div class="cutin-art"><img src="head-v2/media/cut-in.webp" alt="游戏中的胡纳普拔剑特写" class="pixel"></div><figcaption>游戏拔剑特写</figcaption></figure>
+      <p>耳际和鬓角参考拔剑特写。待机时左掌朝前，虎口朝角色左侧，剑尖沿持盾帧的方向向外斜垂。</p>
+    </aside>
+  </section>
+
+  <section class="panel study" aria-labelledby="hand-title" id="grip">
+    <div class="section-top"><div><h2 id="hand-title">握柄里的手形</h2><p class="sub" id="grip-note">暂时隐藏直剑，从反馈图的方向看掌丘、回扣的四指和搭在食指上的拇指。</p></div>
+      <div class="switch" aria-label="观察握剑手的方向"><button data-proof="palm" aria-pressed="true">掌面</button><button data-proof="web" aria-pressed="false">从虎口看</button><button data-proof="back" aria-pressed="false">手背</button></div></div>
+    <div class="proof-pair">
+      <figure><div><img id="proof-old" src="head-v4/media/grip-palm-before.webp" alt="上一版左手，隐藏直剑"></div><figcaption>上一版模型</figcaption></figure>
+      <figure><div><img id="proof-new" src="head-v4/media/grip-palm-after.webp" alt="本次左手，隐藏直剑"></div><figcaption>本次模型</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="panel landing" aria-labelledby="target-title">
+    <div class="section-top"><div><h2 id="target-title">战斗地图里的头像</h2><p class="sub">D 相机直接渲染 48 × 48 像素。根据发束和五官遮罩整理小色块，保留刘海剪影和眼线。</p></div>
+    <div class="switch" aria-label="像素预览背景"><button data-ground="blue" aria-pressed="true">原底色</button><button data-ground="dark" aria-pressed="false">深底</button><button data-ground="light" aria-pressed="false">浅底</button></div></div>
+    <div class="pixel-row" id="pixel-row" data-ground="blue">
+      <figure><div class="pixel-display"><img class="pixel native" src="head-v4/media/native-bust.png" width="48" height="48" alt="本次头像原生大小"></div><figcaption>原生 1×</figcaption></figure>
+      <figure><div class="pixel-display"><img class="pixel mobile" src="head-v4/media/native-bust.png" width="144" height="144" alt="本次头像手机三倍大小"></div><figcaption>本次 3×</figcaption></figure>
+      <figure><div class="pixel-display"><img class="pixel mobile" src="head-v3/media/native-bust.png" width="144" height="144" alt="上一版头像手机三倍大小"></div><figcaption>上一版 3×</figcaption></figure>
+      <figure><div class="pixel-display"><img class="pixel native-body" src="head-v4/media/native-full.png" width="120" height="144" alt="本次全身原生像素图"></div><figcaption>全身 120 × 144</figcaption></figure>
+    </div>
+    <details><summary>查看像素整理前后的同机位头像</summary><div class="pixel-comparison"><figure><img class="pixel" src="head-v4/media/native-bust-raw.png" width="144" height="144" alt="D 相机原生直出"><figcaption>原生渲染</figcaption></figure><figure><img class="pixel" src="head-v4/media/native-bust.png" width="144" height="144" alt="同一渲染的像素整理稿"><figcaption>像素整理稿</figcaption></figure></div></details>
+    <details id="screens"><summary>在原游戏界面查看</summary><div class="screen-tools"><div class="switch" aria-label="截图布局"><button data-device="compact" aria-pressed="true">手机布局</button><button data-device="pc" aria-pressed="false">桌面布局</button></div><div class="switch" aria-label="头像版本"><button data-avatar="game" aria-pressed="false">游戏原肖像</button><button data-avatar="prior" aria-pressed="false">上一版</button><button data-avatar="new" aria-pressed="true">本次</button></div></div>
+      <figure class="screen-shot"><img id="screen" src="head-v4/media/detail-compact.webp" alt="手机布局的本次头像试摆"><figcaption>以真实游戏截图离线试摆，替换范围为原头像槽。</figcaption></figure>
+    </details>
+  </section>
+
+  <section class="panel notes" aria-labelledby="notes-title"><h2 id="notes-title">制作记录与文件</h2>
+    <details><summary>两处修形的核对方式</summary>
+      <p>在拔剑原画的两块暗发区域，对齐模型后逐点检查可见网格。上一版露出头皮的 353 个采样点，在本次模型上全部落在底发。原先可见的 448 个耳廓采样点中，440 个仍落在耳网格，另外 8 个被上方底发自然遮住。</p>
+      <p>左手重新摆了腕掌、拇指和四指。沿剑身从护手朝掌内看，外侧先看到拇指和食指围出的开口。护臂末端原来画有一段肤色，这次做成了有内衬的藏蓝翻边。剑身、护手和柄首沿用原来的位置与角度。</p>
+      <div class="links"><a href="head-v4/model-audit.json">网格、朝向与接触记录</a><a href="head-v4/asset-inventory.json">预览图规格</a></div>
+    </details>
+    <details><summary>建模技能与参考</summary><p>头部建模技能补充了耳侧暗发的判读、贴颅底发与耳轮的层次，以及从后斜方排查肤色碎点的方法。拔剑原画用于估算机位，二维夸张保留在原画对照中。</p>
+      <div class="links"><a href="head-v4/blender-stylized-head.zip" download>下载建模技能</a><a href="head-v3/portrait-fit.json">原画机位</a><a href="source/turnaround-source.png">角色四视图</a><a href="warrior-v2.html#research">开源工具比较</a></div>
+    </details>
+    <details><summary>模型来源与历史版本</summary><p>这份静态 Blender 试作用游戏内的胡纳普形象制作。面部基础和左手拓扑沿用 CC0 授权的 VRoid HairSample_Male。模型包含贴图、全身相机与局部检查相机。<a href="https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use">VRoid 官方授权说明</a></p>
+      <div class="links"><a href="warrior-v3.html">第三版完整展示</a><a href="warrior-v2.html">第二版完整展示</a><a href="warrior-v1.html">初版展示</a></div>
+    </details>
+  </section>
+</main>
+</body>
+</html>

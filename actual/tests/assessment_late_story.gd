@@ -43,14 +43,14 @@ func casualties():
 		g.find_unit("noya").hp=20 if survivor else 0
 		settle(g)
 		check(g.flags.chapter3_recruits.noya==survivor,"S32 recruit eligibility reflects actual Noya survival "+str(survivor))
-		check(words(g).contains("诺娅，你要")==survivor,"S32 victory addresses Noya only when she survived "+str(survivor))
-		if not survivor:check(words(g).contains("未能获救"),"S32 lost Noya is explicitly recorded without reviving her")
-		g=fixture("S42");boss_down(g);g.flags.quest.objects.landing=true;g.flags.quest.evacuated=["island_group0","island_group1"]
+		check(words(g).contains("诺娅，跟马丁")==survivor,"S32 victory addresses Noya only when she survived "+str(survivor))
+		if not survivor:check(words(g).contains("先一个也别停"),"S32 lost Noya is explicitly recorded without reviving her")
+		g=fixture("S42");boss_down(g);g.flags.quest.objects={"landing":true,"clinic_note":true}
 		g.find_unit("celine").hp=20 if survivor else 0
 		settle(g)
 		check(g.flags.celine_ready==survivor,"S42 recruit eligibility reflects actual Celine survival "+str(survivor))
-		check(words(g).contains("与赛琳交谈")==survivor,"S42 victory offers Celine conversation only when she survived "+str(survivor))
-		if not survivor:check(words(g).contains("留守医者"),"S42 lost Celine hands care to surviving local staff")
+		check(words(g).contains("赛琳：")==survivor,"S42 victory offers Celine conversation only when she survived "+str(survivor))
+		if not survivor:check(words(g).contains("原簿我收好"),"S42 lost Celine hands care to surviving local staff")
 func register():
 	var g=fixture("S41");boss_down(g)
 	check(g.check_outcome()=="","S41 intact unprotected register must still be collected after boss defeat")

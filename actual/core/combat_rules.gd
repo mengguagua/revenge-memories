@@ -6,6 +6,7 @@ const Body = preload("res://core/innate_attacks.gd")
 const Items = preload("res://core/item_rules.gd")
 const COMBAT_EXPERIENCE_CAP=180
 const ARROW_PLATFORM_RANGE = 6
+const MapStatus=preload("res://core/map_skill_status.gd")
 
 const WEAPON_MIGHT: Array[int] = [0, 0, 4, 8, 3, 3, 3, 15, 10, 20, 10, 4, 8, 5, 13, 15, 3, 10, 7, 12, 3, 5, 7]
 const WEAPON_WEIGHT: Array[int] = [0, 0, 1, 1, 2, 0, 1, 0, 0, 2, 1, 1, 1, 0, 5, 3, 0, 0, 0, 0, 1, 0, 2]
@@ -75,7 +76,7 @@ static func platform_bow(unit: Dictionary) -> bool:
 	return bool(unit.get("fixed_arrow_platform", false)) and weapon_index(unit) in [1, 20, 21, 22]
 
 static func attack_strength(unit: Dictionary) -> int:
-	return int(unit.get("strength", 0)) - (2 if platform_bow(unit) else 0)
+	return int(unit.get("strength", 0)) + preload("res://core/f24_lamp.gd").combat_bonus(unit) - (2 if platform_bow(unit) else 0)
 
 static func attack_range(unit: Dictionary) -> Vector2i:
 	# L09844A: distance is Manhattan distance minus1. All ranges start at1.
@@ -127,7 +128,7 @@ static func attack_stats(attacker: Dictionary, defender: Dictionary, defender_av
 		might = 0 # L09832F: original falcon formula uses tripled STR only.
 	var power := int(weapon.get("fixed_power", strength + might))
 	if Traits.has(attacker,"raider") and not attacker.get("trait_near_ally",true):power+=1
-	var defence := Items.magic_defence(defender) if magical else _defence(defender) + Items.physical_defence_bonus(defender, attacker)
+	var defence := Items.magic_defence(defender) if magical else physical_defence(defender,attacker)
 	if Body.Mechanical.is_owl(attacker) and Body.Mechanical.active(attacker,"engine") and not magical:defence=maxi(0,defence-2)
 	var damage := clampi(power - defence + (5 if bool(attacker.get("triangle_attack", false)) else 0), 1, 60)
 	var hit: int
@@ -146,7 +147,10 @@ static func attack_stats(attacker: Dictionary, defender: Dictionary, defender_av
 		if index>=23 and (Traits.has(attacker,"study") or Traits.has(attacker,"calm")):hit+=10
 	elif index in [1,20,21,22] and Traits.has(attacker,"watch"):hit+=15
 	if index in [1,20,21,22] and Traits.has(attacker,"warrior"):hit+=10
+	if not (magical and index!=15 and int(defender.get("item_id",0))==52):
+		hit+=Items.accuracy_bonus(attacker)
 	hit=clampi(hit,0,100)
+	hit=maxi(0,hit-MapStatus.hit_penalty(attacker))
 	var critical := (Traits.skill(attacker) + Items.effective_luck(attacker)) >> 1
 	critical = (critical + int(weapon.get("critical", 0))) >> 1
 	if _enemy(attacker) and not _class_id(attacker) in [10, 8, 9, 3]:
@@ -158,7 +162,7 @@ static func attack_stats(attacker: Dictionary, defender: Dictionary, defender_av
 	if index == 34:
 		damage = maxi(1, int(defender.get("hp", 1)) - 1)
 		critical = 0
-	return {"damage": fatigue_damage(attacker,damage), "unfatigued_damage":damage, "hit": hit, "critical": critical, "attack_speed": speed,
+	return {"damage": MapStatus.guard_damage(attacker,defender,fatigue_damage(attacker,damage)), "pre_guard_damage":fatigue_damage(attacker,damage), "unfatigued_damage":damage, "hit": hit, "critical": critical, "attack_speed": speed,
 		"weapon_index": index, "defender_attack_speed": defender_speed, "magic": magical,
 		"hp_cost": magic_cost(attacker), "effective": effective or falcon_bonus,
 		"defender_defence": defence, "can_attack": index != 47 and not Items.is_support(index)}
@@ -172,7 +176,7 @@ static func strike_sequence(attacker: Dictionary, defender: Dictionary, distance
 	# L098D25 sets one actor's $0357 suppression flag. L098606/60A
 	# skips that actor only; Jedah and final-form Duma still retaliate.
 	var first := not attack_blocked(attacker, defender)
-	var counter := can_attack(defender, distance) and not attack_blocked(defender, attacker)
+	var counter := can_attack(defender, distance) and not attack_blocked(defender, attacker) and not MapStatus.guarded_pair(attacker,defender)
 	var result: Array[String] = []
 	if first:
 		result.append("attacker")
@@ -188,6 +192,7 @@ static func strike_sequence(attacker: Dictionary, defender: Dictionary, distance
 
 
 static func attack_blocked(attacker: Dictionary, defender: Dictionary) -> bool:
+	if MapStatus.forbidden_target(attacker,defender):return true
 	# L098D25: Rudolf does not attack Alm. Story shields are set by the
 	# scenario controller from the original chapter/turn event state.
 	if _source_id(attacker) == 133 and _source_id(defender) == 1:
@@ -222,11 +227,12 @@ static func strike_effect(attacker: Dictionary, defender: Dictionary, hit: bool,
 	var damage := int(stats.get("unfatigued_damage",stats.damage))
 	if critical and index != 34:
 		damage = mini(120, damage * 3)
-	damage=fatigue_damage(attacker,damage)
+	damage=MapStatus.guard_damage(attacker,defender,fatigue_damage(attacker,damage))
 	if index == 14 and not _enemy(attacker) and _class_id(attacker) != 10 and distance == 1 and roll <= 20 - Items.effective_luck(attacker):
 		# L0985B5 clears the recoil flag when the wielder's own defence
 		# absorbs all recoil. That strike still damages the enemy and may crit.
-		var recoil_damage := int(attacker.get("strength", 0)) + 13 - _defence(attacker) - Items.StrongBody.bonus(attacker)
+		var recoil_defence:int=maxi(0,_defence(attacker)+Items.StrongBody.bonus(attacker)-MapStatus.defence_penalty(attacker))
+		var recoil_damage := int(attacker.get("strength", 0)) + 13 - recoil_defence
 		if recoil_damage > 0:
 			result.self_damage = recoil_damage
 			result.critical = false
@@ -382,8 +388,11 @@ static func _class_id(unit: Dictionary) -> int:
 		"archer": 12, "sniper": 13, "bow_knight": 20}.get(str(unit.get("class", "fighter")), 21))
 
 
+static func physical_defence(unit:Dictionary,attacker:Dictionary={}) -> int:
+	return maxi(0,_defence(unit)+Items.physical_defence_bonus(unit,attacker)-MapStatus.defence_penalty(unit))
+
 static func _defence(unit: Dictionary) -> int:
-	return int(unit.get("defence", unit.get("defense", 0)))+Body.Mechanical.armour_bonus(unit)
+	return int(unit.get("defence", unit.get("defense", 0)))+Body.Mechanical.armour_bonus(unit)+preload("res://core/f24_lamp.gd").combat_bonus(unit)
 
 
 static func _growth_stat(unit: Dictionary, stat: String) -> int:

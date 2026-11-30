@@ -14,7 +14,16 @@ static func metadata() -> Dictionary:
 static func variant(name: String) -> Dictionary:
 	return Programs.variant("reviewed",name)
 
+static func battle_art(actor: Dictionary) -> Dictionary:
+	var profile := key(actor)
+	var art: Dictionary = metadata().battle.get(profile,{})
+	if profile == "9_ally":
+		art = art.duplicate(false)
+		art.path = "res://assets/h25-20261126/swordsman-ally-battle.png"
+	return art
+
 static func key(actor: Dictionary) -> String:
+	if actor.get("class","")=="pegasus_knight" and int(actor.get("class_id",0))==3:return "3_ally"
 	if actor.get("side", "player") != "enemy":
 		var promoted = int(actor.get("class_id", 0)) in [23, 24] or bool(actor.get("promoted", actor.get("alm_promoted", false)))
 		if str(actor.get("id", "")) == "eileen": return "eileen_promoted" if promoted else "eileen"
@@ -62,7 +71,7 @@ static func _safe_body(actor:Dictionary,original:Dictionary)->Dictionary:
 
 static func battle(actor: Dictionary, original: Dictionary, event: Dictionary) -> Dictionary:
 	if actor.get("event_object", false): return _safe_body(actor,original)
-	var art: Dictionary = metadata().battle.get(key(actor), {})
+	var art := battle_art(actor)
 	if art.is_empty() or str(art.get("path","")).begins_with("res://assets/original/") or not ResourceLoader.exists(str(art.get("path",""))): return _safe_body(actor,original)
 	if str(event.get("attacker", "")) == str(actor.get("id", "")):
 		var weapon = str(int(event.get("weapon_index", -1)))

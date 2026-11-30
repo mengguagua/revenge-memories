@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-18",
+  "passed": true,
+  "profession-map": {
+    "count": 193,
+    "passed": true,
+    "timings": [
+      {
+        "case": "cross_rain",
+        "seconds": 2.610968
+      },
+      {
+        "case": "bastion",
+        "seconds": 1.313672
+      }
+    ],
+    "audio_errors": []
+  },
+  "regressions": {
+    "hero-map": {
+      "passed": true,
+      "count": 228
+    },
+    "healing-map": {
+      "passed": true,
+      "count": 143
+    },
+    "life-link": {
+      "passed": true,
+      "count": 32
+    },
+    "cover": {
+      "passed": true,
+      "count": 29
+    },
+    "rewind": {
+      "passed": true,
+      "count": 110
+    }
+  },
+  "render": {
+    "sizes": [
+      [
+        1280,
+        592
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "errors": []
+  },
+  "notes": [
+    "Godot production gameplay and renderer; no iPhone installation",
+    "Existing hero test actors now initialize the existing trait_moved=false transient field",
+    "Existing healing test assertion now matches the already-reviewed charge/resolve pair",
+    "New optional status fields are backward compatible; no save schema bump"
+  ]
+}

@@ -17,7 +17,7 @@ func fresh():
 	var g=State.new();g.new_game();g.save_path="/private/tmp/revenge-map-skills-20261029/fixture.json";g.world_node=3;g.start_battle(102);g.story_events.clear();return g
 func fixture(id:String="hunapu",advanced:bool=false,bow:bool=false):
 	var g=fresh();var actor=g._initial_character(id)
-	actor.side="player";actor.acted=false;actor.no_experience=true;actor.position=[8,10] if id=="hunapu" else [6,10]
+	actor.side="player";actor.acted=false;actor.trait_moved=false;actor.no_experience=true;actor.position=[8,10] if id=="hunapu" else [6,10]
 	Map.clear(actor)
 	if advanced:g.HeroProfessions.apply(actor)
 	actor.hp=int(actor.max_hp);actor.item_id=22 if bow else 0

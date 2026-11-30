@@ -5421,7 +5421,7 @@
       "slot_id": 21,
       "key": "daan",
       "name_ja": "レオ",
-      "name_zh": "工匠运输车",
+      "name_zh": "修塔工具车",
       "class": "soldier",
       "class_id": 6,
       "level": 1,
@@ -6457,10 +6457,12 @@
         13,
         14
       ],
-      "label": "控制西运输站",
+      "label": "占西运输站",
       "adjacent": false,
       "sprite": "white_flag",
-      "name_zh": "西运输站"
+      "name_zh": "占西运输站",
+      "completed_label": "西站已控制",
+      "optional": true
     },
     {
       "id": "station_n",
@@ -6469,10 +6471,12 @@
         20,
         7
       ],
-      "label": "控制北运输站",
+      "label": "占北运输站",
       "adjacent": false,
       "sprite": "white_flag",
-      "name_zh": "北运输站"
+      "name_zh": "占北运输站",
+      "completed_label": "北站已控制",
+      "optional": true
     },
     {
       "id": "cart_release",
@@ -6481,13 +6485,13 @@
         20,
         15
       ],
-      "label": "打开运输车锁",
+      "label": "查验工具车锁",
       "adjacent": true,
       "sprite": "orders_case",
       "follows_unit": "transport_cart",
       "optional": false,
       "sprite_path": "res://assets/battle_tiles/modules/grain_sacks.png",
-      "completed_label": "运输车锁已打开"
+      "completed_label": "量尺和签收单已取"
     }
   ],
   "reinforcements": [],
@@ -6511,21 +6515,19 @@
       15
     ]
   ],
-  "goal": "占领两处运输站并击败护送长；救出车上的工匠。运输车逃出北口则失败。",
-  "before": "兰斯：那不是粮车，后面关着修塔的人。／胡纳普：堵住北口，别把车烧了。",
-  "during": "占领第一站：工匠：沿海石堡还在收我们的工具。",
-  "after": "工匠：我们在转运站等你。还有人没接到。",
+  "goal": "截停军需车，查验车锁，控制任一运输站并击败护送长。军需车驶出北口或损毁即败。",
+  "before": "兰斯或运输工：北边那辆车。捆在车上的长木箱，是量塔用的尺。／护送长：谁敢拆？雷蒙统帅要给石堡交货。少一件，拿我的脑袋抵！／胡纳普：我只问一句，哪一家把自家的尺卖给你们了？／工匠：没有。那把还是我师父留下的。／胡纳普：堵住车，别放火。",
+  "during": "运输工：站上换旗了，车夫不敢再往北走。",
+  "after": "胡纳普：把尺还给人家。谁认得单子上的印，来转运站找我。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
   "visual_notes": [
-    "两格军需大道贯通南北，运输车完整车体沿路向北口行进；西站粮仓、北站仓库与车场各自围出小型装卸坪。",
-    "西南入口先接西运输站，主路可继续截车并夺北站；一格西坡林缘路绕到北站侧面，骑兵有东侧车场与大道可调动。",
-    "运输车从南站附近起步，距北口13步；第6己方回合开始每轮一格、控制任一站或打开车锁即停车的规则保持，两站与车锁仍须分别确认。"
+    "军需大道贯通南北，西南的西站与北站均有装卸坪。西坡林道通到北站侧面。"
   ],
   "tactical_notes": [
-    "运输车从第6己方回合开始北撤，每轮一格。控制任一运输站或打开车锁即可让它停车。",
-    "两处运输站和车锁都须确认，再击败护送长。保护车上工匠，运输车损毁或逃出北口都会失败。"
+    "截停军需车，查验车锁，控制任一运输站并击败护送长。军需车驶出北口或损毁即败。",
+    "西站和北站任选其一。绕到车旁先开锁也能截车，但还要夺站并击败护送长，才能把工具带出军道。"
   ],
   "transport_path": [
     [
@@ -6710,5 +6712,6 @@
   "landscape_revision": "M41 approved composition method; chapter3 west",
   "location_theme": "贯通南北的军需大道、双运输站与林坡截运支路",
   "enemy_role_hint": "兰斯：护送骑士比普通骑兵跑得更远，能走八格。把修塔的人接到队伍后方。",
-  "dialogue_revision": "2026-11-07"
+  "dialogue_revision": "2026-11-20",
+  "objective_revision": 2
 }

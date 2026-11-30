@@ -12,7 +12,8 @@ static func action(h,key:String) -> void:
  match key:
   "fifth_shield_keeper":await g.Accessories.talk(h,53)
   "fifth_ward_report":
-   await L.say(h,L.lines("H51","D51"),"late:M51_confirmed")
+   var index=0 if g.flags.get("port_order_revoked",false) else 1
+   await L.say(h,L.lines("H51","D51",index),"late:M51_confirmed,port_order_revoked")
 
   "fifth_west_report":
    await L.say(h,L.lines("H52","西门"))

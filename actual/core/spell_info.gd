@@ -38,8 +38,9 @@ static func describe(game,caster:Dictionary,id:int)->Dictionary:
 			"expel":
 				info.effect="随机驱散指定种类的敌方魔物"
 				info.stats="成功判定取决于施法者力量"
-		info.range="施法范围1格，须相邻" if Items.support_range(id).y==1 else "施法范围全地图"
-		if action in ["invoke","conjure"]:info.range="召唤范围为周围合法空格"
+		var reach=Items.support_range(id)
+		info.range="施法范围1格，须相邻" if reach.y==1 else "施法范围%d格"%reach.y if reach.y<255 else "施法范围全地图"
+		if action in ["invoke","conjure"]:info.range="召唤范围为周围合法空格" if caster.get("side","")=="enemy" else "召唤落点须为周围可步行空格"
 		info.availability="可选%d名友军"%game.support_targets(caster,id).size() if action in ["recover","physic","warp"] else "确认后施放"
 		if action=="invoke" and game.get("campaign")!=null:
 			var unavailable=game.Phantoms.reason(game,caster)

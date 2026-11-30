@@ -1,5 +1,6 @@
 extends RefCounted
 ## Short map-only presentation of an already committed MAP receipt.
+const Profession=preload("res://core/profession_map_animation.gd")
 const Healing=preload("res://core/healing_map_animation.gd")
 const ReviewFx=preload("res://core/reviewed_battle_fx.gd")
 const HookBridge=preload("res://core/hook_bridge.gd")
@@ -11,6 +12,7 @@ var elapsed=0.0
 var receipt:Dictionary={}
 var spec:Dictionary={}
 var forecast:Dictionary={}
+var profession_context:Dictionary={}
 var audit:Dictionary={}
 var _saved:Dictionary={}
 var _token=0
@@ -26,19 +28,21 @@ func reset()->void:
 	_token+=1
 	var ui=_ui()
 	if ui!=null:
+		if receipt.get("profession_map",false):ui.audio.stop_reviewed_sfx()
 		for id in _saved:
 			if _saved[id].had:ui.map_actor_alpha[id]=_saved[id].value
 			else:ui.map_actor_alpha.erase(id)
 		ui.queue_redraw()
-	_saved.clear();active=false;receipt={};spec={};forecast={}
+	_saved.clear();profession_context.clear();active=false;receipt={};spec={};forecast={}
 func prepare(value:Dictionary)->void:
-	reset();receipt=value;spec=(Healing.data() if value.get("support",false) else data()).cases[str(value.key)];active=true;elapsed=0.0
+	reset();receipt=value;spec=(Profession.data() if value.get("profession_map",false) else Healing.data() if value.get("support",false) else data()).cases[str(value.key)];active=true;elapsed=0.0
 	_sounds.clear();_contacts.clear()
 	audit={"case":str(value.key),"duration":float(spec.duration),"sounds":[],"contacts":[],"pose":0,"time":0.0}
 	var ui=_ui()
 	for id in [str(value.actor)]+value.targets.map(func(t):return str(t.id)):
 		_saved[id]={"had":ui.map_actor_alpha.has(id),"value":ui.map_actor_alpha.get(id,1.0)}
 		ui.map_actor_alpha[id]=0.0
+	if value.get("profession_map",false):Profession.prepare(self)
 func duration()->float:
 	var normal=float(spec.duration)
 	return maxf(normal,float(spec.impact)+HookBridge.DURATION) if receipt.get("opens_hook_bridge",false) else normal
@@ -46,7 +50,7 @@ func hook_bridge_frame()->int:
 	if not active or not receipt.get("opens_hook_bridge",false):return -1
 	return HookBridge.frame_at(elapsed-float(spec.impact))
 func hit_time(hit:Dictionary)->float:
-	if receipt.get("support",false) or receipt.magic:return float(spec.impact)
+	if receipt.get("profession_map",false) or receipt.get("support",false) or receipt.magic:return float(spec.impact)
 	var origin=Vector2i(receipt.actor_unit.position[0],receipt.actor_unit.position[1])
 	var p=Vector2i(hit.position[0],hit.position[1]);var d=Vector2i(receipt.facing[0],receipt.facing[1])
 	var delta=p-origin;var depth=delta.x*d.x+delta.y*d.y
@@ -60,6 +64,7 @@ func _cue(key:String, reviewed := false)->void:
 		else:ui.audio.play_sfx(key)
 func _step(t:float)->void:
 	elapsed=minf(t,duration());audit.time=elapsed;audit.pose=pose()
+	if receipt.get("profession_map",false):Profession.step(self);return
 	if receipt.get("support",false):
 		if elapsed>=float(spec.release):_cue("heal-charge",true)
 		if elapsed>=float(spec.impact):_cue("heal-resolve",true)
@@ -92,6 +97,7 @@ func play(value:Dictionary)->void:
 		ui.queue_redraw()
 	reset()
 func pose()->int:
+	if receipt.get("profession_map",false):return Profession.pose(self)
 	var frame=0
 	for point in spec.actor.timeline:
 		if elapsed<float(point[0]):break
@@ -121,6 +127,7 @@ func draw_ranges()->void:
 	if ui==null:return
 	var preview=receipt if active else forecast
 	if preview.is_empty():return
+	if preview.get("profession_map",false):Profession.ranges(self,preview);return
 	if preview.get("support",false):Healing.ranges(self,preview);return
 	for cell in preview.get("cells",[]):
 		ui.draw_rect(Rect2(ui._battle_cell_screen(cell)+Vector2.ONE,Vector2(14,14)),Color(.35,.72,.85,.13 if active else .28) if preview.get("male",false) else Color(.95,.45,.2,.12 if active else .25))
@@ -129,6 +136,7 @@ func draw_ranges()->void:
 func draw()->void:
 	var ui=_ui()
 	if ui==null or not active:return
+	if receipt.get("profession_map",false):Profession.draw(self);return
 	if receipt.get("support",false):Healing.draw(self);return
 	_base_transform()
 	var hero=_point(receipt.actor_unit.position);var center=_point(receipt.center)

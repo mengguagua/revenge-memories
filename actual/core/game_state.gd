@@ -5,6 +5,7 @@ const ChapterFive = preload("res://core/chapter5_rules.gd")
 const ChapterFour = preload("res://core/chapter4_rules.gd")
 const ChapterThree = preload("res://core/chapter3_rules.gd")
 const ChapterTwo = preload("res://core/chapter2_rules.gd")
+const F24Lamp = preload("res://core/f24_lamp.gd")
 const ChapterTwoStory = preload("res://core/chapter2_tail_story.gd")
 const Equipment = preload("res://core/equipment_supply.gd")
 const Casualties = preload("res://core/casualty_rules.gd")
@@ -26,6 +27,7 @@ const LifeLink = preload("res://core/life_link_rules.gd")
 const Knockback = preload("res://core/knockback_rules.gd")
 const Battlefield = preload("res://core/battlefield_tactics.gd")
 const Training = preload("res://core/training_rules.gd")
+const Shop = preload("res://core/shop_rules.gd")
 const MapSkills = preload("res://core/map_skills.gd")
 const VisitBuildings = preload("res://core/visit_buildings.gd")
 const Rewind = preload("res://core/battle_rewind.gd")
@@ -34,6 +36,8 @@ const M15Story = preload("res://core/m15_story.gd")
 const Mechanical=preload("res://core/mechanical_puppets.gd")
 const ShipInterception=preload("res://core/ship_interception.gd")
 const Phantoms=preload("res://core/phantom_rules.gd")
+const SeaCaveTides=preload("res://core/sea_cave_tides.gd")
+const SeaCaveBoss=preload("res://core/sea_cave_boss.gd")
 const CAMPAIGN_ID := "revenge-memories-1"
 const SAVE_FIELDS := ["chapter","route","parties","route_positions","previous_world_node","convoy","hub_id","hub_position","battle_return","battle_settled","story_events","stage_id","world_node","cleared_stages","roster","battle_start_snapshot","victory_rewards","flags","party","mode","units","phase","turn","rng_state","frame_counter","kills","selected_id","cursor","move_origin","battle_outcome"]
 var campaign: Dictionary
@@ -177,7 +181,10 @@ func exit_marker() -> Dictionary:
 	if Training.active(self):return {"position":battle_data.training_target.duplicate(),"label":"演习据点"}
 	if stage_id==501:return {"position":battle_data.exit,"label":"南侧后撤门"}
 	if stage_id==511:return {"position":battle_data.exit,"label":"南门交接点"}
-	if stage_id in [401,407,412]:return {"position":battle_data.exit,"label":"南口接应" if stage_id==401 else "古道出口" if stage_id==407 else "己方船口"}
+	if stage_id in [401,407,412]:
+		var target_id={401:"rest_station",407:"dry_3",412:"landing"}[stage_id]
+		for obj in battle_data.objects:
+			if obj.id==target_id:return {"position":obj.position,"label":{401:"粮仓旗",407:"高台回船灯",412:"船口核礁处"}[stage_id]}
 	if stage_id in [301,302,304,305]:return {"position":battle_data.exit,"label":"西门出口" if stage_id==301 else "运输车北口" if stage_id==302 else "己方船口" if stage_id==304 else "盐路出口"}
 	if stage_id==112:return {"position":battle_data.targets[0],"label":"药车目的地"}
 	if stage_id==105:return {"position":battle_data.exit,"label":"北门敌军退路"}
@@ -319,6 +326,7 @@ func retry_battle() -> bool:
 	ChapterTwo.restore_s21_combatants(self)
 	ChapterTwo.prepare_f22_prisoners(stage_id,units)
 	ChapterTwo.restore_f23_camp(self)
+	ChapterThree.restore_story_objectives(self)
 	ChapterTwoStory.restore(self)
 	cursor=pos(find_unit(leader_id()));victory_rewards.clear();ShipInterception.prepare(self,units,true);ShipInterception.restore(self);Battlefield.restore(self);Cover.refresh(self)
 	_refresh_chapter_one_opening()
@@ -480,6 +488,7 @@ func living(side: String) -> Array:
 	return result
 
 func can_attack(unit: Dictionary,other: Dictionary) -> bool:
+	if MapSkills.Status.forbidden_target(unit,other):return false
 	if stage_id==112 and Medicine.is_staff(other):return false
 	# A held captive belongs to the guard's own prison detail until released.
 	# This controls target intent only; HP, damage and position stay ordinary.
@@ -487,16 +496,59 @@ func can_attack(unit: Dictionary,other: Dictionary) -> bool:
 	return super.can_attack(unit,other)
 
 func ai_action(unit: Dictionary,gather: bool=false) -> Dictionary:
+	MapSkills.Status.refresh(self)
+	if MapSkills.Status.active(unit,"map_taunt_until_turn"):
+		return _map_taunt_action(unit,gather)
 	var previous_context=_guard_target_context
 	_guard_target_context=(stage_id in [103,105,202,205] or stage_id>=300) and unit.get("side","")=="enemy"
 	var action=_campaign_ai_action(unit,gather)
 	_guard_target_context=previous_context
 	return action
 
+func _map_taunt_action(unit:Dictionary,gather:bool=false)->Dictionary:
+	var result={"destination":pos(unit),"target":"","spell_id":-1,"support":false,"teleport":false,"reason":"map_taunt"}
+	var target=find_unit(str(unit.get("map_taunt_target","")))
+	if target.is_empty() or int(unit.get("hp",0))<=0 or unit.get("acted",false):return result
+	var actor=unit.duplicate(true);actor.erase("weapon_index")
+	var fixed=Rules.platform_bow(combatant_at(actor,pos(actor)))
+	var graph={"costs":{pos(actor):0},"previous":{}} if fixed else reachable(actor)
+	var best=INF
+	for cell in graph.costs:
+		if not can_stop(actor,cell):continue
+		var from_cell=combatant_at(actor,cell);var d=absi(cell.x-pos(target).x)+absi(cell.y-pos(target).y)
+		if not gather and Rules.can_attack(from_cell,d) and not Rules.attack_blocked(from_cell,target):
+			var cost=float(graph.costs[cell])+float(terrain_avoid(cell))*(-.01)
+			if cost<best:best=cost;result.destination=cell;result.target=str(target.id)
+	if not str(result.target).is_empty() or fixed:return result
+	var full=reachable(actor,true);var goal=pos(actor);var cheapest=INF
+	for cell in full.costs:
+		if not can_stop(actor,cell) or float(full.costs[cell])>=cheapest:continue
+		var d=absi(cell.x-pos(target).x)+absi(cell.y-pos(target).y)
+		if Rules.can_attack(combatant_at(actor,cell),d) and not Rules.attack_blocked(actor,target):goal=cell;cheapest=float(full.costs[cell])
+	if goal!=pos(actor):
+		var path=[goal]
+		while path[0]!=pos(actor):
+			if not full.previous.has(path[0]):return result
+			path.push_front(full.previous[path[0]])
+		for cell in path:
+			if graph.costs.has(cell) and can_stop(actor,cell):result.destination=cell
+	else:
+		var distance=absi(pos(actor).x-pos(target).x)+absi(pos(actor).y-pos(target).y)
+		for cell in graph.costs:
+			var d=absi(cell.x-pos(target).x)+absi(cell.y-pos(target).y)
+			if can_stop(actor,cell) and d<distance:distance=d;result.destination=cell
+	return result
+
 func _campaign_ai_action(unit: Dictionary,gather: bool=false) -> Dictionary:
 	if ShipInterception.applies(self,unit):return ShipInterception.action(self,unit,gather)
 	if ChapterTwo.s21_patient(self,unit):return _toward(unit,Vector2i(battle_data.exit[0],battle_data.exit[1]),true)
 	if Training.active(self):return super.ai_action(unit,gather)
+	if turn<CampaignTactics.boss_advance_turn(self,unit):
+		var telegraphed=Battlefield.action(self,unit,gather)
+		return EnemyRoles.base(self,unit) if telegraphed.is_empty() else telegraphed
+	if not gather:
+		var healing=F24Lamp.heal_action(self,unit)
+		if not healing.is_empty():return healing
 	var mechanical_action=Mechanical.action(self,unit,gather)
 	if not mechanical_action.is_empty():return mechanical_action
 	var battlefield_action=Battlefield.action(self,unit,gather)
@@ -543,7 +595,9 @@ func _campaign_ai_action(unit: Dictionary,gather: bool=false) -> Dictionary:
 	if not ranged.is_empty():return ranged
 	return super.ai_action(unit,gather)
 func apply_ai_special(caster: Dictionary,action: Dictionary) -> Dictionary:
+	if str(action.get("special",""))==F24Lamp.HEAL_ACTION:return F24Lamp.apply_heal(self,caster)
 	if str(action.get("special",""))=="battlefield_release":return Battlefield.apply_special(self,caster,action)
+	if str(action.get("special",""))==SeaCaveBoss.SPECIAL:return SeaCaveBoss.summon(self,caster)
 	if str(action.get("special","")) in ["campaign_blink","campaign_summon"]:return EnemyRoles.apply_special(self,caster,action)
 	return super.apply_ai_special(caster,action)
 
@@ -576,6 +630,7 @@ func commit_strike(event: Dictionary) -> void:
 		super.commit_strike({"attacker":str(event.attacker),"defender":str(cover.unit),"hp_after":int(cover.hp_after)})
 		log_lines.append(str(guard.get("name_zh","同伴"))+"掩护分担"+str(int(cover.damage))+"伤害")
 	LifeLink.commit(self,event)
+	MapSkills.Status.refresh(self)
 	Cover.refresh(self)
 	Mechanical.refresh(self)
 	preload("res://core/late_battle_dialogue.gd").after_action(self)
@@ -671,7 +726,7 @@ func next_phase() -> void:
 		for u in living("player"):Traits.end_action(u)
 	MapSkills.expire_after_player_phase(self)
 	if Training.active(self):
-		Training.before_phase(self);_advance_phase();MapSkills.StrongBody.expire_at_player_start(self);Cover.refresh(self,phase=="player");check_outcome();Rewind.record(self);return
+		Training.before_phase(self);_advance_phase();MapSkills.StrongBody.expire_at_player_start(self);MapSkills.Status.refresh(self);Cover.refresh(self,phase=="player");check_outcome();Rewind.record(self);return
 	ChapterTwo.before_phase(self)
 	if not battle_outcome.is_empty():return
 	var object_hp={}
@@ -679,7 +734,9 @@ func next_phase() -> void:
 		if unit.get("event_object",false):object_hp[str(unit.id)]=int(unit.hp)
 	Mechanical.phase_end(self)
 	_advance_phase()
+	SeaCaveTides.on_turn(self)
 	MapSkills.StrongBody.expire_at_player_start(self)
+	MapSkills.Status.refresh(self)
 	Cover.refresh(self,phase=="player")
 	for id in object_hp:find_unit(id).hp=object_hp[id]
 	ChapterTwo.after_phase(self)
@@ -754,6 +811,8 @@ func escort_hint(unit: Dictionary) -> String:
 	return hint
 
 func interaction_hint(cell: Vector2i) -> Dictionary:
+	if F24Lamp.enabled(self) and cell==F24Lamp.capture_cell(self):
+		return {"text":"守灯人小屋 · 白灯" if F24Lamp.white(self) else "守灯人小屋 · 红灯","available":false}
 	if MapSkills.HookBridge.closed_at(self,cell):
 		return {"text":"艾琳的焰环可烧断束绳","available":true}
 	if ArrowPlatforms.has_at(battle_data,cell):
@@ -783,12 +842,38 @@ func interaction_hint(cell: Vector2i) -> Dictionary:
 		if stage_id==405:done=flags.get("quest",{}).get("wells",{}).get(str(object.id),false)
 		if stage_id in [406,411] and flags.get("quest",{}).get("record_lost",false) and object.id in ["observatory_record","black_register"]:
 			return {"object_id":str(object.id),"text":"记录已焚毁","available":false}
-		if done:return {"object_id":str(object.id),"text":"已访问" if kind=="visit" else "已完成","available":false}
+		if kind=="signal" and object.id=="beacon":
+			if not ChapterTwo._beacon_enemy(self).is_empty():
+				return {"object_id":"beacon","text":"灯座被敌军占据" if done else "先击退灯座上的守兵","available":false}
+			if not done:return {"object_id":"beacon","text":"换回白灯 · 格上行动","available":true}
+		if done:return {"object_id":str(object.id),"text":str(object.get("completed_label","已访问" if kind=="visit" else "已完成")),"available":false}
+		var reason=_objective_wait_reason(str(object.id),find_unit(selected_id))
+		if not reason.is_empty():return {"object_id":str(object.id),"text":reason,"available":false}
 		var text="可访问 · 门前行动" if kind=="visit" else "可占领 · 格上行动" if kind=="occupy" else "可开门 · 邻格行动" if kind=="door" else "可救援 · 邻格行动" if kind=="rescue" else "可交互 · 行动菜单"
 		return {"object_id":str(object.id),"text":text,"available":true}
 	for module in modules:
 		if module.get("cells",[]).any(func(point):return Vector2i(point[0],point[1])==cell):return {"text":"仅作地形","available":false}
 	return {}
+
+func _objective_wait_reason(id:String, actor:Dictionary) -> String:
+	var used:Dictionary=flags.get("quest",{}).get("objects",{})
+	match id:
+		"beacon":
+			if ChapterTwo.beacon_needs_retake(self) and not ChapterTwo._beacon_enemy(self).is_empty():return "先击退灯座上的守兵"
+		"guide_notes":
+			if stage_id==305 and not actor.is_empty() and actor.id!="eileen":return "由艾琳取抄单绕关"
+		"clinic_note","landing":
+			if stage_id==412:
+				if not actor.is_empty() and actor.id!="eileen":return "由艾琳携原簿核图"
+				if id=="landing" and not used.get("clinic_note",false):return "先到诊疗屋查原簿"
+		"regulation_record":
+			if not (used.get("workers_gate",false) and used.get("control_array",false)):return "先接通工房和中央阵台"
+		"south_gate":
+			if stage_id==401 and not used.get("rest_station",false):return "先揭开粮仓封条"
+		"port_order":
+			if not ChapterThree.boss_down(self):return "先击败雷蒙"
+			if not actor.is_empty() and actor.id!="hunapu":return "由胡纳普到令案前撤令"
+	return ""
 
 func interactions_for(unit: Dictionary) -> Array:
 	var result=[]
@@ -803,6 +888,7 @@ func interactions_for(unit: Dictionary) -> Array:
 	for obj in battle_data.objects:
 		if obj.get("map_only",false):continue
 		if stage_id in [406,411] and flags.quest.get("record_lost",false) and obj.id in ["observatory_record","black_register"]:continue
+		if not _objective_wait_reason(str(obj.id),unit).is_empty():continue
 		if obj.has("follows_unit"):
 			var followed=find_unit(str(obj.follows_unit))
 			if not followed.is_empty():obj.position=followed.position.duplicate()
@@ -1121,8 +1207,10 @@ func load_game() -> bool:
 		Casualties.migrate(s)
 		if not SaveValidation.campaign_valid(self,s,SAVE_FIELDS):return false
 	HeroProfessions.upgrade_checkpoint(s)
+	ChapterTwo.upgrade_shia_checkpoint(s)
 	Inventory.reconcile_checkpoint(s)
 	if not SaveValidation.campaign_valid(self,s,SAVE_FIELDS):return false
+	Shop.migrate_checkpoint(s)
 	for key in SAVE_FIELDS:
 		if key in ["hub_position","cursor","move_origin"]:set(key,Vector2i(s[key][0],s[key][1]))
 		elif key=="cleared_stages":cleared_stages=s[key].map(func(v):return int(v))
@@ -1184,6 +1272,7 @@ func load_game() -> bool:
 	Battlefield.restore(self)
 	Cover.refresh(self)
 	Rewind.load_legacy(self)
+	MapSkills.Status.refresh(self)
 	ShipInterception.queue_duty(self)
 	_casualty_legacy_path=save_path if previous_schema<3 else ""
 	var journal=s.get("journal",{})
@@ -1193,14 +1282,17 @@ func load_game() -> bool:
 
 func _restore_battle_geometry() -> void:
 	phase_recoveries.clear()
+	SeaCaveTides.restore(self)
 	ChapterTwo.prepare_f22_prisoners(stage_id,units)
 	ChapterTwo.restore_f23_camp(self)
+	ChapterThree.restore_story_objectives(self)
 	EnemyExperience.prepare_stage(battle_data)
 	EnemyExperience.prepare(stage_id,units)
 	ShipInterception.restore(self)
 	ChapterTwo.restore_s21_combatants(self)
 	ChapterTwo.restore_f22_dialogue(self)
 	ChapterTwoStory.restore(self)
+	F24Lamp.sync_bonuses(self)
 	# Both loading and rewinding rebuild mutable geometry from the same quest.
 	for o in battle_data.objects:
 		if stage_id==211 and o.id=="S21_visit_0":

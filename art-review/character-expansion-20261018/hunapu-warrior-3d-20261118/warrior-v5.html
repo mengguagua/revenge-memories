@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>胡纳普 · 战士｜发束与四项动作</title>
+  <link rel="stylesheet" href="head-v2/review.css">
+  <link rel="stylesheet" href="motion-v5/review.css">
+  <script src="motion-v5/review.js" defer></script>
+</head>
+<body>
+<main>
+  <nav class="trail" aria-label="当前位置"><a href="../index.html">角色重绘 · 全动作对照</a><span aria-hidden="true">／</span><span>战斗地图角色详情</span></nav>
+  <header class="mast">
+    <div><h1>胡纳普<span> · </span>战士</h1><p class="subtitle">发束精修与角色动作 · 第五版</p></div>
+    <div class="downloads"><a class="primary" href="motion-v5/hunapu-warrior.blend" download>下载带动作的 Blender 模型 <span aria-hidden="true">↓</span></a><a class="secondary" href="motion-v5/warrior-modeling-skills.zip" download>下载建模与动作技能 <span aria-hidden="true">↓</span></a></div>
+  </header>
+
+  <section class="panel review-section" id="actions" aria-labelledby="motion-title">
+    <div class="section-top"><h2 id="motion-title">动作展示</h2><div class="switch" aria-label="动作观察方向"><button data-camera="hero" aria-pressed="true">斜前</button><button data-camera="sword" aria-pressed="false">持剑侧</button></div></div>
+    <div class="motion-layout">
+      <div class="player-column">
+        <div class="motion-screen">
+          <video id="motion-player" class="motion-film" playsinline muted preload="auto" width="672" height="448" poster="motion-v5/media/walk-hero-first.webp" aria-label="胡纳普走动，斜前视角"></video>
+          <canvas id="decoded-frame" width="672" height="448" hidden aria-hidden="true"></canvas>
+          <img id="motion-cover" src="motion-v5/media/walk-hero-first.webp" width="672" height="448" alt="" aria-hidden="true">
+        </div>
+        <div class="transport-v5" aria-label="动作播放">
+          <button id="play" class="play" aria-pressed="false">播放</button>
+          <button id="step-back" aria-label="上一帧">‹</button>
+          <input id="motion-frame" type="range" min="0" max="39" step="1" value="0" aria-label="动作帧">
+          <button id="step-forward" aria-label="下一帧">›</button>
+          <output id="frame-count" aria-label="当前帧和总帧数" for="motion-frame">1 / 40</output>
+          <select id="rate" aria-label="播放速度"><option value="1">1×</option><option value=".5">0.5×</option></select>
+        </div>
+        <p id="clip-note" class="clip-note">双脚交替承重。相机跟随角色，地面格线显示这一轮步幅。</p>
+      </div>
+      <div class="clip-list" aria-label="选择动作">
+        <button class="clip-choice" data-clip="walk" aria-pressed="true"><img src="motion-v5/media/walk-hero.webp" alt=""><span class="clip-copy"><strong>走动</strong><small>循环 · 40 帧</small></span></button>
+        <button class="clip-choice" data-clip="run" aria-pressed="false"><img src="motion-v5/media/run-hero.webp" alt=""><span class="clip-copy"><strong>跑动</strong><small>循环 · 28 帧</small></span></button>
+        <button class="clip-choice" data-clip="slash" aria-pressed="false"><img src="motion-v5/media/slash-hero.webp" alt=""><span class="clip-copy"><strong>斩击</strong><small>单次 · 47 帧</small></span></button>
+        <button class="clip-choice" data-clip="jump" aria-pressed="false"><img src="motion-v5/media/jump-hero.webp" alt=""><span class="clip-copy"><strong>跳跃</strong><small>单次 · 63 帧</small></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel review-section" id="hair" aria-labelledby="hair-title">
+    <div class="section-top"><div><h2 id="hair-title">发束近看</h2><p class="sub">钴蓝主束沿原画向后掠开。额角、耳后和后枕各有长短不同的分梢，耳轮上方保留暗发。</p></div>
+      <label class="select-label">观察角度<select id="hair-view"><option value="near">拔剑原画机位</option><option value="far">反侧斜前</option><option value="front">角色正面</option><option value="right">右侧面</option><option value="left">左侧面</option><option value="right-back">右后方</option><option value="left-back">左后方</option><option value="back">后枕</option></select></label>
+    </div>
+    <div class="hair-pair"><figure><div><img id="hair-old" src="motion-v5/media/hair-old-near.webp" alt="上一版发型，拔剑原画机位"></div><figcaption>上一版</figcaption></figure><figure><div><img id="hair-new" src="motion-v5/media/hair-new-near.webp" alt="本次发束，拔剑原画机位"></div><figcaption>本次</figcaption></figure></div>
+    <details><summary>整套现成发型的试戴对照</summary>
+      <div class="trial-grid-v5">
+        <figure><div><img class="pixel" src="head-v3/media/art-source.webp" alt="游戏原画，后掠短发"></div><figcaption>游戏原画</figcaption></figure>
+        <figure><div><img src="motion-v5/media/hair-donor-near.webp" alt="角色试戴并染成钴蓝色的完整 CC0 样本发型"></div><figcaption>现成男发整套试戴</figcaption></figure>
+        <figure><div><img src="motion-v5/media/hair-new-near.webp" alt="保留角色主束，使用供体细发片的最终模型"></div><figcaption>选用发片后重塑</figcaption></figure>
+      </div>
+      <p>试戴的是 pixiv 的 <span lang="en">HairSample_Male</span>。整套发型的刘海垂直、后脑较短。最终从中选取 17 个不同的原始发片，沿战士自己的发势塑成 43 束可编辑细发。4 根发梢骨只带动外层，眼边刘海和耳侧底发直接跟随头骨。<a href="https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use">pixiv 的样本授权表</a></p>
+    </details>
+  </section>
+
+  <section class="panel review-section" id="native" aria-labelledby="native-title">
+    <div class="section-top"><div><h2 id="native-title">战斗地图展示尺寸</h2><p class="sub">头像按 48 × 48 渲染并整理色块。全身采用 120 × 144 原生像素，与上方播放器的机位、动作和帧数同步。</p></div>
+      <div class="switch" aria-label="像素预览底色"><button data-pixel-bg="blue" aria-pressed="true">原底色</button><button data-pixel-bg="dark" aria-pressed="false">深底</button><button data-pixel-bg="light" aria-pressed="false">浅底</button></div></div>
+    <div class="native-v5" id="native-row" data-bg="blue">
+      <figure><div><img src="motion-v5/media/portrait-48.png" width="48" height="48" alt="原生一倍头像"></div><figcaption>头像 · 原生 1×</figcaption></figure>
+      <figure><div><img src="motion-v5/media/portrait-48.png" width="144" height="144" alt="游戏手机布局三倍头像"></div><figcaption>手机头像 · 3×</figcaption></figure>
+      <figure><div><canvas id="pixel-action" width="120" height="144" role="img" aria-label="走动的原生像素动作"></canvas></div><figcaption id="pixel-caption">走动 · 斜前 · 120 × 144</figcaption></figure>
+    </div>
+    <details id="slots"><summary>查看原角色详情槽中的头像</summary><div class="screen-tools"><div class="switch" aria-label="详情布局"><button data-slot="compact" aria-pressed="true">手机布局</button><button data-slot="pc" aria-pressed="false">桌面布局</button></div></div>
+      <figure class="screen-shot"><img id="slot-img" src="motion-v5/media/detail-compact.webp" alt="手机角色详情的离线头像试摆"><figcaption>使用原游戏截图，仅在头像槽内试摆。</figcaption></figure>
+    </details>
+  </section>
+
+  <section class="panel review-section" id="production" aria-labelledby="production-title">
+    <h2 id="production-title">制作记录</h2>
+    <details id="critique"><summary>首版挑刺与修正</summary>
+      <ul class="audit-notes">
+        <li>整发试戴改了头型，第一轮拆出的细束又像圆管。定稿用较扁的横截面，把改变剪影的分梢做成网格，把较细的亮面和暗缝画回发束表面。后枕一束曾在跨过 ±180° 时绕过整头，已按连续路径重排。</li>
+        <li>首版斩击有 10 帧剑尖低于地面。按源动作的食指、小指根部与腕骨重新对齐持剑左手后，整段最低点高于地面。收势时把靴底的旋转移到抬跟阶段。</li>
+        <li>深蹲时裤腿会露出裙片。根据角色腿长收浅落地缓冲，让裙片从腰部向下逐渐随腿抬起，再逐帧核对剑、盾、靴底和着地时刻。</li>
+      </ul>
+      <div class="proof-v5"><figure><img src="motion-v5/media/slash-check-old.webp" alt="首版斩击检查帧，剑尖进入地面参考线下方"><figcaption>首版 · 斩击第 17 帧</figcaption></figure><figure><img src="motion-v5/media/slash-check-new.webp" alt="同一机位修正后，剑尖高于地面"><figcaption>本次 · 同一帧</figcaption></figure></div>
+      <p>横线为角色脚下的地面。记录区分双脚同时腾空、脚底贴地顶点的位移、实际网格相交和刚性装备归属。<a href="motion-v5/model-audit.json">查看模型与动作核对记录</a></p>
+    </details>
+    <details id="tools"><summary>现成资产、开源工具与付费选项</summary>
+      <p><strong>本次采用 Quaternius 的免费 Standard 动作包。</strong> 文件列出 43 个动作条目，含 T 姿基准。本次取走路、慢跑和一次挥剑，镜像挥剑动作以匹配左手。跳跃用起跳、空中和落地三段组合，并补上角色的离地轨迹。原包与发型样本均为 CC0。<a href="https://quaternius.itch.io/universal-animation-library">作者下载页与档位</a> · <a href="https://quaternius.com/packs/universalanimationlibrary.html">动作库与授权</a></p>
+      <p><strong>Auto-Rig Pro</strong> 的商业完整版支持建骨架、蒙皮和 Remap 重定向。<strong>Mixamo</strong> 对符合条件的 Adobe ID 免费，Adobe FAQ 同时列有中国地区代码账号的使用限制。这份模型在本机用 Blender 原生骨架、权重组和 Action 完成。<a href="https://www.lucky3d.fr/auto-rig-pro/doc/">Auto-Rig Pro 官方文档</a> · <a href="https://superhivemarket.com/products/auto-rig-pro">官方商店</a> · <a href="https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html">Adobe Mixamo FAQ</a></p>
+      <p>GitHub 星标于 2026 年 11 月 18 日核对。工具按用途比较，素材按具体文件的许可选择。</p>
+      <table class="source-table"><thead><tr><th>项目</th><th>星标</th><th>适用范围</th></tr></thead><tbody>
+        <tr><td><a href="https://github.com/absolute-quantum/cats-blender-plugin">CATS Blender Plugin</a></td><td>4,140</td><td>已有角色的模型整理、骨架处理和合并。</td></tr>
+        <tr><td><a href="https://github.com/EL4CTEO/blender-skills">blender-skills</a></td><td>2,137</td><td>Blender 制作工作流和指导文档。</td></tr>
+        <tr><td><a href="https://github.com/saturday06/VRM-Addon-for-Blender">VRM Add-on for Blender</a></td><td>1,745</td><td>导入、编辑或导出带发片、骨架与 UV 的 VRM 角色。</td></tr>
+        <tr><td><a href="https://github.com/Rokoko/rokoko-studio-live-blender">Rokoko Blender 插件</a></td><td>520</td><td>动作数据与已有骨架之间的重定向。</td></tr>
+        <tr><td><a href="https://github.com/madjin/vrm-samples/blob/master/vroid/beta/HairSample_Male.vrm">VRM Samples</a></td><td>97</td><td>实际使用的男发样本镜像，文件内标记为 CC0。</td></tr>
+        <tr><td><a href="https://github.com/riel-gab/hairmesh">HairMesh</a></td><td>67</td><td>按引导线制作风格化发束，适合自行设计剪影。</td></tr>
+      </tbody></table>
+    </details>
+    <details id="files"><summary>在 Blender 中播放与编辑</summary>
+      <p>打开模型后按空格播放。时间线依次放有展示待机、走动、跑动、斩击和跳跃的标记。四项动作各自保存为可编辑的 Action，走动和跑动保留根位移。G 相机跟随水平移动，D 为原生头像机位。</p>
+      <p>选择身体骨架可以编辑 34 根骨骼。剑盾各有刚性固定点，衣甲与发梢在单独的骨骼集合中。斩击对应基础战士的一次普通攻击，起始装备为铜剑。预览第 14 帧供接触时机对照，游戏原动画的接触事件在第 90 个逻辑刻。</p>
+      <div class="links"><a href="motion-v5/hunapu-warrior.blend" download>模型与独立动作</a><a href="motion-v5/warrior-modeling-skills.zip" download>头部和动作技能包</a><a id="native-download" href="motion-v5/media/walk-native.webp" download>下载当前动作的斜前像素动画</a><a href="motion-v5/sources.json">资产来源与版本</a><a href="motion-v5/asset-inventory.json">媒体与像素规格</a></div>
+    </details>
+    <nav class="history" aria-label="历史版本"><a href="warrior-v4.html">第四版 · 耳际与握剑手</a><a href="warrior-v3.html">第三版 · 发型与立领</a><a href="warrior-v2.html">第二版 · 头部</a><a href="warrior-v1.html">初版</a></nav>
+  </section>
+</main>
+</body>
+</html>

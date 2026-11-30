@@ -64,3 +64,11 @@
 新增 `#phantom-magic` 中英日专题、三个等级的点击播放预览、9张PC画面与14张职业肖像。首页直达入口指向专题，原有更新仍保留。133个服务器公开文件校验通过，公网30个更新资源与本地SHA-256一致，三段新视频Range均返回206并命中缓存。上一版本 `20261113-102549` 保留。
 
 未改动Nginx、DNS和TLS。报告：`../reports/deployment-phantom-20261113.json`、`../reports/phantom-public-20261113.json`、`../reports/phantom-browser-20261113.json`。回滚记录：`/srv/www/revenge-web/backups/20261113-142503-previous.txt`。
+
+## 2026-11-18 · 战斗与成长更新
+
+版本 `20261118-172337` 已上线，上一版本 `20261113-142503` 保留。首页直达 `#november-update` 三语专题，包含 16 张 PC 实机截图与 4 段实机演示，以及「十字箭雨」「镇阵·战吼」各一张截图和一段视频，标注为开发预览。视频点击后开始播放。
+
+服务器校验通过 157 个发布文件。公网 28 个更新资源与发布包的 SHA-256 一致，六段视频的分段请求均返回 206。浏览器核对了 320 和 390 像素宽的排版、六个本地播放入口与三段线上完整播放。
+
+报告见 `../reports/deployment-20261118.json`、`../reports/november-public-20261118.json`、`../reports/november-browser-20261118.json`。旧版本指向记录在 `/srv/www/revenge-web/backups/20261118-172337-previous.txt`。

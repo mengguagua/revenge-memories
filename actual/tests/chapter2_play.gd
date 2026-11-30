@@ -219,14 +219,17 @@ func snapshot(name: String) -> void:
  ui.game.save_path=old
  checkpoints.append({"name":name,"save":file,"view":ui.view,"stage":ui.game.stage_id,"turn":ui.game.turn})
 
-func equip_from_convoy(id: String,item: int) -> void:
+func equip_from_convoy(id: String,item: int,replace: bool=false) -> void:
  var member=ui.game.roster.get(id,{})
- if member.is_empty() or member.get("dead",false) or int(member.get("item_id",0))!=0:return
+ if member.is_empty() or member.get("dead",false) or (not replace and int(member.get("item_id",0))!=0):return
  var stored=ui.game.convoy[ui.game.route];var index=-1
  for i in range(stored.size()):
   if int(stored[i])==item:index=i;break
  if index<0:return
- key(KEY_S);choose("new:camp");choose("camp:convoy");choose("camp:withdraw");choose("camp:withdraw_item:"+str(index));choose("camp:withdraw_member:"+id);await settle()
+ key(KEY_Z);choose("new:camp");choose("camp:convoy");choose("camp:withdraw");choose("camp:withdraw_item:"+str(index))
+ if ui.view!="equipment_members" or not ui.equipment_screen.members.has(id):record_failure("Equipment recipient unavailable: "+id);return
+ while ui.equipment_screen.members[ui.equipment_screen.selected]!=id:key(KEY_DOWN)
+ key(KEY_Z);key(KEY_Z);await settle()
  if int(ui.game.roster[id].item_id)!=item:record_failure("Actual equipment menu did not equip "+id);return
  operations.append({"kind":"actual convoy equipment","unit":id,"item":item,"node":ui.game.world_node})
  if not ui.menu_items.is_empty():key(KEY_X)
@@ -235,10 +238,10 @@ func prepare_east() -> void:
  if ui.game.roster.has("roan") and not ui.game.roster.roan.get("dead",false):
   for id in ui.game.party:
    if id=="roan" or ui.game.roster[id].get("dead",false) or int(ui.game.roster[id].get("item_id",0))!=21:continue
-   key(KEY_S);choose("new:camp");choose("camp:trade");choose("camp:trade_first:"+id);choose("camp:trade_second:roan");await settle()
-   if int(ui.game.roster.roan.item_id)!=21:record_failure("Actual trade did not give holy bow to archer")
-   operations.append({"kind":"actual equipment trade","first":id,"second":"roan","item_to_roan":21})
+   key(KEY_Z);choose("new:camp");choose("camp:convoy");choose("camp:deposit");choose("camp:deposit_member:"+id);await settle()
    if not ui.menu_items.is_empty():key(KEY_X)
+   await equip_from_convoy("roan",21,true)
+   if int(ui.game.roster.roan.item_id)!=21:record_failure("Actual convoy transfer did not give holy bow to archer")
  await equip_from_convoy("lord",4)
  await equip_from_convoy("carlo",49)
  await equip_from_convoy("roan",21 if ui.game.flags.get("F25_holy_bow_taken",false) else 49)
@@ -301,9 +304,9 @@ func post_battle(stage: int) -> void:
   204:
    await hub_action("islanders_settle");await invite("shia")
    await hub_action("resistance_spring");choose("hub:east_spring_eileen");await settle()
-   await hub_action("east_training");choose("hub:east_magic_info");await settle();await hub_action("r05")
+   await hub_action("east_training");choose("hub:east_magic_info");await settle()
   205:
-   await hub_action("chart_recover");await hub_action("holy_bow");await hub_action("harbor_patients");await hub_action("r05")
+   await hub_action("chart_recover");await hub_action("holy_bow");await hub_action("harbor_patients")
    await hub_action("ancient_departure");choose("hub:east_sail_confirm");await settle()
   206:
    await snapshot("arrival-hub");await hub_action("arrival_captain");await hub_action("east_finale");await snapshot("chapter-end")

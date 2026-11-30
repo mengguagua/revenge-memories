@@ -29,7 +29,9 @@ static func profile(id: int) -> Dictionary:
 static func is_body(unit: Dictionary) -> bool:
  if str(unit.get("side",unit.get("team","")))!="enemy":return false
  if Mechanical.is_puppet(unit):return true
- return int(unit.get("class_id",0)) in [3,5] or (int(unit.get("class_id",0))==21 and bool(unit.get("campaign_final_boss",false)))
+ var class_id=int(unit.get("class_id",0))
+ if class_id==3:return unit.get("class","")!="pegasus_knight"
+ return class_id==5 or (class_id==21 and bool(unit.get("campaign_final_boss",false)))
 
 static func selected(unit: Dictionary, distance: int = 0, counter: bool = false) -> int:
  if not is_body(unit):return 0
@@ -55,6 +57,7 @@ static func armour(unit: Dictionary) -> int:
  return 5 if is_body(unit) and unit.get("body_armour","")=="thick_stone" else 0
 
 static func description(unit: Dictionary) -> String:
+ if Mechanical.is_cyclops(unit) and unit.has("f24_lamp"):return "棱环脉冲1–2格。独眼核心完好时普通命中率减半。优先接近伤员，治疗八邻格队友5HP。"
  if Mechanical.is_cyclops(unit):return "机械傀儡，经验×1.5。棱环脉冲1–2格。独眼核心完好时，本体普通命中率减半；本方回合开始为八邻格队友恢复5HP，自身不回。仅剩傀儡时撤离。"
  if Mechanical.is_owl(unit):return "机械傀儡，经验×1.5。飞行移动8，爪击1格。引擎完好时穿透2物防，主动交锋后再移动至多3格；破核保留基础飞行。仅剩傀儡时撤离。"
  if Mechanical.is_prometheus(unit):return "机械傀儡，经验×1.5，不撤离。物理与火核必中魔法均1–3格，每次选一种。生命核心完好时本方回合结束回6HP，归零复苏24HP一次并毁核。两核可分别攻击。"

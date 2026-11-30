@@ -45,7 +45,7 @@ static func action(h,key: String) -> void:
 			await L.say(h,L.lines("H33","格曼"),"late_invite:german")
 
 		"third_route_e":
-			await L.say(h,L.lines("H34","向导",1 if g.flags.get("salt_guide_survived",false) else 0)+L.lines("H34","井台"),"late:F32_confirmed")
+			await L.say(h,L.lines("H34","盐商辨认",["copy","original",""].find(g.flags.get("salt_papers","")))+L.lines("H34","井台"),"late:F32_confirmed")
 
 		"third_s32":
 			await L.say(h,L.lines("H34","盐原",0),"late:S32_invited")
@@ -54,9 +54,8 @@ static func action(h,key: String) -> void:
 			await L.say(h,L.join_groups("H35","确认",[0,1]),"late:F33_confirmed")
 
 		"third_families":
-			var count=g.flags.get("S31_families",{}).values().filter(func(v):return v).size()
-			var rows=L.lines("H36","获救",0 if count==2 else 2)
-			if not g.speaker_alive("蕾娜"):rows=rows.slice(0,1)+L.lines("H36","获救",1).slice(1)
+			var rows=L.lines("H36","村里查验",["witness","counterfoil",""].find(g.flags.get("s31_evidence","")))
+			if g.speaker_alive("蕾娜"):rows+=L.lines("H36","村里查验",3)
 			await L.say(h,rows)
 
 		"third_noya":

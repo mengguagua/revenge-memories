@@ -82,9 +82,9 @@ func post_battle(stage: int) -> void:
   204:
    await hub_action("islanders_settle");await Tactics.treat_priority(self);await invite("shia")
    await hub_action("resistance_spring");choose("hub:east_spring_eileen");await settle()
-   await hub_action("east_training");choose("hub:east_magic_info");await settle();await Tactics.promotions(self,"east_training");await hub_action("r05")
+   await hub_action("east_training");choose("hub:east_magic_info");await settle();await Tactics.promotions(self,"east_training")
   205:
-   await hub_action("chart_recover");await hub_action("holy_bow");await hub_action("harbor_patients");await hub_action("r05")
+   await hub_action("chart_recover");await hub_action("holy_bow");await hub_action("harbor_patients")
    await hub_action("ancient_departure");choose("hub:east_sail_confirm");await settle()
   206:
    await snapshot("arrival-hub");await hub_action("arrival_captain");await hub_action("east_finale");await snapshot("chapter-end")

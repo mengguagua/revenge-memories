@@ -8,16 +8,18 @@ const Experience=preload("res://core/campaign_experience.gd")
 const Healing=preload("res://core/healing_map_skills.gd")
 const StrongBody=preload("res://core/strong_body.gd")
 const HookBridge=preload("res://core/hook_bridge.gd")
+const Profession=preload("res://core/profession_map_skills.gd")
+const Status=preload("res://core/map_skill_status.gd")
 const LIMIT=3
 
 static func eligible(unit:Dictionary)->bool:
-	return Healing.eligible(unit) or not Professions.definition(unit).is_empty()
+	return Profession.eligible(unit) or Healing.eligible(unit) or not Professions.definition(unit).is_empty()
 
 static func used(unit:Dictionary)->int:
 	return clampi(int(unit.get("map_uses",0)),0,LIMIT)
 
 static func clear(unit:Dictionary)->void:
-	unit.erase("map_uses");unit.erase("map_fatigue_until_turn");unit.erase("map_move_penalty_until_turn");StrongBody.clear(unit)
+	unit.erase("map_uses");unit.erase("map_fatigue_until_turn");unit.erase("map_move_penalty_until_turn");StrongBody.clear(unit);Status.clear(unit)
 
 static func reset_battle(actors:Array)->void:
 	for unit in actors:clear(unit)
@@ -29,6 +31,7 @@ static func expire_after_player_phase(g)->void:
 			if int(unit.get(field,0))>0 and int(g.turn)>=int(unit[field]):unit.erase(field)
 
 static func profile(unit:Dictionary)->Dictionary:
+	if Profession.eligible(unit):return Profession.profile(unit)
 	if Healing.eligible(unit):return Healing.profile(unit)
 	if not eligible(unit):return {}
 	var advanced=Professions.advanced(unit)
@@ -43,6 +46,7 @@ static func profile(unit:Dictionary)->Dictionary:
 		"depth":4 if advanced else 2,"reach":4 if advanced else 3,"radius":2 if advanced else 1}
 
 static func cells(g,unit:Dictionary,center:Vector2i,facing:Vector2i=Vector2i.RIGHT)->Array:
+	if Profession.eligible(unit):return Profession.cells(g,unit,center)
 	var spec=profile(unit);var result=[]
 	if spec.is_empty():return result
 	if spec.get("support",false):return [center] if g.in_bounds(center) else []
@@ -61,6 +65,7 @@ static func cells(g,unit:Dictionary,center:Vector2i,facing:Vector2i=Vector2i.RIG
 	return result
 
 static func preview(g,id:String,center:Vector2i,facing:Vector2i=Vector2i.RIGHT)->Dictionary:
+	if Profession.eligible(g.find_unit(id)):return Profession.preview(g,id,center,facing)
 	if Healing.eligible(g.find_unit(id)):return Healing.preview(g,id,center)
 	var actor=g.find_unit(id);var spec=profile(actor)
 	if spec.is_empty():return {"valid":false,"reason":"该角色没有MAP技能"}
@@ -78,7 +83,7 @@ static func preview(g,id:String,center:Vector2i,facing:Vector2i=Vector2i.RIGHT)-
 	for target in g.units:
 		if target.get("side","")!="enemy" or int(target.get("hp",0))<=0 or target.get("hidden",false) or target.get("event_object",false) or not result.cells.has(g.pos(target)):continue
 		var target_context=g.combatant_at(target,g.pos(target))
-		var defence=Items.magic_defence(target_context) if spec.magic else Rules._defence(target_context)+Items.physical_defence_bonus(target_context,actor)
+		var defence=Items.magic_defence(target_context) if spec.magic else Rules.physical_defence(target_context,actor)
 		if spec.male and spec.advanced:defence-=floori(defence*.25)
 		var bonus=4 if spec.magic and spec.advanced and g.pos(target)==center else 0
 		var blocked=Rules.attack_blocked(actor,target)
@@ -98,6 +103,7 @@ static func preview(g,id:String,center:Vector2i,facing:Vector2i=Vector2i.RIGHT)-
 	result.valid=true;result.reason="";return result
 
 static func apply(g,id:String,center:Vector2i,facing:Vector2i=Vector2i.RIGHT)->Dictionary:
+	if Profession.eligible(g.find_unit(id)):return Profession.apply(g,id,center,facing)
 	if Healing.eligible(g.find_unit(id)):return Healing.apply(g,id,center)
 	# Recompute at confirmation. A stale forecast cannot spend a second action.
 	var receipt=preview(g,id,center,facing)

@@ -5,7 +5,7 @@ const FALLBACKS={"米蕾":"船医","莉莎":"甲板护卫","卡洛":"固定舵�
 static func begin(g,code:String)->Array:
  if code in ["F23","F24","F25","F26","S22"]:return Tail.opening(g,code)
  var rows=L.lines(code,"开场")
- if code in ["F23","F25","M32","F32","F33","F42","F51"]:rows+=L.lines(code,"开场",1)
+ if code in ["F23","F25","F42","F51"]:rows+=L.lines(code,"开场",1)
  if code=="F21":
   if g.units.any(func(u):return g.Mechanical.is_water(u)):rows+=L.lines(code,"开场",1)
   rows+=L.lines(code,"开场",2)
@@ -24,21 +24,12 @@ static func begin(g,code:String)->Array:
     if str(rows[i]).begins_with("艾琳：") and str(rows[i]).contains("卡洛，"):rows[i]=L.lines(code,"开场",1)[0]
  if code=="M42" and not g.speaker_alive("兰斯"):
   rows=rows.filter(func(s):return not str(s).begins_with("兰斯：") and not str(s).begins_with("胡纳普：去吧"))
- if code=="S31" and not g.speaker_alive("蕾娜"):rows=L.lines(code,"开场",1)
- if code in ["M31","M41","M43","S41"]:
-  var who={"M31":"蕾娜","M41":"奥托","M43":"芙拉","S41":"奥托"}[code]
+ if code=="S31" and not g.ChapterThree.alive(g,"lena"):rows=L.lines(code,"开场",1)
+ if code in ["M31","M43","S41"]:
+  var who={"M31":"蕾娜","M43":"芙拉","S41":"奥托"}[code]
   if not g.speaker_alive(who):
    for i in range(rows.size()):
     if str(rows[i]).begins_with(who+"："):rows[i]=L.lines(code,"开场",1)[0]
- if code=="M32" and not g.speaker_alive("兰斯"):
-  rows[0]=L.lines(code,"开场",2)[0];rows[2]=L.lines(code,"开场",2)[1]
- if code=="F32":
-  if not g.speaker_alive("罗恩"):rows[0]=L.lines(code,"开场",2)[0]
-  if not g.speaker_alive("卡洛"):rows[3]=L.lines(code,"开场",2)[1]
-  rows+=L.lines(code,"开场",2).slice(2)
- if code=="F43":
-  if not g.speaker_alive("米蕾"):rows[3]=L.lines(code,"开场",1)[0]
-  if not g.speaker_alive("卡洛"):rows[4]=L.lines(code,"开场",1)[1]
  return rows
 static func ending(g,code:String)->Array:
  if code in ["F23","F24","F25","F26","S22"]:return Tail.ending(g,code)
@@ -59,7 +50,6 @@ static func ending(g,code:String)->Array:
  if code=="M31":rows+=L.lines(code,"胜利",1)
  if code=="F33":rows+=L.lines(code,"医舍")
  if code=="F42":rows+=L.lines(code,"维瑟")
- # A dead guide cannot supply a route; the mandatory well conversation reads his notes.
  return L.narrative(rows)
 static func resolve(g,original:Array,key:String)->Array:
  if g.chapter<2 or key.is_empty():return original
@@ -82,7 +72,7 @@ static func resolve(g,original:Array,key:String)->Array:
   if code=="S22" and not g.ChapterThree.alive(g,"old_sailor"):return []
   rows=L.lines(code,"战中推进",i)
   if code=="F22":rows+=L.lines(code,"囚舱开启提示")
- elif key=="F24-MID":rows=L.lines(code,"战中推进",2 if not g.ChapterThree.alive(g,"islanders") else (1 if g.speaker_alive("希雅") else 3))
+ elif key=="F24-MID":rows=L.lines(code,"战中推进",1)
  elif key=="F26-MID":rows=L.lines(code,"战中推进",1 if g.speaker_alive("卡洛") else 2)
  elif key=="D22-FIRST":rows=L.lines("F25","D22_FIRST")
  elif key=="D22-DEFEAT":rows=L.lines("F25","胜利",0)
@@ -97,7 +87,7 @@ static func resolve(g,original:Array,key:String)->Array:
  elif key=="CH4-FIRE-FIRST":rows=L.lines(code,"战中交互",1 if code=="S41" else 4)
  elif key.ends_with("-FIRE-WARNING") and code in ["S41","F42"]:rows=L.lines(code,"战中交互",2 if code=="S41" else 5)
  else:
-  var events={"F24-BEACON-WARNING":["F24",0],"F26-BOAT-HIT":["F26",0],"M31-MID":["M31",0],"M32-MID":["M32",0],"M32-RELEASE":["M32",1],"M33-SURRENDER":["M33",0],"M33-OFFER":["M33",1],"F31-MID":["F31",0],"F32-MID":["F32",0],"F33-MID":["F33",0],"F33-RECORD":["F33",1],"M42-PARLEY":["M42",0],"M42-CUT":["M42",1],"M43-CONTROL":["M43",0],"F42-ORDER":["F42",0],"F42-RECORD":["F42",1],"F42-MYTH":["F42",2],"F42-NOYA":["F42",3],"S41-TRUTH":["S41",0],"S42-TRUTH":["S42",0],"M44-MID":["M44",0],"M44-SURRENDER":["M44",1],"F43-ORDER":["F43",0],"F43-SUMMON":["F43",1],"F44-TEST":["F44",1],"M52-ORDER":["M52",0],"S51-ORDER":["S51",0],"S51-TRUTH":["S51",1],"J54-PHASE":["J54",0]}
+  var events={"F24-BEACON-WARNING":["F24",0],"F26-BOAT-HIT":["F26",0],"M31-MID":["M31",0],"M32-MID":["M32",0],"M32-RELEASE":["M32",1],"M33-SURRENDER":["M33",0],"M33-OFFER":["M33",1],"F31-MID":["F31",0],"F32-MID":["F32",0],"F33-MID":["F33",0],"F33-RECORD":["F33",1],"M42-PARLEY":["M42",0],"M42-CUT":["M42",1],"M43-CONTROL":["M43",0],"F42-ORDER":["F42",0],"F42-RECORD":["F42",1],"F42-MYTH":["F42",2],"F42-NOYA":["F42",3],"S41-TRUTH":["S41",0],"S42-TRUTH":["S42",0],"M44-MID":["M44",0],"M44-SURRENDER":["M44",1],"M41-GRAIN-STORED":["M41",0],"M41-GRAIN-SOUTH":["M41",1],"F43-LIGHTS-OUT":["F43",2],"F43-SIGNAL":["F43",0],"M51-PORT":["M51",1],"F43-SUMMON":["F43",1],"F44-TEST":["F44",1],"M52-ORDER":["M52",0],"S51-ORDER":["S51",0],"S51-TRUTH":["S51",1],"J54-PHASE":["J54",0]}
   if events.has(key):rows=L.lines(events[key][0],"战中交互",events[key][1])
   else:found=false
  if not found:return original

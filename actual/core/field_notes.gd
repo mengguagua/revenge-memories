@@ -100,12 +100,15 @@ func accept():
 		if choice==1:mode="traits";choice=0
 		else:
 			var key=str(ui.game.Traits.data()[trait_node].choices[trait_choice].id)
+			var old: Dictionary = record.get("before",{})
 			var ok=ui.game.commit_trait(str(record.id),trait_node,key) if trait_pending else Review.commit(ui.game,record,key).get("valid",false)
 			message="特性已永久选定" if ok else "保存失败，尚未执行选择"
 			if ok and trait_pending and standalone_pending:
 				ui.view=return_view;ui.held_direction=Vector2i.ZERO;ui.notice_time=0
 			elif not ok:mode="traits";choice=0;ui._notice(message)
-			else:_list()
+			else:
+				_list()
+				if not old.is_empty():ui.promotion_ceremony.start(old,ui.game.roster[str(record.id)])
 		ui.queue_redraw();return
 	if mode=="tasks":cancel();return
 	if mode=="list":_detail()
@@ -118,6 +121,7 @@ func accept():
 		if choice==0:mode="preview"
 		else:
 			var result=Review.commit(ui.game,record);message=str(result.reason);_list()
+			if result.valid:ui.promotion_ceremony.start(record.before,ui.game.roster[str(record.id)])
 	ui.queue_redraw()
 func cancel():
 	if mode=="trait_read":ui.view=return_view;ui.queue_redraw();return
@@ -217,7 +221,7 @@ func draw_list():
 	if entries.size()>PAGE_ROWS:
 		label("上页",page_button(0),false,art.INK);label("下页",page_button(1),false,art.INK)
 
-func draw_body(actor:Dictionary,r:Rect2,tag:String):
+func draw_body(actor:Dictionary,r:Rect2,tag:String,tint:Color=Color.WHITE):
 	var sprite=Cast.battle(actor);var frame=int(sprite.sequences.idle[0]);var key=str(sprite.path)+":"+str(frame)
 	var fs=Vector2i(sprite.frame_size[0],sprite.frame_size[1]);var columns=int(sprite.get("columns",1))
 	var origin=Vector2i(frame%columns,frame/columns)*fs
@@ -230,7 +234,7 @@ func draw_body(actor:Dictionary,r:Rect2,tag:String):
 	var scale_=minf((r.size.x-2)/crop.size.x,(r.size.y-2)/crop.size.y)
 	var size=Vector2(crop.size)*scale_
 	var at=Vector2(r.get_center().x-size.x/2,r.end.y-1-size.y).floor()
-	ui.draw_texture_rect_region(ui._tex(sprite.path),Rect2(at,size),Rect2(Vector2(origin+crop.position),Vector2(crop.size)))
+	ui.draw_texture_rect_region(ui._tex(sprite.path),Rect2(at,size),Rect2(Vector2(origin+crop.position),Vector2(crop.size)),tint)
 	bodies.append({"tag":tag,"class_id":actor.class_id,"path":sprite.path,"frame":frame,"bounds":Rect2(at,size),"safe":r})
 
 func draw_preview():

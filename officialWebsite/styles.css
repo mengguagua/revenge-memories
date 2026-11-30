@@ -175,3 +175,98 @@ html[lang|=zh] h1,html[lang=ja] h1{font-family:var(--serif);letter-spacing:.04em
 @media(max-width:1100px){.phantom-showcase{grid-template-columns:1.4fr 1fr}.phantom-preview-copy{padding:22px}.phantom-rank-description h3{font-size:26px}.phantom-rank{padding:13px 7px;min-height:137px}.phantom-video-caption{padding:15px 17px;gap:12px}.phantom-video-caption>span{font-size:17px}.phantom-costs strong{flex-basis:125px;font-size:20px}.phantom-costs>div{padding:23px;gap:16px}.phantom-professions{grid-template-columns:repeat(5,minmax(0,1fr))}.phantom-roster{grid-template-columns:minmax(0,1fr) 210px}}
 @media(max-width:800px){.phantom-showcase{grid-template-columns:1fr}.phantom-preview-copy{padding:26px}.phantom-rank{min-height:118px}.phantom-rank-description>p:not(.eyebrow){min-height:0}.phantom-costs{gap:13px}.phantom-costs>div{display:block}.phantom-costs p{margin-top:12px}.phantom-mechanics{gap:13px}.phantom-mechanics article{padding:23px 20px}.phantom-mechanics h3{font-size:20px}.phantom-roster{grid-template-columns:minmax(0,1fr) 190px;gap:18px}.phantom-professions{grid-template-columns:repeat(4,minmax(0,1fr))}.phantom-roster-heading{align-items:start}.phantom-roster-heading>p{max-width:300px}.phantom-portrait-halo img{width:144px;height:144px}}
 @media(max-width:600px){.phantom-section{padding-block:58px}.phantom-heading{margin-bottom:28px}.phantom-heading>.eyebrow,.phantom-heading .eyebrow{font-size:8px;letter-spacing:.15em}.phantom-heading>p{font-size:11px}.phantom-video-caption{padding:15px 14px;gap:12px;min-height:68px}.phantom-video-caption>span{font-size:17px;max-width:42%}.phantom-video-caption button{font-size:9px;flex-shrink:1;gap:7px;max-width:58%;padding:6px}.phantom-preview-copy{padding:21px 18px 24px}.phantom-ranks{gap:7px}.phantom-rank{padding:13px 8px;min-height:125px;gap:8px}.phantom-rank>span{font-size:8px}.phantom-rank>small{font-size:8px}.phantom-rank-description{padding-top:24px}.phantom-rank-description h3{font-size:27px}.phantom-rank-description>p:not(.eyebrow){font-size:12px}.phantom-preview-note{font-size:9px}.phantom-costs{grid-template-columns:1fr;gap:9px;margin-top:26px}.phantom-costs>div{padding:21px 19px}.phantom-costs strong{font-size:24px}.phantom-costs p{font-size:11px;margin-top:9px}.phantom-mechanics{grid-template-columns:1fr;gap:9px}.phantom-mechanics article{padding:22px 20px}.phantom-mechanics h3{font-size:23px;margin:9px 0 12px}.phantom-mechanics p{font-size:12px}.phantom-rules{grid-template-columns:1fr;gap:15px;margin:22px 0 45px}.phantom-rules p{font-size:10px}.phantom-roster-heading{display:block;margin-bottom:23px}.phantom-roster-heading h3{font-size:29px;margin:14px 0 19px}.phantom-roster-heading>p{max-width:none;font-size:11px}.phantom-roster-heading .eyebrow{font-size:8px}.phantom-roster{grid-template-columns:1fr;gap:16px}.phantom-professions{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.phantom-profession{padding:13px 6px;min-height:113px}.phantom-profession>span{font-size:9px}.phantom-profile{padding:25px 22px}.phantom-portrait-halo{min-height:144px}.phantom-profile h4{font-size:27px}.phantom-profile p{font-size:11px}.phantom-more{font-size:11px;margin-top:25px}}
+
+.november-section {
+  background: radial-gradient(ellipse at 12% 15%, #274c6340, transparent 56%), #101b28;
+}
+.november-heading {
+  align-items: end;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+.november-heading > p {
+  max-width: 390px;
+}
+.november-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.november-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: linear-gradient(150deg, #1c3041, #152433);
+  box-shadow: 0 16px 40px #030a122c;
+  scroll-margin-top: 22px;
+}
+.november-poster .critical-play {
+  background: #e0c692ef;
+  color: #1b2635;
+}
+.november-poster .critical-duration {
+  font-variant-numeric: tabular-nums;
+}
+.november-poster[data-gallery] .critical-play svg {
+  fill: none;
+  stroke: currentColor;
+  margin-left: 0;
+}
+.november-card-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 25px 27px;
+}
+.november-card h3 {
+  color: #eae2cf;
+  font-size: clamp(24px, 2.5vw, 33px);
+  line-height: 1.3;
+}
+.november-card p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.november-stills {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 7px;
+}
+.november-stills button {
+  min-height: 42px;
+  padding: 8px 13px;
+  background: #a8c0d014;
+  color: #c0d0d8;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+.november-stills button:hover {
+  background: #c3d6e32e;
+  color: #f1e4c9;
+}
+.november-concepts {
+  margin-top: 40px;
+}
+.november-concepts > h3 {
+  margin: 0 0 18px;
+  color: #eae2cf;
+  font-size: 24px;
+  line-height: 1.4;
+}
+.november-concepts h4 {
+  margin: 0;
+  color: #e6cf9c;
+  font: 400 23px/1.4 var(--serif);
+}
+@media (max-width: 700px) {
+  .november-grid { grid-template-columns: 1fr; gap: 20px; }
+  .november-heading { margin-bottom: 24px; }
+  .november-card-copy { padding: 21px 19px; }
+  .november-card p { font-size: 13px; }
+  .november-concepts { margin-top: 30px; }
+}

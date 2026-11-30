@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>职业进阶特效与菜单红点 · 11 月 26 日</title>
+<style>
+:root{color-scheme:dark;background:#0d1723;color:#edf2fa;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;line-height:1.6}
+body{margin:0}header{background:#17283b;border-bottom:1px solid #3d566e}header div,main{max-width:1080px;margin:auto;padding:22px clamp(12px,4vw,34px)}
+h1{font-size:clamp(24px,4vw,36px);margin:0}h2{font-size:21px;margin:0 0 8px;color:#d5e8ff}p{margin:5px 0 15px;color:#b8cce0}
+section{margin:0 0 24px;padding:clamp(12px,2.4vw,22px);background:#142334;border:1px solid #30485d;border-radius:10px}
+a{color:#bddfff}.captures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{margin:0}
+img,video{display:block;width:100%;height:auto;aspect-ratio:1278/590;background:#0d1723;border-radius:4px}
+figcaption{color:#b8cce0;margin-top:5px;font-size:14px}
+select{font:inherit;margin-left:8px;max-width:min(390px,100%);padding:5px 8px;background:#263b51;color:#f4f7fb;border:1px solid #7490ac;border-radius:5px}
+@media(max-width:650px){.captures{grid-template-columns:1fr}select{margin:6px 0;display:block}}
+</style>
+</head><body>
+<header><div><h1>职业进阶特效与菜单红点</h1><p>11 月 26 日修订。画面为 Godot 后台运行的手机布局。</p></div></header>
+<main>
+<section id="promotion"><h2>职业进阶动画</h2>
+<label for="job">选择进阶路线</label><select id="job"><option value="1">乡勇 → 骑兵 · 奥托</option><option value="2" selected>士兵 → 重装兵 · 奥托</option><option value="4">骑兵 → 骑士 · 兰斯</option><option value="5">天马骑士 → 隼骑士 · 希雅</option><option value="6">乡勇 → 士兵 · 奥托</option><option value="7">骑士 → 大骑士 · 兰斯</option><option value="8">乡勇 → 佣兵 · 奥托</option><option value="9">佣兵 → 剑士 · 卡洛</option><option value="10">剑士 → 剑豪 · 卡洛</option><option value="11">女法师 → 女魔剑士 · 莉莎</option><option value="12">乡勇 → 弓箭手 · 奥托</option><option value="13">弓箭手 → 狙击手 · 罗恩</option><option value="15">乡勇 → 术法师 · 奥托</option><option value="17">疗愈师 → 济世术师 · 芙拉</option><option value="19">术法师 → 博学术师 · 赫维</option><option value="20">狙击手 → 弓骑士 · 罗恩</option><option value="22">重装兵 → 壁垒卫士 · 洛德</option><option value="dawn_warrior">战士 → 破晓勇士 · 胡纳普</option><option value="light_guide">女魔剑士 → 引光剑使 · 艾琳</option></select>
+<p id="motif">重踏落地，肩甲与枪刃依次反光</p>
+<video controls playsinline preload="metadata" id="video" src="media/promotion-2.mp4" poster="media/promotion-2.webp" aria-label="带配乐的职业进阶实录"></video>
+<p><a id="download" href="media/promotion-2.mp4">打开当前 MP4</a></p>
+</section>
+<section id="training"><h2>战术补练红点</h2>
+<div class="captures"><figure><a href="media/world-map-menu.webp"><img loading="lazy" width="1278" height="590" src="media/world-map-menu.webp" alt="大地图打开菜单，部队整备右上角显示红点"></a><figcaption>大地图打开菜单，部队整备右上角显示红点</figcaption></figure><figure><a href="media/world-map-camp.webp"><img loading="lazy" width="1278" height="590" src="media/world-map-camp.webp" alt="大地图部队整备中，战术补练剩余两次"></a><figcaption>大地图部队整备中，战术补练剩余两次</figcaption></figure><figure><a href="media/world-map.webp"><img loading="lazy" width="1278" height="590" src="media/world-map.webp" alt="大地图关闭菜单"></a><figcaption>大地图关闭菜单</figcaption></figure><figure><a href="media/world-map-exhausted.webp"><img loading="lazy" width="1278" height="590" src="media/world-map-exhausted.webp" alt="补练用完后打开大地图菜单"></a><figcaption>补练用完后打开大地图菜单</figcaption></figure><figure><a href="media/small-map-menu.webp"><img loading="lazy" width="1278" height="590" src="media/small-map-menu.webp" alt="小地图打开菜单"></a><figcaption>小地图打开菜单</figcaption></figure><figure><a href="media/small-map-camp.webp"><img loading="lazy" width="1278" height="590" src="media/small-map-camp.webp" alt="小地图部队整备，剩余次数仍可查看"></a><figcaption>小地图部队整备，剩余次数仍可查看</figcaption></figure></div>
+</section>
+</main>
+<script>
+const description = {"1": "马蹄扬尘，枪尖掠过一束钢光", "2": "重踏落地，肩甲与枪刃依次反光", "4": "停马踏尘，骑枪斜刃泛起银光", "5": "翅下气流抬升，几片羽毛随风落下", "6": "立稳步伐，钢枪枪头闪亮", "7": "钉蹄落地，金盔和盾边先后反光", "8": "落步扬起薄尘，朴素的剑刃出现短亮边", "9": "银光从剑格滑向剑尖，盾缘闪光", "10": "肩上剑锋亮起之后静止收光", "11": "剑刃凝成淡紫锋光，符文在身后消隐", "12": "弓臂掠过细亮边，落步收势", "13": "弓的上下两端闪过细光，聚焦于持弓处", "15": "墨紫符环摊开，符文随咏式亮起", "17": "青白疗愈光带向上舒展，光点如花瓣散去", "19": "双重术式与杖端同调，由外向内收束", "20": "马蹄尘向后退散，骑弓弓臂带出亮边", "22": "铁靴踏实，枪刃与塔盾轮流泛起冷光", "dawn_warrior": "身后曙光展开，与剑锋的一点暖光呼应", "light_guide": "从身后引来一缕柔光，沿剑刃引向前方"};
+const selection = document.getElementById("job");
+const video = document.getElementById("video");
+const text = document.getElementById("motif");
+const download = document.getElementById("download");
+selection.addEventListener("change", () => {
+  const root = "media/promotion-" + selection.value;
+  video.pause();
+  video.src = root + ".mp4";
+  video.poster = root + ".webp";
+  download.href = video.src;
+  text.textContent = description[selection.value];
+  video.load();
+});
+</script>
+</body></html>

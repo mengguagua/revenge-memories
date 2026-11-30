@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compile the approved chapter-two tail only; leave other script editions intact."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -12,7 +13,9 @@ def compile_script():
     sections = {}
     area = heading = condition = ''
     group = None
-    for n, line in enumerate(SOURCE.read_text().splitlines(), 1):
+    source = SOURCE.read_text()
+    revision = re.search(r"更新于 (\d{4}-\d{2}-\d{2})", source).group(1)
+    for n, line in enumerate(source.splitlines(), 1):
         if line.startswith('### '):
             area = line[4:].split(' · ')[0].split('〔')[0]
             heading = condition = ''
@@ -32,7 +35,7 @@ def compile_script():
                 group = {'condition': condition, 'source_line': n, 'lines': []}
                 sections.setdefault(area, {}).setdefault(heading, []).append(group)
             group['lines'].append(line[2:])
-    return {'source': 'docs2/完整台词汇总.md', 'revision': '2026-11-17', 'sections': sections}
+    return {'source': 'docs2/完整台词汇总.md', 'revision': revision, 'sections': sections}
 
 
 if __name__ == '__main__':

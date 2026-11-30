@@ -907,3 +907,337 @@ export const phantomProfessions=[
 ];
 export const phantomRanks=[1,2,3];
 export const phantomDurations={"1": "00:05", "2": "00:07", "3": "00:09"};
+
+const novemberCopy = {
+  "en": {
+    "novemberLink": "See the latest update",
+    "novemberTitle": "New ways to fight and grow",
+    "novemberIntro": "Revisit your journey, build a stronger company, and see new effects and support abilities in action.",
+    "novemberPC": "PC BUILD",
+    "novemberVideo": "PC GAMEPLAY PREVIEW",
+    "novemberAttack": "Weapon and spell effects",
+    "novemberAttackBody": "Follow Hunapu’s arrow from release to impact, then see Eileen’s fireball burst and thunder strike. The effects follow each attack’s animation and the moment damage is dealt.",
+    "novemberSlash": "Sword trails for three classes",
+    "novemberSlashBody": "Dawn Warrior Hunapu cuts in blue, Guiding Light Eileen in red, and the Swordmaster in silver. Each trail follows the blade on normal sword strikes. Hunapu’s rising cut leaves a second trail within the same hit.",
+    "novemberMemory": "Story Memories",
+    "novemberMemoryBody": "Open the illustrated journal from the world menu to revisit the main story, side stories, and character backgrounds. It reveals details as you encounter them, reflects your choices, and remembers where you stopped reading.",
+    "novemberLife": "Life Link",
+    "novemberLifeBody": "Choose two allies before entering battle. A linked partner can absorb up to half the damage from a hit, down to 1 HP. A single area attack that hits both allies is never shared a second time. With Life Link enabled, eligible deployed allies earn 10% less experience.",
+    "novemberPromotion": "Promotion traits",
+    "novemberPromotionBody": "At a promotion with traits, choose one of two permanent bonuses. Otto can gain physical defence by holding position or take less damage when covering an ally. A second promotion keeps the trait chosen at the first.",
+    "novemberMap": "Healing MAP skills",
+    "novemberMapBody": "Mend one ally up to 8 tiles away with Ring of Mending, or 10 tiles with the advanced version. The target gains +2 physical defence for two turns. Each user gets three casts per battle, costing 0%, 15%, then 25% of their maximum HP.",
+    "novemberConcepts": "MAP skills in development",
+    "novemberArrow": "Cross Arrow Rain",
+    "novemberArrowBody": "A Bow Knight concept that sends five arrows into a cross-shaped area.",
+    "novemberShout": "Bulwark War Cry",
+    "novemberShoutBody": "A Bastion Guard concept that strikes adjacent enemies and can draw their attacks.",
+    "novemberBow": "Bow impact",
+    "novemberFire": "Fireball impact",
+    "novemberThunder": "Thunder impact",
+    "novemberBlue": "Dawn Warrior’s blue trail",
+    "novemberRed": "Guiding Light’s red trail",
+    "novemberSilver": "Swordmaster’s silver trail",
+    "novemberReader": "Prologue in the journal",
+    "novemberCatalog": "Story catalog",
+    "novemberSetup": "Linked pair setup",
+    "novemberDamage": "Shared damage in combat",
+    "novemberPreview": "Promotion comparison",
+    "novemberTraits": "Permanent trait choice",
+    "novemberHealerRange": "Ring of Mending range",
+    "novemberHealerImpact": "Ring of Mending in action",
+    "novemberSaintRange": "Advanced Ring of Mending range",
+    "novemberSaintImpact": "Advanced Ring of Mending in action",
+    "novemberBrowse": "The first two videos are mobile recordings. Scroll for PC screenshots and feature previews, including the latest combat and story updates. Click a video to play.",
+    "novemberPlaynovemberAttack": "Play preview · Weapon and spell effects",
+    "novemberPlaynovemberSlash": "Play preview · Sword trails for three classes",
+    "novemberPlaynovemberMemory": "Play preview · Story Memories",
+    "novemberExpandnovemberLife": "View screenshot · Life Link",
+    "novemberExpandnovemberPromotion": "View screenshot · Promotion traits",
+    "novemberPlaynovemberMap": "Play preview · Healing MAP skills"
+  },
+  "zh": {
+    "novemberLink": "查看近期更新",
+    "novemberTitle": "战斗与成长的新变化",
+    "novemberIntro": "从回看一路上的故事，到为同伴选择进阶特性。也来看看新的攻击演出和战场支援。",
+    "novemberPC": "PC 版本",
+    "novemberVideo": "PC 游戏演示",
+    "novemberAttack": "攻击与魔法特效",
+    "novemberAttackBody": "看胡纳普的箭矢从离弦飞向目标，再看艾琳的火球爆开、雷电落地。特效跟随出手动作，在伤害结算时给出命中反馈。",
+    "novemberSlash": "三种职业的独立刀光",
+    "novemberSlashBody": "破晓勇士胡纳普的蓝光、引光剑使艾琳的红光、剑豪的银光。普通剑击时，光弧贴合剑锋。破晓勇士的下斩与上挑各有一道剑光，整招仍结算一次命中。",
+    "novemberMemory": "剧情回忆",
+    "novemberMemoryBody": "从大地图菜单翻开图文回忆录，重读主线、支线与人物背景。内容随你的经历解锁，记录已经作出的选择，并保留上次阅读进度。",
+    "novemberLife": "生命链接",
+    "novemberLifeBody": "在大地图设置中选定两名同伴。一人受击时，另一人可分担最多一半伤害，自身至少保留 1 HP。同一范围攻击同时命中两人时，伤害不会重复分担。开启后，符合条件的出战同伴获得的经验减少 10%。",
+    "novemberPromotion": "职业进阶特性",
+    "novemberPromotionBody": "进阶到有特性的职业时，从两项中永久选定一项。例如奥托进阶重装兵，可选原地待机增防的「固守」，或降低掩护承伤的「护卫」。二次进阶会保留首次选择。",
+    "novemberMap": "治疗型 MAP",
+    "novemberMapBody": "「愈护之环」可治疗最远 8 格的一名队友，进阶的「济世·愈护之环」扩展到 10 格。受术者获得两回合物防 +2。每名使用者每场最多三次，依次消耗最大 HP 的 0%、15%、25%。",
+    "novemberConcepts": "开发中的 MAP 技能",
+    "novemberArrow": "十字箭雨",
+    "novemberArrowBody": "弓骑士技能预览。五支箭沿抛物线落向十字五格。",
+    "novemberShout": "镇阵·战吼",
+    "novemberShoutBody": "壁垒卫士技能预览。以自身为中心攻击周围敌人，并有机会吸引它们转而攻击自己。",
+    "novemberBow": "弓箭命中",
+    "novemberFire": "火球命中",
+    "novemberThunder": "雷击命中",
+    "novemberBlue": "破晓勇士的蓝色刀光",
+    "novemberRed": "引光剑使的红色刀光",
+    "novemberSilver": "剑豪的银色刀光",
+    "novemberReader": "回忆录中的序章",
+    "novemberCatalog": "故事目录",
+    "novemberSetup": "选择链接同伴",
+    "novemberDamage": "战斗中分担伤害",
+    "novemberPreview": "进阶前后对照",
+    "novemberTraits": "选择永久特性",
+    "novemberHealerRange": "愈护之环的施放范围",
+    "novemberHealerImpact": "愈护之环命中",
+    "novemberSaintRange": "济世·愈护之环的施放范围",
+    "novemberSaintImpact": "济世·愈护之环命中",
+    "novemberBrowse": "前两段为移动端录屏。横向浏览后续 PC 截图和专题预览，包括最新的战斗与剧情内容。点击视频后播放。",
+    "novemberPlaynovemberAttack": "播放预览 · 攻击与魔法特效",
+    "novemberPlaynovemberSlash": "播放预览 · 三种职业的独立刀光",
+    "novemberPlaynovemberMemory": "播放预览 · 剧情回忆",
+    "novemberExpandnovemberLife": "查看截图 · 生命链接",
+    "novemberExpandnovemberPromotion": "查看截图 · 职业进阶特性",
+    "novemberPlaynovemberMap": "播放预览 · 治疗型 MAP"
+  },
+  "ja": {
+    "novemberLink": "最新アップデートを見る",
+    "novemberTitle": "戦いと育成の新要素",
+    "novemberIntro": "旅の記録を読み返し、仲間の昇格特性を選ぼう。新しい攻撃演出と戦場での支援も、映像で紹介します。",
+    "novemberPC": "PC版",
+    "novemberVideo": "PC版のプレイ映像",
+    "novemberAttack": "武器と魔法のエフェクト",
+    "novemberAttackBody": "フナプが放った矢が標的を射抜き、アイリーンの火球が弾け、雷が落ちる。攻撃動作からダメージが入る瞬間まで、武器と魔法ごとの演出が流れます。",
+    "novemberSlash": "三つの職業の斬撃エフェクト",
+    "novemberSlashBody": "暁の戦士フナプは青、導光剣士アイリーンは赤、剣豪は銀。通常の剣撃に合わせて光が刃を追います。フナプは振り下ろしと斬り上げで軌跡が二本現れ、一撃分のダメージが入ります。",
+    "novemberMemory": "物語の回想",
+    "novemberMemoryBody": "ワールドマップのメニューから絵入りの回想録を開き、本編、サイドストーリー、人物の背景を読み返せます。経験した内容が選択に応じて開放され、前回の続きから読めます。",
+    "novemberLife": "生命リンク",
+    "novemberLifeBody": "出撃前に仲間二人を設定。片方が攻撃を受けると、もう片方はHPが1残る範囲で最大半分のダメージを肩代わりします。同じ範囲攻撃が二人に当たった場合は分担しません。有効時は対象となる出撃メンバーの獲得経験値が10%減ります。",
+    "novemberPromotion": "クラス昇格と特性",
+    "novemberPromotionBody": "特性のあるクラスに昇格すると、二つから一つを選んで固定できます。オットーの重装兵なら、その場で待機して物理防御を上げるか、かばったときの被ダメージを減らすか。二度目の昇格でも最初の特性は残ります。",
+    "novemberMap": "回復型MAPスキル",
+    "novemberMapBody": "癒護の環は最大8マス先の味方一人を回復。上位版は10マス先まで届きます。対象の物理防御は2ターンの間＋2。各使用者は1戦闘に最大3回使用でき、コストは最大HPの0%、15%、25%の順です。",
+    "novemberConcepts": "開発中のMAPスキル",
+    "novemberArrow": "十字矢雨",
+    "novemberArrowBody": "弓騎士のスキル案。五本の矢が弧を描き、十字の五マスに落ちます。",
+    "novemberShout": "陣守りの雄叫び",
+    "novemberShoutBody": "城塞の守衛のスキル案。周囲の敵を攻撃し、自分に攻撃を引きつけることがあります。",
+    "novemberBow": "矢の命中",
+    "novemberFire": "火球の命中",
+    "novemberThunder": "雷撃の命中",
+    "novemberBlue": "暁の戦士の青い斬撃",
+    "novemberRed": "導光剣士の赤い斬撃",
+    "novemberSilver": "剣豪の銀の斬撃",
+    "novemberReader": "回想録の序章",
+    "novemberCatalog": "物語の目次",
+    "novemberSetup": "リンク相手の設定",
+    "novemberDamage": "戦闘中のダメージ分担",
+    "novemberPreview": "昇格前後の比較",
+    "novemberTraits": "永続特性の選択",
+    "novemberHealerRange": "癒護の環の射程",
+    "novemberHealerImpact": "癒護の環の発動",
+    "novemberSaintRange": "上位版・癒護の環の射程",
+    "novemberSaintImpact": "上位版・癒護の環の発動",
+    "novemberBrowse": "最初の二本はモバイルの録画です。横に進むとPC版の画像や最新の戦闘・物語の紹介映像を見られます。動画はクリックして再生します。",
+    "novemberPlaynovemberAttack": "映像を再生 · 武器と魔法のエフェクト",
+    "novemberPlaynovemberSlash": "映像を再生 · 三つの職業の斬撃エフェクト",
+    "novemberPlaynovemberMemory": "映像を再生 · 物語の回想",
+    "novemberExpandnovemberLife": "画像を見る · 生命リンク",
+    "novemberExpandnovemberPromotion": "画像を見る · クラス昇格と特性",
+    "novemberPlaynovemberMap": "映像を再生 · 回復型MAPスキル"
+  }
+};
+for (const lang of Object.keys(extraCopy)) {
+  Object.assign(extraCopy[lang], novemberCopy[lang]);
+  extraCopy[lang].mediaBrowseHelp = novemberCopy[lang].novemberBrowse;
+}
+export const novemberMedia = [
+  {
+    "id": "november-attack-bow-impact",
+    "title": "novemberBow",
+    "type": "image",
+    "poster": "assets/images/november-attack-bow-impact-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-attack-fire-impact",
+    "title": "novemberFire",
+    "type": "image",
+    "poster": "assets/images/november-attack-fire-impact-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-attack-thunder-impact",
+    "title": "novemberThunder",
+    "type": "image",
+    "poster": "assets/images/november-attack-thunder-impact-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-play-attack",
+    "title": "novemberAttack",
+    "type": "video",
+    "poster": "assets/images/november-attack-thunder-impact-20261118.webp",
+    "src": "assets/video/november-attack-20261118.mp4",
+    "duration": "00:08",
+    "kicker": "novemberVideo"
+  },
+  {
+    "id": "november-slash-dawn-impact",
+    "title": "novemberBlue",
+    "type": "image",
+    "poster": "assets/images/november-slash-dawn-impact-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-slash-light-impact",
+    "title": "novemberRed",
+    "type": "image",
+    "poster": "assets/images/november-slash-light-impact-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-slash-silver-impact",
+    "title": "novemberSilver",
+    "type": "image",
+    "poster": "assets/images/november-slash-silver-impact-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-play-slash",
+    "title": "novemberSlash",
+    "type": "video",
+    "poster": "assets/images/november-slash-dawn-impact-20261118.webp",
+    "src": "assets/video/november-slash-20261118.mp4",
+    "duration": "00:16",
+    "kicker": "novemberVideo"
+  },
+  {
+    "id": "november-memory-reader",
+    "title": "novemberReader",
+    "type": "image",
+    "poster": "assets/images/november-memory-reader-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-memory-catalog",
+    "title": "novemberCatalog",
+    "type": "image",
+    "poster": "assets/images/november-memory-catalog-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-play-memory",
+    "title": "novemberMemory",
+    "type": "video",
+    "poster": "assets/images/november-memory-reader-20261118.webp",
+    "src": "assets/video/november-memory-20261118.mp4",
+    "duration": "00:03",
+    "kicker": "novemberVideo"
+  },
+  {
+    "id": "november-life-link-setup",
+    "title": "novemberSetup",
+    "type": "image",
+    "poster": "assets/images/november-life-link-setup-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-life-link-combat",
+    "title": "novemberDamage",
+    "type": "image",
+    "poster": "assets/images/november-life-link-combat-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-promotion-preview",
+    "title": "novemberPreview",
+    "type": "image",
+    "poster": "assets/images/november-promotion-preview-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-promotion-traits",
+    "title": "novemberTraits",
+    "type": "image",
+    "poster": "assets/images/november-promotion-traits-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-healing-healer-range",
+    "title": "novemberHealerRange",
+    "type": "image",
+    "poster": "assets/images/november-healing-healer-range-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-healing-healer-impact",
+    "title": "novemberHealerImpact",
+    "type": "image",
+    "poster": "assets/images/november-healing-healer-impact-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-healing-saint-range",
+    "title": "novemberSaintRange",
+    "type": "image",
+    "poster": "assets/images/november-healing-saint-range-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-healing-saint-impact",
+    "title": "novemberSaintImpact",
+    "type": "image",
+    "poster": "assets/images/november-healing-saint-impact-20261118.webp",
+    "kicker": "novemberPC"
+  },
+  {
+    "id": "november-play-healing",
+    "title": "novemberMap",
+    "type": "video",
+    "poster": "assets/images/november-healing-saint-impact-20261118.webp",
+    "src": "assets/video/november-healing-20261118.mp4",
+    "duration": "00:04",
+    "kicker": "novemberVideo"
+  },
+  {
+    "id": "november-concept-arrow",
+    "title": "novemberArrow",
+    "type": "video",
+    "poster": "assets/images/november-concept-arrow-20261118.webp",
+    "src": "assets/video/november-concept-arrow-20261118.mp4",
+    "duration": "00:03",
+    "kicker": "novemberConceptLabel"
+  },
+  {
+    "id": "november-concept-still-arrow",
+    "title": "novemberArrow",
+    "type": "image",
+    "poster": "assets/images/november-concept-arrow-20261118.webp",
+    "kicker": "novemberConceptLabel"
+  },
+  {
+    "id": "november-concept-warcry",
+    "title": "novemberShout",
+    "type": "video",
+    "poster": "assets/images/november-concept-warcry-20261118.webp",
+    "src": "assets/video/november-concept-warcry-20261118.mp4",
+    "duration": "00:02",
+    "kicker": "novemberConceptLabel"
+  },
+  {
+    "id": "november-concept-still-warcry",
+    "title": "novemberShout",
+    "type": "image",
+    "poster": "assets/images/november-concept-warcry-20261118.webp",
+    "kicker": "novemberConceptLabel"
+  }
+];
+
+Object.assign(extraCopy.en, {novemberConceptLabel: "DESIGN PREVIEW", novemberPlayArrow: "Play preview · Cross Arrow Rain", novemberPlayShout: "Play preview · Bulwark War Cry", novemberConceptStill: "View design screenshot"});
+Object.assign(extraCopy.zh, {novemberConceptLabel: "开发预览", novemberPlayArrow: "播放预览 · 十字箭雨", novemberPlayShout: "播放预览 · 镇阵·战吼", novemberConceptStill: "查看演示截图"});
+Object.assign(extraCopy.ja, {novemberConceptLabel: "開発中のプレビュー", novemberPlayArrow: "映像を再生 · 十字矢雨", novemberPlayShout: "映像を再生 · 陣守りの雄叫び", novemberConceptStill: "プレビュー画像を見る"});

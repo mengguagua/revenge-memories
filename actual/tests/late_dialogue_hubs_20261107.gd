@@ -142,7 +142,7 @@ func run():
    var mid=preload("res://core/late_battle_dialogue.gd").resolve(g,[],"F22-MID")
    check(mid.any(func(p):return p.text.contains("走到旗子那一格就算撤离")),"F22 opening the cells displays the evacuation hint")
   if stage.code=="F33":
-   check(opening.any(func(p):return p.speaker=="船团护卫" and p.text.contains("工房的门")) and not opening.any(func(p):return p.speaker=="马丁"),"F33 a guard covers Carlo's position while Martin stays with the boats")
+   check(opening.any(func(p):return p.speaker=="术士" and p.text.contains("把表接上")) and not opening.any(func(p):return p.speaker=="马丁"),"F33 the workshop technician explains the meter regardless of the travelling roster")
   if stage.code=="J54":
    check(ending.any(func(p):return p.speaker=="船团信使" and p.text.contains("马丁船长")),"J54 the messenger refers to the same captain")
  var f=FileAccess.open("res://reports/dialogue-ch2-5-20261107/hub-checks.json",FileAccess.WRITE);f.store_string(JSON.stringify({"checks":checks,"errors":errors},"  "));f.close()

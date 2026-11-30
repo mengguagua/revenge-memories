@@ -11,7 +11,8 @@ static func action(h,key:String) -> void:
   await Prior.action(h,key);return
  match key:
   "fourth_snow_settle":
-   var rows=L.lines("H41","安置",0)+L.lines("H41","安置",1 if g.speaker_alive("奥托") else 2)+L.lines("H41","安置",3)
+   var result_index=["south","store",""].find(g.flags.get("snow_grain",""))
+   var rows=L.join_groups("H41","交还种粮",[result_index,3 if g.speaker_alive("奥托") else 4,5])
    await L.say(h,rows,"late:M41_confirmed")
 
   "fourth_s41":
@@ -92,7 +93,7 @@ static func action(h,key:String) -> void:
    if not g.flags.get("chapter4_final_plan_seen",false):await action(h,"fourth_progress")
    var unfinished=[]
    if not g.stage_cleared(411):unfinished.append("黑钟村名册")
-   if not g.stage_cleared(412):unfinished.append("沼泽孤岛救援")
+   if not g.stage_cleared(412):unfinished.append("沼泽孤岛的航图")
    if not unfinished.is_empty():ui._notice("未完成支线："+"、".join(unfinished)+"。本章收束后不可折返。",6)
    ui._open_menu("fourth_end",["继续整备","确认第四章收束"],["close","hub:fourth_finish"],Vector2(36,88))
 

@@ -494,12 +494,18 @@ func _summon(caster: Dictionary, class_id: int, count: int, spec: Dictionary = {
 	var result: Array = []
 	var template = Summons.spawn_unit(caster, class_id, spec, route)
 	if template.is_empty(): return result
+	var excluded: Array = spec.get("excluded_cells", [])
+	# A phantom must appear on ground a foot soldier can enter, even if
+	# its own class can fly across cliffs and water after appearing.
+	var foot_soldier = {"class_id": 6}
 	for raw in Items.summon_offsets():
 		if result.size() >= count or Summons.available_slots(self, str(caster.side)) <= 0: break
 		var cell = pos(caster) + Vector2i(int(raw[1]), int(raw[0]))
-		var unit = template.duplicate(true)
+		if excluded.has(cell): continue
 		if bool(spec.get("avoid_objectives",false)) and preload("res://core/campaign_enemy_roles.gd").protected_cell(self,cell):continue
-		if not in_bounds(cell) or cell.x <= 0 or cell.y <= 0 or cell.x >= int(battle_data.map.width)-1 or cell.y >= int(battle_data.map.height)-1 or not unit_at(cell).is_empty() or movement_cost(unit, cell) >= 255: continue
+		if not in_bounds(cell) or cell.x <= 0 or cell.y <= 0 or cell.x >= int(battle_data.map.width)-1 or cell.y >= int(battle_data.map.height)-1 or not unit_at(cell).is_empty() or movement_cost(template, cell) >= 255: continue
+		if caster.side == "player" and movement_cost(foot_soldier, cell) >= 255: continue
+		var unit = template.duplicate(true)
 		unit.id = "summon_" + str(frame_counter) + "_" + str(units.size())
 		unit.name_zh = "幻影" if caster.side == "player" else catalog.classes[str(class_id)].enemy_name_zh
 		unit["class"] = catalog.classes[str(class_id)].get("enemy_key", catalog.classes[str(class_id)].key) if caster.side == "enemy" else catalog.classes[str(class_id)].key
@@ -990,7 +996,7 @@ func plan_combat(attacker_id: String, defender_id: String, target_part:String=""
 	stats_a.blocked = Rules.attack_blocked(initial_a, initial_b)
 	stats_b.blocked = Rules.attack_blocked(initial_b, initial_a)
 	stats_a.can_strike = Rules.can_attack(initial_a, distance)
-	stats_b.can_strike = Rules.can_attack(initial_b, distance)
+	stats_b.can_strike = Rules.can_attack(initial_b, distance) and not Rules.MapStatus.guarded_pair(initial_a,initial_b)
 	var rolls: Array = []
 	for role in Rules.strike_sequence(initial_a, initial_b, distance):
 		var stats = stats_a if role == "attacker" else stats_b
@@ -1052,6 +1058,8 @@ func plan_combat(attacker_id: String, defender_id: String, target_part:String=""
 			source.trait_landed=true
 			if Traits.has(target,"rear") and not target.get("trait_initiator",true):target.trait_rear_used=true
 		if bool(roll.hit) and int(effect.self_damage)==0 and Traits.has(source,"practice"):source.trait_skill=mini(10,int(source.get("trait_skill",0))+1)
+		var map_guarded=Rules.MapStatus.guarded_pair(source,target)
+		damage=Rules.MapStatus.guard_damage(source,target,damage)
 		var cover: Dictionary = {}
 		if has_method("plan_cover_damage"):
 			cover = call("plan_cover_damage", target, damage, guard_shadow)
@@ -1074,7 +1082,7 @@ func plan_combat(attacker_id: String, defender_id: String, target_part:String=""
 			"hp_after": int(target.hp), "hit_roll": roll.hit_roll, "critical_roll": roll.critical_roll,
 			"distance": distance, "weapon_index": Rules.weapon_index(source), "ranged": Rules.weapon_index(source) in [1, 20, 21, 22],
 			"source_hp_before": source_before, "source_hp_after": int(source.hp), "hp_cost": int(effect.hp_cost),
-			"self_damage": int(effect.self_damage), "heal": healing, "cover": cover,"life_link":life_link,
+			"self_damage": int(effect.self_damage), "heal": healing, "cover": cover,"life_link":life_link,"map_guarded":map_guarded and bool(roll.hit) and damage>0,
 			"trait_skill_after":int(source.get("trait_skill",0)),"trait_rear_used":bool(target.get("trait_rear_used",false)),
 			"target_part":part_key,"part_hp_before":part_before,"part_hp_after":Rules.Body.Mechanical.part_hp(target,part_key) if not part_key.is_empty() else 0,"water_slow_applied":water_slow}
 		Rules.Body.Mechanical.revive_event(target,strike_event)

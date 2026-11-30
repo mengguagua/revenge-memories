@@ -282,6 +282,7 @@ static func _persist_participants(game) -> void:
 			persistent.acted = false
 			persistent.erase("map_uses");persistent.erase("map_fatigue_until_turn")
 			persistent.erase("map_move_penalty_until_turn");persistent.erase("strong_body_until_turn")
+			preload("res://core/map_skill_status.gd").clear(persistent)
 			preload("res://core/progression_traits.gd").clear_map(persistent)
 			game.roster[str(unit.id)] = persistent
 		elif str(unit.get("side", "")) == "enemy" and int(unit.get("hp", 0)) <= 0 and not bool(unit.get("temporary", false)):

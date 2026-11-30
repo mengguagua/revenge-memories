@@ -33,7 +33,7 @@ func domain():
 	spell.item_id=66;spell.weapon_index=28;var snapshot=spell.duplicate(true);var shown=Stats.stats(spell)
 	check(shown.power==15 and spell==snapshot,"status uses the default fire plus legal focus, ignores stale selected spell without mutating the actor")
 	var swift=tank.duplicate(true);swift.item_id=56
-	check(Stats.stats(swift).move==int(swift.move)+5 and Stats.stats(swift).speed==40,"status includes speed-ring movement and effective attack speed")
+	check(Stats.stats(swift).move==int(swift.move) and Stats.stats(swift).speed==Stats.stats(tank).speed+2,"status shows +2 speed and normal movement with speed ring")
 	var bow=g._initial_character("daan");bow.item_id=20
 	check(Stats.stats(bow).power==int(bow.strength)+3 and Stats.stats(bow).range==5,"status includes equipped weapon might and range")
 	# Known legacy values migrate once; live HP/turn/RNG and arbitrary edits stay.

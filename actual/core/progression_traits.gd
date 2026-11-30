@@ -59,7 +59,9 @@ static func context(g,u:Dictionary,cell:Vector2i)->Dictionary:
  v.trait_bow_ally=allies.any(func(o):return dist(v,o)==1 and int(o.get("class_id",0)) in [12,13,20])
  return v
 static func physical(u:Dictionary)->int:
- return (1 if has(u,"escort") else 0)+(3 if has(u,"raider") and not u.get("trait_near_ally",true) else 0)+(2 if has(u,"hold") and u.get("trait_stationary",false) else 0)
+ return (1 if has(u,"escort") else 0)+(3 if has(u,"raider") and not u.get("trait_near_ally",true) else 0)+hold_bonus(u)
+static func hold_bonus(u:Dictionary)->int:
+ return 2 if has(u,"hold") and u.get("trait_stationary",false) else 0
 static func resistance(u:Dictionary)->int:
  return (2 if has(u,"escort") else 0)+(3 if has(u,"holy") else 0)+(3 if has(u,"ward") and u.get("trait_stationary",false) else 0)
 static func skill(u:Dictionary)->int:return int(u.get("skill",0))+int(u.get("trait_skill",0))

@@ -4861,176 +4861,6 @@
       "locked": false,
       "no_counter": true,
       "player_slot": 10
-    },
-    {
-      "id": "island_group0",
-      "character_id": 21,
-      "slot_id": 21,
-      "key": "daan",
-      "name_ja": "レオ",
-      "name_zh": "待转运居民1",
-      "class": "soldier",
-      "class_id": 6,
-      "level": 1,
-      "hp": 28,
-      "max_hp": 28,
-      "exp": 0,
-      "strength": 11,
-      "skill": 6,
-      "speed": 4,
-      "luck": 6,
-      "defence": 5,
-      "magic_flags": 0,
-      "magic_level": 0,
-      "item_id": 0,
-      "move": 2,
-      "resistance": 5,
-      "growths": {
-        "strength": 20,
-        "skill": 20,
-        "speed": 10,
-        "luck": 10,
-        "defence": 30,
-        "hp": 50
-      },
-      "raw": [
-        21,
-        12,
-        4,
-        23,
-        0,
-        11,
-        6,
-        4,
-        6,
-        4,
-        0,
-        0
-      ],
-      "provenance": [
-        {
-          "file": "src/bank008.asm",
-          "label": "L0891D2",
-          "line": 1597
-        },
-        {
-          "file": "src/bank009.asm",
-          "label": "L098EA5",
-          "line": 1984
-        },
-        {
-          "file": "src/bank015.asm",
-          "label": "L0FEE00",
-          "line": 7486
-        },
-        {
-          "file": "src/bank006.asm",
-          "label": "L068C0C",
-          "line": 1080
-        }
-      ],
-      "confidence": "source_character_slot_and_runtime_id_indexed_growth_resistance",
-      "source_character": "leo",
-      "side": "player",
-      "dead": false,
-      "acted": false,
-      "position": [
-        14,
-        19
-      ],
-      "neutral": true,
-      "temporary": true,
-      "no_experience": true,
-      "controllable": false,
-      "quest_kind": "escort",
-      "locked": false,
-      "no_counter": true,
-      "player_slot": 11
-    },
-    {
-      "id": "island_group1",
-      "character_id": 21,
-      "slot_id": 21,
-      "key": "daan",
-      "name_ja": "レオ",
-      "name_zh": "待转运居民2",
-      "class": "soldier",
-      "class_id": 6,
-      "level": 1,
-      "hp": 28,
-      "max_hp": 28,
-      "exp": 0,
-      "strength": 11,
-      "skill": 6,
-      "speed": 4,
-      "luck": 6,
-      "defence": 5,
-      "magic_flags": 0,
-      "magic_level": 0,
-      "item_id": 0,
-      "move": 2,
-      "resistance": 5,
-      "growths": {
-        "strength": 20,
-        "skill": 20,
-        "speed": 10,
-        "luck": 10,
-        "defence": 30,
-        "hp": 50
-      },
-      "raw": [
-        21,
-        12,
-        4,
-        23,
-        0,
-        11,
-        6,
-        4,
-        6,
-        4,
-        0,
-        0
-      ],
-      "provenance": [
-        {
-          "file": "src/bank008.asm",
-          "label": "L0891D2",
-          "line": 1597
-        },
-        {
-          "file": "src/bank009.asm",
-          "label": "L098EA5",
-          "line": 1984
-        },
-        {
-          "file": "src/bank015.asm",
-          "label": "L0FEE00",
-          "line": 7486
-        },
-        {
-          "file": "src/bank006.asm",
-          "label": "L068C0C",
-          "line": 1080
-        }
-      ],
-      "confidence": "source_character_slot_and_runtime_id_indexed_growth_resistance",
-      "source_character": "leo",
-      "side": "player",
-      "dead": false,
-      "acted": false,
-      "position": [
-        19,
-        20
-      ],
-      "neutral": true,
-      "temporary": true,
-      "no_experience": true,
-      "controllable": false,
-      "quest_kind": "escort",
-      "locked": false,
-      "no_counter": true,
-      "player_slot": 12
     }
   ],
   "terrain": {
@@ -5898,11 +5728,12 @@
         5,
         22
       ],
-      "label": "确认船边接应点",
+      "label": "在船口核对礁位",
       "adjacent": false,
       "sprite": "white_flag",
-      "name_zh": "船边接应点",
-      "completed_label": "已确认船边接应点"
+      "name_zh": "在船口核对礁位",
+      "completed_label": "航图已改正",
+      "optional": false
     },
     {
       "id": "clinic_note",
@@ -5911,15 +5742,15 @@
         21,
         16
       ],
-      "label": "查看薇娅航行记录",
+      "label": "查阅原航海簿",
       "adjacent": true,
       "sprite": "orders_case",
       "approach": [
         21,
         17
       ],
-      "optional": true,
-      "completed_label": "查看薇娅航行记录"
+      "optional": false,
+      "completed_label": "原簿已取"
     }
   ],
   "reinforcements": [],
@@ -5939,22 +5770,19 @@
       16
     ]
   ],
-  "goal": "确认船口、护送两组病人撤离并击败清洗队长。",
-  "before": "赛琳：那个人的腿变了样，可他还会叫我名字。他也在等船，别把他留下。／赛琳：你们的船能靠岸吗？里头还有病人走不了。／艾琳：船在西南。我们守着诊疗处，病人分两批上船。／战场提示：北端飞行敌第3回合开始压近。先接住病人，不要直接冲向北面的队长。／赛琳：北边那只骸翼兽在往这儿来。别让它靠近病人。／战场提示：骸翼兽第3回合压近，可近身撕咬，也可在两格内使用蚀息。",
-  "during": "第二组病人撤离：赛琳安排地方医者留下，不把全体医疗交给主角。",
-  "after": "医者：两批病人都上船了。赛琳还在诊疗处，你们可以去找她。／舵手：病人有人照看了。拿着这支定潮枪。雾大时，我们靠它护船。／旁白：守途兵装 · 定潮枪已收入东队行囊，可在部队整备中分配。／旁白：战后整理出圣剑，已收入本队行囊，可在部队整备中分配。",
+  "goal": "艾琳到东侧诊疗屋取原航海簿，再带到西南船口核对礁位，击败清洗队长。",
+  "before": "赛琳：我叫赛琳。你拿的那张是薇娅的草图。我给当年试航的人包过伤，西南那片水里有礁。／清洗队长：照这张图能省半天。去诊疗屋把原簿收了，谁拦就拿下！入夜前我要开船。／艾琳：我母亲画过那么多次图，你怎么知道这是最后改好的？／赛琳：我把那一趟的航海簿留在诊疗屋了。拿来对着船口看，你就知道了。",
+  "during": "医者：看这栏，水深少了半截。薇娅头一次试这条路，没等测齐就带船走了。少回来的船，船名记在下边。／艾琳：我母亲画在岸上的叉……从船口再看一次。名字照原样留着。",
+  "after": "赛琳：从木台一望就能看见礁尖。给船家的新图，礁和水深都补上了。／守船人：这支定潮枪跟我走过好些雾路。你们带它上船吧。",
   "optional": true,
   "event_boats": [],
   "clear_training_exp": 20,
   "visual_notes": [
-    "诊疗屋、井台、药车和照护住屋组成南岸医疗院；两组病人位于护卫队后方，南侧转运路直接通西南接应船，不穿北端敌阵。",
-    "主木桥形成可保护诊疗处的前沿，东侧窄栈可绕到北端守军侧面；两桥完整跨过真实水沟，两端都有落脚地。",
-    "北端三名飞行敌保留第3回合压近时机，玩家需要先接住病人并守住诊疗院；赛琳留在院内，航行记录就在诊疗屋南门。",
-    "必须让两组病人存活并撤离、确认船边接应点并击败队长；赛琳生死与后续邀请原样记录，保留单格恢复点。"
+    "东侧诊疗屋与西南船口由南岸土路相连。北端敌军可经两座木桥压向院子。"
   ],
   "tactical_notes": [
-    "先确认西南船口，让两组病人沿南岸撤离。守住诊疗院，不要让全队直接追向北方队长。",
-    "北端飞行敌从第3回合开始压近。两组病人都须存活上船，且队长必须败北；战后与赛琳交谈。"
+    "艾琳到东侧诊疗屋取原航海簿，再带到西南船口核对礁位，击败清洗队长。",
+    "诊疗屋南门取簿后，回西南木台对礁。北端飞行敌从第3回合压近。赛琳的生死影响邀请，不影响核图。"
   ],
   "visual_ground": [
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
@@ -6283,9 +6111,14 @@
   "material_review_version": "0.10.14-environment",
   "environment_review": {
     "version": "0.10.14-environment",
-    "conclusion": "沼泽孤岛使用湿地、草质干地、土道和木桥，诊疗院是岛上室外院落；延续区域黑昼，保留病人上船与双桥路线。",
+    "conclusion": "沼泽孤岛使用湿地、草质干地、土道和木桥，诊疗院是岛上室外院落；延续区域黑昼，船口核礁与北侧双桥清晰可见。",
     "geometry_and_rules_unchanged": true
   },
   "enemy_role_hint": "赛琳：北端那只骸翼兽会近身撕咬、两格蚀息。它也从第3回合压近，先把病人送向西南船边。",
-  "dialogue_revision": "2026-11-07"
+  "dialogue_revision": "2026-11-20",
+  "objective_revision": 2,
+  "retired_npcs": [
+    "island_group0",
+    "island_group1"
+  ]
 }

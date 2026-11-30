@@ -58,9 +58,12 @@ static func reason(g,caster:Dictionary)->String:
 
 static func plan(g,caster:Dictionary,randomize:bool)->Array:
 	var level=rank(g,caster);var classes=pool(level);var cells=[];var choices={}
+	var foot_soldier={"class_id":6}
+	var edge=Vector2i(int(g.battle_data.map.width)-1,int(g.battle_data.map.height)-1)
 	for offset in Items.summon_offsets():
 		var cell=g.pos(caster)+Vector2i(int(offset[1]),int(offset[0]))
-		if cells.has(cell) or not g.in_bounds(cell) or not g.unit_at(cell).is_empty():continue
+		if cells.has(cell) or cell.x<=0 or cell.y<=0 or cell.x>=edge.x or cell.y>=edge.y:continue
+		if not g.unit_at(cell).is_empty() or g.movement_cost(foot_soldier,cell)>=255:continue
 		cells.append(cell);choices[cell]=[]
 		for cid in classes:
 			if g.movement_cost(body(g,caster,cid),cell)<255:choices[cell].append(cid)
@@ -75,8 +78,7 @@ static func plan(g,caster:Dictionary,randomize:bool)->Array:
 		if not distinct.is_empty():eligible=distinct
 		var cid=int(eligible[g.random_bounded(eligible.size())] if randomize else eligible[0])
 		var available=cells.filter(func(cell):return choices[cell].has(cid))
-		# Put flying bodies over water/rough ground first, preserving ordinary
-		# ground for the remaining professions. Count takes priority over variety.
+		# Reserve the most flexible walkable cells for the remaining professions.
 		available.sort_custom(func(a,b):return choices[a].size()<choices[b].size())
 		var cell=available[0]
 		result.append({"class_id":cid,"cell":cell});selected.append(cid);cells.erase(cell)

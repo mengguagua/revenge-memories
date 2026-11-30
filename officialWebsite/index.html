@@ -18,8 +18,8 @@
   <title>Revenge & Memories — Official Website</title>
   <link rel="icon" href="assets/images/hunapu.webp" type="image/webp">
   <link rel="preload" href="assets/images/coast.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=phantom-20261113">
-  <script src="app.js?v=phantom-20261113" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=november-20261118">
+  <script src="app.js?v=november-20261118" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -68,7 +68,7 @@
         <p class="hero-hook" data-i18n="heroHook">Two paths of revenge.<br>One fractured world.</p>
         <p class="hero-description" data-i18n="heroDescription">Lead two young heroes from opposite shores through a pixel-art world where every victory carries a cost.</p>
         <div class="hero-buttons"><button class="button button-gold" data-play="journey"><svg><use href="#i-play"/></svg><span data-i18n="watchGameplay">Watch gameplay</span></button><a class="button button-ghost" href="#story"><span data-i18n="discoverStory">Discover the story</span><svg><use href="#i-arrow"/></svg></a></div>
-        <a class="latest-hero-link" href="#phantom-magic" data-i18n="phantomHeroLink">Discover Phantom magic ↗</a><div class="hero-tags"><span data-i18n="tagTactical">Turn-based tactics</span><span data-i18n="tagPixel">Pixel art</span><span data-i18n="tagSolo">Single player</span></div>
+        <a class="latest-hero-link" href="#november-update" data-i18n="novemberLink">See the latest update</a><div class="hero-tags"><span data-i18n="tagTactical">Turn-based tactics</span><span data-i18n="tagPixel">Pixel art</span><span data-i18n="tagSolo">Single player</span></div>
       </div>
       <div class="hero-bottom container"><div class="platform-inline"><span><svg><use href="#i-pc"/></svg>PC</span><span class="tiny-plus">+</span><span><svg><use href="#i-phone"/></svg><span data-i18n="mobile">Mobile</span></span></div><a href="#story" class="scroll-link"><span data-i18n="beginJourney">THE JOURNEY BEGINS</span><span class="scroll-arrow" aria-hidden="true">↓</span></a><span class="hero-footnote" data-i18n="heroFootnote">A world to fight for. People to come home to.</span></div>
     </section>
@@ -89,6 +89,134 @@
 
     <section class="section container gameplay-section" id="gameplay" aria-labelledby="gameplay-title"><div class="section-heading reveal"><div><p class="eyebrow" data-i18n="gameplayEyebrow">03 — THE TACTICS</p><h2 id="gameplay-title" data-i18n="gameplayTitle">Think beyond<br>the next strike.</h2></div><p data-i18n="gameplayIntro">Read the terrain. Protect your people. Make the move that changes the battle.</p></div>
       <div class="gameplay-layout"><div class="tactic-options" role="group" aria-label="Explore gameplay" data-i18n-aria="exploreGameplay"><button data-tactic="position" aria-pressed="true"><span class="tactic-number">01</span><span><strong data-i18n="tacticPosition">Every square matters</strong><span data-i18n="tacticPositionBody">Shape the front line with terrain, weapon ranges, and adjacent allies. Cover a companion before the enemy strikes.</span></span><svg><use href="#i-arrow"/></svg></button><button data-tactic="mission" aria-pressed="false"><span class="tactic-number">02</span><span><strong data-i18n="tacticMission">A battle with a purpose</strong><span data-i18n="tacticMissionBody">Free prisoners, protect supplies, and escort civilians. Winning means more than clearing the map.</span></span><svg><use href="#i-arrow"/></svg></button><button data-tactic="growth" aria-pressed="false"><span class="tactic-number">03</span><span><strong data-i18n="tacticGrowth">A company of your own</strong><span data-i18n="tacticGrowthBody">Recruit allies, choose training paths, and equip your company. Wounded companions stay with the party, but need care before returning to battle.</span></span><svg><use href="#i-arrow"/></svg></button></div><figure class="tactic-figure"><button class="image-button" id="tactic-expand" data-gallery="tactics" data-i18n-aria="expandTactics"><img class="pixel-art" id="tactic-image" src="assets/images/tactics.webp" loading="lazy" width="1278" height="720" alt=""><span class="image-expand"><svg><use href="#i-expand"/></svg></span></button><figcaption class="image-caption"><span data-i18n="pcCapture">PC BUILD · IN-GAME CAPTURE</span><span id="tactic-caption"></span></figcaption><div class="tactic-note"><span aria-hidden="true">✦</span><p id="tactic-note"></p></div></figure></div>
+    </section>
+
+    <section class="section november-section" id="november-update" aria-labelledby="november-title">
+      <div class="container">
+        <div class="section-heading november-heading">
+          <h2 id="november-title" data-i18n="novemberTitle">New ways to fight and grow</h2>
+          <p data-i18n="novemberIntro">Revisit your journey, build a stronger company, and see new effects and support abilities in action.</p>
+        </div>
+        <div class="november-grid">
+      <article class="november-card" id="attack" aria-labelledby="attack-title">
+        <button type="button" class="critical-poster november-poster" data-play="november-play-attack" data-i18n-aria="novemberPlaynovemberAttack">
+          <img class="pixel-art" src="assets/images/november-attack-thunder-impact-20261118.webp" width="1278" height="720" loading="lazy" alt="">
+          <span class="critical-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="critical-duration">0:08</span>
+        </button>
+        <div class="november-card-copy">
+          <h3 id="attack-title" data-i18n="novemberAttack">Weapon and spell effects</h3>
+          <p data-i18n="novemberAttackBody">Follow Hunapu’s arrow from release to impact, then see Eileen’s fireball burst and thunder strike. The effects follow each attack’s animation and the moment damage is dealt.</p>
+          <div class="november-stills">
+            <button type="button" data-gallery="november-attack-bow-impact" data-i18n="novemberBow">Bow impact</button>
+            <button type="button" data-gallery="november-attack-fire-impact" data-i18n="novemberFire">Fireball impact</button>
+            <button type="button" data-gallery="november-attack-thunder-impact" data-i18n="novemberThunder">Thunder impact</button>
+          </div>
+        </div>
+      </article>
+      <article class="november-card" id="sword-trails" aria-labelledby="sword-trails-title">
+        <button type="button" class="critical-poster november-poster" data-play="november-play-slash" data-i18n-aria="novemberPlaynovemberSlash">
+          <img class="pixel-art" src="assets/images/november-slash-dawn-impact-20261118.webp" width="1278" height="720" loading="lazy" alt="">
+          <span class="critical-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="critical-duration">0:16</span>
+        </button>
+        <div class="november-card-copy">
+          <h3 id="sword-trails-title" data-i18n="novemberSlash">Sword trails for three classes</h3>
+          <p data-i18n="novemberSlashBody">Dawn Warrior Hunapu cuts in blue, Guiding Light Eileen in red, and the Swordmaster in silver. Each trail follows the blade on normal sword strikes. Hunapu’s rising cut leaves a second trail within the same hit.</p>
+          <div class="november-stills">
+            <button type="button" data-gallery="november-slash-dawn-impact" data-i18n="novemberBlue">Dawn Warrior’s blue trail</button>
+            <button type="button" data-gallery="november-slash-light-impact" data-i18n="novemberRed">Guiding Light’s red trail</button>
+            <button type="button" data-gallery="november-slash-silver-impact" data-i18n="novemberSilver">Swordmaster’s silver trail</button>
+          </div>
+        </div>
+      </article>
+      <article class="november-card" id="story-memories" aria-labelledby="story-memories-title">
+        <button type="button" class="critical-poster november-poster" data-play="november-play-memory" data-i18n-aria="novemberPlaynovemberMemory">
+          <img class="pixel-art" src="assets/images/november-memory-reader-20261118.webp" width="1278" height="720" loading="lazy" alt="">
+          <span class="critical-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="critical-duration">0:03</span>
+        </button>
+        <div class="november-card-copy">
+          <h3 id="story-memories-title" data-i18n="novemberMemory">Story Memories</h3>
+          <p data-i18n="novemberMemoryBody">Open the illustrated journal from the world menu to revisit the main story, side stories, and character backgrounds. It reveals details as you encounter them, reflects your choices, and remembers where you stopped reading.</p>
+          <div class="november-stills">
+            <button type="button" data-gallery="november-memory-reader" data-i18n="novemberReader">Prologue in the journal</button>
+            <button type="button" data-gallery="november-memory-catalog" data-i18n="novemberCatalog">Story catalog</button>
+          </div>
+        </div>
+      </article>
+      <article class="november-card" id="life-link" aria-labelledby="life-link-title">
+        <button type="button" class="critical-poster november-poster" data-gallery="november-life-link-combat" data-i18n-aria="novemberExpandnovemberLife">
+          <img class="pixel-art" src="assets/images/november-life-link-combat-20261118.webp" width="1278" height="720" loading="lazy" alt="">
+          <span class="critical-play" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+        </button>
+        <div class="november-card-copy">
+          <h3 id="life-link-title" data-i18n="novemberLife">Life Link</h3>
+          <p data-i18n="novemberLifeBody">Choose two allies before entering battle. A linked partner can absorb up to half the damage from a hit, down to 1 HP. A single area attack that hits both allies is never shared a second time. With Life Link enabled, eligible deployed allies earn 10% less experience.</p>
+          <div class="november-stills">
+            <button type="button" data-gallery="november-life-link-setup" data-i18n="novemberSetup">Linked pair setup</button>
+            <button type="button" data-gallery="november-life-link-combat" data-i18n="novemberDamage">Shared damage in combat</button>
+          </div>
+        </div>
+      </article>
+      <article class="november-card" id="class-promotion" aria-labelledby="class-promotion-title">
+        <button type="button" class="critical-poster november-poster" data-gallery="november-promotion-traits" data-i18n-aria="novemberExpandnovemberPromotion">
+          <img class="pixel-art" src="assets/images/november-promotion-traits-20261118.webp" width="1278" height="720" loading="lazy" alt="">
+          <span class="critical-play" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+        </button>
+        <div class="november-card-copy">
+          <h3 id="class-promotion-title" data-i18n="novemberPromotion">Promotion traits</h3>
+          <p data-i18n="novemberPromotionBody">At a promotion with traits, choose one of two permanent bonuses. Otto can gain physical defence by holding position or take less damage when covering an ally. A second promotion keeps the trait chosen at the first.</p>
+          <div class="november-stills">
+            <button type="button" data-gallery="november-promotion-preview" data-i18n="novemberPreview">Promotion comparison</button>
+            <button type="button" data-gallery="november-promotion-traits" data-i18n="novemberTraits">Permanent trait choice</button>
+          </div>
+        </div>
+      </article>
+      <article class="november-card" id="new-map-skills" aria-labelledby="new-map-skills-title">
+        <button type="button" class="critical-poster november-poster" data-play="november-play-healing" data-i18n-aria="novemberPlaynovemberMap">
+          <img class="pixel-art" src="assets/images/november-healing-saint-impact-20261118.webp" width="1278" height="720" loading="lazy" alt="">
+          <span class="critical-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span class="critical-duration">0:04</span>
+        </button>
+        <div class="november-card-copy">
+          <h3 id="new-map-skills-title" data-i18n="novemberMap">Healing MAP skills</h3>
+          <p data-i18n="novemberMapBody">Mend one ally up to 8 tiles away with Ring of Mending, or 10 tiles with the advanced version. The target gains +2 physical defence for two turns. Each user gets three casts per battle, costing 0%, 15%, then 25% of their maximum HP.</p>
+          <div class="november-stills">
+            <button type="button" data-gallery="november-healing-healer-range" data-i18n="novemberHealerRange">Ring of Mending range</button>
+            <button type="button" data-gallery="november-healing-healer-impact" data-i18n="novemberHealerImpact">Ring of Mending in action</button>
+            <button type="button" data-gallery="november-healing-saint-range" data-i18n="novemberSaintRange">Advanced Ring of Mending range</button>
+            <button type="button" data-gallery="november-healing-saint-impact" data-i18n="novemberSaintImpact">Advanced Ring of Mending in action</button>
+          </div>
+        </div>
+      </article>
+        </div>
+        <aside class="november-concepts" aria-labelledby="november-concepts-title">
+          <h3 id="november-concepts-title" data-i18n="novemberConcepts">MAP skills in development</h3>
+          <div class="november-grid">
+            <article class="november-card" aria-labelledby="cross-arrow-rain-title" id="cross-arrow-rain">
+              <button type="button" class="critical-poster november-poster" data-play="november-concept-arrow" data-i18n-aria="novemberPlayArrow">
+                <img class="pixel-art" src="assets/images/november-concept-arrow-20261118.webp" width="1024" height="576" loading="lazy" alt="">
+                <span class="critical-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                <span class="critical-duration">0:03</span>
+              </button>
+              <div class="november-card-copy">
+                <h4 id="cross-arrow-rain-title" data-i18n="novemberArrow">Cross Arrow Rain</h4>
+                <p data-i18n="novemberArrowBody">A Bow Knight concept that sends five arrows into a cross-shaped area.</p>
+                <div class="november-stills"><button type="button" data-gallery="november-concept-still-arrow" data-i18n="novemberConceptStill">View design screenshot</button></div>
+              </div>
+            </article>
+            <article class="november-card" aria-labelledby="bulwark-war-cry-title" id="bulwark-war-cry">
+              <button type="button" class="critical-poster november-poster" data-play="november-concept-warcry" data-i18n-aria="novemberPlayShout">
+                <img class="pixel-art" src="assets/images/november-concept-warcry-20261118.webp" width="768" height="512" loading="lazy" alt="">
+                <span class="critical-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                <span class="critical-duration">0:02</span>
+              </button>
+              <div class="november-card-copy">
+                <h4 id="bulwark-war-cry-title" data-i18n="novemberShout">Bulwark War Cry</h4>
+                <p data-i18n="novemberShoutBody">A Bastion Guard concept that strikes adjacent enemies and can draw their attacks.</p>
+                <div class="november-stills"><button type="button" data-gallery="november-concept-still-warcry" data-i18n="novemberConceptStill">View design screenshot</button></div>
+              </div>
+            </article>
+          </div>
+        </aside>
+      </div>
     </section>
 
     <section class="phantom-section" id="phantom-magic" aria-labelledby="phantom-title"><div class="container">

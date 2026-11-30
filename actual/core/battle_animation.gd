@@ -9,6 +9,7 @@ const Reviewed = preload("res://core/reviewed_animations.gd")
 const CriticalCinema=preload("res://core/critical_cinema.gd")
 const Counter = preload("res://core/counter_animation.gd")
 const MechanicalArt=preload("res://core/mechanical_art.gd")
+const ProfessionFx=preload("res://core/profession_map_animation.gd")
 const ReviewFx = preload("res://core/reviewed_battle_fx.gd")
 const XsxbSlash = preload("res://core/xsxb_slash.gd")
 const FIELD := Rect2(0, 0, 256, 128)
@@ -36,6 +37,7 @@ var review_fx: ReviewFx
 var xsxb
 var _reaction_actor := ""
 var _reaction_frame: Dictionary = {}
+var _map_guard:Dictionary={}
 var _review_trail: Array[Dictionary] = []
 
 func _init(owner) -> void:
@@ -48,7 +50,7 @@ func reset() -> void:
 	xsxb.reset()
 	if cinema!=null:cinema.reset()
 	review_fx.reset()
-	_review_trail.clear()
+	_review_trail.clear();_map_guard.clear()
 	_reaction_actor = ""
 	_reaction_frame = {}
 	flips.clear()
@@ -104,7 +106,7 @@ func _record_missing(message: String) -> void:
 func sprite(unit: Dictionary) -> Dictionary:
 	if Rules.Body.Mechanical.is_puppet(unit):return MechanicalArt.battle(unit)
 	if unit.get("event_object",false):return {"path":"res://assets/battle_tiles/modules/medicine_wagon.png","frame_size":[32,16],"frames":1,"anchor":[16,16],"sequences":{"idle":[0]},"source_oam_frame_count":0}
-	var side = "enemy" if str(unit.get("side", "player")) == "enemy" else "ally"
+	var side = "enemy" if str(unit.get("side", "player")) == "enemy" and unit.get("class","")!="pegasus_knight" else "ally"
 	var cid = _class(unit)
 	var key = "class_%d_%s" % [cid, side]
 	var battle: Dictionary = ui.graphics.get("battle", {})
@@ -176,13 +178,65 @@ func selection(event: Dictionary) -> Dictionary:
 		return Innate.selection(graphic,event,origin(actor,ui.combat),origin(target,ui.combat),_left(actor,ui.combat))
 	if graphic.has("reviewed_variants"):
 		_source_metadata()
-		var target_x = int(origin(target, ui.combat).x)
-		var heavy = target_x == (56 if _left(target, ui.combat) else 184)
-		var counter=Counter.selection(graphic,_far_role(ui.combat),heavy)
+		var target_at := origin(target, ui.combat)
+		var heavy := int(target_at.x) == (56 if _left(target, ui.combat) else 184)
+		var far := _far_role(ui.combat)
+		var counter=Counter.selection(graphic,far,heavy)
 		if not counter.is_empty():return counter
-		var reviewed = Reviewed.selection(graphic, event, weapon, _far_role(ui.combat), heavy)
-		if not reviewed.is_empty(): return reviewed
+		var mirror: bool = graphic.get("reviewed_side") == "ally" and _left(actor, ui.combat)
+		if mirror and not far.is_empty():
+			far = "enemy" if far == "ally" else "ally"
+		var reviewed := Reviewed.selection(graphic, event, weapon, far, heavy)
+		if not reviewed.is_empty():
+			if mirror:_place_ally_motion_on_left(reviewed, origin(actor, ui.combat), target_at, far, heavy)
+			elif int(actor.class_id)==2 and str(reviewed.key).contains("enemy_javelin"):
+				_align_heavy_javelin(reviewed,origin(actor,ui.combat),target_at)
+			return reviewed
 	return {"kind":"campaign_idle","sprite":graphic}
+
+func _align_heavy_javelin(selected: Dictionary, actor_at: Vector2, target_at: Vector2) -> void:
+	# The source briefly dropped the spear before release and returned to its
+	# wind-up pose after impact. Bind the whole throw to one release and contact.
+	var variant: Dictionary = selected.variant.duplicate(true)
+	const RELEASE = 21
+	const TIP_OFFSET = 23.0
+	var projectile: Dictionary = variant.frames[RELEASE].effects[0].duplicate()
+	var start := actor_at + Vector2(19,-26)
+	var finish := target_at - Vector2(TIP_OFFSET+2,29)
+	var contact := int(variant.contact_tick)
+	for tick in range(variant.frames.size()):
+		var frame: Dictionary = variant.frames[tick]
+		frame.effects = []
+		if tick < 5 or tick >= contact+5:frame.frame=16
+		elif tick < RELEASE:frame.frame=30
+		else:frame.frame=32
+		if tick >= RELEASE and tick < contact:
+			var travel := float(tick-RELEASE)/float(contact-RELEASE-1)
+			var point := start.lerp(finish,travel) - Vector2(0,9.0*sin(PI*travel))
+			var thrown := projectile.duplicate()
+			thrown.position = [roundi(point.x),roundi(point.y)]
+			frame.effects = [thrown]
+	var windup: Dictionary = variant.frames[RELEASE-1]
+	var release: Dictionary = variant.frames[RELEASE]
+	release.sound_requests = windup.get("sound_requests",[])
+	windup.erase("sound_requests")
+	selected.variant = variant
+
+func _place_ally_motion_on_left(selected: Dictionary, actor_at: Vector2, target_at: Vector2, far: String, heavy: bool) -> void:
+	# Hostile Shia uses the pegasus sheet authored for the right-hand slot.
+	# Drawing flips the body. Rebase its travel and projectiles separately.
+	var variant: Dictionary = selected.variant.duplicate(true)
+	var source_at := _vec(variant.review_origin)
+	var source_target_x := 56.0 if heavy else 32.0 if far == "enemy" else 64.0
+	var scale_x := (target_at.x - actor_at.x) / (source_target_x - source_at.x)
+	for frame in variant.frames:
+		frame.offset[0] = float(frame.offset[0]) * scale_x
+		if frame.has("shake"):frame.shake = -float(frame.shake)
+		for effect in frame.get("effects", []):
+			effect.position[0] = actor_at.x + (float(effect.position[0]) - source_at.x) * scale_x
+			effect.flip = not bool(effect.get("flip", false))
+	selected.variant = variant
+
 func _vec(value) -> Vector2:
 	return value if value is Vector2 else Vector2(float(value[0]), float(value[1]))
 
@@ -227,6 +281,8 @@ func show_frame(event: Dictionary, tick: int) -> bool:
 
 func _contact(event: Dictionary) -> void:
 	contact_calls += 1
+	if event.get("map_guarded",false) and not ui.instant_mode:
+		ProfessionFx.guard_contact(ui,_map_guard,event,origin(ui.game.find_unit(str(event.defender)),ui.combat),origin(ui.game.find_unit(str(event.attacker)),ui.combat))
 	if not cinema.active and not ui.instant_mode:
 		review_fx.contact()
 		_review_contact(event)
@@ -496,6 +552,7 @@ func draw_actors() -> void:
 		_draw_effects(effects,true)
 	_draw_effects(_reaction_frame.get("effects",[]),false)
 	review_fx.draw_layer(ui,"front",FIELD)
+	ProfessionFx.draw_guard(ui,_map_guard)
 
 func _draw_effects(layer: Array, strike: bool) -> void:
 	if layer.is_empty():return

@@ -67,7 +67,9 @@ static func interact(g,id:String) -> void:
  if id=="archive_exit" and (not done(g,"old_record") or not Prior.boss_down(g)):
   lines(g,"记录官：先取回书库记录并击败守卫，再到南门交接。","S51-ORDER");return
  g.flags.quest.objects[id]=true
- if id.begins_with("ward_"):
+ if id=="port_order":
+  lines(g,"胡纳普：你签的封港令还在。叫传令兵来，把撤令送到每一处岗哨。","M51-PORT")
+ elif id.begins_with("ward_"):
   var u=g.find_unit("royal_wounded"+str(int(id.substr(5))-1));u.locked=false
   lines(g,"伤兵：门开了。我们沿医舍前的路去南口，遇敌会先等候。",id+"-OPEN")
  elif id.begins_with("repair_"):
@@ -92,9 +94,6 @@ static func check_outcome(g) -> String:
    raymond.hp=1;raymond.dead=false;raymond.side="neutral";raymond.surrendered=true;raymond.no_counter=true
  for o in g.battle_data.objects:
   if not o.get("optional",false) and not done(g,o.id):ready=false
- if g.stage_id==501:
-  if not Prior.alive(g,"royal_wounded0") and not Prior.alive(g,"royal_wounded1"):return g._fail("两组王都伤兵均未能获救")
-  ready=ready and q.evacuated.size()>=1
  if g.stage_id==503:
   for i in range(2):
    if not Prior.alive(g,"repair_team"+str(i)):return g._fail("修复区失守，工班未能完成交接")
@@ -116,6 +115,7 @@ static func on_victory(g) -> void:
  g.flags["clear_"+str(g.battle_data.code)]=true
  match g.stage_id:
   501:
+   if done(g,"port_order"):g.flags.port_order_revoked=true
    g.flags.M51_survivors={}
    for i in range(2):g.flags.M51_survivors["royal_wounded"+str(i)]=Prior.alive(g,"royal_wounded"+str(i))
   502:g.flags.west_palace_gate=true
@@ -129,7 +129,7 @@ static func on_victory(g) -> void:
 static func status(g) -> Array[String]:
  var result:Array[String]=[str(g.battle_data.goal)]
  for o in g.battle_data.objects:result.append(str(o.label)+("：已确认" if done(g,o.id) else "：未确认"))
- if g.stage_id==501:result.append("已撤离%d组；至少一组，两处病房都须开门。"%g.flags.quest.evacuated.size())
+ if g.stage_id==501:result.append("可选病房：已撤离%d组；两组均安全撤离可领取护途盾。雷蒙投降后，由胡纳普到北殿令案撤销封港令。"%g.flags.quest.evacuated.size())
  if g.stage_id==503:result.append("交接后的每个工班分别保护到下一己方回合；未交接和已完成的工班由防护区接应。")
  if g.stage_id==534:result.append("普通武器与法术始终有效；半血仅一波增援，无回满血、复活或专属武器门槛。")
  return result

@@ -23,6 +23,9 @@ static func actor(game,object:Dictionary)->Dictionary:
 	return game.roster.get(id,game.characters.get(id,{}))
 static func profile(game,name:String)->String:
 	if game.mode!="hub":return ""
+	if game.hub_record=="H25":
+		if name=="贝丝":return "miner_young_woman"
+		if name=="鲁本":return "village_man"
 	if name in ["村中老妇","老妇","村中家属"]:return "village_elder_woman"
 	if name in ["老矿工","矿工"]:return "miner_foreman"
 	if name=="年轻矿工":return "miner_young_woman"

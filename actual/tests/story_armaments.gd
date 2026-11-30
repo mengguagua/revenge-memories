@@ -46,10 +46,9 @@ func settle(g):
 	if g.stage_id==303:g.find_unit("german").hp=0
 	if g.stage_id==412:g.find_unit("celine").hp=0
 	for o in g.battle_data.objects:
-		if not o.get("optional",false):use(g,str(o.id))
-	if g.stage_id==412:
-		for i in range(2):
-			var u=g.find_unit("island_group"+str(i));u.position=g.battle_data.exit.duplicate();u.acted=false;g.mark_wait(str(u.id))
+		if not o.get("optional",false) and str(o.id) not in ["landing","regulation_record"]:use(g,str(o.id))
+	if g.stage_id==412:use(g,"landing")
+	if g.stage_id==306:use(g,"regulation_record")
 	if g.stage_id==408:g.turn+=1
 	check(g.check_outcome()=="victory",str(g.stage_id)+" real objective contract succeeds")
 	check(g.complete_battle(),str(g.stage_id)+" victory settles")

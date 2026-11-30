@@ -34,7 +34,7 @@ func targets(g,enemy:Dictionary,shield:Dictionary,bare:Dictionary):
 	if cells.size()<2:return
 	shield.position=[cells[0].x,cells[0].y];shield.item_id=53;shield.player_slot=1;shield.acted=false
 	bare.position=[cells[1].x,cells[1].y];bare.item_id=0;bare.player_slot=2;bare.acted=false
-	enemy.acted=false;enemy.move=0
+	enemy.acted=false;enemy.move=0;enemy.guard_alerted=true;g.turn=maxi(g.turn,int(enemy.get("advance_after",0)))
 func target_observation(g,enemy,shield,bare):
 	var result={"enemy":enemy.id,"action":g.ai_action(enemy),"shield":{},"bare":{}}
 	for pair in [["shield",shield],["bare",bare]]:
@@ -60,19 +60,20 @@ func run():
 	observations.magic_shield=magical
 	check(magical.shield.actual.damage<magical.bare.actual.damage,"actual spell respects shield magic defence")
 	check(str(magical.action.target)==str(bare.id),"campaign caster respects shield when choosing between live campaign defenders")
-	g=fixture("S42");var dragon=g.find_unit("S42_e1");var patient=g.find_unit("island_group0")
-	observations.patient_matchup={}
+	g=fixture("S42");var dragon=g.find_unit("S42_e1");var celine=g.find_unit("celine")
+	observations.celine_matchup={}
 	for distance in [1,2]:
-		var actor=Rules.attack_context(dragon,distance);var stats=Rules.attack_stats(actor,patient,0)
-		observations.patient_matchup[str(distance)]={"attack":stats,"sequence":Rules.strike_sequence(actor,patient,distance),"patient_hp":patient.hp}
-		check(stats.damage==7,"bone dragon deals seven to unarmoured patient at distance "+str(distance))
-		check(Rules.strike_sequence(actor,patient,distance).count("attacker")==1,"slow bone dragon cannot double patient at distance "+str(distance))
+		var actor=Rules.attack_context(dragon,distance);var stats=Rules.attack_stats(actor,celine,0)
+		observations.celine_matchup[str(distance)]={"attack":stats,"sequence":Rules.strike_sequence(actor,celine,distance),"celine_hp":celine.hp}
+		check(stats.damage==(9 if distance==1 else 1),"bone dragon damage against Celine at distance "+str(distance))
+		check(Rules.strike_sequence(actor,celine,distance).count("attacker")==1,"slow bone dragon cannot double Celine at distance "+str(distance))
 	for turn in [1,2]:
 		g.turn=turn;check(g.ai_action(dragon).destination==g.pos(dragon),"bone dragon waits before third turn "+str(turn))
 	g=fixture("F43");g.phase="enemy";g.turn=3;g.ChapterFour.after_phase(g)
 	var cantor=g.find_unit("F43_e8");var divider=g.find_unit("F43_e3");var generated=[]
 	for actor in [cantor,divider]:
 		actor.acted=false;var action=g.ai_action(actor);var result=g.apply_ai_special(actor,action);generated.append_array(result.get("spawned",[]))
+	g.turn=4;g.ChapterFour.after_phase(g)
 	g.turn=6;cantor.acted=false;generated.append_array(g.apply_ai_special(cantor,g.ai_action(cantor)).get("spawned",[]))
 	check(g.living("enemy").size()==18,"F43 authored maximum is eighteen including old and new summon waves")
 	check(generated.size()==5,"finite roles create exactly four guards and one divider child")

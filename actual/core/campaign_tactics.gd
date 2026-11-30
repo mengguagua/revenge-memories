@@ -2,23 +2,33 @@ extends RefCounted
 ## Campaign troops use their real weapon range; guards react to an actual threat.
 const Rules=preload("res://core/combat_rules.gd")
 
+static func boss_advance_turn(game, unit: Dictionary) -> int:
+	# S21 and S22 are side battles that open before F24.
+	if game.stage_id not in [204,205,206] and game.stage_id<300:return 0
+	if unit.get("side","")!="enemy" or unit.get("id","")!=game.battle_data.get("boss_id",""):return 0
+	if unit.get("surrendered",false) or unit.get("ch4_burner",false) or unit.get("behavior","")=="guard_exit":return 0
+	# The current stage sets the policy even if a loaded battle uses an older map.
+	if game.stages.get(game.stage_id,game.battle_data).get("boss_holds_post",false):return 0
+	return int(unit.get("advance_after",3))
+
 static func action(game, unit: Dictionary, gather: bool=false) -> Dictionary:
 	if gather or unit.side!="enemy" or int(unit.hp)<=0 or unit.get("acted",false):return {}
 	var guard=str(unit.get("behavior","")) in ["guard","guard_exit"]
 	var campaign_caster=str(unit.get("campaign_role",""))=="bounded_summoner"
-	if not guard and not campaign_caster and int(unit.class_id) not in [12,13,20]:return {}
+	var advance_turn=boss_advance_turn(game,unit)
+	var advancing=advance_turn>0 and game.turn>=advance_turn
+	if not guard and not campaign_caster and not advancing and int(unit.class_id) not in [12,13,20]:return {}
 	var actor=unit.duplicate(true);actor.erase("weapon_index")
 	var opponents=game.living("player")
 	var scripted_hold=unit.has("advance_after") and game.turn<int(unit.advance_after)
 	var mounted=Rules.platform_bow(game.combatant_at(actor,game.pos(unit)))
 	if guard and (scripted_hold or not mounted):
-		# Only a committed friendly strike releases a sentry from its post.
-		# Proximity, previewing an attack and damage-free turns cannot lure it.
-		# Chapter objectives can explicitly raise the same persistent alert.
-		if not bool(unit.get("guard_alerted",false)) or scripted_hold:
+		# Ordinary sentries respond to committed strikes and scripted alerts.
+		# Mobile bosses leave their post on schedule without an alert.
+		if scripted_hold or (not advancing and not bool(unit.get("guard_alerted",false))):
 			return {"destination":game.pos(unit),"target":"","reason":"hold_post"}
 	var costs={game.pos(unit):0} if mounted else game.reachable(actor).costs
-	var result={"destination":game.pos(unit),"target":"","spell_id":-1,"support":false,"teleport":false,"reason":"guard_alert" if bool(unit.get("guard_alerted",false)) else "hold_post" if guard else "seek_firing_position"}
+	var result={"destination":game.pos(unit),"target":"","spell_id":-1,"support":false,"teleport":false,"reason":"boss_advance" if advancing else "guard_alert" if bool(unit.get("guard_alerted",false)) else "hold_post" if guard else "seek_firing_position"}
 	var best=-INF
 	for cell in costs:
 		if not game.can_stop(actor,cell):continue

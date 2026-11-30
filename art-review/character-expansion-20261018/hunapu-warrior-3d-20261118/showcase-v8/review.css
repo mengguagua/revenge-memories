@@ -1,0 +1,37 @@
+.gif-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(220px,.83fr);gap:clamp(17px,2.2vw,28px);align-items:center;margin-top:17px}
+.gif-figure{min-width:0;overflow:hidden;background:#eaeae0;border-radius:9px}
+#gif-view{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#b5c6ce}
+.gif-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:49px;padding:6px 10px 6px 15px;color:var(--ink);font-size:14px}
+#gif-play{background:#304f66;color:#fff9ed;min-height:37px;padding:8px 16px}
+.gif-list{display:grid;gap:4px;min-width:0}
+.gif-row{display:grid;grid-template-columns:minmax(0,1fr) 50px;align-items:stretch;gap:5px}
+.gif-row button{min-width:0;min-height:39px;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 12px;color:var(--ink);background:#efefe8;text-align:left}
+.gif-row button[aria-pressed=true]{background:var(--navy);color:#fff9e9}
+.gif-row small{font-size:12px;font-weight:500;opacity:.86;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gif-row a{display:flex;align-items:center;justify-content:center;border-radius:6px;color:#34536a;text-underline-offset:4px;font-size:13px;font-weight:650}
+.gif-row a:hover{background:#e4e7e0}
+.quality-bar{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin:17px 0 0}
+.quality-bar p{font-size:14px;line-height:1.55;margin:0;flex:1 1 200px}
+.portrait-layout{grid-template-columns:minmax(0,1fr) minmax(196px,244px)}
+#status-enlarged{width:192px;height:192px}
+.quality-why,.idea-lead,.idea-end{margin:15px 0 0;line-height:1.7;max-width:82ch}
+.quality-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px;margin:16px 0 12px;max-width:690px}
+.quality-proof figure{display:grid;justify-items:center;gap:6px}
+.quality-proof figure>div{width:min(100%,192px);aspect-ratio:1;background:#577ba3;border-radius:7px;overflow:hidden}
+.quality-proof img{display:block;width:100%;height:auto}.quality-proof img.crisp{image-rendering:pixelated}
+.quality-proof figcaption{font-size:13px;padding:4px}
+.idea-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,30px);margin:20px 0 8px}
+.idea-flow h3{margin:0 0 9px;font-size:17px;color:var(--ink)}.idea-flow p,.idea-end{line-height:1.7;font-size:14px}
+.idea-end{border-top:1px solid var(--rule);padding-top:13px;max-width:none}
+#skill-notes p{max-width:83ch}
+@media(max-width:850px){.gif-layout{grid-template-columns:minmax(0,1.55fr) minmax(208px,.85fr);gap:14px}.gif-row button{padding-inline:9px}.idea-flow{grid-template-columns:1fr;gap:14px}.idea-flow h3{margin-bottom:4px}}
+@media(max-width:760px){.portrait-layout{grid-template-columns:minmax(0,1fr)}.portrait-loupe{max-width:455px;grid-template-columns:minmax(0,1fr) 192px}.quality-bar{gap:7px}.quality-bar p{flex:1 1 100%}}
+@media(max-width:680px){.gif-layout{grid-template-columns:1fr}.gif-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 11px}.gif-row{grid-template-columns:minmax(0,1fr) 56px}}
+@media(max-width:500px){.gif-list{grid-template-columns:1fr;gap:3px}.gif-row{grid-template-columns:minmax(0,1fr) 53px}.gif-row button{padding-inline:14px}.quality-bar .switch{max-width:100%;flex-wrap:wrap}.quality-bar .switch button{padding:8px 9px;min-height:36px}.quality-proof{gap:5px}.quality-proof figcaption{font-size:11px}.portrait-loupe{grid-template-columns:minmax(0,1fr) 192px}.portrait-loupe .switch{justify-content:center}.gif-caption{min-height:44px}}
+@media(max-width:425px){.portrait-loupe{display:flex;flex-direction:column;gap:8px}.portrait-loupe .switch,.portrait-loupe p{align-self:center}.portrait-loupe .switch{order:2}.portrait-loupe p{order:3}.portrait-zoom{order:1}.quality-proof figcaption{padding-inline:0}.quality-why{font-size:14px}}
+
+.gif-description{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;text-align:left}.gif-description small{font-size:12px;color:var(--quiet);font-weight:500;white-space:nowrap}
+@media(max-width:400px){.gif-description{display:grid;gap:2px}.gif-description small{font-size:11px}}
+
+.gif-folder{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:8px 12px;border-radius:6px;background:#ebece4;font-size:13px;text-underline-offset:3px}.gif-folder[hidden],.local-files-note[hidden]{display:none}.local-files-note{margin:12px 0 0;font-size:13px}.gif-row a{white-space:nowrap}
+@media(max-width:680px){#gif-downloads .section-top{align-items:flex-start;flex-direction:column;gap:7px}.gif-folder{padding:7px 10px}}

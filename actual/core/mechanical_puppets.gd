@@ -64,18 +64,26 @@ static func revive_event(u:Dictionary,event:Dictionary)->bool:
  u.hp=24;u.parts.life.hp=0
  return true
 static func phase_start(g)->void:
+ if preload("res://core/f24_lamp.gd").enabled(g):return
  for u in g.living(g.phase):
-  if not is_cyclops(u) or not active(u,"eye"):continue
-  var healed=0
-  for other in g.living(g.phase):
-   if other.id==u.id or other.get("event_object",false) or other.get("hidden",false):continue
-   var delta=g.pos(other)-g.pos(u)
-   if maxi(absi(delta.x),absi(delta.y))!=1:continue
-   var old=int(other.hp);other.hp=mini(int(other.max_hp),old+5);healed+=int(other.hp)-old
-  if healed>0:
-   g.log_lines.append(str(u.name_zh)+"为邻格队友恢复生命")
+  if not heal_neighbours(g,u).is_empty():
    if g.stage_id==204:
     var L=load("res://core/late_dialogue.gd");L.queue(g,L.lines("F24","战中推进",0),"F24-EYE-HEAL")
+
+static func heal_neighbours(g,u:Dictionary)->Array:
+ var changed=[]
+ if not is_cyclops(u) or not active(u,"eye"):return changed
+ for other in g.living(str(u.side)):
+  if other.id==u.id or other.get("event_object",false) or other.get("hidden",false):continue
+  var delta=g.pos(other)-g.pos(u)
+  if maxi(absi(delta.x),absi(delta.y))!=1:continue
+  var before=int(other.hp)
+  var after=mini(int(other.max_hp),before+5)
+  if before<after:
+   other.hp=after
+   changed.append({"id":other.id,"before":before,"after":after})
+ if not changed.is_empty():g.log_lines.append(str(u.name_zh)+"为邻格队友恢复生命")
+ return changed
 static func phase_end(g)->void:
  for u in g.living(g.phase):
   if is_prometheus(u) and active(u,"life"):
@@ -96,6 +104,7 @@ static func canto_path(g,u:Dictionary)->Array:
  return g.path_to(mover,goal)
 
 static func retreat_condition(g,side:String)->bool:
+ if preload("res://core/f24_lamp.gd").enabled(g):return false
  var found=false
  for u in g.units:
   if str(u.get("side",""))!=side or int(u.get("hp",0))<=0 or u.get("hidden",false) or u.get("event_object",false):continue

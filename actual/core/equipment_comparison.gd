@@ -29,7 +29,7 @@ static func stats(unit: Dictionary) -> Dictionary:
 	var power=int(profile.get("fixed_power",Rules.attack_strength(actor)+int(profile.get("might",0))))+(1 if Rules.Traits.has(actor,"raider") and not actor.get("trait_near_ally",true) else 0)
 	if not forecast.can_attack:power=0
 	return {"power":power,"hit":int(forecast.hit) if forecast.can_attack else 0,"critical":int(forecast.critical) if forecast.can_attack else 0,
-		"speed":Rules.attack_speed(actor),"defence":Rules._defence(actor)+Items.physical_defence_bonus(actor),"resistance":Items.magic_defence(actor),
+		"speed":Rules.attack_speed(actor),"defence":Rules.physical_defence(actor),"resistance":Items.magic_defence(actor),
 		"luck":Items.effective_luck(actor),"move":Items.movement(actor),"range":reach.y,"reach":reach,"hp_cost":Rules.magic_cost(actor)}
 
 static func compare(unit: Dictionary,target_id: int,classes: Dictionary) -> Dictionary:
@@ -70,13 +70,14 @@ static func description(unit: Dictionary) -> String:
 			var bonuses:Dictionary=Items.accessories().items[str(id)]
 			notes.append("增加%d物防与%d魔防。"%[int(bonuses.physical_defence_bonus),int(bonuses.magic_defence_bonus)])
 		55:notes.append("有效幸运取40；升级成功增长由+1变+2，不保证每项增长。取下后恢复实际幸运。")
-		56:notes.append("速度固定40，移动增加5。")
+		56:notes.append("速度+2，命中+10%。")
 		57:notes.append("使用攻击法术时，射程可达5格。")
 		58:notes.append("当前生命不高于一半时，必杀为100%。")
 	if item.get("family","")=="focus":notes.append("仅强化已学攻击法术，不增加法术或治疗量。")
 	var effective=int(item.get("effective",0))
 	if effective>0:notes.append({1:"对魔物特效。",2:"对指定兵种特效。",3:"对飞行单位特效。",4:"对骑兵特效。"}.get(effective,"对指定目标特效。"))
-	if int(item.get("effect_kind",0))==10:notes.append("每回合恢复5生命。")
+	var recovery := Items.equipment_recovery(id)
+	if recovery > 0:notes.append("己方阶段开始时恢复%d生命。"%recovery)
 	if Rules.magic_cost(actor)>0:notes.append("当前攻击法术消耗%d生命。"%Rules.magic_cost(actor))
 	if notes.is_empty():notes.append("属性按当前职业与实际武器计算。")
 	return "".join(notes)

@@ -292,11 +292,13 @@ static func leave(g) -> bool:
 	var info: Dictionary=g.flags.training_active.duplicate(true)
 	var kept_roster=g.roster.duplicate(true);var kept_convoy=g.convoy.duplicate(true)
 	var kept_counts=g.flags.get("training_counts",{}).duplicate(true)
+	var kept_shop: Variant=g.flags.get(g.Shop.KEY)
 	var kept_rng=int(g.rng_state);var kept_frame=int(g.frame_counter)
 	_restore(g,info.origin)
 	g.battle_rewind={}
 	if bool(info.settled):
 		g.roster=kept_roster;g.convoy=kept_convoy;g.flags.training_counts=kept_counts
+		if kept_shop!=null:g.flags[g.Shop.KEY]=kept_shop
 		g.rng_state=kept_rng;g.frame_counter=kept_frame
 	return true
 

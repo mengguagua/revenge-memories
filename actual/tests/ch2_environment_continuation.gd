@@ -228,8 +228,3 @@ func equip_from_convoy(id:String,item:int)->void:
  if member.is_empty() or not ui.game.can_deploy(member):
   operations.append({"kind":"ordinary equipment omitted for unavailable member","unit":id,"item":item});return
  await super.equip_from_convoy(id,item)
-
-func hub_action(action:String)->void:
- if action=="r05" and not ui.hub_controller.objects.any(func(o):return str(o.action)==action):
-  operations.append({"kind":"conditional optional conversation absent as expected","action":action,"room":ui.game.hub_record,"carlo_dying":ui.game.roster.get("carlo",{}).get("dying",false)});return
- await super.hub_action(action)

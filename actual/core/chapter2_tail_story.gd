@@ -9,7 +9,7 @@ const REEF_CLASP_CARRIER="F23_e4"
 static var cache:Dictionary={}
 
 static func valid_flags(flags:Dictionary)->bool:
-	for field in ["ch2_reef_departure","ch2_reef_welcome","ch2_s22_handover","ch2_s22_carlo_helped","ch2_harbor_pilot_alive"]:
+	for field in ["ch2_reef_departure","ch2_reef_welcome","ch2_s22_handover","ch2_s22_carlo_helped","ch2_h25_handover","ch2_harbor_pilot_alive","S22_speed_ring_received"]:
 		if flags.has(field) and not flags[field] is bool:return false
 	if flags.has("ch2_s22_revision") and flags.ch2_s22_revision!=1:return false
 	for value in [flags.get("ch2_known",{}),flags.get("quest",{}).get("ch2_talk_done",{}) if flags.get("quest",{}) is Dictionary else {}]:
@@ -54,7 +54,14 @@ static func prepare(g)->void:
 	if g.stage_id==212:g.flags.ch2_s22_revision=1
 	name_units(g)
 static func restore(g)->void:
+	if g.chapter==2 and g.mode=="hub" and g.hub_record in ["H25","H26"]:
+		var plot:Dictionary=g.flags.get("active_plot",{})
+		if str(plot.get("callback","")) in ["late:seen_R05","late:R05_promise_seen,seen_R05"] or plot.get("pages",[]).any(func(page):return page.get("ch2_scene","")=="R05"):
+			g.flags.erase("active_plot")
 	if g.stage_id not in STAGES:return
+	if g.stage_id==212 and g.battle_data.get("open_shelter_route",false):
+		for unit in g.units:
+			if unit.get("quest_kind","")=="sailor":unit.locked=false
 	# Legacy battles already introduced these two in their old opening. Keep
 	# their known identities without replaying or inventing an optional talk.
 	if not g.flags.has("ch2_known"):
@@ -95,10 +102,21 @@ static func replace_speaker(lines:Array,who:String,replacement:Array)->Array:
 		else:result.append(line)
 	return result
 static func opening(g,code:String)->Array:
-	var lines=rows(code,"开场")
+	var area="F24_LEGACY" if code=="F24" and not g.ChapterTwo.f24_defense(g) else code
+	var lines=rows(area,"开场")
+	if area=="F24_LEGACY" and not g.battle_data.get("beacon_retake",false):
+		var original=g.SaveValidation.campaign_stage(g,204,"0.10.6-ch2")
+		lines=Array(str(original.before).split("／",false))
+		lines.append("战场提示："+str(original.goal))
+	elif area=="F24" and not g.F24Lamp.enabled(g):
+		lines=lines.filter(func(line):return not str(line).begins_with("战场提示："))
+		lines.append("战场提示：击退守在中央石坪的士兵，击败海灯岛防卫首领。艾琳与女骑士相邻时可选择「对话」。")
 	if code=="F23" and not member(g,"carlo"):lines=replace_speaker(lines,"卡洛",rows(code,"开场",1))
-	if code in ["F24","F26"] and not member(g,"lisa"):lines=replace_speaker(lines,"莉莎",rows(code,"开场",1))
-	if code=="S22" and not member(g,"carlo"):lines=rows(code,"开场",1)
+	if code in ["F24","F26"] and not member(g,"lisa"):lines=replace_speaker(lines,"莉莎",rows(area,"开场",1))
+	if code=="S22":
+		if not member(g,"carlo"):lines=rows(code,"开场",1)
+		if g.battle_data.has("tides"):lines.append("战场提示：第3回合南口将被潮水淹没。请先离开南口，第5回合可从西洞口撤离。")
+		if g.battle_data.has("cave_altar"):lines.append("战场提示：首领在岩泉祭台上会恢复生命，前三回合将召来飞行魔物。")
 	if code=="F25":
 		var substitutions=rows(code,"开场",1)
 		if not member(g,"lisa"):lines=replace_speaker(lines,"莉莎",[substitutions[0]])
@@ -113,15 +131,20 @@ static func ending(g,code:String)->Array:
 			if alive(g,"roan"):lines+=rows(code,heading,1)
 			if member(g,"mireille"):lines+=rows(code,heading,2)
 		"F24":
+			if g.ChapterTwo.f24_defense(g):
+				lines=rows(code,heading)
+				if alive(g,"shia"):lines+=rows(code,heading,1 if g.flags.quest.get("ch2_talk_done",{}).get("shia",false) else 2)
+				return lines
+			var legacy="F24_LEGACY"
 			if alive(g,"shia"):
-				if not known(g,"shia"):lines+=rows(code,heading)
-				lines+=rows(code,heading,1)
-			else:lines=rows(code,heading,3 if known(g,"shia") else 2)+rows(code,heading,4)
+				if not known(g,"shia"):lines+=rows(legacy,heading)
+				lines+=rows(legacy,heading,1)
+			else:lines=rows(legacy,heading,3 if known(g,"shia") else 2)+rows(legacy,heading,4)
 			# Equipment claims retain their existing transaction and presentation.
 		"S22":
 			var rescued=bool(g.flags.get("old_sailor_rescued",false));var carlo=member(g,"carlo")
 			if rescued and not known(g,"old_sailor"):
-				lines.append("费恩：我进洞找到伤者，才发现魔物堵住了回去的路。那箱衣物和家书是失事货船上带回来的，得交给船员家属。")
+				lines=rows(code,"漏过战中交谈",0 if carlo else 1)+rows(code,"漏过战中交谈",2)
 			lines+=rows(code,heading,(0 if carlo else 1)+(0 if rescued else 2))
 		"F25":
 			lines=rows(code,heading,2)
@@ -131,14 +154,24 @@ static func ending(g,code:String)->Array:
 static func handles(g,key:String)->bool:
 	if g.stage_id not in STAGES:return false
 	var code=str(g.battle_data.get("code",""))
-	return key in [code+"-BEGIN",code+"-END",code+"-MID","F23-CLASP","D22-FIRST","D22-DEFEAT","F24-BEACON-WARNING","F26-BOAT-HIT","F26-OWL-CHASE"] or key.ends_with("-VISIT") or key.begins_with("CH2-TALK:")
+	# S22 now gives its tide hint through Talk. A pending visit from an older
+	# checkpoint can keep its saved pages without looking up the removed scene.
+	if key.ends_with("-VISIT"):return code!="S22"
+	if key in ["F24-EYE-HEAL","KNOCKBACK-SUPPLY-204","EQUIPMENT-204"]:return g.ChapterTwo.f24_defense(g)
+	return key in [code+"-BEGIN",code+"-END",code+"-MID","F23-CLASP","D22-FIRST","D22-DEFEAT","F24-BEACON-WARNING","F26-BOAT-HIT","F26-OWL-CHASE"] or key.begins_with("CH2-TALK:")
 static func resolve(g,key:String)->Array:
 	var code=str(g.battle_data.get("code",""));var lines=[]
 	if key==code+"-BEGIN":lines=opening(g,code)
 	elif key==code+"-END":lines=ending(g,code)
 	elif key.begins_with("CH2-TALK:"):
 		lines=talk_rows(g,key.trim_prefix("CH2-TALK:"))
-	elif key.ends_with("-VISIT"):lines=rows(code,"战场访问")
+	elif key.ends_with("-VISIT"):
+		lines=rows("F24_LEGACY" if code=="F24" and not g.ChapterTwo.f24_defense(g) else code,"战场访问")
+	elif key=="KNOCKBACK-SUPPLY-204":return L.pages(g,rows(code,"胜利",3).slice(0,2))
+	elif key=="EQUIPMENT-204":return L.pages(g,rows(code,"胜利",3).slice(2))
+	elif key=="F24-EYE-HEAL":
+		lines=rows(code,"战中推进")
+		if not member(g,"mireille"):lines=replace_speaker(lines,"米蕾",[str(lines[0]).replace("米蕾：","船医：")])
 	elif key=="F23-MID":
 		return []
 	elif key=="F23-CLASP":
@@ -146,8 +179,13 @@ static func resolve(g,key:String)->Array:
 	elif key=="S22-MID":return [] # The rescued sailor speaks only when approached.
 	elif key=="F25-MID":
 		if alive(g,"sailors1") and not known(g,"sailors1"):lines=["引航者：我还能走。主楼那只箱子也得带走。"]
-	elif key=="F24-MID":lines=rows(code,"战中推进",2 if not alive(g,"islanders") else (1 if alive(g,"shia") else 3))
-	elif key=="F24-BEACON-WARNING":lines=rows(code,"战中交互")
+	elif key=="F24-MID":
+		if g.ChapterTwo.f24_defense(g):return []
+		if g.battle_data.get("beacon_retake",false):lines=rows("F24_LEGACY","战中推进",1)
+		else:lines=Array(str(g.SaveValidation.campaign_stage(g,204,"0.10.6-ch2").during).split("／",false))
+	elif key=="F24-BEACON-WARNING":
+		if g.ChapterTwo.f24_defense(g):return []
+		lines=rows("F24_LEGACY","战中交互")
 	elif key=="F26-MID":lines=rows(code,"战中推进",1 if member(g,"carlo") else 2)
 	elif key=="F26-BOAT-HIT":lines=rows(code,"战中交互")
 	elif key=="F26-OWL-CHASE":lines=rows(code,"战中推进")
@@ -166,28 +204,53 @@ static func observe_reef_clasp(g)->void:
 	g.queue_pages(resolve(g,"F23-CLASP"),"F23-CLASP")
 static func talk_rows(g,id:String)->Array:
 	if id=="roan":return rows("F23","首次靠近")
-	if id=="shia":return rows("F24","首次靠近")
+	if id=="shia":
+		return rows("F24","艾琳靠近") if g.ChapterTwo.f24_defense(g) else rows("F24_LEGACY","首次靠近")
 	if id=="old_sailor":return rows("S22","首次靠近",0 if member(g,"carlo") else 1)
+	if id=="wounded":return rows("S22","战场对话")
 	if id=="sailors1":return rows("F25","战中推进")
 	return []
 static func interactions(g,actor:Dictionary)->Array:
 	if g.chapter!=2 or g.stage_id not in TALKS or not g.battle_outcome.is_empty() or g.phase!="player":return []
-	# The caller also checks action availability. Only formal, fielded members
-	# can represent the party; AI guards and rescued NPCs cannot initiate.
-	if not g.party.has(str(actor.get("id",""))) or int(actor.get("hp",0))<=0:return []
-	var id=str(TALKS[g.stage_id]);var target=g.find_unit(id)
-	if target.is_empty() or int(target.hp)<=0 or target.get("hidden",false) or target.get("locked",false) or target.side!="player":return []
-	if g.flags.get("quest",{}).get("ch2_talk_done",{}).get(id,false) or g.flags.get("seen_CH2-TALK:"+id,false):return []
-	if absi(g.pos(actor).x-g.pos(target).x)+absi(g.pos(actor).y-g.pos(target).y)!=1:return []
-	return [{"id":"CH2-TALK:"+id,"kind":"ch2_talk","label":"对话"}]
+	# Story introductions require a formal member. The tide warning is
+	# available to every friendly unit that can use the action menu.
+	if int(actor.get("hp",0))<=0 or actor.get("side","")!="player":return []
+	var result=[]
+	if g.party.has(str(actor.get("id",""))):
+		var id=str(TALKS[g.stage_id])
+		if _adjacent_talk(g,actor,id,false):result.append({"id":"CH2-TALK:"+id,"kind":"ch2_talk","label":"对话"})
+	if g.stage_id==212 and g.battle_data.has("tides") and _adjacent_talk(g,actor,"wounded",true):
+		result.append({"id":"CH2-TALK:wounded","kind":"ch2_talk","label":"对话"})
+	return result
+static func _adjacent_talk(g,actor:Dictionary,id:String,allow_locked:bool)->bool:
+	var target=g.find_unit(id)
+	var enemy_shia=id=="shia" and g.ChapterTwo.f24_defense(g)
+	if enemy_shia and actor.get("id","")!="eileen":return false
+	if target.is_empty() or int(target.hp)<=0 or target.get("hidden",false) or target.side!=("enemy" if enemy_shia else "player"):return false
+	if target.get("locked",false) and not allow_locked:return false
+	if g.flags.get("quest",{}).get("ch2_talk_done",{}).get(id,false) or g.flags.get("seen_CH2-TALK:"+id,false):return false
+	return absi(g.pos(actor).x-g.pos(target).x)+absi(g.pos(actor).y-g.pos(target).y)==1
 static func interact(g,id:String)->bool:
 	if not id.begins_with("CH2-TALK:"):return false
 	var who=id.trim_prefix("CH2-TALK:")
+	var withdraw=who=="shia" and g.ChapterTwo.f24_defense(g)
+	var actor:Dictionary=g.find_unit(g.selected_id)
+	if withdraw and (actor.get("acted",false) or not interactions(g,actor).any(func(choice):return choice.id==id)):return false
 	g.queue_pages(pages(g,talk_rows(g,who),id),id)
-	if not g.story_events.is_empty():g.story_events[-1].callback="ch2:met:"+who
+	if who!="wounded" and not g.story_events.is_empty():g.story_events[-1].callback="ch2:met:"+who
 	return true
-static func needs_departure(h)->bool:
-	return h.room=="H23" and h.ui.game.flags.get("F22_confirmed",false) and not h.ui.game.stage_cleared(203) and not h.ui.game.flags.get("ch2_reef_departure",false)
+static func h25_handover_pending(g)->bool:
+	# A pre-update save already at the military harbor may continue there.
+	return g.chapter==2 and g.stage_cleared(204) and not g.stage_cleared(205) and g.world_node!=22 and not g.flags.get("ch2_h25_handover",false)
+static func departure(h)->bool:
+	var g=h.ui.game
+	if h.room=="H23" and g.flags.get("F22_confirmed",false) and not g.stage_cleared(203) and not g.flags.get("ch2_reef_departure",false):
+		await say(h,rows("H23","起航前往"),"ch2:leave_h23","H23:departure")
+		return true
+	if h.room=="H25" and g.flags.get("islanders_settled",false) and h25_handover_pending(g):
+		await say(h,rows("H25","贝丝托艾琳"),"ch2:leave_h25","H25:departure")
+		return true
+	return false
 static func say(h,lines:Array,callback:String="",scene:String="")->void:
 	await h.ui.play_pages(pages(h.ui.game,lines,scene),"hub",callback)
 static func arrival(h)->void:
@@ -201,11 +264,14 @@ static func arrival(h)->void:
 	elif h.room=="H25" and g.stage_cleared(204) and not g.flags.get("islanders_settled",false):await hub_action(h,"islanders_settle")
 	elif h.room=="H26" and g.flags.get("sea_chart_collected",false) and not g.flags.get("harbor_patients_treated",false):await hub_action(h,"harbor_patients")
 static func supports(action:String)->bool:
-	return action in ["reef_route","invite_s22","roan","shia","islanders_settle","r05","chart_recover","harbor_patients","east_sail_confirm","arrival_captain","east_recruit_roan","east_recruit_shia","ch2_decline_roan","ch2_decline_shia"]
+	return action in ["reef_route","invite_s22","roan","shia","islanders_settle","chart_recover","harbor_patients","east_sail_confirm","arrival_captain","east_recruit_roan","east_recruit_shia","ch2_decline_roan","ch2_decline_shia"]
 static func hub_action(h,action:String)->void:
 	var g=h.ui.game
 	match action:
 		"reef_route":
+			if h.room=="H24" and g.stage_cleared(212) and not g.flags.get("S22_speed_ring_received",false):
+				await say(h,rows("S22","遗物奖励"),"ch2:s22_speed_ring","H24:s22_reward")
+				return
 			var lines=rows("H24","渔村岸线")
 			if not g.flags.get("F23_confirmed",false):lines+=rows("H24","渔村岸线",1)
 			await say(h,lines,"late:F23_confirmed","H24:route")
@@ -216,9 +282,10 @@ static func hub_action(h,action:String)->void:
 		"roan","shia":
 			var area="H24" if action=="roan" else "H25";var heading="罗恩的" if action=="roan" else "希雅的"
 			if g.party.has(action):
-				await say(h,rows(area,heading,2 if member(g,action) else 3).filter(func(line):return not str(line).begins_with("界面提示：")));return
+				var injured=g.is_dying(g.roster.get(action,{})) or not member(g,action)
+				await say(h,rows(area,heading,3 if injured else 2));return
 			if not g.flags.get("east_recruit_ready",{}).get(action,false) or g.roster.get(action,{}).get("dead",false):h.ui._notice("这位同伴未能获救");return
-			if action=="shia" and not g.flags.get("islanders_settled",false):h.ui._notice("先安置岛民，让留守骑士接手");return
+			if action=="shia" and not g.flags.get("islanders_settled",false):h.ui._notice(str(rows("H25","希雅的",4)[0]).get_slice("：",1));return
 			await say(h,rows(area,heading),"ch2:invite:"+action,area+":invite:"+action)
 		"ch2_decline_roan","ch2_decline_shia":
 			var id=action.trim_prefix("ch2_decline_")
@@ -230,20 +297,9 @@ static func hub_action(h,action:String)->void:
 			g.recruit(id);recognize(g,id)
 			if id=="shia":await say(h,rows("H25","希雅接受"))
 		"islanders_settle":
-			if g.flags.get("islanders_settled",false):await say(h,rows("H25","安置",5));return
-			var lines=rows("H25","安置",0 if g.flags.get("islanders_survived",true) else 1)+rows("H25","安置",2)
-			lines+=rows("H25","安置",3 if member(g,"mireille") else 4)+rows("H25","灯屋")
+			if g.flags.get("islanders_settled",false):await say(h,rows("H25","灯屋问路",2));return
+			var lines=rows("H25","灯屋问路",0)+rows("H25","灯屋问路",1)
 			await say(h,lines,"late:islanders_settled","H25:arrival")
-		"r05":
-			var index=5;var callback="";var lines=[]
-			if member(g,"carlo"):
-				if not member(g,"shia"):index=4
-				elif g.flags.get("ch2_s22_handover",false) and not g.flags.get("R05_promise_seen",false):index=1;callback="late:R05_promise_seen,seen_R05"
-				elif g.flags.get("seen_R05",false):index=3
-				else:index=0;callback="late:seen_R05"
-			lines=rows("H25","R05",index)
-			if index==1 and not g.flags.get("old_sailor_rescued",false):lines=rows("H25","R05",2)+lines.slice(2)
-			await say(h,lines,callback,"R05")
 		"chart_recover":
 			if g.flags.get("sea_chart_collected",false):await say(h,rows("H26","取回",4));return
 			var pilot=alive(g,"sailors1");var lines=[]
@@ -272,7 +328,14 @@ static func finish(h,callback:String)->bool:
 	if not callback.begins_with("ch2:"):return false
 	var g=h.ui.game
 	if callback.begins_with("ch2:met:"):
-		var id=callback.trim_prefix("ch2:met:");recognize(g,id)
+		var id=callback.trim_prefix("ch2:met:")
+		if id=="shia" and g.ChapterTwo.f24_defense(g):
+			var shia:Dictionary=g.find_unit(id)
+			if shia.is_empty() or int(shia.hp)<=0:return true
+			shia.side="neutral"
+			shia.hidden=true
+			shia.no_counter=true
+		else:recognize(g,id)
 		if not g.flags.quest.has("ch2_talk_done"):g.flags.quest.ch2_talk_done={}
 		g.flags.quest.ch2_talk_done[id]=true
 	elif callback=="ch2:reef_welcome":g.flags.ch2_reef_welcome=true
@@ -282,8 +345,23 @@ static func finish(h,callback:String)->bool:
 	elif callback=="ch2:s22_handover":
 		g.flags.S22_invited=true;g.flags.ch2_s22_handover=true
 		g.flags.carlo_promise_completed=g.flags.get("old_sailor_rescued",false) and g.flags.get("ch2_s22_carlo_helped",member(g,"carlo"))
+	elif callback=="ch2:s22_speed_ring":
+		if h.room!="H24" or not g.stage_cleared(212) or g.flags.get("S22_speed_ring_received",false):return true
+		var receipt=g.receive_equipment(56,false)
+		if not receipt.valid:
+			h.ui._notice("行囊已满，整理后再来领取")
+			return true
+		g.flags.S22_speed_ring_received=true
+		if not g.save_game():
+			g.convoy[g.route].pop_back()
+			g.flags.erase("S22_speed_ring_received")
+			h.ui._notice("保存失败，稍后可重新领取")
+			return true
+		h.ui._notice("获得速度戒，已放入东队行囊",4)
 	elif callback=="ch2:leave_h23":
 		g.flags.ch2_reef_departure=true;h.ui._continue_world()
+	elif callback=="ch2:leave_h25":
+		g.flags.ch2_h25_handover=true;h.ui._continue_world()
 	elif callback=="ch2:chart":
 		g.flags.sea_chart_collected=true
 		if alive(g,"sailors1"):recognize(g,"sailors1")
