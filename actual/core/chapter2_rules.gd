@@ -177,6 +177,9 @@ static func ai_action(g,u: Dictionary,gather:bool=false) -> Dictionary:
 			# respond to ranged fire instead of becoming a permanently fixed target.
 			return g.TacticalAI.action(g,u,false) if int(u.hp)<int(u.max_hp) else choice
 		return g._toward(u,beacon)
+	if g.F25Infiltration.prisoner(g,u):
+		if not g.F25Infiltration.can_flee(g,u):return {"destination":g.pos(u),"target":""}
+		return g._toward(u,Vector2i(g.battle_data.exit[0],g.battle_data.exit[1]),true)
 	if not u.has("quest_kind"):return {}
 	var kind=str(u.quest_kind)
 	if bool(u.get("locked",false)) or kind in ["witness","ship","camp","islanders"]:
@@ -188,7 +191,8 @@ static func ai_action(g,u: Dictionary,gather:bool=false) -> Dictionary:
 	return g._safe_escort_move(u,Vector2i(g.battle_data.exit[0],g.battle_data.exit[1]))
 
 static func after_wait(g,u: Dictionary) -> void:
-	if str(u.get("quest_kind","")) in ["prisoner","patient","sailor"] and not bool(u.get("locked",false)) and g.pos(u)==Vector2i(g.battle_data.exit[0],g.battle_data.exit[1]):
+	var evacuates: bool = str(u.get("quest_kind","")) in ["prisoner","patient","sailor"] or g.F25Infiltration.can_flee(g,u)
+	if evacuates and not bool(u.get("locked",false)) and g.pos(u)==Vector2i(g.battle_data.exit[0],g.battle_data.exit[1]):
 		if not g.flags.quest.evacuated.has(str(u.id)):g.flags.quest.evacuated.append(str(u.id))
 		u.side="evacuated";u.hidden=true
 	if g.stage_id==203 and u.side=="player" and not u.get("neutral",false) and g.pos(u).y<=13:
@@ -208,9 +212,11 @@ static func interact(g,id: String) -> void:
 	for o in g.battle_data.objects:
 		if str(o.id)!=id:continue
 		g.flags.quest.objects[id]=true;open_object(g,o)
+		if g.F25Infiltration.enabled(g) and id==g.F25Infiltration.PRISON_GATE:g.F25Infiltration.open_prison(g)
 		if g.stage_id==212 and id=="relics" and o.get("sprite","")=="treasure_chest":
 			g.queue_lines("旁白：找到了船员的衣物和家书。出洞后，把遗物交给渔村长者。",g.SeaCaveTides.CHEST_EVENT)
-		if o.kind in ["door","rescue"]:g.queue_lines(_mid_lines(g),str(g.battle_data.code)+"-MID")
+		if o.kind in ["door","rescue"] and not (f25_city(g) and id=="pilot_prison"):
+			g.queue_lines(_mid_lines(g),str(g.battle_data.code)+"-MID")
 		if g.stage_id==205 and id=="myth_box":g.flags.quest.myth_box_secured=true
 		if g.stage_id==204 and id=="shelter":g.flags.quest.shelter_open=true
 		return
@@ -283,6 +289,9 @@ static func _beacon_enemy(g) -> Dictionary:
 	if g.stage_id!=204:return {}
 	var target=g.battle_data.targets[0];var u=g.unit_at(Vector2i(target[0],target[1]))
 	return u if not u.is_empty() and u.side=="enemy" and int(u.hp)>0 else {}
+
+static func f25_city(g) -> bool:
+	return g.stage_id==205 and g.battle_data.get("objective_revision","") in ["f25-city","f25-infiltration"]
 
 static func f24_defense(g) -> bool:
 	return g.stage_id==204 and int(g.battle_data.get("objective_revision",0))>=3
@@ -378,7 +387,9 @@ static func check_outcome(g) -> String:
 				if g.battle_data.get("beacon_retake",false) and white and g.turn>=4 and g.phase=="player" and not g.flags.get("seen_F24-MID",false):
 					g.queue_lines(_mid_lines(g),"F24-MID")
 				ready=g.turn>=6 and g.phase=="player" and white and q.objects.get("shelter",false)
-		205:ready=objects.get("myth_box",false) and objects.get("pilot_prison",false)
+		205:
+			ready=objects.get("myth_box",false) and (f25_city(g) or objects.get("pilot_prison",false))
+			if g.F25Infiltration.enabled(g):ready=ready and objects.get(g.F25Infiltration.DEPARTURE,false)
 		206:
 			if _all_dead(_boats(g)):return g._fail("居民船队全部损毁")
 			ready=_boats(g).any(func(b):return int(b.hp)>0 and bool(b.arrived))
@@ -417,7 +428,7 @@ static func on_victory(g) -> void:
 			else:g.flags.east_recruit_ready.shia=_alive(g,"shia")
 		205:
 			g.flags.pesa_defeated=true
-			g.flags.ch2_harbor_pilot_alive=_alive(g,"sailors1")
+			g.flags.ch2_harbor_pilot_alive=_alive(g,"sailors1") and not g.find_unit("sailors1").get("locked",false)
 			if g.campaign.scenes.has("D22_DEFEAT"):g.queue_pages(g.campaign.scenes.D22_DEFEAT,"D22-DEFEAT")
 		206:g.flags.east_boats_arrived=_boats(g).filter(func(b):return int(b.hp)>0 and bool(b.arrived)).size()
 		211:
@@ -432,7 +443,7 @@ static func on_victory(g) -> void:
 				g.flags.carlo_promise_completed=false # The handover callback completes the promise.
 			else:g.flags.carlo_promise_completed=g.flags.old_sailor_rescued and g.speaker_alive("卡洛")
 			g.flags.relics_recovered=true
-	if g.stage_id==205:
+	if g.stage_id==205 and not g.F25Infiltration.enabled(g):
 		for enemy in g.living("enemy"):enemy.side="neutral";enemy.surrendered=true;enemy.no_counter=true
 	g.queue_lines(_end_lines(g),code+"-END")
 
@@ -483,9 +494,25 @@ static func status(g) -> Array[String]:
 				result.append("警告：敌人占住航灯，下个我方回合前必须夺回！" if q.get("beacon_contested",false) else "守住灯座。敌军连续占据一整回合即失败。")
 			result.append("船只出入簿：%s。战后核对扣船收条。" % ("已取到" if objects.get("shelter",false) else "未取到"))
 		205:
-			result.append("击败裴萨、打开引航者牢门，并亲自确认神教箱。")
-			result.append("裴萨：%s；牢门：%s；箱子：%s。" % [boss_state,"已打开" if objects.get("pilot_prison",false) else "未打开","已确认" if objects.get("myth_box",false) else "未确认"])
-			result.append("箱子是剧情证物，战斗胜利后还需在军港面对神教箱取回航图。")
+			var box_state="已取走" if objects.get("myth_box",false) else "未取走"
+			var door_state="已打开" if objects.get("pilot_prison",false) else "未打开"
+			if g.F25Infiltration.enabled(g):
+				result.append("伏击裴萨。艾琳取走扣船文书箱后，从南岸登船撤离。")
+				result.append("裴萨：%s。扣船文书箱：%s。" % [boss_state,box_state])
+				result.append("警报已响，各处守军正在围攻。" if g.F25Infiltration.alerted(g) else "潜行中。避开巡兵视线，采取主动攻击也会触发警报。")
+				var next := int(g.F25Infiltration.next_turn(g))
+				if next >= 0:result.append("第 %d 回合敌方行动时有下一批增援。" % next)
+				elif int(q.get("f25_waiting",0))>0:result.append("还有 %d 名增援在街口等待空位。" % int(q.f25_waiting))
+				else:result.append("五波增援已到齐。")
+				result.append("可选：打开东街牢门。")
+			elif f25_city(g):
+				result.append("击败裴萨并取走扣船文书箱。")
+				result.append("裴萨：%s。扣船文书箱：%s。" % [boss_state,box_state])
+				result.append("可选：打开东街的牢门。牢门：%s。" % door_state)
+			else:
+				result.append("击败裴萨、打开引航者牢门，并亲自确认神教箱。")
+				result.append("裴萨：%s；牢门：%s；箱子：%s。" % [boss_state,door_state,box_state])
+				result.append("箱子是剧情证物，战斗胜利后还需在军港面对神教箱取回航图。")
 		206:
 			result.append("护送至少一艘居民船抵达西岸，并击败封航首领。首领："+boss_state)
 			for b in event_boats(g):result.append("%s：%d/%d，%s。" % ["居民船一" if str(b.id).ends_with("0") else "居民船二",b.hp,b.max_hp,"已抵达" if b.arrived else "损毁" if b.hp<=0 else "等候前船出发" if b.waiting else "前方有敌，暂时停船" if b.stopped else "沿指定水路前进"])

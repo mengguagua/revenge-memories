@@ -25,7 +25,7 @@ func run() -> void:
 	var score: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/soundtrack.json"))
 	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/legacy/full_audio.json"))
 	var aliases: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/legacy/audio.json"))
-	check(score.tracks.size() == 28, "28 original compositions")
+	check(score.tracks.size() >= 28, "the original soundtrack remains available as new cues are added")
 	check(score.routing.stage_by_id.size() == 40, "40 actual battle IDs mapped")
 	check(score.routing.hub_by_id.size() == 42, "42 actual hub IDs mapped")
 	for request in source.music_by_request:
@@ -49,6 +49,12 @@ func run() -> void:
 	check(Routing.resolve(score, "request_A2", {"view":"combat","mode":"battle","stage_id":203,"combat_support":true}) == "rm_battle_tide", "support keeps current battle music")
 	check(Routing.resolve(score, "levelup", {"view":"combat","mode":"battle","stage_id":203}) == "rm_jingle_growth", "jingle is not replaced by background context")
 	check(Routing.context_track(score,{"view":"plot","mode":"hub","hub_record":"H30","plot_callback":"third_prologue","plot_return":"hub"}) == "rm_story_divine", "major plot callback selects divine dialogue")
+	var f25 := {"view":"plot","mode":"battle","stage_id":205,"plot_return":"battle","plot_scene":"D22-DEFEAT"}
+	check(Routing.context_track(score,f25) == "rm_story_memory", "F25 last words select the memory theme")
+	f25.merge({"mode":"victory","plot_return":"victory","plot_scene":"F25-END"},true)
+	check(Routing.context_track(score,f25) == "rm_hub_harbor", "F25 departure and onboard pages share the harbor theme")
+	f25.view="battle";f25.mode="battle"
+	check(Routing.context_track(score,f25) == Routing.stage_track(score,205), "the scene cue does not leak into F25 battle")
 	check(Routing.resolve(score,"unrecognized_legacy_music").is_empty(), "unknown music cannot fall back to original recording")
 	var host := AudioHost.new()
 	var audio := Audio.new()

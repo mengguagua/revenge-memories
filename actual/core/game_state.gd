@@ -6,6 +6,7 @@ const ChapterFour = preload("res://core/chapter4_rules.gd")
 const ChapterThree = preload("res://core/chapter3_rules.gd")
 const ChapterTwo = preload("res://core/chapter2_rules.gd")
 const F24Lamp = preload("res://core/f24_lamp.gd")
+const F25Infiltration = preload("res://core/f25_infiltration.gd")
 const ChapterTwoStory = preload("res://core/chapter2_tail_story.gd")
 const Equipment = preload("res://core/equipment_supply.gd")
 const Casualties = preload("res://core/casualty_rules.gd")
@@ -53,6 +54,9 @@ var _escort_hint_stamp:Array=[]
 var _escort_hint_value:=""
 var battle_rewind:Dictionary={}
 var phase_recoveries:Array=[] # Presentation receipts only; HP is already committed.
+var _f25_pending_move: Dictionary = {}
+var _f25_visible_targets: Array = []
+var _f25_searching := false
 
 func _init() -> void:
 	var original_classes=read_json("res://data/legacy/campaign.json").get("classes",{}).duplicate(true)
@@ -179,6 +183,7 @@ func needs_terrain_recovery() -> bool:return false
 
 func exit_marker() -> Dictionary:
 	if Training.active(self):return {"position":battle_data.training_target.duplicate(),"label":"演习据点"}
+	if F25Infiltration.enabled(self):return {"position":battle_data.exit,"label":"南岸撤离点"}
 	if stage_id==501:return {"position":battle_data.exit,"label":"南侧后撤门"}
 	if stage_id==511:return {"position":battle_data.exit,"label":"南门交接点"}
 	if stage_id in [401,407,412]:
@@ -276,6 +281,8 @@ func start_battle(id: int=101,_groups: Array=[],_from_hub: bool=false) -> bool:
 		slot+=1;units.append(u)
 	turn=1;phase="player";kills=0;selected_id="";battle_outcome="";battle_settled=false
 	flags.quest={"objects":{},"evacuated":[],"freed":[],"burn_streak":0,"reinforced":false,"mid_done":false}
+	_f25_pending_move.clear()
+	F25Infiltration.initialize(self)
 	Medicine.prepare(self,units)
 	EnemyBalance.prepare(stage_id,units);MineEscort.prepare(self,units)
 	ShipInterception.prepare(self,units,true)
@@ -401,6 +408,7 @@ func unit_at(cell: Vector2i,alive_only: bool=true) -> Dictionary:
 		if pos(unit)==cell and (not alive_only or int(unit.hp)>0):return unit
 	return {}
 func can_stop(unit: Dictionary,cell: Vector2i) -> bool:
+	if ChapterTwo.f25_city(self) and category(cell)==12:return false
 	# Inspect every occupant, including old saves where unit_at may return self
 	# before another living unit sharing the cell.
 	return not units.any(func(other):return int(other.hp)>0 and not other.get("hidden",false) and other.side!="evacuated" and str(other.id)!=str(unit.id) and pos(other)==cell)
@@ -480,11 +488,16 @@ func _prepare_prison_rescue(actors: Array,released: bool=false) -> void:
 		unit.quest_kind="escort"
 		if released:unit.locked=false
 
+func enemy_slot_limit() -> int:
+	return F25Infiltration.enemy_slots(battle_data)
+
 func living(side: String) -> Array:
 	var result=super.living(side)
 	result=result.filter(func(u):return not u.get("escaped",false))
 	if _mechanical_victory_context and Mechanical.retreat_condition(self,side):result=result.filter(func(u):return not Mechanical.is_puppet(u) or Mechanical.is_prometheus(u))
-	if _guard_target_context and side=="player":return result.filter(func(u):return not _held_captive(u))
+	if side=="player":
+		if _f25_searching:return result.filter(func(u):return str(u.id) in _f25_visible_targets)
+		if _guard_target_context:return result.filter(func(u):return not _held_captive(u))
 	return result
 
 func can_attack(unit: Dictionary,other: Dictionary) -> bool:
@@ -497,11 +510,21 @@ func can_attack(unit: Dictionary,other: Dictionary) -> bool:
 
 func ai_action(unit: Dictionary,gather: bool=false) -> Dictionary:
 	MapSkills.Status.refresh(self)
+	var f25_guard=F25Infiltration.enabled(self) and unit.get("side")=="enemy"
+	if f25_guard and not F25Infiltration.alerted(self):return F25Infiltration.patrol_action(self,unit)
 	if MapSkills.Status.active(unit,"map_taunt_until_turn"):
 		return _map_taunt_action(unit,gather)
 	var previous_context=_guard_target_context
 	_guard_target_context=(stage_id in [103,105,202,205] or stage_id>=300) and unit.get("side","")=="enemy"
-	var action=_campaign_ai_action(unit,gather)
+	var action: Dictionary
+	if f25_guard:
+		_f25_visible_targets=F25Infiltration.search_targets(self,unit)
+		if not _f25_visible_targets.is_empty() and unit.id==battle_data.boss_id:unit.guard_alerted=true
+		_f25_searching=true
+		action=F25Infiltration.search_action(self,unit) if _f25_visible_targets.is_empty() else _campaign_ai_action(unit,gather)
+		_f25_searching=false
+		_f25_visible_targets.clear()
+	else:action=_campaign_ai_action(unit,gather)
 	_guard_target_context=previous_context
 	return action
 
@@ -607,6 +630,9 @@ func commit_strike(event: Dictionary) -> void:
 	var target=find_unit(str(event.get("defender","")))
 	var target_hp=int(target.get("hp",0))
 	var source=find_unit(str(event.get("attacker","")))
+	if F25Infiltration.enabled(self) and phase=="player" and source.get("side")=="player" and target.get("side")=="enemy":
+		settle_f25_move(true)
+		F25Infiltration.raise_alarm(self,true,pos(source))
 	if source.get("side","")=="player" and target.get("side","")=="enemy" and str(target.get("behavior","")) in ["guard","guard_exit"]:
 		target.guard_alerted=true
 		target.guard_ai_revision=2
@@ -666,10 +692,15 @@ func apply_tactical_damage(source:Dictionary,target:Dictionary,damage:int,kind:S
 	return event
 
 func use_support(caster_id:String,spell_id:int,target_id:String="",destination:Vector2i=Vector2i(-1,-1))->Dictionary:
-	if spell_id==45:return Phantoms.cast(self,find_unit(caster_id))
+	if spell_id==45:
+		var summoned=Phantoms.cast(self,find_unit(caster_id))
+		if not summoned.is_empty():_observe_f25_support()
+		return summoned
 	var result=super.use_support(caster_id,spell_id,target_id,destination)
 	if not result.is_empty():
 		Traits.end_action(find_unit(caster_id));Mechanical.end_action(find_unit(caster_id))
+		_observe_f25_support()
+		if result.action=="expel" and phase=="player":F25Infiltration.raise_alarm(self,true,pos(find_unit(caster_id)))
 	if not result.is_empty() and not Training.active(self) and str(result.action) in ["recover","physic","fortify"]:
 		var caster=find_unit(caster_id);var restored=0
 		for change in result.changed:restored+=maxi(0,int(change.get("after",0))-int(change.get("before",0)))
@@ -684,12 +715,17 @@ func use_support(caster_id:String,spell_id:int,target_id:String="",destination:V
 	Cover.refresh(self)
 	return result
 
+func _observe_f25_support() -> void:
+	settle_f25_move(true)
+	F25Infiltration.check_positions(self)
+
 func _summon(caster:Dictionary,class_id:int,count:int,spec:Dictionary={}) -> Array:
 	var spawned=super._summon(caster,class_id,count,spec)
 	EnemyExperience.prepare(stage_id,spawned.map(func(id):return find_unit(str(id))))
 	return spawned
 
 func mark_wait(id: String) -> void:
+	if _f25_pending_move.get("id")==id:settle_f25_move(true)
 	super.mark_wait(id);var u=find_unit(id)
 	Traits.end_action(u)
 	Mechanical.end_action(u)
@@ -697,6 +733,7 @@ func mark_wait(id: String) -> void:
 	preload("res://core/late_battle_dialogue.gd").after_action(self)
 	Cover.refresh(self)
 	if u.is_empty():return
+	F25Infiltration.check_positions(self)
 	if Training.active(self):check_outcome();return
 	if stage_id>=400 and stage_id<500:ChapterFour.after_wait(self,u)
 	elif stage_id>=300:ChapterThree.after_wait(self,u)
@@ -716,6 +753,7 @@ func mark_wait(id: String) -> void:
 func next_phase() -> void:
 	if not canto_actor().is_empty():return
 	if not battle_outcome.is_empty():return
+	settle_f25_move()
 	phase_recoveries.clear()
 	if BattleTurns.exceeded(turn):_fail("超过40回合，未能及时完成战场目标");return
 	# Stop before applying turn 41 healing, reinforcements or other phase effects.
@@ -740,6 +778,7 @@ func next_phase() -> void:
 	Cover.refresh(self,phase=="player")
 	for id in object_hp:find_unit(id).hp=object_hp[id]
 	ChapterTwo.after_phase(self)
+	F25Infiltration.on_enemy_phase(self)
 	if stage_id>=500:ChapterFive.after_phase(self)
 	elif stage_id>=400:ChapterFour.after_phase(self)
 	elif stage_id>=300:ChapterThree.after_phase(self)
@@ -849,7 +888,8 @@ func interaction_hint(cell: Vector2i) -> Dictionary:
 		if done:return {"object_id":str(object.id),"text":str(object.get("completed_label","已访问" if kind=="visit" else "已完成")),"available":false}
 		var reason=_objective_wait_reason(str(object.id),find_unit(selected_id))
 		if not reason.is_empty():return {"object_id":str(object.id),"text":reason,"available":false}
-		var text="可访问 · 门前行动" if kind=="visit" else "可占领 · 格上行动" if kind=="occupy" else "可开门 · 邻格行动" if kind=="door" else "可救援 · 邻格行动" if kind=="rescue" else "可交互 · 行动菜单"
+		var text="艾琳可登船 · 格上行动" if kind=="extraction" else "可访问 · 门前行动" if kind=="visit" else "可占领 · 格上行动" if kind=="occupy" else "可开门 · 邻格行动" if kind=="door" else "可救援 · 邻格行动" if kind=="rescue" else "可交互 · 行动菜单"
+		if kind=="visit":text=str(object.get("interaction_hint",text))
 		return {"object_id":str(object.id),"text":text,"available":true}
 	for module in modules:
 		if module.get("cells",[]).any(func(point):return Vector2i(point[0],point[1])==cell):return {"text":"仅作地形","available":false}
@@ -858,6 +898,13 @@ func interaction_hint(cell: Vector2i) -> Dictionary:
 func _objective_wait_reason(id:String, actor:Dictionary) -> String:
 	var used:Dictionary=flags.get("quest",{}).get("objects",{})
 	match id:
+		"myth_box","f25_departure":
+			if F25Infiltration.enabled(self):
+				if not actor.is_empty() and actor.id!="eileen":
+					return "由艾琳取走文书箱" if id=="myth_box" else "由艾琳带箱撤离"
+				if id=="f25_departure":
+					if not used.get("myth_box",false):return "先取走扣船文书箱"
+					if not ChapterTwo._boss_defeated(self):return "须先击败裴萨"
 		"beacon":
 			if ChapterTwo.beacon_needs_retake(self) and not ChapterTwo._beacon_enemy(self).is_empty():return "先击退灯座上的守兵"
 		"guide_notes":
@@ -915,6 +962,7 @@ func _campaign_interact(id: String) -> bool:
 	var actor=find_unit(selected_id);var choices=interactions_for(actor)
 	if not choices.any(func(o):return str(o.id)==id):return false
 	var object=choices.filter(func(o):return str(o.id)==id)[0]
+	if _f25_pending_move.get("id")==actor.id:settle_f25_move(true)
 	if str(object.get("kind",""))=="ch2_talk":return ChapterTwoStory.interact(self,id)
 	if str(object.get("kind",""))=="breakable":return Battlefield.interact(self,id)
 	if str(object.get("kind",""))=="visit":
@@ -1157,6 +1205,7 @@ func finish_exchange(exchange: Dictionary) -> Dictionary:
 
 func save_game() -> bool:
 	if mode=="title" or flags.is_empty():return false
+	settle_f25_move()
 	ensure_treatment_sources()
 	var state={"schema":3,"campaign_id":CAMPAIGN_ID,"hub_record":hub_record}
 	state.journal={"saved_unix":int(Time.get_unix_time_from_system()),"play_seconds":play_seconds}
@@ -1199,6 +1248,17 @@ func _copy_checkpoint_atomic(source: String,destination: String) -> bool:
 	if DirAccess.copy_absolute(ProjectSettings.globalize_path(source),ProjectSettings.globalize_path(temporary))!=OK:return false
 	return DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary),ProjectSettings.globalize_path(destination))==OK
 
+func _restore_story_ages(checkpoint: Dictionary) -> void:
+	var ages := {}
+	for id in characters:
+		ages[id] = int(characters[id].age)
+	for npc in stages[int(checkpoint.stage_id)].get("npc_units", []):
+		if npc.has("age"):
+			ages[npc.id] = int(npc.age)
+	for unit in checkpoint.roster.values() + checkpoint.units:
+		if ages.has(unit.id):
+			unit.age = ages[unit.id]
+
 func load_game() -> bool:
 	var s=read_json(save_path)
 	if not SaveValidation.campaign_valid(self,s,SAVE_FIELDS):return false
@@ -1211,6 +1271,12 @@ func load_game() -> bool:
 	Inventory.reconcile_checkpoint(s)
 	if not SaveValidation.campaign_valid(self,s,SAVE_FIELDS):return false
 	Shop.migrate_checkpoint(s)
+	# Ages describe the authored story, including when continuing older saves.
+	_restore_story_ages(s)
+	if not s.battle_start_snapshot.is_empty():
+		_restore_story_ages(s.battle_start_snapshot)
+	for start in s.get("battle_rewind", {}).get("starts", []):
+		_restore_story_ages(start)
 	for key in SAVE_FIELDS:
 		if key in ["hub_position","cursor","move_origin"]:set(key,Vector2i(s[key][0],s[key][1]))
 		elif key=="cleared_stages":cleared_stages=s[key].map(func(v):return int(v))
@@ -1281,6 +1347,7 @@ func load_game() -> bool:
 	return true
 
 func _restore_battle_geometry() -> void:
+	_f25_pending_move.clear()
 	phase_recoveries.clear()
 	SeaCaveTides.restore(self)
 	ChapterTwo.prepare_f22_prisoners(stage_id,units)
@@ -1304,6 +1371,7 @@ func _restore_battle_geometry() -> void:
 		if flags.get("quest",{}).get("objects",{}).get(str(o.id),false):
 			if stage_id>=200:ChapterTwo.open_object(self,o)
 			elif o.kind in ["door","rescue"]:battle_data.map.tiles[int(o.position[1])*int(battle_data.map.width)+int(o.position[0])]=int(o.get("open_tile",208))
+	F25Infiltration.restore_prison(self)
 	if stage_id==211:
 		for event in story_events:
 			var key=str(event.get("key",""))
@@ -1415,12 +1483,36 @@ func give_item(item_id: int) -> bool:
 
 func combatant_at(unit:Dictionary,cell:Vector2i)->Dictionary:
 	return Traits.context(self,super.combatant_at(unit,cell),cell)
+func path_to(unit: Dictionary,destination: Vector2i) -> Array[Vector2i]:
+	return F25Infiltration.prefer_hidden_path(self,unit,super.path_to(unit,destination))
+
+func observe_f25_path(unit: Dictionary,path: Array,tentative: bool) -> void:
+	if not F25Infiltration.enabled(self) or F25Infiltration.alerted(self):return
+	if unit.side=="enemy":
+		F25Infiltration.finish_patrol(self,unit,path)
+	elif tentative:
+		_f25_pending_move={"id":unit.id,"exposed":F25Infiltration.move_exposed(self,unit,path)}
+	elif F25Infiltration.move_exposed(self,unit,path):
+		F25Infiltration.raise_alarm(self,false,pos(unit))
+
+func settle_f25_move(force: bool=false) -> void:
+	if _f25_pending_move.is_empty():return
+	var unit=find_unit(str(_f25_pending_move.id))
+	if not force and not unit.get("acted",false):return
+	var exposed=bool(_f25_pending_move.exposed)
+	_f25_pending_move.clear()
+	if exposed:F25Infiltration.raise_alarm(self,false,pos(unit))
+
 func move_selected(destination:Vector2i)->bool:
-	var u=find_unit(selected_id);var moved=super.move_selected(destination)
+	var u=find_unit(selected_id)
+	var path=path_to(u,destination) if F25Infiltration.enabled(self) and not u.is_empty() else []
+	var moved=super.move_selected(destination)
+	if moved and not path.is_empty():observe_f25_path(u,path,true)
 	if moved and destination!=move_origin:u.trait_moved=true
 	return moved
 func cancel_move()->void:
 	var u=find_unit(selected_id)
+	_f25_pending_move.clear()
 	super.cancel_move()
 	if not u.is_empty():u.trait_moved=false
 func trait_pending()->Dictionary:

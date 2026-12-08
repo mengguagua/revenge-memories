@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>休息室 · 蕾娜的动作与衣装</title>
+  <link rel="stylesheet" href="lounge.css">
+  <script defer src="recipe.js"></script>
+  <script defer src="lounge.js"></script>
+</head>
+<body>
+  <main>
+    <header class="heading">
+      <h1>蕾娜的休息室</h1>
+      <a href="../index.html">返回初版</a>
+    </header>
+    <div class="lounge">
+      <button class="stage" id="stage" type="button" aria-label="重播当前动作" disabled>
+        <img class="room" src="../room.webp" width="640" height="360" alt="">
+        <img id="actor" class="actor" src="frames/navy-turn-0.webp" width="400" height="800" alt="">
+        <span class="stage-note">点她重播</span>
+      </button>
+      <section class="controls" aria-label="动作和衣装">
+        <div class="portrait-row">
+          <img class="portrait" src="../portrait.png" alt="" width="48" height="48">
+          <h2>蕾娜</h2>
+        </div>
+        <p class="speech" id="speech" aria-live="polite">正在准备动作…</p>
+        <fieldset id="move-controls" disabled>
+          <legend>动作</legend>
+          <div class="choice-grid" id="moves"></div>
+        </fieldset>
+        <fieldset id="costume-controls" disabled>
+          <legend>衣装</legend>
+          <div class="choice-grid" id="costumes"></div>
+        </fieldset>
+        <fieldset id="replay-controls" disabled>
+          <legend>随机与播放</legend>
+          <div class="choice-grid">
+            <button type="button" data-random="pose">随机动作</button>
+            <button type="button" data-random="costume">随机衣装</button>
+            <button type="button" data-random="both">随机搭配</button>
+            <button type="button" id="play-all" aria-pressed="false">连播四个</button>
+          </div>
+        </fieldset>
+      </section>
+    </div>
+    <details class="sources">
+      <summary>姿势和衣装来源</summary>
+      <div class="references">
+        <p><strong>逐帧动作</strong> 撩发到伸展、扶腰到回眸各有四幅独立画帧。两组之间直接切镜。</p>
+        <p><strong>姿势</strong> 取自工作台的全身单人成年参考。<a href="https://github.com/anhao/ai-pose-gallery-zh/blob/main/thumbs/full_sexy_P002_diag.jpg" target="_blank" rel="noopener">P002 撩发</a> · <a href="https://github.com/anhao/ai-pose-gallery-zh/blob/main/thumbs/full_sexy_P003_diag.jpg" target="_blank" rel="noopener">P003 回眸</a> · <a href="https://github.com/anhao/ai-pose-gallery-zh/blob/main/thumbs/full_sexy_P011_front.jpg" target="_blank" rel="noopener">P011 伸展</a> · <a href="https://github.com/anhao/ai-pose-gallery-zh/blob/main/thumbs/full_sexy_P015_front.jpg" target="_blank" rel="noopener">P015 扶腰</a></p>
+        <p><strong>衣装</strong> 深蓝 <a href="https://github.com/anhao/ai-pose-gallery-zh/blob/main/thumbs/costume/LNG-0057.webp" target="_blank" rel="noopener">LNG-0057</a> · 象牙白 <a href="https://github.com/anhao/ai-pose-gallery-zh/blob/main/thumbs/costume/LNG-0020.webp" target="_blank" rel="noopener">LNG-0020</a></p>
+        <p><strong>角色</strong> <a href="../portrait.png" target="_blank" rel="noopener">蕾娜原画像</a>，所有动作和衣装共用同一身份参考。</p>
+        <p><strong>随机</strong> 依据 <a href="https://github.com/anhao/ai-pose-gallery-zh/blob/8b6243fb8d5329f4ed12efa1b1f1137908d49c92/src/lib/randomRecipe.ts" target="_blank" rel="noopener">工作台的单项随机</a>，从已经制作的组合中抽取。</p>
+      </div>
+    </details>
+  </main>
+</body>
+</html>

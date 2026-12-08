@@ -173,6 +173,7 @@ func _read_context() -> Dictionary:
 		"hub_record": _field(game, "hub_record", ""),
 		"plot_callback": _field(host, "plot_callback", ""),
 		"plot_return": _field(host, "plot_return", ""),
+		"plot_scene": str(host.call("score_plot_scene")) if host.has_method("score_plot_scene") else "",
 		"journal_intent": _field(journey, "intent", "load"),
 		"journal_return_view": _field(journey, "return_view", "title"),
 		"battle_outcome": _field(game, "battle_outcome", ""),
@@ -201,7 +202,7 @@ func _sync_context() -> void:
 		_context_signature = signature
 		# A deliberate stop (defeat, source stop request) stays stopped. Scene
 		# entry APIs own starting music; this only follows a live score.
-		if not _music_key.is_empty():
+		if not _music_key.is_empty() or not str(context.plot_scene).is_empty():
 			var target := ScoreRouting.context_track(soundtrack, context)
 			if not target.is_empty():
 				_play_track(target)

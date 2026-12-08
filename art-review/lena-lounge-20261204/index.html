@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>休息室 · 蕾娜</title>
+  <link rel="preload" as="image" href="lena-listening.webp">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3eadc;
+      --muted: #c8baaa;
+      --gold: #efc58a;
+      --edge: #483b33;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #171419;
+      color: var(--ink);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 280px;
+      background: radial-gradient(ellipse at 35% 0, #3c2824, transparent 55rem), #171419;
+    }
+    main { max-width: 1120px; margin: auto; padding: 36px clamp(12px, 4vw, 40px) 40px; }
+    h1, h2, p, figure { margin: 0; }
+    h1, h2 { font-family: "Songti SC", "Noto Serif CJK SC", serif; }
+    h1 { font-size: clamp(30px, 4vw, 46px); font-weight: 700; margin-bottom: 20px; }
+    h2 { font-size: 25px; line-height: 1.55; padding-block: 2px; }
+    .lounge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(248px, 0.4fr); gap: 16px; align-items: stretch; }
+    button, summary { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0.85rem 0.2rem #f5bd6b88;
+    }
+    .stage {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid var(--edge);
+      border-radius: 16px;
+      padding: 0;
+      background: #211716;
+      box-shadow: 0 12px 26px #0005;
+    }
+    .stage img { position: absolute; pointer-events: none; }
+    .room { inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+    .stage::before {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(180deg, #150c1038, transparent 30%, #130b1655);
+    }
+    .actor {
+      z-index: 2;
+      left: 50%;
+      bottom: 6%;
+      height: 89%;
+      width: auto;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 3px 6px #0f060872);
+    }
+    .stage:hover .actor, .stage:focus-visible .actor { filter: drop-shadow(0 3px 7px #ffc38454); }
+    .stage-note {
+      position: absolute;
+      z-index: 3;
+      bottom: 12px;
+      right: 12px;
+      padding: 6px 10px;
+      background: #211719eb;
+      border-radius: 6px;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .conversation, .sources {
+      background: linear-gradient(155deg, #312725, #231d22 85%);
+      border: 1px solid var(--edge);
+      border-radius: 16px;
+    }
+    .conversation { display: flex; flex-direction: column; gap: 20px; padding: clamp(16px, 2.2vw, 26px); }
+    .character { display: flex; align-items: center; gap: 12px; }
+    .portrait { width: 48px; height: 48px; border-radius: 6px; image-rendering: pixelated; }
+    .speech {
+      min-height: 4.1rem;
+      padding: 14px 16px;
+      border-radius: 9px;
+      background: #1c171b;
+      box-shadow: inset 0 1px 5px #0006;
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .choices { display: grid; gap: 9px; margin-top: auto; }
+    .choice {
+      min-height: 44px;
+      padding: 10px 13px;
+      border: 1px solid #594539;
+      border-radius: 8px;
+      background: linear-gradient(#49352d, #3b2925);
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.45;
+    }
+    .choice:hover, .choice:focus-visible { background: #604337; }
+    .choice[aria-pressed="true"] { background: #684937; box-shadow: inset 0 0 12px #db9a4c36; }
+    .choice[aria-pressed="true"]:focus-visible { box-shadow: 0 0 0.85rem 0.2rem #f5bd6b88; }
+    .choice:active { background: #79543c; }
+    .sources { margin-top: 16px; }
+    .sources summary { border-radius: 14px; padding: 14px 18px; color: var(--gold); line-height: 1.5; }
+    .reference-list { display: grid; gap: 10px; padding: 0 18px 18px; }
+    .reference-list p { color: var(--muted); font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+    .reference-list strong { color: var(--ink); }
+    a { color: var(--gold); text-underline-offset: 0.2em; }
+    @media (max-width: 700px) {
+      main { padding-top: 18px; }
+      h1 { margin-bottom: 12px; }
+      .lounge { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .conversation { gap: 12px; }
+      .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .choice { padding: 8px 6px; font-size: 14px; }
+    }
+    @media (max-width: 460px) {
+      .stage { aspect-ratio: 1.08; }
+      .stage-note { bottom: 8px; right: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>休息室</h1>
+    <div class="lounge">
+      <button class="stage" id="stage" type="button" aria-label="跟蕾娜说话">
+        <img class="room" src="room.webp" width="640" height="360" alt="">
+        <img class="actor" id="actor" src="lena-standing.webp" width="438" height="768" alt="">
+        <span class="stage-note">点她说话</span>
+      </button>
+      <section class="conversation" aria-labelledby="name">
+        <div class="character">
+          <img class="portrait" src="portrait.png" width="48" height="48" alt="">
+          <h2 id="name">蕾娜</h2>
+        </div>
+        <p class="speech" id="speech" aria-live="polite">来了？靠窗那把椅子空着，坐吧。</p>
+        <div class="choices">
+          <button class="choice" data-action="greet" type="button" aria-pressed="false">打招呼</button>
+          <button class="choice" data-action="talk" type="button" aria-pressed="false">聊两句</button>
+          <button class="choice" data-action="return" type="button" aria-pressed="false">下次再来</button>
+        </div>
+      </section>
+    </div>
+    <details class="sources">
+      <summary>姿势、衣装和脸部参考</summary>
+      <div class="reference-list">
+        <p><strong>站姿</strong> 澜姿 P015 斜侧「站立・对立式平衡・手扶腰」。<a href="https://github.com/anhao/ai-pose-gallery-zh/blob/main/thumbs/full_single_P015_diag.jpg" target="_blank" rel="noopener">看线稿</a></p>
+        <p><strong>聊天姿势</strong> 澜姿 P067 正面「前倾・手扶膝」。<a href="https://github.com/anhao/ai-pose-gallery-zh/blob/main/thumbs/full_single_P067_front.jpg" target="_blank" rel="noopener">看线稿</a></p>
+        <p><strong>衣装</strong> 衣装集 LNG-0057 的深蓝吊带和短裤。<a href="https://github.com/anhao/ai-pose-gallery-zh/blob/main/thumbs/costume/LNG-0057.webp" target="_blank" rel="noopener">看衣装原图</a></p>
+        <p><strong>脸部</strong> 游戏内蕾娜的原画像，保留蓝色短发、蓝灰眼睛和脸型。<a href="portrait.png" target="_blank" rel="noopener">看原画像</a></p>
+        <p>两张姿势线稿和衣装实图都作为 ImageGen 的输入，与游戏角色画像一起生成。<a href="https://github.com/wzc520pyfm/gen-ai-pose-image" target="_blank" rel="noopener">澜姿目录</a></p>
+      </div>
+    </details>
+  </main>
+  <script>
+    const actor = document.querySelector('#actor');
+    const speech = document.querySelector('#speech');
+    const choices = [...document.querySelectorAll('[data-action]')];
+    const poses = { standing: 'lena-standing.webp', listening: 'lena-listening.webp' };
+    const visitKey = 'lena-lounge-window-seat-20261204';
+    const responses = {
+      greet: { pose: 'standing', line: '你好。今天风小，坐窗边正好。' },
+      talk: { pose: 'listening', line: '嗯？你慢慢说，我听着。' },
+      return: { pose: 'standing', line: '好。下次你来，窗边的位子还留给你。' },
+    };
+    let lastAction = '';
+
+    try {
+      if (localStorage.getItem(visitKey) === 'saved') {
+        speech.textContent = '你来啦。靠窗的位子，我给你留着呢。';
+      }
+    } catch {
+      // Some file viewers disable browser storage. The scene still works.
+    }
+
+    function respond(action) {
+      const response = responses[action];
+      lastAction = action;
+      actor.src = poses[response.pose];
+      speech.textContent = response.line;
+      for (const choice of choices) {
+        choice.setAttribute('aria-pressed', String(choice.dataset.action === action));
+      }
+      if (action === 'return') {
+        try { localStorage.setItem(visitKey, 'saved'); } catch { /* Storage is optional. */ }
+      }
+    }
+
+    for (const choice of choices) {
+      choice.addEventListener('click', () => respond(choice.dataset.action));
+    }
+    document.querySelector('#stage').addEventListener('click', () => {
+      respond(lastAction === 'talk' ? 'greet' : 'talk');
+    });
+  </script>
+</body>
+</html>

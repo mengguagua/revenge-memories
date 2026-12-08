@@ -12,6 +12,8 @@ static func valid_flags(flags:Dictionary)->bool:
 	for field in ["ch2_reef_departure","ch2_reef_welcome","ch2_s22_handover","ch2_s22_carlo_helped","ch2_h25_handover","ch2_harbor_pilot_alive","S22_speed_ring_received"]:
 		if flags.has(field) and not flags[field] is bool:return false
 	if flags.has("ch2_s22_revision") and flags.ch2_s22_revision!=1:return false
+	var quest=flags.get("quest",{})
+	if quest is Dictionary and quest.has("f25_pilot_testimony") and not quest.f25_pilot_testimony is bool:return false
 	for value in [flags.get("ch2_known",{}),flags.get("quest",{}).get("ch2_talk_done",{}) if flags.get("quest",{}) is Dictionary else {}]:
 		if not value is Dictionary:return false
 		for id in value:
@@ -33,6 +35,11 @@ static func alive(g,id:String)->bool:
 	if not u.is_empty():return int(u.hp)>0 and not u.get("dead",false)
 	if id=="sailors1":return bool(g.flags.get("ch2_harbor_pilot_alive",false))
 	return bool(g.flags.get("east_recruit_ready",{}).get(id,false)) if id in ALIASES else false
+static func harbor_pilot_available(g)->bool:
+	return alive(g,"sailors1") and not g.find_unit("sailors1").get("locked",false)
+static func f25_area(g)->String:
+	if g.F25Infiltration.enabled(g):return "F25"
+	return "F25_CITY_LEGACY" if g.ChapterTwo.f25_city(g) else "F25_LEGACY"
 static func member(g,id:String)->bool:
 	return g.party.has(id) and g.speaker_alive(str(g.characters[id].name_zh))
 static func name_units(g)->void:
@@ -80,13 +87,17 @@ static func recognize(g,id:String)->void:
 static func page_read(g,page:Dictionary)->void:
 	var id=str(page.get("ch2_introduces",""))
 	if not id.is_empty():recognize(g,id)
+	if g.F25Infiltration.enabled(g) and page.get("f25_pilot_testimony",false):
+		g.flags.quest.f25_pilot_testimony=true
 static func pages(g,lines:Array,scene:String="")->Array:
 	var resolved=[]
 	for line in lines:
 		resolved.append(str(line).replace("米蕾或地方医者：",("米蕾" if member(g,"mireille") else "地方医者")+"："))
 	var result=L.pages(g,L.narrative(resolved))
-	for page in result:
+	for index in range(result.size()):
+		var page: Dictionary = result[index]
 		page.ch2_scene=scene
+		if scene=="F25-END" and g.F25Infiltration.enabled(g):page.f25_boat_closeup=index>=2
 		if scene=="F23-END" and member(g,"mireille"):
 			var rest_index=rows("F23","胜利",2).find(str(page.speaker)+"："+str(page.text))
 			page.reef_rest=rest_index>=0
@@ -94,6 +105,9 @@ static func pages(g,lines:Array,scene:String="")->Array:
 		var text=str(page.text)
 		if text.contains("我叫罗恩") or (page.speaker=="渔村长者" and text.contains("叫罗恩")):page.ch2_introduces="roan"
 		if text.contains("我叫希雅") or (page.speaker=="女骑士" and text.begins_with("希雅。")) or (page.speaker=="留守骑士" and text.contains("叫希雅")):page.ch2_introduces="shia"
+	if g.F25Infiltration.enabled(g) and scene=="CH2-TALK:sailors1" and not result.is_empty():
+		# An older journal may have heard the previous talk without the new testimony.
+		result[-1].f25_pilot_testimony=true
 	return result
 static func replace_speaker(lines:Array,who:String,replacement:Array)->Array:
 	var result=[]
@@ -103,6 +117,7 @@ static func replace_speaker(lines:Array,who:String,replacement:Array)->Array:
 	return result
 static func opening(g,code:String)->Array:
 	var area="F24_LEGACY" if code=="F24" and not g.ChapterTwo.f24_defense(g) else code
+	if code=="F25":area=f25_area(g)
 	var lines=rows(area,"开场")
 	if area=="F24_LEGACY" and not g.battle_data.get("beacon_retake",false):
 		var original=g.SaveValidation.campaign_stage(g,204,"0.10.6-ch2")
@@ -118,10 +133,15 @@ static func opening(g,code:String)->Array:
 		if g.battle_data.has("tides"):lines.append("战场提示：第3回合南口将被潮水淹没。请先离开南口，第5回合可从西洞口撤离。")
 		if g.battle_data.has("cave_altar"):lines.append("战场提示：首领在岩泉祭台上会恢复生命，前三回合将召来飞行魔物。")
 	if code=="F25":
-		var substitutions=rows(code,"开场",1)
-		if not member(g,"lisa"):lines=replace_speaker(lines,"莉莎",[substitutions[0]])
-		if not member(g,"mireille"):lines=replace_speaker(lines,"米蕾",[substitutions[1]])
-		if g.units.any(func(u):return g.Mechanical.is_titan(u)):lines+=rows(code,"开场",2)
+		var substitutions=rows(area,"开场",1)
+		if area=="F25":
+			if not member(g,"lisa") or not alive(g,"lisa"):
+				var replacement=str(substitutions[0])
+				if not member(g,"shia") or not alive(g,"shia"):replacement="甲板护卫："+replacement.trim_prefix("希雅：")
+				lines=replace_speaker(lines,"莉莎",[replacement])
+		elif not member(g,"lisa"):lines=replace_speaker(lines,"莉莎",[substitutions[0]])
+		if area=="F25_LEGACY" and not member(g,"mireille"):lines=replace_speaker(lines,"米蕾",[substitutions[1]])
+		if g.units.any(func(u):return g.Mechanical.is_titan(u)):lines+=rows(area,"开场",2)
 	return lines
 static func ending(g,code:String)->Array:
 	var heading="胜利";var lines=[]
@@ -147,8 +167,11 @@ static func ending(g,code:String)->Array:
 				lines=rows(code,"漏过战中交谈",0 if carlo else 1)+rows(code,"漏过战中交谈",2)
 			lines+=rows(code,heading,(0 if carlo else 1)+(0 if rescued else 2))
 		"F25":
-			lines=rows(code,heading,2)
-			if member(g,"mireille"):lines+=rows(code,heading,3)
+			var area=f25_area(g)
+			var common={"F25":0,"F25_CITY_LEGACY":1,"F25_LEGACY":2}[area]
+			lines=rows(area,heading,common)
+			if member(g,"mireille"):lines+=rows(area,heading,common+1)
+			elif area=="F25":lines+=rows(area,heading,common+2)
 		"F26":lines=rows(code,heading)
 	return lines
 static func handles(g,key:String)->bool:
@@ -166,7 +189,9 @@ static func resolve(g,key:String)->Array:
 	elif key.begins_with("CH2-TALK:"):
 		lines=talk_rows(g,key.trim_prefix("CH2-TALK:"))
 	elif key.ends_with("-VISIT"):
-		lines=rows("F24_LEGACY" if code=="F24" and not g.ChapterTwo.f24_defense(g) else code,"战场访问")
+		var area="F24_LEGACY" if code=="F24" and not g.ChapterTwo.f24_defense(g) else code
+		if code=="F25":area=f25_area(g)
+		lines=rows(area,"战场访问")
 	elif key=="KNOCKBACK-SUPPLY-204":return L.pages(g,rows(code,"胜利",3).slice(0,2))
 	elif key=="EQUIPMENT-204":return L.pages(g,rows(code,"胜利",3).slice(2))
 	elif key=="F24-EYE-HEAL":
@@ -178,7 +203,7 @@ static func resolve(g,key:String)->Array:
 		lines=rows(code,"发现戴铁扣",0 if alive(g,REEF_CLASP_CARRIER) else 1)
 	elif key=="S22-MID":return [] # The rescued sailor speaks only when approached.
 	elif key=="F25-MID":
-		if alive(g,"sailors1") and not known(g,"sailors1"):lines=["引航者：我还能走。主楼那只箱子也得带走。"]
+		if not g.ChapterTwo.f25_city(g) and alive(g,"sailors1") and not known(g,"sailors1"):lines=["引航者：我还能走。主楼那只箱子也得带走。"]
 	elif key=="F24-MID":
 		if g.ChapterTwo.f24_defense(g):return []
 		if g.battle_data.get("beacon_retake",false):lines=rows("F24_LEGACY","战中推进",1)
@@ -189,10 +214,15 @@ static func resolve(g,key:String)->Array:
 	elif key=="F26-MID":lines=rows(code,"战中推进",1 if member(g,"carlo") else 2)
 	elif key=="F26-BOAT-HIT":lines=rows(code,"战中交互")
 	elif key=="F26-OWL-CHASE":lines=rows(code,"战中推进")
-	elif key=="D22-FIRST":lines=rows("F25","D22_FIRST")
+	elif key=="D22-FIRST":lines=rows(f25_area(g),"D22_FIRST")
 	elif key=="D22-DEFEAT":
-		lines=rows("F25","胜利")
-		if alive(g,"sailors1") and bool(g.find_unit("sailors1").get("locked",false)):lines+=rows("F25","胜利",1)
+		var area=f25_area(g)
+		if area=="F25":
+			var heard=g.flags.quest.get("f25_pilot_testimony",false)
+			lines=rows(area,"D22_DEFEAT")+rows(area,"D22_DEFEAT",1 if heard else 2)+rows(area,"D22_DEFEAT",3)
+		else:
+			lines=rows(area,"胜利")
+			if area=="F25_LEGACY" and alive(g,"sailors1") and bool(g.find_unit("sailors1").get("locked",false)):lines+=rows(area,"胜利",1)
 	# Explicit substitutions keep private experience with the right person.
 	return pages(g,lines,key)
 static func observe_reef_clasp(g)->void:
@@ -208,7 +238,7 @@ static func talk_rows(g,id:String)->Array:
 		return rows("F24","艾琳靠近") if g.ChapterTwo.f24_defense(g) else rows("F24_LEGACY","首次靠近")
 	if id=="old_sailor":return rows("S22","首次靠近",0 if member(g,"carlo") else 1)
 	if id=="wounded":return rows("S22","战场对话")
-	if id=="sailors1":return rows("F25","战中推进")
+	if id=="sailors1":return rows(f25_area(g),"战中推进")
 	return []
 static func interactions(g,actor:Dictionary)->Array:
 	if g.chapter!=2 or g.stage_id not in TALKS or not g.battle_outcome.is_empty() or g.phase!="player":return []
@@ -218,7 +248,8 @@ static func interactions(g,actor:Dictionary)->Array:
 	var result=[]
 	if g.party.has(str(actor.get("id",""))):
 		var id=str(TALKS[g.stage_id])
-		if _adjacent_talk(g,actor,id,false):result.append({"id":"CH2-TALK:"+id,"kind":"ch2_talk","label":"对话"})
+		if not (id=="sailors1" and g.F25Infiltration.enabled(g)) and _adjacent_talk(g,actor,id,false):
+			result.append({"id":"CH2-TALK:"+id,"kind":"ch2_talk","label":"对话"})
 	if g.stage_id==212 and g.battle_data.has("tides") and _adjacent_talk(g,actor,"wounded",true):
 		result.append({"id":"CH2-TALK:wounded","kind":"ch2_talk","label":"对话"})
 	return result
@@ -236,9 +267,13 @@ static func interact(g,id:String)->bool:
 	var withdraw=who=="shia" and g.ChapterTwo.f24_defense(g)
 	var actor:Dictionary=g.find_unit(g.selected_id)
 	if withdraw and (actor.get("acted",false) or not interactions(g,actor).any(func(choice):return choice.id==id)):return false
-	g.queue_pages(pages(g,talk_rows(g,who),id),id)
-	if who!="wounded" and not g.story_events.is_empty():g.story_events[-1].callback="ch2:met:"+who
+	queue_talk(g,who)
 	return true
+static func queue_talk(g,who:String)->void:
+	var id := "CH2-TALK:"+who
+	var queued: int = g.story_events.size()
+	g.queue_pages(pages(g,talk_rows(g,who),id),id)
+	if who!="wounded" and g.story_events.size()>queued:g.story_events[-1].callback="ch2:met:"+who
 static func h25_handover_pending(g)->bool:
 	# A pre-update save already at the military harbor may continue there.
 	return g.chapter==2 and g.stage_cleared(204) and not g.stage_cleared(205) and g.world_node!=22 and not g.flags.get("ch2_h25_handover",false)
@@ -264,10 +299,14 @@ static func arrival(h)->void:
 	elif h.room=="H25" and g.stage_cleared(204) and not g.flags.get("islanders_settled",false):await hub_action(h,"islanders_settle")
 	elif h.room=="H26" and g.flags.get("sea_chart_collected",false) and not g.flags.get("harbor_patients_treated",false):await hub_action(h,"harbor_patients")
 static func supports(action:String)->bool:
-	return action in ["reef_route","invite_s22","roan","shia","islanders_settle","chart_recover","harbor_patients","east_sail_confirm","arrival_captain","east_recruit_roan","east_recruit_shia","ch2_decline_roan","ch2_decline_shia"]
+	return action in ["reef_route","invite_s22","roan","shia","islanders_settle","h25_bess","h25_ruben","chart_recover","harbor_patients","east_sail_confirm","arrival_captain","east_recruit_roan","east_recruit_shia","ch2_decline_roan","ch2_decline_shia"]
 static func hub_action(h,action:String)->void:
 	var g=h.ui.game
 	match action:
+		"h25_bess","h25_ruben":
+			var heading := "与贝丝闲谈" if action=="h25_bess" else "与鲁本闲谈"
+			var branch := 1 if g.flags.get("ch2_h25_handover",false) else 0
+			await say(h,rows("H25",heading,branch))
 		"reef_route":
 			if h.room=="H24" and g.stage_cleared(212) and not g.flags.get("S22_speed_ring_received",false):
 				await say(h,rows("S22","遗物奖励"),"ch2:s22_speed_ring","H24:s22_reward")
@@ -302,7 +341,7 @@ static func hub_action(h,action:String)->void:
 			await say(h,lines,"late:islanders_settled","H25:arrival")
 		"chart_recover":
 			if g.flags.get("sea_chart_collected",false):await say(h,rows("H26","取回",4));return
-			var pilot=alive(g,"sailors1");var lines=[]
+			var pilot=harbor_pilot_available(g);var lines=[]
 			if pilot and not known(g,"sailors1"):lines+=rows("H26","取回")
 			for line in rows("H26","取回",1):
 				var row=str(line)
@@ -364,6 +403,6 @@ static func finish(h,callback:String)->bool:
 		g.flags.east_departure_confirmed=true;h.ui._continue_world()
 	elif callback=="ch2:chart":
 		g.flags.sea_chart_collected=true
-		if alive(g,"sailors1"):recognize(g,"sailors1")
+		if harbor_pilot_available(g):recognize(g,"sailors1")
 		h.call_deferred("_chapter_two_arrival",true)
 	return true

@@ -438,7 +438,7 @@ static func campaign_valid(game, state: Dictionary, fields: Array) -> bool:
 
 static func campaign_stage(game, id: int, revision: String="") -> Dictionary:
 	var stage: Dictionary=game.stages[id]
-	if revision not in ["0.10.6-ch2","0.10.7-ch3","0.10.8-ch4","0.11.0-arrow-platforms","0.11.1-f22-clear-deck","0.12.1-f24-beacon","0.12.2-f24-defense","0.12.3-f24-roof-lamp","0.2.0","0.2.1","0.3.0","0.3.1","0.3.4","0.3.5","0.3.6","0.4.0","0.5.0"] or revision==str(stage.get("tactical_review_version","0.2.0")):return stage
+	if revision not in ["0.10.6-ch2","0.10.7-ch3","0.10.8-ch4","0.11.0-arrow-platforms","0.11.1-f22-clear-deck","0.12.1-f24-beacon","0.12.2-f24-defense","0.12.3-f24-roof-lamp","0.12.4-f25-city","0.2.0","0.2.1","0.3.0","0.3.1","0.3.4","0.3.5","0.3.6","0.4.0","0.5.0"] or revision==str(stage.get("tactical_review_version","0.2.0")):return stage
 	var path="res://data/compat/"+revision+"/"+str(stage.code)+".json"
 	if not FileAccess.file_exists(path) and revision=="0.2.0":path="res://data/compat/0.2.1/"+str(stage.code)+".json"
 	if not FileAccess.file_exists(path):return stage
@@ -475,8 +475,10 @@ static func _campaign_core(game, state: Dictionary, snapshot: bool, revision: St
 		var u=state.roster[id]
 		if not id is String or not game.characters.has(id) or not _campaign_unit(game,u,false):return false
 		if u.id!=id or u.side!="player":return false
-	if not state.units is Array or state.units.size()>46:return false
 	var stage: Dictionary=campaign_stage(game,int(state.stage_id),revision);var seen={};var side_counts={"player":0,"enemy":0}
+	var enemy_limit: int=game.F25Infiltration.enemy_slots(stage)
+	if not state.units is Array or state.units.size()>26+enemy_limit:return false
+	var extended_enemy_slots := {}
 	var phantom_count=0;var phantom_slots=[]
 	for unit in state.units:
 		if not _campaign_unit(game,unit,true) or seen.has(unit.id):return false
@@ -487,7 +489,10 @@ static func _campaign_core(game, state: Dictionary, snapshot: bool, revision: St
 			phantom_slots.append(int(unit.phantom_slot))
 		elif side_counts.has(unit.side):
 			side_counts[unit.side]+=1
-			if side_counts[unit.side]>20:return false
+			if side_counts[unit.side]>(enemy_limit if unit.side=="enemy" else 20):return false
+			if unit.side=="enemy" and enemy_limit>20:
+				if not _integer(unit.get("enemy_slot"),0,enemy_limit-1) or extended_enemy_slots.has(int(unit.enemy_slot)):return false
+				extended_enemy_slots[int(unit.enemy_slot)]=true
 		if int(unit.position[0])<0 or int(unit.position[1])<0 or int(unit.position[0])>=int(stage.map.width) or int(unit.position[1])>=int(stage.map.height):return false
 		if unit.side=="player" and not unit.get("neutral",false) and not unit.get("temporary",false) and not state.party.has(unit.id) and not (int(state.stage_id) in [533,534] and ownership.has(unit.id) and unit.get("route","")==ownership[unit.id]):return false
 	if not state.cleared_stages is Array:return false
@@ -588,6 +593,7 @@ static func _campaign_unit(game, unit: Variant, tactical: bool) -> bool:
 		for key in unit.growths:
 			if not _integer(unit.growths[key],0,255):return false
 	if unit.has("phantom") and not game.Phantoms.valid_unit(game,unit):return false
+	if unit.has("f25_sight") and (not _integer(unit.f25_sight,1,5) or not _integer(unit.get("f25_facing"),0,3)):return false
 	return true
 
 static func _campaign_pages(value: Variant) -> bool:
@@ -700,6 +706,14 @@ static func _campaign_flags(game, flags: Dictionary, stage: Dictionary) -> bool:
 			if not q.has(key):return false
 		if not q.objects is Dictionary or not q.evacuated is Array or not q.freed is Array:return false
 		if q.has("f24_lamp_white") and not q.f24_lamp_white is bool:return false
+		if q.has("f25_prison_open_turn") and not _integer(q.f25_prison_open_turn,1,game.BattleTurns.LIMIT):return false
+		if q.has("f25_alarm"):
+			if not q.f25_alarm is bool or not _integer(q.get("f25_wave"),0,20):return false
+			if not _integer(q.get("f25_spawned"),0,230) or not _integer(q.get("f25_waiting"),0,230):return false
+			if q.f25_alarm:
+				if not _point(q.get("f25_contact")) or int(q.f25_contact[0])>=int(stage.map.width) or int(q.f25_contact[1])>=int(stage.map.height):return false
+				if int(q.f25_contact[0])<0 or int(q.f25_contact[1])<0:return false
+			elif q.get("f25_contact")!=[]:return false
 		if q.has("grain_guard") and (not q.grain_guard is String or (q.grain_guard!="" and not game.characters.has(q.grain_guard))):return false
 		for fact in ["seal_witness","grain_stored"]:
 			if q.has(fact) and not q[fact] is bool:return false

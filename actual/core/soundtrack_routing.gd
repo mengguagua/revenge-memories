@@ -19,6 +19,8 @@ static func context_track(score: Dictionary, context: Dictionary) -> String:
 		var duel=str(routing.get("duel_attack",""))
 		if not duel.is_empty():return duel
 	if view == "plot":
+		var plot_track := str(routing.get("story_by_plot_scene", {}).get(str(context.get("plot_scene", "")), ""))
+		if not plot_track.is_empty():return plot_track
 		var story: Dictionary = routing.get("story_by_existing_callback", {})
 		var callback := str(context.get("plot_callback", ""))
 		if story.has(callback):

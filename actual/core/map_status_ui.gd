@@ -18,7 +18,7 @@ static func movement_badge(ui,value:int,tile:Rect2,viewport:Rect2)->void:
 	var size := Vector2(digits.length()*4-1+padding*2,8)
 	var pos := Vector2(tile.position.x,tile.end.y-size.y).round()
 	var badge := Rect2(pos,size)
-	if not viewport.encloses(badge):return
+	if not viewport.intersects(badge):return
 	ui.draw_rect(badge,Color(.87,.89,.91,.50))
 	var font: Texture2D = ui._tex(ui.small_font.path)
 	# The 8px font stores each visible numeral in a 3×6 area with a 4px advance.

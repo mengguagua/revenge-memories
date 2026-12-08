@@ -1,0 +1,22 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Original game art, transparent background. Image 1 is the identity and costume of General Pesa, Image 2 is a DIFFERENT character and is only a reference for map camera, pixel size and layout. Make a native 2D pixel art sprite animation sheet for General Pesa's last moments in a tactical RPG. Exactly FIVE separate full-body poses in one level horizontal row in FIVE equal-width columns, lots of transparent gutter, common floor baseline, no labels, no shadows/ground, keep all five at same scale of head/body. Facing left in three-quarter, at a slightly elevated orthogonal map camera. Pesa is tanned, cropped black hair with a small grey streak and short dark beard, navy officer coat, muted steel shoulder plates, one small faded red sash, dark boots. First pose unsteady standing bent over with left hand braced on low sword pointed down; second on one knee with head up struggling to speak; third on one knee with shoulders falling forward; fourth tipping onto side low to ground; fifth fully lying motionless face to left. No blood, no FX, no enemy or other person. Each frame is designed to read in a roughly 28 wide by 22 tall logical pixel sprite, sharp un-antialiased coarse coherent pixel clusters, muted low-saturation palette, strongly distinct silhouettes, no illustration texture, flat limited color. Render an enlarged preview of the low resolution pixels. Keep framing consistent so grounded knee/feet don't drift. Output genuine transparency.",
+  "source": "pesa-cinematic-source.png",
+  "runtime_path": "res://assets/f25-cinematics/pesa-last-moments.png",
+  "runtime_dimensions": [
+    160,
+    24
+  ],
+  "frame_dimensions": [
+    32,
+    24
+  ],
+  "boat": {"prompt":"Precise same-sprite edit. Input image is an existing tiny native pixel art tactical game wooden rowboat, 24×48 native cells approximately. Keep the exact vertical hull silhouette, deep brown color, dimensions and point-up 90-degree top down view, and keep genuine transparency outside the hull. Add clearly visible but tiny top-down pixel passengers seated inside: toward the pointed/top end one adult helmsman wearing muted navy; amidships one adult woman with visibly red-brown hair, a cream cloak and dark red shoulders; between them one small rectangular closed ochre document chest with dark corners. Lower stern bench still visible. Respect the proportions of this very small craft. Use chunky clusters with only a few pixels per passenger on a 24×48 grid, hard pixel outlines, no gradients or texture noise, no oars or any protrusions outside silhouette, no water or shadows, no other items. Keep boat exactly vertical as the input. Output only this sprite enlarged with transparent padding so we can sample onto the native grid.","source":"crew-cinematic-source.png","runtime_path":"res://assets/f25-cinematics/rowboat-with-crew.png"},
+  "poses": [
+    "stagger",
+    "kneel",
+    "slump",
+    "tip",
+    "fall"
+  ]
+}

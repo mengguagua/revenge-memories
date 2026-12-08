@@ -1,16 +1,12 @@
 extends RefCounted
 ## Peaceful hub identities only. Battle bodies and escort movement are untouched.
+const NAMED_RESIDENTS := {"贝丝":"bess","鲁本":"ruben"}
 static var cache:Dictionary={}
 static func data()->Dictionary:
 	if cache.is_empty():cache=JSON.parse_string(FileAccess.get_file_as_string("res://data/postbattle_npcs_20261025.json"))
 	return cache
 static func compact_hub(key:String)->Dictionary:
-	var art:Dictionary=data().profiles.get(key,{}).get("hub",{}).duplicate(true)
-	if art.is_empty():return art
-	# Existing civilian sheets occupy a 24px frame. Match the heroes' 16px
-	# story footprint, keeping the bottom-centre foot anchor on its map cell.
-	art.native_density=6;art.logical_frame_size=[16,16];art.anchor=[8,16];art.tile_origin=[0,0]
-	return art
+	return data().profiles.get(key,{}).get("hub",{}).duplicate(true)
 static func actor(game,object:Dictionary)->Dictionary:
 	var id=str(object.get("recruit",object.get("party",object.get("action",""))))
 	var aliases={"east_departure":"carlo","east_mireille":"mireille","east_lisa":"lisa"}
@@ -22,10 +18,8 @@ static func actor(game,object:Dictionary)->Dictionary:
 			if str(game.characters[key].name_zh)==str(object.get("name","")).trim_suffix(" · 濒死"):id=key;break
 	return game.roster.get(id,game.characters.get(id,{}))
 static func profile(game,name:String)->String:
+	if NAMED_RESIDENTS.has(name):return str(NAMED_RESIDENTS[name])
 	if game.mode!="hub":return ""
-	if game.hub_record=="H25":
-		if name=="贝丝":return "miner_young_woman"
-		if name=="鲁本":return "village_man"
 	if name in ["村中老妇","老妇","村中家属"]:return "village_elder_woman"
 	if name in ["老矿工","矿工"]:return "miner_foreman"
 	if name=="年轻矿工":return "miner_young_woman"

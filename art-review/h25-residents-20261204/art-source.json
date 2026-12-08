@@ -1,0 +1,526 @@
+{
+  "assets": "actual/assets/h25-residents-20261204",
+  "method": "Built-in ImageGen references. Native map sprites drawn pixel by pixel from the designs. Cropped and palette-reduced portraits based on the generated references.",
+  "prompt_layout": "Two views of one civilian against a flat #495870 background. Left has a three-quarter bust portrait designed for a 48×48 tactical RPG UI. Right has a compact full-body, front-facing idle with broad stable silhouette for a native 20×20 tile. Crisp dark contour, uniform hard pixel clusters, restrained solid color ramps, no noise, text, highlights outside the silhouette, or other decorative scene content.",
+  "character_prompt_text": {
+    "bess": "A young adult island bean farmer, early 20s, round face and strong eyebrows, russet chestnut braid over her right shoulder, teal-blue headscarf tied visibly at the nape, moss-tinted sea-green wool bodice over broad cream rolled sleeves, dark ochre patterned apron and dark umber work skirt and sturdy short boots. Natural working villager, thoughtful and worried but composed. Keep the silhouette broadened by sleeves, braid and apron, upright relaxed arms, shoulder width in the small sprite around 65% of full height. Mostly teal + cream + dark umber palette.",
+    "ruben": "A sturdy male island boatwright, late 40s, wide square shoulders, short ear-length dark brown hair under a low ochre knit cap, dark short square beard with some gray, muted ochre leather work vest/apron over faded blue rolled-up sleeves, short dark olive trousers and tan boots. Broad cloth-apron silhouette, plain work clothes, friendly practical face, strong dark contour, no weapon or tool held. Ochre and dusty blue palette, clearly distinct from a soldier."
+  },
+  "reference_directory": "/Users/gcc/.codex/generated_images/01a216c0-a4fd-70e3-8eb6-4caf893728ac",
+  "files": {
+    "bess-map.png": {
+      "pixels": [
+        20,
+        20
+      ],
+      "bytes": 265,
+      "content_bounds": [
+        3,
+        0,
+        16,
+        19
+      ]
+    },
+    "bess-portrait.png": {
+      "pixels": [
+        48,
+        48
+      ],
+      "bytes": 1308,
+      "content_bounds": [
+        0,
+        0,
+        47,
+        48
+      ]
+    },
+    "civilian-man-map.png": {
+      "pixels": [
+        20,
+        20
+      ],
+      "bytes": 278,
+      "content_bounds": [
+        2,
+        0,
+        17,
+        19
+      ]
+    },
+    "civilian-woman-map.png": {
+      "pixels": [
+        20,
+        20
+      ],
+      "bytes": 264,
+      "content_bounds": [
+        3,
+        0,
+        16,
+        19
+      ]
+    },
+    "ruben-map.png": {
+      "pixels": [
+        20,
+        20
+      ],
+      "bytes": 278,
+      "content_bounds": [
+        2,
+        0,
+        17,
+        19
+      ]
+    },
+    "ruben-portrait.png": {
+      "pixels": [
+        48,
+        48
+      ],
+      "bytes": 1333,
+      "content_bounds": [
+        0,
+        0,
+        48,
+        48
+      ]
+    }
+  },
+  "native_art_sources": {
+    "bess": {
+      "description": "栗发辫、青布头巾、浅布袖、赭色围裙和深褐裙。留出宽于原形象的肩线与鞋间距。",
+      "reference": "exec-6cb507e7-6b94-4f0f-a5e5-db7773c83a45.png",
+      "portrait_crop": "872x872+66+0",
+      "palette": {
+        "#": "#25202a",
+        "t": "#28565d",
+        "T": "#438184",
+        "U": "#79a5a0",
+        "h": "#62312b",
+        "H": "#9b5235",
+        "F": "#edac7d",
+        "p": "#ba7653",
+        "q": "#49312f",
+        "c": "#b89e82",
+        "C": "#eed9ad",
+        "g": "#314841",
+        "G": "#537465",
+        "a": "#9a662f",
+        "A": "#c3914b",
+        "s": "#433536",
+        "S": "#674936",
+        "b": "#997048"
+      },
+      "rows": [
+        [
+          7,
+          "######"
+        ],
+        [
+          6,
+          "#tUUTTt#"
+        ],
+        [
+          5,
+          "#tTTTTTt#"
+        ],
+        [
+          5,
+          "#tThHhhT#"
+        ],
+        [
+          5,
+          "#tHFFFFh#"
+        ],
+        [
+          5,
+          "#tHFqFqh#"
+        ],
+        [
+          5,
+          "#tHppFFh#"
+        ],
+        [
+          5,
+          "#hHhFp##"
+        ],
+        [
+          4,
+          "#CCgHppgCC#"
+        ],
+        [
+          3,
+          "#cCCgHggGCCc#"
+        ],
+        [
+          3,
+          "#cCcgHGGGcCc#"
+        ],
+        [
+          3,
+          "#pp#hAAAA#pp#"
+        ],
+        [
+          3,
+          "#p##sAaaaS#p#"
+        ],
+        [
+          5,
+          "#sSAaaAas#"
+        ],
+        [
+          5,
+          "#sSAaaaAs#"
+        ],
+        [
+          5,
+          "#sSSssaSs#"
+        ],
+        [
+          5,
+          "##Ss##sS##"
+        ],
+        [
+          6,
+          "#b##..##b#"
+        ],
+        [
+          5,
+          "#bb##..#bb#"
+        ]
+      ],
+      "native_bounds": [
+        3,
+        0,
+        16,
+        19
+      ]
+    },
+    "ruben": {
+      "description": "赭色厚帽、灰棕胡茬、灰蓝卷袖和棕色船匠围裙。宽肩和沉稳站姿。",
+      "reference": "exec-e96a1e67-6e19-4726-a071-567f0e5283b0.png",
+      "portrait_crop": "887x887+34+0",
+      "palette": {
+        "#": "#271f26",
+        "m": "#77542e",
+        "M": "#b7813e",
+        "Y": "#d7a85b",
+        "h": "#523a31",
+        "b": "#7c6d62",
+        "B": "#a28f78",
+        "F": "#e9a878",
+        "p": "#b97750",
+        "q": "#48312b",
+        "u": "#354c5e",
+        "U": "#537386",
+        "V": "#83a0aa",
+        "a": "#89552d",
+        "A": "#b37c40",
+        "s": "#454736",
+        "S": "#69634b",
+        "d": "#815e40"
+      },
+      "rows": [
+        [
+          7,
+          "#######"
+        ],
+        [
+          6,
+          "#mMYYMMm#"
+        ],
+        [
+          5,
+          "#mMMMMMMMm#"
+        ],
+        [
+          5,
+          "#mYYYMMMMh#"
+        ],
+        [
+          5,
+          "#hFFFFpFhh#"
+        ],
+        [
+          5,
+          "#hFqFFqFhh#"
+        ],
+        [
+          5,
+          "#hbppFphb#"
+        ],
+        [
+          5,
+          "##bBFbBb##"
+        ],
+        [
+          3,
+          "##UuabbbauU##"
+        ],
+        [
+          2,
+          "#uUVuaaAauVUUu#"
+        ],
+        [
+          2,
+          "#uUVaAAAAaUVUu#"
+        ],
+        [
+          2,
+          "#ppuaAAaAaUUpp#"
+        ],
+        [
+          2,
+          "#pp#aAAaAa##pp#"
+        ],
+        [
+          3,
+          "#p##aAAaaa#p#"
+        ],
+        [
+          5,
+          "#aAaAaaaAa#"
+        ],
+        [
+          5,
+          "##sSsaSs###"
+        ],
+        [
+          5,
+          "#ssS##SsS#"
+        ],
+        [
+          5,
+          "#dd#..#dd#"
+        ],
+        [
+          4,
+          "#ddd##.#ddd#"
+        ]
+      ],
+      "native_bounds": [
+        2,
+        0,
+        17,
+        19
+      ]
+    },
+    "civilian-woman": {
+      "description": "年轻矿工的蓝灰头巾、工装和裤脚。沿用新版村民的原生像素比例。",
+      "reference": "exec-6cb507e7-6b94-4f0f-a5e5-db7773c83a45.png",
+      "palette": {
+        "#": "#25202a",
+        "t": "#34465f",
+        "T": "#526984",
+        "U": "#8196ad",
+        "h": "#62312b",
+        "H": "#9b5235",
+        "F": "#edac7d",
+        "p": "#ba7653",
+        "q": "#49312f",
+        "c": "#b89e82",
+        "C": "#eed9ad",
+        "g": "#4a403c",
+        "G": "#6f5a48",
+        "a": "#765338",
+        "A": "#a27d50",
+        "s": "#3b4657",
+        "S": "#627289",
+        "b": "#997048"
+      },
+      "rows": [
+        [
+          7,
+          "######"
+        ],
+        [
+          6,
+          "#tUUTTt#"
+        ],
+        [
+          5,
+          "#tTTTTTt#"
+        ],
+        [
+          5,
+          "#tThHhhT#"
+        ],
+        [
+          5,
+          "#tHFFFFh#"
+        ],
+        [
+          5,
+          "#tHFqFqh#"
+        ],
+        [
+          5,
+          "#tHppFFh#"
+        ],
+        [
+          5,
+          "#hHhFp##"
+        ],
+        [
+          4,
+          "#CCgHppgCC#"
+        ],
+        [
+          3,
+          "#cCCgHggGCCc#"
+        ],
+        [
+          3,
+          "#cCcgHGGGcCc#"
+        ],
+        [
+          3,
+          "#pp#hAAAA#pp#"
+        ],
+        [
+          3,
+          "#p##sAaaaS#p#"
+        ],
+        [
+          5,
+          "#sSAaaAas#"
+        ],
+        [
+          5,
+          "#sSAaaaAs#"
+        ],
+        [
+          5,
+          "#sSS##sSs#"
+        ],
+        [
+          5,
+          "##Ss##sS##"
+        ],
+        [
+          6,
+          "#b##..##b#"
+        ],
+        [
+          5,
+          "#bb##..#bb#"
+        ]
+      ],
+      "native_bounds": [
+        3,
+        0,
+        16,
+        19
+      ]
+    },
+    "civilian-man": {
+      "description": "通用村民的橄榄绿便帽和粗布褂。沿用新版村民的原生像素比例。",
+      "reference": "exec-e96a1e67-6e19-4726-a071-567f0e5283b0.png",
+      "palette": {
+        "#": "#271f26",
+        "m": "#4e5035",
+        "M": "#6d7248",
+        "Y": "#929260",
+        "h": "#523a31",
+        "b": "#7c6d62",
+        "B": "#a28f78",
+        "F": "#e9a878",
+        "p": "#b97750",
+        "q": "#48312b",
+        "u": "#4b5034",
+        "U": "#737853",
+        "V": "#a3aa77",
+        "a": "#62583b",
+        "A": "#8d835b",
+        "s": "#454736",
+        "S": "#69634b",
+        "d": "#815e40"
+      },
+      "rows": [
+        [
+          7,
+          "#######"
+        ],
+        [
+          6,
+          "#mMYYMMm#"
+        ],
+        [
+          5,
+          "#mMMMMMMMm#"
+        ],
+        [
+          5,
+          "#mYYYMMMMh#"
+        ],
+        [
+          5,
+          "#hFFFFpFhh#"
+        ],
+        [
+          5,
+          "#hFqFFqFhh#"
+        ],
+        [
+          5,
+          "#hbppFphb#"
+        ],
+        [
+          5,
+          "##bBFbBb##"
+        ],
+        [
+          3,
+          "##UuabbbauU##"
+        ],
+        [
+          2,
+          "#uUVuaaAauVUUu#"
+        ],
+        [
+          2,
+          "#uUVaAAAAaUVUu#"
+        ],
+        [
+          2,
+          "#ppuaAAaAaUUpp#"
+        ],
+        [
+          2,
+          "#pp#aAAaAa##pp#"
+        ],
+        [
+          3,
+          "#p##aAAaaa#p#"
+        ],
+        [
+          5,
+          "#aAaAaaaAa#"
+        ],
+        [
+          5,
+          "##sSsaSs###"
+        ],
+        [
+          5,
+          "#ssS##SsS#"
+        ],
+        [
+          5,
+          "#dd#..#dd#"
+        ],
+        [
+          4,
+          "#ddd##.#ddd#"
+        ]
+      ],
+      "native_bounds": [
+        2,
+        0,
+        17,
+        19
+      ]
+    }
+  }
+}

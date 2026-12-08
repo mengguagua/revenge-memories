@@ -1535,7 +1535,7 @@ func _enemy_phase() -> void:
 	phase_time = 1.2
 	_play_phase_music()
 	await _wait(1.0)
-	for slot in range(20):
+	for slot in range(game.enemy_slot_limit()):
 		# Re-query each source slot: Cantor summons can occupy a later slot.
 		for unit in game.living("enemy"):
 			if int(unit.get("enemy_slot", game.units.find(unit))) != slot: continue
@@ -2060,6 +2060,15 @@ func _draw_battle() -> void:
 		if not is_moving and sprite.has("idle_flip"):map_flip=bool(sprite.idle_flip)
 		_draw_frame(sprite, frame, at - Vector2(tile_origin[0],tile_origin[1]), map_flip, Color(1, 1, 1, float(map_actor_alpha.get(str(unit.id), 1.0))))
 		if has_method("_draw_map_unit_states"):call("_draw_map_unit_states",unit,at)
+	var cursor_visible := view == "battle" and ui_mode not in ["status", "target", "support_target", "warp", "whole_capture"]
+	if cursor_visible:
+		var at = _battle_cell_screen(game.cursor)
+		var selected_unit = game.unit_at(game.cursor)
+		var arrow_y = -3
+		if not selected_unit.is_empty():
+			var selected_sprite = _map_unit_sprite(selected_unit)
+			arrow_y = -int(selected_sprite.get("tile_origin",[4,4])[1])-9
+		_draw_map_indicator("down", at + Vector2(4, arrow_y + int(sin(elapsed * 6.0))))
 	_draw_battle_actor_overlays()
 	if view == "battle":
 		if ui_mode == "status":
@@ -2068,18 +2077,10 @@ func _draw_battle() -> void:
 			_draw_preview()
 		elif ui_mode in ["support_target", "warp"]:
 			_draw_support_preview()
-		elif ui_mode != "whole_capture":
-			var at = _battle_cell_screen(game.cursor)
-			var selected_unit=game.unit_at(game.cursor)
-			var arrow_y=-3
-			if not selected_unit.is_empty():
-				var selected_sprite=_map_unit_sprite(selected_unit)
-				arrow_y=-int(selected_sprite.get("tile_origin",[4,4])[1])-9
-			_draw_map_indicator("down", at + Vector2(4, arrow_y + int(sin(elapsed * 6.0))))
-			if ui_mode == "inspect" and menu_items.is_empty():
-				var unit = game.unit_at(game.cursor)
-				if not unit.is_empty():
-					_draw_unit_card(unit)
+		elif ui_mode == "inspect" and menu_items.is_empty():
+			var unit = game.unit_at(game.cursor)
+			if not unit.is_empty():
+				_draw_unit_card(unit)
 	map_effects.draw()
 	draw_set_transform(_canvas_offset())
 	map_effects.draw_caption()

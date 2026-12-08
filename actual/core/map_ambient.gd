@@ -32,6 +32,7 @@ func prepare(ui) -> bool:
 	cache_key=key
 	water.clear();shores.clear();ground.clear();interior.clear();fires.clear();lamps.clear();wind_cells.clear()
 	var width=int(stage.map.width);var height=int(stage.map.height)
+	var quay_row=int(stage.get("shoreline_row",-1))
 	footprint=Vector2(width,height)*16
 	for b in profile.get("inside",[]):
 		interior.append(Rect2(b[0]*16,b[1]*16,(b[2]-b[0]+1)*16,(b[3]-b[1]+1)*16))
@@ -56,7 +57,8 @@ func prepare(ui) -> bool:
 			if not profile.get("shore",false):continue
 			for side in range(4):
 				var next=at+DIRECTIONS[side]
-				if ui.game.in_bounds(next) and ui.game.category(next)==2:
+				var stone_quay=side==0 and at.y==quay_row and ui.game.category(next)==12
+				if ui.game.in_bounds(next) and (ui.game.category(next)==2 or stone_quay):
 					shores.append({"cell":at,"side":side})
 	for prop in stage.get("art_props",[]):
 		if profile.get("fire",false) and str(prop.path).ends_with("/brazier.png"):
@@ -95,8 +97,11 @@ func draw_surface(ui,origin:Vector2,tint:Color) -> void:
 		elif seed<4:
 			_sheet(ui,"sheen",at,time+seed*.19,tint)
 	# Keep surface motion around ocean maps when the camera exposes their border.
-	if ui.game.battle_data.get("surroundings","")=="sea" and profile.climate!="marsh":
+	var surroundings=str(ui.game.battle_data.get("surroundings",""))
+	if surroundings in ["sea","coastal_city"] and profile.climate!="marsh":
+		var shore=int(ui.game.battle_data.get("shoreline_row",0))
 		for y in range(floori((visible.position.y-origin.y)/16),ceili((visible.end.y-origin.y)/16)):
+			if surroundings=="coastal_city" and y<shore:continue
 			for x in range(floori((visible.position.x-origin.x)/16),ceili((visible.end.x-origin.x)/16)):
 				if x>=0 and y>=0 and x<footprint.x/16 and y<footprint.y/16:continue
 				if posmod(x*37+y*19,13)<4:_sheet(ui,"sheen",origin+Vector2(x,y)*16,time+posmod(x+y,7)*.19,tint)

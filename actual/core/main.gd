@@ -18,6 +18,7 @@ const HubCaption = preload("res://core/hub_caption_layout.gd")
 const StoryIntro = preload("res://core/story_intro.gd")
 const PrologueScene = preload("res://core/prologue_scene.gd")
 const M15Scene = preload("res://core/m15_scene.gd")
+const F25Scene = preload("res://core/f25_scene.gd")
 const ReefRestScene=preload("res://core/reef_rest_scene.gd")
 const HeroMapAnimation=preload("res://core/map_skill_animation.gd")
 const HookBridge=preload("res://core/hook_bridge.gd")
@@ -31,6 +32,7 @@ var map_facing:=Vector2i.RIGHT
 var story_intro
 var prologue_scene
 var m15_scene
+var f25_scene
 var reef_rest_scene
 var field_notes
 var story_memories
@@ -85,7 +87,7 @@ const NPC_PORTRAITS := {"赫兰":35,"艾琳":48,"科兰":37,"乌库布·卡基":
 	"岛上医者":13,"地方医者":13,"留守骑士":26,"学舍导师":30,"俘虏":17,
 	"固定舵手":26,"旧船员":47,"求救船员":47,"伤者":17,
 	"仓吏":30,"记录员":30,"文书":30,"医师":13,"守灯人":47,"账房":30,"洞民":17}
-const NARRATOR_SPEAKERS := ["旁白", "", "叙述", "战场提示", "界面提示", "提示", "旧记录", "堡内记录"]
+const NARRATOR_SPEAKERS := ["旁白", "", "叙述", "战场提示", "界面提示", "提示", "旧记录", "堡内记录", "技能预览"]
 
 func _ready() -> void:
 	super._ready()
@@ -102,6 +104,7 @@ func _ready() -> void:
 	story_intro=StoryIntro.new(self)
 	prologue_scene=PrologueScene.new(self)
 	m15_scene=M15Scene.new(self)
+	f25_scene=F25Scene.new(self)
 	reef_rest_scene=ReefRestScene.new(self)
 	field_notes=load("res://core/field_notes.gd").new(self)
 	promotion_ceremony=preload("res://core/promotion_ceremony.gd").new(self)
@@ -136,6 +139,7 @@ func _process(delta: float) -> void:
 	if view=="story_intro" and story_intro!=null:story_intro.process(delta)
 	if prologue_scene!=null and prologue_scene.active:prologue_scene.process(delta)
 	if m15_scene!=null and m15_scene.active:m15_scene.process(delta)
+	if view=="plot" and f25_scene!=null:f25_scene.sync(delta)
 	if reef_rest_scene!=null:reef_rest_scene.process(delta)
 	if view not in ["title","journal","journal_confirm"]:game.play_seconds+=delta
 	if journey!=null:journey.saved_left=maxf(0.0,journey.saved_left-delta)
@@ -263,7 +267,7 @@ func _resume_journey() -> void:
 		_resume_plot()
 		while not plot_finished:await get_tree().process_frame
 	if view=="hub":await hub_controller.resume_east_departure()
-	if not game.story_events.is_empty():await _play_story_events()
+	if not game.story_events.is_empty() or (view=="battle" and not game.F25Infiltration.pending_escape(game).is_empty()):await _play_story_events()
 	if view in ["victory","defeat"]:_show_result()
 	elif view=="battle":
 		await _resolve_pending_loot()
@@ -1028,15 +1032,19 @@ func _hub_caption_protected() -> Array:
 	var protected=[]
 	for object in hub_controller.objects:
 		var at=hub_controller.ORIGIN+Vector2(object.position[0],object.position[1])*16
+		var marker_y := -8
 		if object.sprite=="actor":
 			var sprite=_party_hub_sprite(object,graphics.village_sprites.get(str(int(object.source)),graphics.village_sprites["1"]))
 			protected.append(Rect2(at-Vector2(sprite.tile_origin[0],sprite.tile_origin[1]),Vector2(sprite.frame_size[0],sprite.frame_size[1])/maxf(1.0,float(sprite.get("native_density",1)))).grow(4))
+			marker_y=int(sprite.get("interaction_marker_y",marker_y))
 		else:
-			if hub_controller.treasure.is_chest(object):protected.append(Rect2(at-Vector2(0,8),Vector2(16,24)).grow(4))
+			if hub_controller.treasure.is_chest(object):
+				protected.append(Rect2(at-Vector2(0,8),Vector2(16,24)).grow(4))
+				marker_y=-18
 			else:
 				var texture=_tex(str(object.get("sprite_path","res://assets/battle_tiles/modules/"+str(object.sprite)+".png")))
 				protected.append(Rect2(at-Vector2(0,texture.get_height()-16),texture.get_size()).grow(4))
-		if game.hub_position+hub_controller.facing==Vector2i(object.position[0],object.position[1]):protected.append(Rect2(at+Vector2(0,-12),Vector2(16,16)))
+		if game.hub_position+hub_controller.facing==Vector2i(object.position[0],object.position[1]):protected.append(Rect2(at+Vector2(0,marker_y-4),Vector2(16,16)))
 	var hero=_personal_hub_sprite(graphics.village_sprites["2" if game.route=="celica" else "1"])
 	var hero_size=Vector2(hero.frame_size[0],hero.frame_size[1])/maxf(1.0,float(hero.get("native_density",1)));var origin=hub_controller.ORIGIN-Vector2(hero.tile_origin[0],hero.tile_origin[1])
 	var hero_rect=Rect2(hub_controller.render_position+origin,hero_size)
@@ -1102,6 +1110,7 @@ func _play_prometheus_revival() -> void:
 func _play_story_events() -> void:
 	var was_busy=busy;busy=true
 	await _play_phase_recoveries()
+	if view=="battle":await _play_f25_prison_escape()
 	while not game.story_events.is_empty():
 		var event: Dictionary=game.story_events.pop_front()
 		await sea_cave_scene.play(self,event)
@@ -1110,6 +1119,17 @@ func _play_story_events() -> void:
 			while m15_scene.active:await get_tree().process_frame
 		else:await play_pages(event.get("pages",[]),view,str(event.get("callback","")))
 	busy=was_busy;game.save_game()
+
+func _play_f25_prison_escape() -> void:
+	var prisoners: Array = game.F25Infiltration.pending_escape(game)
+	if prisoners.is_empty():return
+	var previous_cursor: Vector2i = game.cursor
+	var previous_camera := battle_camera
+	phase_time=0.0
+	_focus_battle(game.pos(prisoners[0]),true)
+	for unit in prisoners:await _run_ai_unit(unit)
+	game.cursor=previous_cursor
+	battle_camera=previous_camera
 
 func _play_phase_recoveries() -> void:
 	# Consume before awaiting. Saving/reloading and repeated story drains cannot
@@ -1139,7 +1159,7 @@ func play_pages(pages: Array,return_view: String,callback: String="",persist:boo
 	# Keep the successful invitation frame for the entire cue, even when
 	# ordinary animation waits are accelerated. Do not leave busy latched.
 	while recruitment_paused():await get_tree().process_frame
-	reef_rest_scene.reset();plot_pages.clear()
+	reef_rest_scene.reset();f25_scene.reset();plot_pages.clear()
 	for page in pages:
 		plot_pages.append_array(_paginate_plot(page))
 	if plot_pages.is_empty():busy=previous_busy;return
@@ -1154,6 +1174,7 @@ func play_pages(pages: Array,return_view: String,callback: String="",persist:boo
 
 func _resume_plot() -> void:
 	reef_rest_scene.reset()
+	f25_scene.reset()
 	plot_persistent=true
 	var p: Dictionary=game.flags.active_plot
 	memory_plot_context=p.get("memory_context",preload("res://core/story_memory_rules.gd").context(self,str(p["return"]),str(p.get("callback","")))).duplicate(true)
@@ -1175,10 +1196,14 @@ func _portrait(source_id: int) -> Dictionary:
 	if not face.is_empty():return face
 	return {} if source_id<=0 else Portraits.entry("east_infantry" if game.chapter==2 else "west_infantry")
 
-func _plot_layout(speaker: String) -> Dictionary:
+func score_plot_scene() -> String:
+	return f25_scene.current_key() if f25_scene != null else ""
+
+func _plot_layout(speaker: String, page: Dictionary = {}) -> Dictionary:
 	var canvas=get_viewport_rect().size
 	var panel=Rect2(-_canvas_offset().x+4,240+_footer_shift().y-96,canvas.x-8,92)
-	var has_face=not _speaker_portrait(speaker).is_empty()
+	var centered_face=game.F25Infiltration.enabled(game) and F25Scene.boat_closeup(page)
+	var has_face=not centered_face and not _speaker_portrait(speaker).is_empty()
 	var left=panel.position.x+(76.0 if has_face else 16.0)
 	return {"panel":panel,"portrait":Rect2(panel.position+Vector2(16,28),Vector2(48,48)),
 		"text":Rect2(left,panel.position.y+30,panel.end.x-20-left,48),"has_portrait":has_face}
@@ -1188,7 +1213,7 @@ func _paginate_plot(page: Dictionary) -> Array:
 	var speaker=str(page.get("speaker","旁白")).replace("提炼院","研究院");var out: Array=[]
 	var emotion=Portraits.dialogue_emotion(page)
 	var text=str(page.text).replace("\n","").replace("提炼院","研究院")
-	var lines=_wrapped_lines(text,_plot_layout(speaker).text.size.x)
+	var lines=_wrapped_lines(text,_plot_layout(speaker,page).text.size.x)
 	for start in range(0,lines.size(),3):
 		var chunk=page.duplicate(true)
 		chunk.speaker=speaker;chunk.text="\n".join(lines.slice(start,mini(start+3,lines.size())))
@@ -1208,6 +1233,7 @@ func _advance_plot() -> void:
 	var line=str(plot_pages[plot_index].text)
 	if reef_rest_scene!=null and reef_rest_scene.silent():dialogue_reveal=line.length()
 	if int(dialogue_reveal)<line.length():dialogue_reveal=line.length();return
+	if f25_scene.hold():return
 	if reef_rest_scene!=null and reef_rest_scene.consume_advance():return
 	preload("res://core/chapter2_tail_story.gd").page_read(game,plot_pages[plot_index])
 	plot_index+=1;dialogue_reveal=0.0
@@ -1226,6 +1252,11 @@ func _advance_plot() -> void:
 
 func _draw() -> void:
 	draw_set_transform(_canvas_offset())
+	if f25_scene!=null and not f25_scene.current_key().is_empty():
+		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear()
+		f25_scene.draw()
+		_draw_plot()
+		return
 	if view=="promotion":
 		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear()
 		promotion_ceremony.draw();return
@@ -1310,8 +1341,8 @@ func _focus_battle(cell: Vector2i,force: bool=false) -> void:
 		elif local.y>bounds.end.y-64:battle_camera.y=pixel.y-bounds.end.y+64
 	battle_camera=_clamp_map_camera(battle_camera,Vector2(game.battle_data.map.width,game.battle_data.map.height)*16)
 
-func _draw_atlas_cell(atlas: Texture2D,id: int,at: Vector2,tint: Color=Color.WHITE) -> void:
-	draw_texture_rect_region(atlas,Rect2(at,Vector2(16,16)),Rect2(id%32*16,id/32*16,16,16),tint)
+func _draw_atlas_cell(atlas: Texture2D,id: int,at: Vector2,tint: Color=Color.WHITE,columns: int=32) -> void:
+	draw_texture_rect_region(atlas,Rect2(at,Vector2(16,16)),Rect2(id%columns*16,id/columns*16,16,16),tint)
 
 func _draw_ocean(origin: Vector2) -> void:
 	var bounds=_visible_native_rect();var atlas=_tex(world.atlas)
@@ -1358,11 +1389,21 @@ func _draw_natural_grove(room: String,name: String,origin: Vector2,rect: Rect2i)
 
 func _draw_battle_surroundings(origin: Vector2,tint: Color=Color.WHITE) -> void:
 	var surroundings=str(game.battle_data.get("surroundings",""))
-	if surroundings=="sea":
-		var bounds=_visible_native_rect();var atlas=_tex("res://assets/battle_tiles/battle-tiles.png")
+	if surroundings in ["sea","coastal_city"]:
+		var bounds=_visible_native_rect()
+		var coast: Dictionary=game.battle_data.get("surroundings_tiles",{})
+		var city=not coast.is_empty()
+		var atlas=_tex(str(game.battle_data.art_atlas) if city else "res://assets/battle_tiles/battle-tiles.png")
+		var columns=int(game.battle_data.art_columns) if city else 32
+		var field=Rect2i(0,0,game.battle_data.map.width,game.battle_data.map.height)
+		var shore=int(game.battle_data.get("shoreline_row",0))
 		for y in range(floori((bounds.position.y-origin.y)/16),ceili((bounds.end.y-origin.y)/16)):
 			for x in range(floori((bounds.position.x-origin.x)/16),ceili((bounds.end.x-origin.x)/16)):
-				_draw_atlas_cell(atlas,int(battle_pack.base.sea[posmod((x*31)^(y*17),4)]),origin+Vector2(x,y)*16,tint)
+				if city and field.has_point(Vector2i(x,y)):continue
+				var variant=posmod((x*31)^(y*17),4)
+				var tile=int(battle_pack.base.sea[variant])
+				if city:tile=int(coast.paving[posmod(y,4)*4+posmod(x,4)] if y<shore else coast.water[variant])
+				_draw_atlas_cell(atlas,tile,origin+Vector2(x,y)*16,tint,columns)
 		return
 	_draw_surroundings(origin,Vector2i(game.battle_data.map.width,game.battle_data.map.height),game.battle_data.get("nature_layout",nature_layouts.get("battles",{}).get(str(game.battle_data.code),{})))
 
@@ -1387,10 +1428,17 @@ func _draw_map(map: Dictionary,atlas: Texture2D,origin: Vector2) -> void:
 		map_ambient.draw_surface(self,origin,tint)
 		sea_cave_scene.draw_surface(self,origin,terrain_atlas,tint)
 		_draw_nature_props(game.battle_data.get("natural_props",[]),origin,tint)
-		_draw_art_props(game.VisitBuildings.props(game.battle_data),origin,tint)
+		var props=game.VisitBuildings.props(game.battle_data)
+		var film=str(f25_scene.current_key()) if f25_scene!=null else ""
+		if film=="F25-END":props=props.filter(func(prop):return str(prop.path)!=F25Scene.BOAT)
+		_draw_art_props(props,origin,tint)
+		if not film.is_empty():
+			map_ambient.draw_air(self,origin,tint)
+			return
 		_draw_art_props(game.VisitBuildings.entrances(game.battle_data),origin,tint)
 		_draw_art_props(game.ArrowPlatforms.props(game.battle_data),origin,tint)
 		map_ambient.draw_air(self,origin,tint)
+		_draw_art_props(game.VisitBuildings.markers(game.battle_data,game.flags.quest.objects),origin)
 		var hook: Dictionary=game.battle_data.get("hook_bridge",{})
 		if not hook.is_empty():
 			var frame: int=hero_map_animation.hook_bridge_frame() if hero_map_animation!=null else -1
@@ -1429,7 +1477,7 @@ func _draw_map(map: Dictionary,atlas: Texture2D,origin: Vector2) -> void:
 			# Visit entrances belong to the complete building artwork. This also
 			# suppresses the old generic door and arrow in compatible old saves.
 			var defense_scenery=game.ChapterTwo.f24_defense(game) and obj.id in ["beacon","shelter"]
-			if obj.get("kind","")=="visit" or (obj.get("map_only",false) and not defense_scenery):continue
+			if obj.get("kind","")=="visit" or obj.get("marker_only",false) or (obj.get("map_only",false) and not defense_scenery):continue
 			if obj.has("follows_unit"):
 				var followed=game.find_unit(str(obj.follows_unit))
 				if not followed.is_empty():obj.position=followed.position.duplicate()
@@ -1445,7 +1493,9 @@ func _draw_map(map: Dictionary,atlas: Texture2D,origin: Vector2) -> void:
 				_draw_camp_control_flag(at,done);continue
 			if done:
 				for cell in obj.get("open_art_cells",[]):
-					_draw_atlas_cell(_tex(str(game.battle_data.get("art_atlas","res://assets/battle_tiles/battle-tiles.png"))),int(cell.base_tile),origin+Vector2(cell.position[0],cell.position[1])*16)
+					var columns=int(game.battle_data.get("art_columns",32))
+					var floor_tint=tint if game.ChapterTwo.f25_city(game) else Color.WHITE
+					_draw_atlas_cell(terrain_atlas,int(cell.base_tile),origin+Vector2(cell.position[0],cell.position[1])*16,floor_tint,columns)
 				_draw_art_props(obj.get("open_art_props",[]),origin)
 			var name="open_jail" if done and obj.kind=="door" else "open_gate" if done and obj.kind=="rescue" else str(obj.sprite)
 			var path=str(obj.get("open_sprite_path",obj.get("sprite_path","res://assets/battle_tiles/modules/"+name+".png"))) if done else str(obj.get("sprite_path","res://assets/battle_tiles/modules/"+name+".png"))
@@ -1625,11 +1675,11 @@ func _draw_world() -> void:
 
 func _draw_plot() -> void:
 	if plot_pages.is_empty():return
-	var page=plot_pages[plot_index];var layout=_plot_layout(str(page.speaker));var panel: Rect2=layout.panel
+	var page=plot_pages[plot_index];var layout=_plot_layout(str(page.speaker),page);var panel: Rect2=layout.panel
 	_panel(panel)
 	var speaker_label=str(page.speaker)+(str(page.get("delivery","")))
 	_center_text(speaker_label,Rect2(panel.position+Vector2(16,10),Vector2(panel.size.x-32,16)),Color(.94,.88,.67))
-	var face=_speaker_portrait(str(page.speaker),Portraits.dialogue_emotion(page))
+	var face=_speaker_portrait(str(page.speaker),Portraits.dialogue_emotion(page)) if layout.has_portrait else {}
 	if not face.is_empty():draw_texture(_tex(face.path),layout.portrait.position)
 	_text(str(page.text).substr(0,int(dialogue_reveal)),layout.text.position,Color.WHITE,true,layout.text.size.x)
 	_draw_indicator("down",panel.end-Vector2(20,18))
@@ -1665,7 +1715,7 @@ func _personal_hub_sprite(original: Dictionary) -> Dictionary:
 func _party_hub_sprite(object: Dictionary,original: Dictionary) -> Dictionary:
 	var action := str(object.get("action", ""))
 	if game.hub_record=="H25" and action=="islanders_settle":
-		return {"path":"res://assets/h25-20261126/lighthouse-knight.png","frame_size":[16,20],"columns":1,"tile_origin":[0,4],"directions":{"down":[0,0]}}
+		return {"path":"res://assets/h25-20261126/lighthouse-knight.png","frame_size":[16,20],"columns":1,"tile_origin":[-1,2],"native_density":10.0/9.0,"interaction_marker_y":-14,"directions":{"down":[0,0]}}
 	var roster_actor=PostbattleNpcs.actor(game,object)
 	if not roster_actor.is_empty() and str(roster_actor.get("id","")) not in ["hunapu","eileen"]:
 		var idle:Dictionary=PartySprites.Reviewed.metadata().maps.get(PartySprites.Reviewed.key(roster_actor),{}).get("tactical-idle",{})
@@ -2022,17 +2072,22 @@ func _contact(event:Dictionary)->void:
 			"feedback_only":true,"reflection_feedback":true})
 
 func _terrain_name(cell: Vector2i) -> String:
+	var authored_label=str(game.battle_data.get("terrain_labels",{}).get("%d,%d"%[cell.x,cell.y],""))
+	if not authored_label.is_empty():return authored_label
 	if not game.in_bounds(cell):return "地图边界"
 	if HookBridge.closed_at(game,cell):return "钩索发射架"
 	if game.ArrowPlatforms.has_at(game.battle_data,cell):return "固定箭台"
 	if game.ShipInterception.plank(game,cell):return "登舰跳板"
 	var visit=game.VisitBuildings.visit_at(game.battle_data,cell)
-	if not visit.is_empty():return str(visit.label).trim_prefix("访问")
+	if not visit.is_empty():return str(visit.get("name_zh",str(visit.label).trim_prefix("访问")))
 	for site in game.battle_data.get("recovery_sites",[]):
 		if cell==Vector2i(site.position[0],site.position[1]):return str(site.label)
 	if game.battle_data.code=="M15" and cell==Vector2i(game.battle_data.exit[0],game.battle_data.exit[1]):return "北门敌军退路"
 	for site in game.battle_data.get("building_sites",[]):
 		if cell==Vector2i(site.position[0],site.position[1]):return str(site.label)
+	if game.ChapterTwo.f25_city(game) and game.category(cell)==0:
+		var surface=str(game.battle_data.visual_ground[cell.y])[cell.x]
+		return {"p":"石板街","c":"铺石地面",".":"夯土院"}.get(surface,"平地")
 	for module in game.battle_data.get("art_modules",[]):
 		if module.name=="camp_palisade" and module.cells.any(func(p):return cell==Vector2i(p[0],p[1])):return "营地木栅"
 	for obj in game.battle_data.objects:
@@ -2110,6 +2165,8 @@ func _draw_terrain_card() -> void:
 	var recovery=game.category(game.cursor)==15
 	var hint=game.interaction_hint(game.cursor)
 	var hint_lines=_wrapped_lines(str(hint.get("text","")),152) if not hint.is_empty() else []
+	var exposed=ui_mode=="move" and presentation_audit.get("f25_path_exposed",false)
+	if exposed:hint_lines.append("这条路线会暴露")
 	var height=68+(16 if recovery else 0)+hint_lines.size()*16
 	if hint.get("kind","")=="arrow_platform":height+=4
 	var neighbours=[]
@@ -2126,15 +2183,19 @@ func _draw_terrain_card() -> void:
 	var movement="不能在此落脚" if cost>=255 else str(unit.get("name_zh","部队"))+"移动消耗"+str(cost)
 	_center_text(movement,Rect2(x+12,y+44,152,12),Color(.78,.85,.71))
 	if recovery:_center_text("己方阶段开始恢复5生命",Rect2(x+12,y+60,152,12),Color(.78,.85,.71))
+	if not hint_lines.is_empty():
+		_center_text("\n".join(hint_lines),Rect2(x+12,y+(76 if recovery else 60),152,hint_lines.size()*16),Color(1,.84,.62) if exposed else Color(.72,1.0,.78))
 	if not hint.is_empty():
-		_center_text("\n".join(hint_lines),Rect2(x+12,y+(76 if recovery else 60),152,hint_lines.size()*16),Color(.72,1.0,.78))
 		presentation_audit.interaction_hint=hint
 
 func _battle_actor_position(unit:Dictionary,at:Vector2)->Vector2:
 	return sea_cave_scene.actor_position(unit,at)
 
 func _draw_battle() -> void:
+	presentation_audit.erase("exit_direction")
 	super._draw_battle()
+	if game.F25Infiltration.enabled(game) and view=="battle" and ui_mode in ["inspect","move","whole_capture"]:
+		_draw_f25_banner()
 	if sea_cave_scene.active:
 		sea_cave_scene.draw_overlay(self)
 		return
@@ -2168,6 +2229,9 @@ func _draw_battle() -> void:
 	_draw_terrain_card()
 
 func _draw_tactical_marks()->void:
+	presentation_audit.erase("f25_path_exposed")
+	if game.F25Infiltration.enabled(game) and not game.F25Infiltration.alerted(game) and ui_mode in ["inspect","move","whole_capture"]:
+		_draw_f25_sight()
 	var marks=game.Battlefield.warning_cells(game)
 	presentation_audit.tactical_warnings=marks
 	for mark in marks:
@@ -2177,6 +2241,81 @@ func _draw_tactical_marks()->void:
 		# Native glyph, beneath units: a warning differs from move/attack shading.
 		_text("!",at+Vector2(5,2),Color(1,.94,.71),false)
 
+func _draw_f25_sight() -> void:
+	var rules=game.F25Infiltration
+	var selected=game.unit_at(game.cursor) if ui_mode=="inspect" else {}
+	var all_cells := {}
+	var highlighted: Array[Vector2i] = rules.sight_cells(game,selected)
+	for guard in game.living("enemy"):
+		for cell in rules.sight_cells(game,guard):all_cells[cell]=true
+	for cell in all_cells:
+		var at=_battle_cell_screen(cell)
+		var strong=highlighted.has(cell)
+		draw_rect(Rect2(at+Vector2.ONE,Vector2(14,14)),Color(1.0,.66,.19,.45 if strong else .29))
+		draw_rect(Rect2(at+Vector2(2,2),Vector2(2,2)),Color(1,.88,.55,.90 if strong else .65))
+	for guard in game.living("enemy"):
+		if not rules.can_see(guard):continue
+		var forward=Vector2(rules.FACING[int(guard.f25_facing)])
+		var side=Vector2(-forward.y,forward.x)
+		var at=_battle_cell_screen(game.pos(guard))+Vector2(8,8)+forward*10
+		draw_colored_polygon(PackedVector2Array([at+forward*4,at-forward+side*3,at-forward-side*3]),Color(1,.85,.51,.94))
+	presentation_audit.f25_sight=all_cells.keys()
+	if ui_mode!="move":return
+	var actor=game.find_unit(game.selected_id)
+	if actor.is_empty() or not game.can_stop(actor,game.cursor):return
+	var path=game.path_to(actor,game.cursor)
+	var exposed=path.any(func(cell):return all_cells.has(cell))
+	presentation_audit.f25_path_exposed=exposed
+	for cell in path:
+		var at=_battle_cell_screen(cell)+Vector2(8,8)
+		draw_rect(Rect2(at-Vector2.ONE,Vector2(3,3)),Color(1,.81,.44) if exposed else Color(.83,1,.90))
+
+func _draw_f25_banner() -> void:
+	draw_set_transform(_canvas_offset())
+	var alert=game.F25Infiltration.alerted(game)
+	var next := int(game.F25Infiltration.next_turn(game))
+	var pending := int(game.flags.quest.get("f25_waiting",0))
+	var notice := "第%d回合增援" % next if next>=0 else "增援待入场" if pending>0 else "增援已到齐"
+	var label=("警报已响" if alert else "潜行中")+" · "+notice
+	var bounds=_visible_native_rect()
+	var width=_text_width(label)+28
+	var panel=Rect2(bounds.end.x-width-8,bounds.position.y+8,width,36)
+	var map_origin := _battle_cell_screen(Vector2i.ZERO)
+	for marker in game.VisitBuildings.markers(game.battle_data,game.flags.quest.objects):
+		var badge := Rect2(map_origin+Vector2(marker.position[0],marker.position[1]),Vector2(marker.size[0],marker.size[1])).grow(4)
+		if panel.intersects(badge):
+			panel.position.x=bounds.position.x+8
+			if panel.intersects(badge):panel.position.y=bounds.end.y-panel.size.y-8
+	_panel(panel)
+	_center_text(label,panel.grow(-8),Color(1,.74,.63) if alert else Color(1,.88,.65))
+	presentation_audit.f25_banner={"panel":panel,"safe":panel.grow(-8),"label":label}
+
+func _draw_f25_sight_status(unit: Dictionary) -> void:
+	var rules=game.F25Infiltration
+	if view!="battle" or not rules.enabled(game) or not rules.can_see(unit):return
+	var facing=rules.facing_text(unit)
+	var alerted=rules.alerted(game)
+	var label="搜捕 · 周围%d格" % rules.SEARCH_RANGE if alerted else "视线 · 朝%s%d格" % [facing,int(unit.f25_sight)]
+	if not game.Mechanical.is_puppet(unit):
+		_center_text(label,Rect2(24,188,208,14),Color(1,.85,.58))
+	var bounds=_visible_native_rect()
+	var panel=Rect2(256,45,82,94)
+	if not bounds.grow(-3).encloses(panel):return
+	_panel(panel)
+	_center_text("搜捕范围" if alerted else "视线范围",Rect2(260,53,74,12),Color(1,.85,.58))
+	var origin=game.pos(unit)
+	var sight=rules.search_cells(game,unit) if alerted else rules.sight_cells(game,unit)
+	var inset=Vector2(265,70)
+	for y in range(-5,6):
+		for x in range(-5,6):
+			var cell:Vector2i=origin+Vector2i(x,y)
+			var fill=Color(.24,.29,.28)
+			if not game.in_bounds(cell) or game.category(cell)==12:fill=Color(.12,.14,.15)
+			if sight.has(cell):fill=Color(.89,.68,.33)
+			if cell==origin:fill=Color(1,.94,.76)
+			draw_rect(Rect2(inset+Vector2(x+5,y+5)*6,Vector2(5,5)),fill)
+	presentation_audit.f25_status_sight=sight.duplicate()
+
 func _draw_exit_direction() -> void:
 	var marker=game.exit_marker()
 	if marker.is_empty():return
@@ -2184,14 +2323,18 @@ func _draw_exit_direction() -> void:
 	if bounds.grow(-20).has_point(point):return
 	var delta=point-bounds.get_center();var direction="东" if absf(delta.x)>absf(delta.y) and delta.x>0 else "西" if absf(delta.x)>absf(delta.y) else "南" if delta.y>0 else "北"
 	var text=str(marker.label)+" · "+direction+"方 · S菜单定位"
-	var width=_small_text_width(text)+20;var rect=Rect2(bounds.position+Vector2(8,8),Vector2(width,28))
+	var width=_small_text_width(text)+20
 	# Keep the selected unit and its nearby information panel unobstructed.
 	var focus=Rect2(_battle_cell_screen(game.cursor)+Vector2(-6,-12),Vector2(28,36))
-	if rect.intersects(focus) or (battle_card_audit.get("panel",Rect2()).has_area() and rect.intersects(battle_card_audit.panel)):
-		rect.position.y=bounds.end.y-rect.size.y-8
-	if rect.intersects(focus):return
-	if battle_card_audit.get("panel",Rect2()).has_area() and rect.intersects(battle_card_audit.panel):return
-	_panel(rect);_small_text(text,rect.position+Vector2(10,10),Color(.76,1,.82))
+	var protected=[focus,battle_card_audit.get("panel",Rect2())]
+	if game.F25Infiltration.enabled(game):protected.append(presentation_audit.get("f25_banner",{}).get("panel",Rect2()))
+	for y in [bounds.position.y+8,bounds.end.y-36]:
+		var rect=Rect2(Vector2(bounds.position.x+8,y),Vector2(width,28))
+		if protected.any(func(other):return other.has_area() and rect.intersects(other)):continue
+		_panel(rect);_small_text(text,rect.position+Vector2(10,10),Color(.76,1,.82))
+		objective_badge_rect=rect
+		presentation_audit.exit_direction={"panel":rect,"safe":rect.grow(-8),"label":text}
+		return
 
 func _input(event: InputEvent) -> void:
 	if life_link_screen!=null and life_link_screen.active():life_link_screen.input(event);return
@@ -2330,14 +2473,21 @@ func _draw_battle_actor_overlays() -> void:
 	if not show_battle_movement or view!="battle":return
 	var bounds := _visible_native_rect()
 	bounds.position -= map_offset
+	var moving_unit: Dictionary = {}
 	for unit in game.units:
 		if int(unit.hp)<=0 or unit.get("hidden",false) or unit.side=="evacuated" or unit.get("event_object",false) or unit.id=="medicine_wagon":
 			continue
 		if float(map_actor_alpha.get(str(unit.id),1.0))<=0:continue
-		var cell: Vector2i = game.pos(unit)
-		if moving_id==str(unit.id):cell=Vector2i((moving_position/TILE).round())
-		var tile := Rect2(_battle_cell_screen(cell),Vector2(TILE,TILE))
-		if bounds.intersects(tile):MapStatusUI.movement_badge(self,_battle_movement_distance(unit),tile,bounds)
+		if unit.id==moving_id:
+			moving_unit=unit
+			continue
+		_draw_battle_movement_badge(unit,bounds)
+	# The moving unit can pass through a friendly unit's tile.
+	if not moving_unit.is_empty():_draw_battle_movement_badge(moving_unit,bounds)
+
+func _draw_battle_movement_badge(unit: Dictionary,bounds: Rect2) -> void:
+	var tile := Rect2(_battle_actor_screen(unit),Vector2(TILE,TILE))
+	MapStatusUI.movement_badge(self,_battle_movement_distance(unit),tile,bounds)
 
 func _draw_status(unit: Dictionary) -> void:
 	if unit.is_empty():return
@@ -2390,6 +2540,7 @@ func _draw_status(unit: Dictionary) -> void:
 		_center_text("濒死 · 不可出阵",Rect2(24,190,208,14))
 		_center_text("已救治过，无法再次救治" if int(unit.get("treatment_count",0))>0 else "可使用本队救治泉",Rect2(24,206,208,14));return
 	if game.Mechanical.is_puppet(unit):
+		_draw_f25_sight_status(unit)
 		var summary=[]
 		for key in game.Mechanical.part_keys(unit):summary.append("%s%d/%d"%[game.Mechanical.part_name(unit,true,key),game.Mechanical.part_hp(unit,key),game.Mechanical.part_max(unit,key)])
 		_center_text(" · ".join(summary),Rect2(24,182,208,12))
@@ -2408,9 +2559,10 @@ func _draw_status(unit: Dictionary) -> void:
 		else:_center_text(game.HeroProfessions.summary(unit),Rect2(24,206,208,14))
 	elif not game.Traits.summary(unit).is_empty():field_notes.progression.art.surfaces.clear();field_notes.progression.art.icon_audit.clear();field_notes.progression.art.status_traits(unit,Rect2(24,189,208,16));presentation_audit.status_trait_icons=field_notes.progression.art.icon_audit.duplicate(true)
 	elif unit.get("water_slow",false):_center_text("水滞 · 速度－1",Rect2(24,190,208,14))
-	elif enemy and str(unit.get("behavior","")) in ["guard","guard_exit"]:
+	elif enemy and str(unit.get("behavior","")) in ["guard","guard_exit"] and not game.F25Infiltration.enabled(game):
 		var reply=Rules.default_counter(unit,3)
 		_center_text("远反："+Rules.weapon_name(reply)+" "+StatusStats.range_name(Rules.attack_range(reply))+"格",Rect2(24,190,208,14))
+	_draw_f25_sight_status(unit)
 
 func _life_link_combat_active()->bool:
 	if life_link_screen==null or combat.is_empty():return false
@@ -2481,7 +2633,9 @@ func _complete_trait_canto()->void:
 
 func _animate_move(unit:Dictionary,path:Array,open_action:bool=false)->void:
 	if path.size()>1:unit.trait_moved=true
+	if open_action:game.observe_f25_path(unit,path,true)
 	await super._animate_move(unit,path,open_action)
+	if not open_action:game.observe_f25_path(unit,path,false)
 
 func _enemy_phase()->void:
 	if not game.canto_actor().is_empty():busy=false;batch_running=false;return

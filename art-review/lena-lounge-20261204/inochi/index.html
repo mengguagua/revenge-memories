@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>蕾娜 · Inochi 半身预览</title>
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="layers.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>蕾娜</h1>
+      <nav aria-label="模型与全身预览">
+        <a href="lena.inp" download>模型文件</a>
+        <a href="../motion/index.html">全身动作</a>
+      </nav>
+    </header>
+    <div class="preview">
+      <figure class="stage" aria-label="蕾娜的高清半身立绘">
+        <img class="room" src="../room.webp" width="640" height="360" alt="">
+        <canvas class="actor" id="actor" aria-label="蕾娜的半身和当前表情"></canvas>
+        <figcaption class="caption" aria-live="polite">
+          <span id="expression" class="expression">平静</span>
+          <span id="line">正在加载立绘…</span>
+        </figcaption>
+      </figure>
+      <section class="expressions" aria-labelledby="expressions-title">
+        <div class="section-title">
+          <h2 id="expressions-title">表情</h2>
+          <button id="reset" type="button" aria-pressed="true" disabled>平静</button>
+        </div>
+        <div id="choices" class="choices"></div>
+        <p class="hint">点选表情。在画面上轻拖，蕾娜会微微侧头。</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

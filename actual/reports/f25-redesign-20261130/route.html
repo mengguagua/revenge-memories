@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F25 潮狩军港 · 敌军视线、伏击与撤离</title>
+<style>
+:root{color-scheme:dark;--bg:#101f28;--panel:#1e3642;--text:#edf1e8;--muted:#bcd0d4;--gold:#efd09b;--blue:#79dceb;--green:#b4ed93}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:1210px;margin:auto;padding:clamp(16px,4vw,48px)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.16}
+h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.25}
+h3{font-size:1.11rem;line-height:1.4}
+header{display:grid;gap:12px;padding:clamp(18px,4vw,36px);background:linear-gradient(132deg,#2b4851,#172e39 70%);border-radius:18px}
+header p,.muted,figcaption{color:var(--muted)}
+a{color:var(--gold);text-underline-offset:.2em}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+section{display:grid;gap:14px;margin-top:36px;scroll-margin-top:16px}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{border:0;border-radius:10px;background:#29444e;color:var(--text);padding:10px 15px;min-height:44px;font:inherit;font-weight:650;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:#182831}
+a:focus-visible,button:focus-visible{outline:0;box-shadow:0 0 0 4px #d8bd8973,0 0 14px 3px #e3c59760}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr);gap:16px;align-items:start}
+figure,.panel{margin:0;background:var(--panel);border-radius:14px;min-width:0}
+figure{overflow:hidden}
+.map-preview{display:block}
+img{display:block;width:100%;height:auto;image-rendering:pixelated}
+figcaption,.panel{padding:14px 17px}
+.key{display:flex;gap:5px 14px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.key span{white-space:nowrap}
+.dot{display:inline-block;width:.78em;height:.78em;margin-right:5px;border-radius:50%;background:var(--dot,var(--gold))}
+.legend{padding:13px 17px;display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.legend button{background:#142a35;font-size:.89rem}
+.zoomed{overflow:auto;scrollbar-color:#78959b #1a303b}
+.zoomed img{width:912px;max-width:none}
+.enemy-list,.turns{list-style:none;margin:9px 0 0;padding:0}
+.enemy-list li{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #3c515b}
+.enemy-list li:last-child{border-bottom:0}
+.number{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#13242d;color:var(--guard-color);font-size:.86rem;font-weight:750}
+.enemy-name,.enemy-meta{font-size:.89rem}
+.enemy-meta{color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.enemy-meta small{display:block;line-height:1.35}
+.wave{display:inline-block;margin-left:.2em;color:var(--gold);font-size:.86rem;font-weight:700}
+.rules{display:grid;gap:13px}
+.rules p+p{margin-top:9px}
+.turns li{display:grid;grid-template-columns:5.7rem 1fr;gap:0 9px;padding:9px 0;border-bottom:1px solid #3c515b}
+.turns li:last-child{border-bottom:0}
+.turns b{color:var(--gold)}
+kbd,.coord{font:inherit;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold)}
+details summary{cursor:pointer;color:var(--gold)}
+details[open] summary{margin-bottom:6px}
+.exit{border-top:3px solid var(--green)}
+.exit strong{color:var(--green)}
+.back{margin-top:28px}
+@media(max-width:830px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.enemy-meta{font-size:.82rem}.turns li{grid-template-columns:5.1rem 1fr}}
+</style>
+<script defer src="v2/route-data.js"></script>
+</head>
+<body><main>
+<header>
+<h1>F25 潮狩军港</h1>
+<p>看前四回合巡逻与增援的站位，再走西侧街巷伏击裴萨。</p>
+<nav aria-label="页面导航"><a href="#watch">敌军站位与视线</a><a href="#ambush">潜行与伏击</a><a href="#exit">南岸撤离点</a><a href="index.html">返回地图对照</a></nav>
+</header>
+<section id="watch" aria-labelledby="watch-title">
+<h2 id="watch-title">前四回合的敌军站位与视线</h2>
+<p class="muted">逐回合图取自未触发警报的实机进程。第 2、4 回合的增援在敌方阶段进场。主动攻击或暴露后，敌军会改为搜索，站位随战况变化。</p>
+<div id="turn-buttons" class="controls" role="group" aria-label="切换回合"></div>
+<div class="layout">
+<figure>
+<figcaption id="turn-caption" aria-live="polite">第 2 回合 · 我方行动开始</figcaption>
+<div class="map-preview"><img id="turn-map" width="608" height="576" src="v2/images/route-turn-2.webp" alt="F25 第 2 回合我方行动开始时，六名敌军角色与视线"></div>
+<div class="legend"><div class="key"><span><i class="dot" style="--dot:var(--blue)"></i>蓝色脚线为我方</span><span>箭头指朝向</span><span>色块为实际视线</span><span>＋ 为增援</span></div><button type="button" class="zoom" aria-pressed="false">放大地图</button></div>
+</figure>
+<div class="panel">
+<h3 id="enemy-heading">敌军位置</h3>
+<ul id="enemy-list" class="enemy-list"></ul>
+<p class="muted">左上格为 (0, 0)，向右为东，向下为南。名称前的编号与地图上的角色对应。</p>
+</div>
+</div>
+</section>
+
+<section id="ambush" aria-labelledby="ambush-title">
+<h2 id="ambush-title">潜行到哪一格，怎么打裴萨</h2>
+<p class="muted">从南侧出发，沿西侧巷道北上，在中北部折向东。未确认移动前，若界面出现“这条路线会暴露”，退回重选。移动经过视线格或停在巡兵下一步能看见的位置，都可能拉响警报。</p>
+<div class="layout">
+<figure>
+<figcaption>第 7 回合伏击前的实机站位 · 青线与 1–6 为艾琳的潜入路线，绿点 7–11 为实机撤离时各回合的落脚格</figcaption>
+<div class="map-preview"><img width="608" height="576" src="v2/images/route-ambush-and-exit.webp" alt="艾琳沿西巷北上，再折向主楼侧院取箱。图上标明裴萨、文书箱和南岸撤离点"></div>
+<div class="legend"><div class="key"><span>B 文书箱</span><span>P 裴萨</span><span>E 撤离点</span></div><button type="button" class="zoom" aria-pressed="false">放大地图</button></div>
+</figure>
+<div class="panel rules">
+<div><h3>第 1–5 回合 · 沿西侧巷道靠近</h3><p>艾琳依次走到 <span class="coord">(15,20) → (15,16) → (15,12) → (17,10) → (19,10)</span>。头三回合避开中街重装巡兵。骑兵洛德先从西巷跟上，等巡兵转过身再往东靠。</p></div>
+<div><h3>第 6 回合 · 艾琳先取箱</h3><p>艾琳站到 <span class="coord">(20,7)</span>，选“取走扣船文书箱”。箱子在 <span class="coord">(21,7)</span>，隔一格就能取。</p></div>
+<div><h3>第 7 回合 · 队友开打</h3><p>洛德先到 <span class="coord">(21,8)</span>。让持箱的艾琳撤到 <span class="coord">(19,10)</span>，再由罗恩在 <span class="coord">(20,6)</span> 远射开打。希雅在 <span class="coord">(22,5)</span>、卡洛在 <span class="coord">(21,6)</span> 从北、西两侧夹击裴萨 <span class="coord">(22,6)</span>。第一次主动攻击就会触发警报。</p></div>
+</div>
+</div>
+<details class="panel"><summary>查看前六回合全队的落脚格和行动顺序</summary>
+<p class="muted">每回合按下列顺序移动后待机。第 6 回合艾琳在行动菜单取箱。未列出的队员留在原地。</p>
+<ol class="turns">
+<li><b>第 1 回合</b><span>艾琳 (15,20) → 希雅 (15,18) → 卡洛 (16,20) → 罗恩 (18,21) → 米蕾 (17,21) → 洛德 (19,21)</span></li>
+<li><b>第 2 回合</b><span>艾琳 (15,16) → 希雅 (15,11) → 卡洛 (19,19) → 罗恩 (19,20) → 米蕾 (15,19) → 洛德 (15,21)</span></li>
+<li><b>第 3 回合</b><span>艾琳 (15,12) → 希雅 (17,7) → 卡洛 (19,14) → 罗恩 (19,16) → 米蕾 (15,17) → 洛德 (15,18)</span></li>
+<li><b>第 4 回合</b><span>艾琳 (17,10) → 希雅 (22,5) → 卡洛 (19,9) → 罗恩 (19,12) → 米蕾 (15,15) → 洛德 (15,14)</span></li>
+<li><b>第 5 回合</b><span>艾琳 (19,10) → 卡洛 (21,6) → 罗恩 (19,8) → 米蕾 (15,11) → 洛德 (15,10)</span></li>
+<li><b>第 6 回合</b><span>艾琳 (20,7) 取箱 → 罗恩 (20,6) → 米蕾 (18,10) → 洛德 (19,10)</span></li>
+</ol>
+</details>
+</section>
+
+<section id="exit" aria-labelledby="exit-title">
+<h2 id="exit-title">最后回到南岸栈桥口</h2>
+<div class="layout">
+<figure><img width="246" height="148" src="v2/images/route-exit-detail.webp" alt="南岸两座栈桥，撤离点是左侧栈桥最北一格 E (20,25)"><figcaption>绿标 E 是左侧栈桥靠城的一端 <span class="coord">(20,25)</span>。</figcaption></figure>
+<div class="panel rules exit">
+<p>击败裴萨并取得文书箱后，<strong>手动操作艾琳走到南岸左侧栈桥入口 <span class="coord">(20,25)</span></strong>。到达后，打开行动菜单，选择<strong>「带文书箱撤回船上」</strong>。</p>
+<p>确认撤离后，游戏接管登船和小船离岸的演出。其余队员可以留在街上掩护，东街牢门可选。</p>
+<p>通关实录中，艾琳从 <span class="coord">(19,10)</span> 向南，依次落脚 <span class="coord">(19,14) → (19,18) → (20,21) → (20,25)</span>，在第 11 回合到达栈桥口并确认撤离。警报后的巡兵位置会变，回程按当时的敌军范围调整。</p>
+</div>
+</div>
+</section>
+<div class="back"><a href="index.html">返回 F25 地图对照</a></div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const stages = window.f25RouteStages;
+  const labels = [
+    ["第 1 回合开场", "第 1 回合 · 我方行动开始"],
+    ["第 2 回合开场", "第 2 回合 · 我方行动开始"],
+    ["第 2 回合敌动后", "第 2 回合敌方行动结束 · 第 3 回合开始，2 名增援已进场"],
+    ["第 4 回合开场", "第 4 回合 · 我方行动开始"],
+    ["第 4 回合敌动后", "第 4 回合敌方行动结束 · 第 5 回合开始，本波新增 3 名敌军"]
+  ];
+  const controls = document.querySelector("#turn-buttons");
+  const image = document.querySelector("#turn-map");
+  const list = document.querySelector("#enemy-list");
+  const buttons = labels.map(([label], index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", () => select(index));
+    controls.append(button);
+    return button;
+  });
+  function select(index) {
+    const stage = stages[index];
+    const title = labels[index][1];
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    document.querySelector("#turn-caption").textContent = title;
+    image.src = "v2/images/route-turn-" + stage.turn + ".webp";
+    image.alt = title + "。显示" + stage.enemies.length + "名敌军角色、朝向与实际视线格。";
+    document.querySelector("#enemy-heading").textContent = stage.enemies.length + " 名敌军";
+    list.replaceChildren(...stage.enemies.map((guard) => {
+      const item = document.createElement("li");
+      const number = document.createElement("span");
+      number.className = "number";
+      number.style.setProperty("--guard-color", guard.color);
+      number.textContent = guard.number;
+      const name = document.createElement("span");
+      name.className = "enemy-name";
+      name.textContent = guard.name;
+      if (guard.wave) {
+        const wave = document.createElement("small");
+        wave.className = "wave";
+        wave.textContent = "第 " + guard.wave + " 回合增援";
+        name.append(wave);
+      }
+      const meta = document.createElement("span");
+      meta.className = "enemy-meta";
+      meta.textContent = guard.position;
+      const facing = document.createElement("small");
+      facing.textContent = "朝" + guard.facing + " · " + guard.depth + " 格";
+      meta.append(facing);
+      item.append(number, name, meta);
+      return item;
+    }));
+  }
+  select(1);
+  for (const button of document.querySelectorAll(".zoom")) {
+    const map = button.closest("figure").querySelector(".map-preview");
+    button.addEventListener("click", () => {
+      const enabled = map.classList.toggle("zoomed");
+      button.setAttribute("aria-pressed", String(enabled));
+      button.textContent = enabled ? "恢复全图" : "放大地图";
+      if (enabled) map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2;
+    });
+  }
+});
+</script>
+</body>
+</html>

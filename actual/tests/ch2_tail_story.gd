@@ -55,11 +55,8 @@ func run():
 	var followup=words(Story.resolve(g,"CH2-TALK:roan"))
 	check(followup.contains("飞行魔物") and not followup.contains("我叫罗恩"),"optional Talk gives the reviewed flying-enemy warning")
 	check(not words(Battle.resolve(g,[],"F23-END")).contains("我叫罗恩"),"victory does not introduce Roan again after the opening")
-	for stage in [203,204,205,212]:
+	for stage in [203,204,212]:
 		g=fixture(stage);var id=str(Story.TALKS[stage]);var actor=near(g,id)
-		if stage==205:
-			check(not g.interactions_for(actor).any(func(o):return o.get("kind","")=="ch2_talk"),"locked NPC has no premature talk %d"%stage)
-			g.ChapterTwo.interact(g,"pilot_prison")
 		g.story_events.clear()
 		var before_party=g.party.duplicate();var before_hp=int(actor.hp);var before_items=g.convoy.duplicate(true)
 		check(g.interactions_for(actor).any(func(o):return o.id=="CH2-TALK:"+id and o.label=="对话"),"adjacent formal member gets Talk %d"%stage)
@@ -112,11 +109,25 @@ func run():
 					var known_ending=Battle.resolve(g,[],str(g.battle_data.code)+"-END")
 					check(not known_ending.any(func(p):return p.speaker==alias),"known NPC never repeats self-introduction %d"%stage)
 					g.flags.ch2_known.erase(id)
-	# End-of-battle payloads still preserve the essential confession if FIRST skipped.
+	# The fatal scene uses the facts Eileen has heard before Pesa falls.
 	g=fixture(205);var fatal=Battle.resolve(g,[],"D22-DEFEAT")
-	check(words(fatal).contains("放箭是我下的令") and words(fatal).contains("先把门打开"),"fatal confession and still-trapped captive reminder")
+	check(words(fatal).contains("她是去买药救人") and words(fatal).contains("整个潮狩军") and words(fatal).contains("裴萨将军，身亡"),"fatal scene explains the order without requiring the prison")
 	g.ChapterTwo.interact(g,"pilot_prison")
-	check(not words(Battle.resolve(g,[],"D22-DEFEAT")).contains("先把门打开"),"opened prison is never described as still locked")
+	check(words(Battle.resolve(g,[],"D22-DEFEAT")).contains("她是去买药救人"),"opening the door does not reveal the pilot's testimony")
+	var testimony=Story.resolve(g,"CH2-TALK:sailors1")
+	check(words(testimony).contains("黑市") and words(testimony).contains("日冠教团"),"pilot gives the reviewed testimony")
+	read_pages(g,testimony.slice(0,-1))
+	check(words(Battle.resolve(g,[],"D22-DEFEAT")).contains("她是去买药救人"),"partially read testimony does not switch the line")
+	read_pages(g,testimony.slice(-1))
+	fatal=Battle.resolve(g,[],"D22-DEFEAT")
+	check(words(fatal).contains("她是去调查太阳为什么消失") and not words(fatal).contains("她是去买药救人"),"reading the full testimony switches only Eileen's response")
+	check(words(Battle.resolve(g,[],"D22-FIRST")).contains("复仇者") and words(Battle.resolve(g,[],"F25-END")).contains("文书箱在这儿"),"first clash and departure use the reviewed text")
+	g.party.erase("mireille")
+	var without_healer=Battle.resolve(g,[],"F25-END")
+	check(without_healer.filter(func(page):return page.get("f25_boat_closeup",false)).map(func(page):return page.speaker)==["马丁","艾琳"],"the boat still cuts to an onboard conversation when Mireille is absent")
+	g.party.append("mireille")
+	var with_healer=Battle.resolve(g,[],"F25-END")
+	check(with_healer.filter(func(page):return page.get("f25_boat_closeup",false)).map(func(page):return page.speaker)==["米蕾","艾琳","米蕾"],"the ordinary boarding dialogue keeps Mireille's pages in order")
 	# Real UI: action menu, completed Talk, saved callback and return to action.
 	g=fixture(203);g.story_events.clear();var actor=near(g,"roan")
 	await attach(g);ui._unit_action_menu()
@@ -176,6 +187,19 @@ func run():
 	g.flags.erase("sea_chart_collected");g.flags.erase("ch2_h25_handover");g.find_unit("sailors1").hp=0
 	text=await hub("chart_recover")
 	check(not text.contains("军港引航者：") and text.contains("禁航令") and text.contains("盐原邦研究院") and text.contains("海灯岛有人托我们"),"captain preserves the document evidence and old saves can mention the handover without naming Bess")
+	# Skipping the optional jail leaves a living but unavailable witness.
+	g=fixture(205);g.story_events.clear();g.flags.ch2_h25_handover=true
+	g.find_unit("F25_boss").hp=0
+	check(g.check_outcome().is_empty(),"defeating Pesa without the document box is insufficient")
+	actor=g.find_unit("eileen");actor.position=[21,8];actor.acted=false;g.selected_id="eileen"
+	check(g.interact("myth_box") and g.check_outcome().is_empty(),"taking the box does not substitute for reaching the boat")
+	actor.position=g.battle_data.exit.duplicate();actor.acted=false;g.selected_id="eileen"
+	check(g.interact("f25_departure") and g.check_outcome()=="victory" and g.complete_battle(),"infiltration clears with a closed jail through the normal withdrawal interaction")
+	check(not g.flags.ch2_harbor_pilot_alive and g.find_unit("sailors1").locked,"a living locked pilot does not count as released")
+	g.story_events.clear()
+	await attach(g);ui.hub_controller.enter_room("H26",false,false)
+	text=await hub("chart_recover")
+	check(not text.contains("军港引航者：") and text.contains("禁航令") and text.contains("盐原邦研究院"),"H26 hands over the essential clues even if the jail was never opened")
 	# H23 chosen departure is persisted; cancel/stay never starts it.
 	g=fixture(203);g.cleared_stages.erase(203);g.story_events.clear();g.flags.F22_confirmed=true
 	await attach(g);ui.hub_controller.enter_room("H23",false,false)
@@ -207,6 +231,13 @@ func run():
 	await attach(loaded);ui._resume_journey();await finish()
 	check(loaded.flags.get("islanders_settled",false) and not loaded.flags.has("active_plot"),"H25 resume completes its once-only gate")
 	check(ui.hub_controller.objects.any(func(o):return o.name=="贝丝") and ui.hub_controller.objects.any(func(o):return o.name=="鲁本"),"H25 map contains both named speakers")
+	loaded.hub_position=Vector2i(6,7);key(KEY_RIGHT);key(KEY_Z);await process_frame
+	check(ui.view=="plot" and words(ui.plot_pages).contains("贝丝：这日子没法活了，前段时间又是连续3天没太阳。") and not words(ui.plot_pages).contains("研究院"),"talking to Bess at the pier opens the short exchange")
+	await finish()
+	key(KEY_UP);key(KEY_RIGHT);key(KEY_RIGHT);key(KEY_Z);await process_frame
+	check(ui.view=="plot" and words(ui.plot_pages).contains("鲁本：傀儡机器真是有趣的发明，有些断肢的人都能接回手臂。") and not words(ui.plot_pages).contains("普罗米修斯"),"talking to Ruben at the pier opens the short exchange")
+	await finish()
+	check(not loaded.flags.get("ch2_h25_handover",false) and 22 not in loaded.allowed_world_nodes(),"optional conversations do not finish the handover or unlock F25")
 	loaded.hub_position=Vector2i(6,7);key(KEY_DOWN)
 	check(ui.menu_context=="hub_exit" and not loaded.flags.has("active_plot"),"approaching the pier opens the exit choice without playing the conversation")
 	ui.menu_selected=1;key(KEY_Z);await process_frame
@@ -219,7 +250,10 @@ func run():
 	check(saved_index>0 and departing.load_game() and int(departing.flags.active_plot.index)==saved_index,"H25 departure resumes from the saved page")
 	await attach(departing);ui._resume_journey();await finish()
 	check(ui.view=="world" and departing.flags.get("ch2_h25_handover",false) and 22 in departing.allowed_world_nodes(),"finishing the handover leaves H25 and unlocks F25")
-	ui.hub_controller.enter_room("H25",false,false);key(KEY_DOWN);key(KEY_Z);await process_frame
+	ui.hub_controller.enter_room("H25",false,false);key(KEY_RIGHT);key(KEY_Z);await process_frame
+	check(ui.view=="plot" and words(ui.plot_pages).contains("有了我弟弟的消息"),"Bess acknowledges the handover on a return visit")
+	await finish()
+	key(KEY_DOWN);key(KEY_Z);await process_frame
 	check(ui.view=="world" and not departing.flags.has("active_plot"),"revisiting leaves without playing the handover again")
 	g=fixture(205);g.story_events.clear();g.cleared_stages.append(205)
 	await attach(g);ui.hub_controller.enter_room("H26",false,false);ui.hub_controller.action("chart_recover");await process_frame
@@ -239,6 +273,7 @@ func run():
 			for enemy in g.living("enemy"):enemy.hp=0
 		elif stage==205:
 			g.ChapterTwo.interact(g,"pilot_prison");g.ChapterTwo.interact(g,"myth_box")
+			g.ChapterTwo.interact(g,"f25_departure")
 		elif stage==212:
 			g.ChapterTwo.interact(g,"relics")
 			for id in ["old_sailor","wounded"]:

@@ -642,15 +642,15 @@
       "hint": "向守灯骑士问路，可训练与取泉",
       "biome": "sea",
       "floor": [
-        "~~sss.....ssss",
-        "~ss..........s",
-        "ss...........s",
-        "s....dd......s",
-        "s....dd.....ss",
-        "ss....d....ss~",
-        "~ss...d...sss~",
-        "~~~sss=ssss~~~",
-        "~~~~~~=~~~~~~~"
+        "~ssssssssssss~",
+        "sccccccccccccs",
+        "scc..ccccccccs",
+        "scc..ccccccccs",
+        "sccccccccccccs",
+        "sccccccccccccs",
+        "sccccccccccccs",
+        "ssccc===ccccss",
+        "~~ssss=sssss~~"
       ],
       "spawn": [
         6,
@@ -735,7 +735,10 @@
         },
         {
           "action": "h25_bess",
-          "position": [7, 7],
+          "position": [
+            7,
+            7
+          ],
           "name": "贝丝",
           "sprite": "actor",
           "source": 7,
@@ -743,7 +746,10 @@
         },
         {
           "action": "h25_ruben",
-          "position": [8, 6],
+          "position": [
+            8,
+            6
+          ],
           "name": "鲁本",
           "sprite": "actor",
           "source": 5,
@@ -754,14 +760,14 @@
         {
           "name": "fishing_hut",
           "position": [
-            2,
+            1,
             0
           ],
           "footprint": [
-            3,
-            2
+            4,
+            3
           ],
-          "sprite_path": "res://assets/chapter2/modules/fishing_hut.png",
+          "sprite_path": "res://assets/h25-coast-20261204/watchkeeper-house.png",
           "blocking": true
         },
         {
@@ -771,24 +777,24 @@
             0
           ],
           "footprint": [
-            3,
-            5
+            4,
+            6
           ],
-          "sprite_path": "res://assets/chapter2/modules/lighthouse.png",
+          "sprite_path": "res://assets/h25-coast-20261204/beacon-tower.png",
           "blocking": true
         },
         {
           "name": "brush",
           "position": [
-            2,
-            5
+            1,
+            6
           ],
           "footprint": [
             1,
             1
           ],
           "sprite_path": "res://assets/nature/brush.png",
-          "blocking": true
+          "blocking": false
         },
         {
           "name": "pine_young",
@@ -802,12 +808,38 @@
           ],
           "sprite_path": "res://assets/nature/pine_young.png",
           "blocking": true
+        },
+        {
+          "name": "boulder",
+          "position": [
+            0,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "sprite_path": "res://assets/nature/boulder.png",
+          "blocking": true
+        },
+        {
+          "name": "crates",
+          "position": [
+            11,
+            7
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "sprite_path": "res://assets/battle_tiles/modules/crates.png",
+          "blocking": true
         }
       ],
       "environment_tint": [
-        0.75,
         0.8,
-        0.9
+        0.84,
+        0.89
       ]
     },
     "H26": {
@@ -841,7 +873,7 @@
             6,
             2
           ],
-          "name": "神教箱",
+          "name": "扣船文书箱",
           "sprite": "orders_case",
           "source": 0,
           "text": "",
@@ -884,7 +916,7 @@
             6,
             5
           ],
-          "name": "撤离者安置处",
+          "name": "安置处",
           "sprite": "medicine_wagon",
           "source": 0,
           "text": "",

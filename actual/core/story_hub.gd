@@ -163,8 +163,8 @@ func enter_room(id: String,resuming: bool=false,checkpoint: bool=true) -> void:
 				scenery.append({"name":entry[0],"rect":Rect2i(entry[1],entry[2],module.footprint[0],module.footprint[1])});break
 	if room=="H06":scenery.append({"name":"medicine_wagon","rect":Rect2i(4,5,2,1)})
 	if chapter2_rooms.has(room):_configure_east_room()
-	# The redesigned deck can invalidate an old saved cell, but never its story flags.
-	if room=="H23" and not east_walkable(ui.game.hub_position):
+	# A rebuilt room may place a legacy saved position under a new building.
+	if room in ["H23","H25"] and not east_walkable(ui.game.hub_position):
 		ui.game.hub_position=Vector2i(east_data.spawn[0],east_data.spawn[1])
 		render_position=Vector2(ui.game.hub_position)*16;motion_origin=render_position;motion_target=render_position
 	if room=="H21":
@@ -234,7 +234,8 @@ func direction(d: Vector2i) -> void:
 			render_position=Vector2(ui.game.hub_position)*16;motion_origin=render_position;motion_target=render_position
 			ui.game.save_game();ui.queue_redraw();return
 		ui._open_menu("hub_exit",["离开据点","留下"],["new:world","close"],Vector2(48,88));return
-	if at.x<1 or at.x>12 or at.y<1 or at.y>7:return
+	var shore_margin := 0 if room=="H25" else 1
+	if at.x<shore_margin or at.x>=14-shore_margin or at.y<1 or at.y>7:return
 	if not east_data.is_empty() and not east_walkable(at):return
 	if objects.any(func(o):return object_occupies(o,at)):return
 	if scenery.any(func(d):return bool(d.get("blocking",true)) and d.rect.has_point(at)):return
@@ -587,15 +588,17 @@ func draw() -> void:
 	for o in layers:
 		if o.sprite=="hub_player":_draw_player();continue
 		var at=Vector2(o.position[0],o.position[1])*16+ORIGIN
+		var marker_y := -18 if treasure.is_chest(o) else -8
 		if o.sprite=="actor":
 			var sp: Dictionary=ui.graphics.village_sprites.get(str(int(o.source)),ui.graphics.village_sprites["1"])
 			if ui.has_method("_party_hub_sprite"):sp=ui.call("_party_hub_sprite",o,sp)
 			ui._draw_frame(sp,int(sp.directions.down[0]),at-Vector2(sp.tile_origin[0],sp.tile_origin[1]))
+			marker_y=int(sp.get("interaction_marker_y",marker_y))
 		else:
 			if treasure.is_chest(o):treasure.draw_chest(o,at)
 			else:
 				var tex=ui._tex(str(o.get("sprite_path","res://assets/battle_tiles/modules/"+str(o.sprite)+".png")));ui.draw_texture(tex,at-Vector2(0,tex.get_height()-16),Color.WHITE if o.sprite in ["sun_altar","lit_brazier","ritual_lamp","well"] else _east_environment_tint())
-		if object_occupies(o,ui.game.hub_position+facing):ui._draw_map_indicator("down",at+Vector2(4,-18 if treasure.is_chest(o) else -8))
+		if object_occupies(o,ui.game.hub_position+facing):ui._draw_map_indicator("down",at+Vector2(4,marker_y))
 	treasure.draw_effect()
 	ui._draw_map_indicator("down",ORIGIN+Vector2(6,8)*16+Vector2(4,-2))
 	if ui.menu_context=="east_spring":return
@@ -696,7 +699,7 @@ func _draw_east_floor(atlas: Texture2D) -> void:
 	if ui.game.chapter==3:environment=chapter3_environment.get("rooms",{}).get(room,{})
 	if ui.game.chapter==4:environment=chapter4_environment.get("rooms",{}).get(room,{})
 	if ui.game.chapter==5:environment=chapter5_environment.get("rooms",{}).get(room,{})
-	var environment_atlas=chapter3_environment.get("atlas","") if ui.game.chapter==3 else chapter2_environment.get("atlas","")
+	var environment_atlas=chapter3_environment.get("atlas","") if ui.game.chapter==3 else environment.get("source_atlas",chapter2_environment.get("atlas",""))
 	if ui.game.chapter==4:environment_atlas=environment.get("source_atlas",chapter4_environment.get("atlas",""))
 	if ui.game.chapter==5:environment_atlas=chapter5_environment.get("atlas","")
 	var background=str(environment.get("background",east_data.get("biome_override","sea")))
@@ -892,8 +895,8 @@ func _east_action(key: String) -> void:
 			await L.say(self,L.lines("H26","军港撤离",0 if _east_alive("mireille") else 1),"late:harbor_patients_treated")
 
 		"ancient_departure":
-			if not g.flags.get("sea_chart_collected",false):ui._notice("先面对神教箱，取回母亲航图");return
-			if not g.flags.get("harbor_patients_treated",false):ui._notice("先在安置处确认撤离者已经上船");return
+			if not g.flags.get("sea_chart_collected",false):ui._notice("先到仓院查看文书箱");return
+			if not g.flags.get("harbor_patients_treated",false):ui._notice("先到安置处清点船上的人");return
 			if g.flags.get("east_departure_confirmed",false):await L.say(self,L.lines("H26","古道西渡").slice(0,1));return
 			var pending=[]
 			if not g.stage_cleared(211):pending.append("漂泊渔船")
