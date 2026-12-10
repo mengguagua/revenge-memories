@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile the approved chapter-two tail only; leave other script editions intact."""
+import argparse
 import json
 import re
 from pathlib import Path
@@ -30,15 +31,29 @@ def compile_script():
         if not (area in AREAS or area == 'H23' and heading.startswith('起航前往')
                 or area == 'H27' and heading.startswith('广场外的')):
             continue
-        if line.startswith('> ') and '：' in line[2:]:
-            if group is None:
-                group = {'condition': condition, 'source_line': n, 'lines': []}
-                sections.setdefault(area, {}).setdefault(heading, []).append(group)
-            group['lines'].append(line[2:])
+        illustrated = area == 'H26' or (area == 'F25' and heading.startswith('王都侧写'))
+        if illustrated and line.startswith('【转场字幕】'):
+            dialogue = '转场字幕：' + line.removeprefix('【转场字幕】').strip()
+        elif line.startswith('> ') and '：' in line[2:]:
+            dialogue = line[2:]
+        else:
+            continue
+        if group is None:
+            group = {'condition': condition, 'source_line': n, 'lines': []}
+            sections.setdefault(area, {}).setdefault(heading, []).append(group)
+        group['lines'].append(dialogue)
     return {'source': 'docs2/完整台词汇总.md', 'revision': revision, 'sections': sections}
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--only', choices=sorted(AREAS))
+    args = parser.parse_args()
     target = ROOT / 'actual/data/dialogue_ch2_tail.json'
-    target.write_text(json.dumps(compile_script(), ensure_ascii=False, indent=2) + '\n')
+    compiled = compile_script()
+    if args.only:
+        current = json.loads(target.read_text())
+        current['sections'][args.only] = compiled['sections'][args.only]
+        compiled = current
+    target.write_text(json.dumps(compiled, ensure_ascii=False, indent=2) + '\n')
     print(target)

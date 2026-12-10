@@ -2,7 +2,7 @@ extends RefCounted
 const PostbattleNpcs=preload("res://core/postbattle_npcs.gd")
 ## Campaign identities and regional uniforms, separate from inherited FE2 IDs.
 const STORY_FACES := {
-	"雷蒙":"west_armored","玛尔塔":"marta","维瑟":"scholar","萨弥":"sami",
+	"雷蒙":"raymond","玛尔塔":"marta","维瑟":"scholar","萨弥":"sami",
 	"赫兰":"herlan","科兰":"korlan","裴萨":"pesa","乌库布·卡基":"vucub",
 }
 const ACTOR_FACES := {

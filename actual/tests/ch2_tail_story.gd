@@ -128,6 +128,10 @@ func run():
 	g.party.append("mireille")
 	var with_healer=Battle.resolve(g,[],"F25-END")
 	check(with_healer.filter(func(page):return page.get("f25_boat_closeup",false)).map(func(page):return page.speaker)==["米蕾","艾琳","米蕾"],"the ordinary boarding dialogue keeps Mireille's pages in order")
+	var capital = with_healer.slice(5)
+	check(capital == without_healer.slice(4) and capital.size() == 11,"both onboard branches cut to the same eleven-page capital dispatch")
+	check(capital.front().text == "数日后，王都" and capital.back().text == "军港遇袭当晚，潮狩军港的神教仓院","the capital dispatch brackets the time jump with the approved captions")
+	check(words(capital).contains("雷蒙：犯人在哪？／传令兵：还在追捕。") and words(capital).contains("军队会提前放行研究院的船"),"the capital dispatch keeps the handwritten revisions")
 	# Real UI: action menu, completed Talk, saved callback and return to action.
 	g=fixture(203);g.story_events.clear();var actor=near(g,"roan")
 	await attach(g);ui._unit_action_menu()
@@ -172,7 +176,13 @@ func run():
 	g.flags.ch2_h25_handover=true
 	await attach(g);ui.hub_controller.enter_room("H26",false,false)
 	ui.hub_controller.action("chart_recover");await process_frame
-	check(words(ui.plot_pages).contains("我以前给潮狩军领船") and words(ui.plot_pages).contains("老把礁石画错") and words(ui.plot_pages).contains("贝丝托我们"),"H26 missed pilot talk, mother's map and the H25 handover are all explained")
+	var chart_text=words(ui.plot_pages)
+	check(chart_text.contains("还有个同行关在军港") and chart_text.contains("阳光却会分隔两边") and chart_text.contains("贝丝的弟弟"),"H26 plays the reviewed pilot introduction, chart and Bess handover")
+	check(ui.plot_pages.front().get("h26_picture")=="warehouse" and ui.plot_pages.any(func(p):return p.get("h26_picture")=="chart"),"H26 opens with a still and moves to the chart picture")
+	g.flags.quest.f25_pilot_testimony=true
+	var known_chart=words(Story.harbor_chart(g))
+	check(known_chart.contains("你在牢里说") and not known_chart.contains("还有个同行关在军港"),"H26 chooses the follow-up once the pilot's F25 testimony was read")
+	g.flags.quest.erase("f25_pilot_testimony")
 	await finish();await process_frame;await finish()
 	check(g.flags.get("sea_chart_collected",false) and g.flags.get("harbor_patients_treated",false),"chart and automatic transfer report complete in sequence")
 	check(not g.flags.get("east_departure_confirmed",false),"chart does not silently close optional stages")
@@ -180,13 +190,20 @@ func run():
 	check(ui.menu_actions.has("hub:east_sail_confirm") and ui.menu_items.has("确认离港"),"explicit departure choice starts with leaving the harbor")
 	await hub("east_sail_confirm")
 	var departure_text="".join(ui.plot_pages.map(func(page):return str(page.text).replace("\n","")))
-	check(departure_text.contains("几个月过去") and departure_text.contains("我先驾小船去探探石门") and departure_text.contains("最后一点退热药也用完了") and departure_text.contains("怎样才能让日光回来"),"H26 uses the approved reasons to explore, sail and ask about sunlight")
+	check(departure_text.contains("裴萨遇刺数月后") and departure_text.contains("我先开小船去测下路线") and departure_text.contains("要是船靠不了岸，我坐小船下去"),"H26 uses the reviewed time jump, route survey and landing plan")
+	check(departure_text.begins_with("船在南岸。箱子搬上去，我去解缆。"),"H26 says the approved departure cue before leaving the warehouse")
+	check(ui.plot_pages.any(func(p):return p.get("h26_caption",false) and p.get("h26_picture")=="dockyard") and ui.plot_pages.back().get("h26_picture")=="chart","H26 departure includes the illustrated caption and final silent chart")
 	check(ui.view=="world" and g.flags.get("east_departure_confirmed",false) and 23 in g.allowed_world_nodes() and g.party.has("mireille"),"explicit departure returns to the world and opens F26")
 	# Dead pilot branch reads actual documents and preserves all essential clues.
 	ui.hub_controller.enter_room("H26",false,false)
 	g.flags.erase("sea_chart_collected");g.flags.erase("ch2_h25_handover");g.find_unit("sailors1").hp=0
 	text=await hub("chart_recover")
-	check(not text.contains("军港引航者：") and text.contains("禁航令") and text.contains("盐原邦研究院") and text.contains("海灯岛有人托我们"),"captain preserves the document evidence and old saves can mention the handover without naming Bess")
+	check(not text.contains("军港引航者：") and text.contains("日光由神分配") and text.contains("盐原邦研究院") and text.contains("海灯岛托我们找的那三个人"),"captain preserves the document evidence and old saves can mention the handover without naming Bess")
+	g.find_unit("mireille").hp=0
+	g.roster.mireille.hp=0
+	g.flags.erase("harbor_patients_treated")
+	await hub("harbor_patients")
+	check(ui.plot_pages.size()==1 and ui.plot_pages[0].text.is_empty() and ui.plot_pages[0].get("h26_picture")=="gangway" and g.flags.get("harbor_patients_treated",false),"H26 completes the handover with a silent picture when Mireille is absent")
 	# Skipping the optional jail leaves a living but unavailable witness.
 	g=fixture(205);g.story_events.clear();g.flags.ch2_h25_handover=true
 	g.find_unit("F25_boss").hp=0
@@ -196,10 +213,19 @@ func run():
 	actor.position=g.battle_data.exit.duplicate();actor.acted=false;g.selected_id="eileen"
 	check(g.interact("f25_departure") and g.check_outcome()=="victory" and g.complete_battle(),"infiltration clears with a closed jail through the normal withdrawal interaction")
 	check(not g.flags.ch2_harbor_pilot_alive and g.find_unit("sailors1").locked,"a living locked pilot does not count as released")
+	var pending_departures = g.story_events.filter(func(event):return event.key == "F25-END")
+	check(pending_departures.size() == 1 and words(pending_departures[0].pages).contains("雷蒙：犯人在哪？"),"the unopened jail still queues one full victory scene")
+	check(not g.complete_battle() and g.story_events.filter(func(event):return event.key == "F25-END").size() == 1,"settling the battle again cannot queue another capital dispatch")
+	var older_pages: Array=pending_departures[0].pages.filter(func(page):return page.get("ch2_scene","")=="F25-END")
+	g.flags.active_plot={"pages":older_pages,"index":2,"return":"victory"}
+	Story.restore(g)
+	Story.restore(g)
+	check(g.flags.active_plot.index==2 and older_pages.filter(func(page):return page.get("ch2_scene","")=="F25-CAPITAL").size()==11,"loading an in-progress boat dialogue appends the dispatch once without changing the saved position")
+	g.flags.erase("active_plot")
 	g.story_events.clear()
 	await attach(g);ui.hub_controller.enter_room("H26",false,false)
 	text=await hub("chart_recover")
-	check(not text.contains("军港引航者：") and text.contains("禁航令") and text.contains("盐原邦研究院"),"H26 hands over the essential clues even if the jail was never opened")
+	check(not text.contains("军港引航者：") and text.contains("日光由神分配") and text.contains("盐原邦研究院"),"H26 hands over the essential clues even if the jail was never opened")
 	# H23 chosen departure is persisted; cancel/stay never starts it.
 	g=fixture(203);g.cleared_stages.erase(203);g.story_events.clear();g.flags.F22_confirmed=true
 	await attach(g);ui.hub_controller.enter_room("H23",false,false)

@@ -897,7 +897,9 @@ func _east_action(key: String) -> void:
 		"ancient_departure":
 			if not g.flags.get("sea_chart_collected",false):ui._notice("先到仓院查看文书箱");return
 			if not g.flags.get("harbor_patients_treated",false):ui._notice("先到安置处清点船上的人");return
-			if g.flags.get("east_departure_confirmed",false):await L.say(self,L.lines("H26","古道西渡").slice(0,1));return
+			if g.flags.get("east_departure_confirmed",false):
+				await g.ChapterTwoStory.say(self,g.ChapterTwoStory.rows("H26","古道西渡").slice(0,1))
+				return
 			var pending=[]
 			if not g.stage_cleared(211):pending.append("漂泊渔船")
 			if not g.stage_cleared(212):pending.append("碎石海洞")

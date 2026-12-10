@@ -2,6 +2,7 @@ extends RefCounted
 ## The approved second-half script. Scene selection stays separate from rescue,
 ## recruitment, rewards and campaign closure. All state lives in checkpoints.
 const L=preload("res://core/late_dialogue.gd")
+const F25Scene=preload("res://core/f25_scene.gd")
 const STAGES=[203,204,205,206,212]
 const TALKS={203:"roan",204:"shia",205:"sailors1",212:"old_sailor"}
 const ALIASES={"roan":"持弓的渔民","shia":"女骑士"}
@@ -61,10 +62,15 @@ static func prepare(g)->void:
 	if g.stage_id==212:g.flags.ch2_s22_revision=1
 	name_units(g)
 static func restore(g)->void:
+	var plot: Dictionary=g.flags.get("active_plot",{})
 	if g.chapter==2 and g.mode=="hub" and g.hub_record in ["H25","H26"]:
-		var plot:Dictionary=g.flags.get("active_plot",{})
 		if str(plot.get("callback","")) in ["late:seen_R05","late:R05_promise_seen,seen_R05"] or plot.get("pages",[]).any(func(page):return page.get("ch2_scene","")=="R05"):
 			g.flags.erase("active_plot")
+	if g.stage_id==205 and plot.get("return","")=="victory":
+		var saved_pages: Array=plot.pages
+		var boat_pending := saved_pages.any(func(page):return page.get("ch2_scene","")=="F25-END")
+		var has_capital := saved_pages.any(func(page):return page.get("ch2_scene","")==F25Scene.CAPITAL)
+		if boat_pending and not has_capital:saved_pages.append_array(capital_pages(g))
 	if g.stage_id not in STAGES:return
 	if g.stage_id==212 and g.battle_data.get("open_shelter_route",false):
 		for unit in g.units:
@@ -108,6 +114,14 @@ static func pages(g,lines:Array,scene:String="")->Array:
 	if g.F25Infiltration.enabled(g) and scene=="CH2-TALK:sailors1" and not result.is_empty():
 		# An older journal may have heard the previous talk without the new testimony.
 		result[-1].f25_pilot_testimony=true
+	return result
+
+static func capital_pages(g) -> Array:
+	var result = pages(g,rows("F25","王都侧写"),F25Scene.CAPITAL)
+	var shots := ["capital-caption","dispatch","report","report","report","report","report","permit","permit","handoff","warehouse-caption"]
+	assert(result.size() == shots.size(),"F25 capital dispatch timing must match the approved scene")
+	for index in range(result.size()):
+		result[index].f25_capital_shot = shots[index]
 	return result
 static func replace_speaker(lines:Array,who:String,replacement:Array)->Array:
 	var result=[]
@@ -224,7 +238,9 @@ static func resolve(g,key:String)->Array:
 			lines=rows(area,"胜利")
 			if area=="F25_LEGACY" and alive(g,"sailors1") and bool(g.find_unit("sailors1").get("locked",false)):lines+=rows(area,"胜利",1)
 	# Explicit substitutions keep private experience with the right person.
-	return pages(g,lines,key)
+	var result = pages(g,lines,key)
+	if key == "F25-END":result.append_array(capital_pages(g))
+	return result
 static func observe_reef_clasp(g)->void:
 	if g.stage_id!=203 or g.mode!="battle" or not g.battle_outcome.is_empty() or g.flags.get("seen_F23-CLASP",false):return
 	var carrier=g.find_unit(REEF_CLASP_CARRIER)
@@ -288,6 +304,44 @@ static func departure(h)->bool:
 	return false
 static func say(h,lines:Array,callback:String="",scene:String="")->void:
 	await h.ui.play_pages(pages(h.ui.game,lines,scene),"hub",callback)
+
+static func harbor_picture(g, lines: Array, scene: String, picture: String) -> Array:
+	var result := pages(g, lines, scene)
+	if result.is_empty():
+		result.append({"speaker":"", "text":"", "ch2_scene":scene})
+	for page in result:
+		page.h26_picture=picture
+	return result
+
+static func harbor_chart(g) -> Array:
+	const SCENE := "H26:chart"
+	var result := harbor_picture(g, [], SCENE, "warehouse")
+	if harbor_pilot_available(g):
+		var heard := known(g,"sailors1") or bool(g.flags.get("quest",{}).get("f25_pilot_testimony",false))
+		result += harbor_picture(g, rows("H26","取回",1 if heard else 0), SCENE, "warehouse")
+		result += harbor_picture(g, rows("H26","取回",2), SCENE, "chart")
+	result += harbor_picture(g, rows("H26","取回",3), SCENE, "chart")
+	var handover := rows("H26","取回",4)
+	if not g.flags.get("ch2_h25_handover",false):
+		handover[0]="艾琳：海灯岛托我们找的那三个人，有消息吗？"
+	result += harbor_picture(g, handover.slice(0,-1), SCENE, "chart")
+	result += harbor_picture(g, handover.slice(-1), SCENE, "warehouse")
+	return result
+
+static func harbor_departure(g) -> Array:
+	const SCENE := "H26:departure"
+	var lines := rows("H26","确认西渡")
+	if not g.flags.get("ch2_h25_handover",false):
+		lines[0]=str(lines[0]).replace("贝丝的名单","海灯岛托他们查的名单")
+	var result := harbor_picture(g, rows("H26","古道西渡").slice(0,1), SCENE, "warehouse")
+	result += harbor_picture(g, lines.slice(0,1), SCENE, "reef")
+	result.append({"speaker":"", "text":str(lines[1]).trim_prefix("转场字幕："), "ch2_scene":SCENE,
+		"h26_picture":"dockyard", "h26_caption":true})
+	result += harbor_picture(g, lines.slice(2,5), SCENE, "dockyard")
+	result += harbor_picture(g, lines.slice(5), SCENE, "stone_gate")
+	result += harbor_picture(g, [], SCENE, "chart")
+	return result
+
 static func arrival(h)->void:
 	# Deferred entry lets pending saved dialogue restore first. Its persistent
 	# completion callback owns the gate and treatment source exactly once.
@@ -340,25 +394,17 @@ static func hub_action(h,action:String)->void:
 			var lines=rows("H25","灯屋问路",0)+rows("H25","灯屋问路",1)
 			await say(h,lines,"late:islanders_settled","H25:arrival")
 		"chart_recover":
-			if g.flags.get("sea_chart_collected",false):await say(h,rows("H26","取回",4));return
-			var pilot=harbor_pilot_available(g);var lines=[]
-			if pilot and not known(g,"sailors1"):lines+=rows("H26","取回")
-			for line in rows("H26","取回",1):
-				var row=str(line)
-				if not pilot and row.begins_with("军港引航者："):row="马丁："+row.trim_prefix("军港引航者：")
-				if not g.flags.get("ch2_h25_handover",false):row=row.replace("贝丝托我们","海灯岛有人托我们")
-				lines.append(row)
-			if member(g,"lisa"):lines+=rows("H26","取回",2)
-			lines+=rows("H26","取回",3)
-			await say(h,lines,"ch2:chart","H26:chart")
+			if g.flags.get("sea_chart_collected",false):
+				await say(h,rows("H26","取回",5))
+				return
+			await h.ui.play_pages(harbor_chart(g),"hub","ch2:chart")
 		"harbor_patients":
-			await say(h,rows("H26","军港撤离",0 if member(g,"mireille") else 1),"late:harbor_patients_treated","H26:patients")
+			var lines := rows("H26","军港撤离") if member(g,"mireille") else []
+			await h.ui.play_pages(harbor_picture(g,lines,"H26:patients","gangway"),"hub","late:harbor_patients_treated")
 		"east_sail_confirm":
 			if not g.flags.get("sea_chart_collected",false) or not g.flags.get("harbor_patients_treated",false):return
 			if g.flags.get("east_departure_confirmed",false):return
-			var lines=rows("H26","确认西渡")
-			if member(g,"mireille"):lines+=rows("H26","确认西渡",1)
-			await say(h,lines,"ch2:leave_h26","H26:departure")
+			await h.ui.play_pages(harbor_departure(g),"hub","ch2:leave_h26")
 		"arrival_captain":
 			if not g.flags.get("chapter2_complete",false):await say(h,rows("H27","广场外的"))
 static func finish(h,callback:String)->bool:

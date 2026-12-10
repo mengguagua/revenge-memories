@@ -19,6 +19,7 @@ const StoryIntro = preload("res://core/story_intro.gd")
 const PrologueScene = preload("res://core/prologue_scene.gd")
 const M15Scene = preload("res://core/m15_scene.gd")
 const F25Scene = preload("res://core/f25_scene.gd")
+const H26Illustrations = preload("res://core/h26_illustrations.gd")
 const ReefRestScene=preload("res://core/reef_rest_scene.gd")
 const HeroMapAnimation=preload("res://core/map_skill_animation.gd")
 const HookBridge=preload("res://core/hook_bridge.gd")
@@ -146,6 +147,7 @@ func _process(delta: float) -> void:
 	if view=="battle" and not busy and not batch_running and ui_mode=="inspect" and not game.canto_actor().is_empty():
 		var u=game.canto_actor();game.selected_id=str(u.id);game.cursor=game.pos(u);ui_mode="trait_canto";queue_redraw()
 	super._process(delta)
+	if f25_scene != null and f25_scene.sealing():dialogue_reveal=0.0
 	if view=="overview" and held_direction!=Vector2i.ZERO:
 		repeat_timer-=delta
 		if repeat_timer<=0.0:
@@ -1210,6 +1212,7 @@ func _plot_layout(speaker: String, page: Dictionary = {}) -> Dictionary:
 
 func _paginate_plot(page: Dictionary) -> Array:
 	# Pending and paused dialogue pages may come from an older journal.
+	if F25Scene.capital_caption(page):return [page]
 	var speaker=str(page.get("speaker","旁白")).replace("提炼院","研究院");var out: Array=[]
 	var emotion=Portraits.dialogue_emotion(page)
 	var text=str(page.text).replace("\n","").replace("提炼院","研究院")
@@ -1230,6 +1233,7 @@ func _reflow_plot() -> void:
 	if game.flags.has("active_plot"):game.flags.active_plot.pages=plot_pages
 func _advance_plot() -> void:
 	if plot_pages.is_empty():return
+	if f25_scene.sealing():return
 	var line=str(plot_pages[plot_index].text)
 	if reef_rest_scene!=null and reef_rest_scene.silent():dialogue_reveal=line.length()
 	if int(dialogue_reveal)<line.length():dialogue_reveal=line.length();return
@@ -1252,10 +1256,16 @@ func _advance_plot() -> void:
 
 func _draw() -> void:
 	draw_set_transform(_canvas_offset())
+	if view=="plot" and plot_index>=0 and plot_index<plot_pages.size() and H26Illustrations.active(plot_pages[plot_index]):
+		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear()
+		var page: Dictionary=plot_pages[plot_index]
+		H26Illustrations.draw(self,page,_plot_layout(str(page.speaker),page).panel.position.y)
+		_draw_plot()
+		return
 	if f25_scene!=null and not f25_scene.current_key().is_empty():
 		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear()
 		f25_scene.draw()
-		_draw_plot()
+		if not F25Scene.capital_caption(plot_pages[plot_index]) and not f25_scene.sealing():_draw_plot()
 		return
 	if view=="promotion":
 		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear()
@@ -1677,9 +1687,15 @@ func _draw_plot() -> void:
 	if plot_pages.is_empty():return
 	var page=plot_pages[plot_index];var layout=_plot_layout(str(page.speaker),page);var panel: Rect2=layout.panel
 	_panel(panel)
+	if H26Illustrations.active(page) and (str(page.text).is_empty() or page.get("h26_caption",false)):
+		var caption := "确认继续" if str(page.text).is_empty() else str(page.text).substr(0,int(dialogue_reveal))
+		_center_text(caption,Rect2(panel.position+Vector2(20,12),panel.size-Vector2(40,28)))
+		_draw_indicator("down",panel.end-Vector2(20,18))
+		return
 	var speaker_label=str(page.speaker)+(str(page.get("delivery","")))
 	_center_text(speaker_label,Rect2(panel.position+Vector2(16,10),Vector2(panel.size.x-32,16)),Color(.94,.88,.67))
 	var face=_speaker_portrait(str(page.speaker),Portraits.dialogue_emotion(page)) if layout.has_portrait else {}
+	if page.get("ch2_scene", "") == F25Scene.CAPITAL and page.speaker == "传令兵":face=Portraits.entry("capital_courier")
 	if not face.is_empty():draw_texture(_tex(face.path),layout.portrait.position)
 	_text(str(page.text).substr(0,int(dialogue_reveal)),layout.text.position,Color.WHITE,true,layout.text.size.x)
 	_draw_indicator("down",panel.end-Vector2(20,18))
