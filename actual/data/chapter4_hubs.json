@@ -5,7 +5,7 @@
   "rooms": {
     "H41": {
       "title": "雪峡村 · 南口粮仓",
-      "hint": "与村民确认种粮去向",
+      "hint": "到粮仓前核对各家的麦种",
       "floor": [
         "nnnnnpppnnnnnn",
         "nnnnnpppnnnnnn",
@@ -52,13 +52,26 @@
           ],
           "blocking": true,
           "sprite_path": "res://assets/battle_tiles/modules/snow_cottage.png"
+        },
+        {
+          "name": "grain_store-winter",
+          "position": [
+            1,
+            0
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "blocking": true,
+          "sprite_path": "res://assets/chapter1-climate-20261022/camp-fort/grain_store-winter.png"
         }
       ],
       "biome_override": "snow"
     },
     "H42": {
       "title": "铁骑关 · 投送站",
-      "hint": "面对对象确认；南口返回地图",
+      "hint": "找工匠问投送石台的去向",
       "floor": [
         ".....ppp......",
         ".....ppp......",
@@ -105,13 +118,26 @@
           ],
           "blocking": true,
           "sprite_path": "res://assets/chapter2/modules/fishing_hut.png"
+        },
+        {
+          "name": "sun_altar",
+          "position": [
+            3,
+            1
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "blocking": true,
+          "sprite_path": "res://assets/battle_tiles/modules/sun_altar.png"
         }
       ],
       "biome_override": "grass"
     },
     "H43": {
       "title": "北境日塔 · 控制室",
-      "hint": "面对对象确认；南口返回地图",
+      "hint": "在控制台查看停塔条件",
       "floor": [
         "nnnnnpppnnnnnn",
         "nnnnnpppnnnnnn",
@@ -132,7 +158,12 @@
             3
           ],
           "sprite": "orders_case",
-          "source": 5
+          "source": 5,
+          "sprite_path": "res://assets/world_tiles/modules/observatory.png",
+          "sprite_offset": [
+            -8,
+            0
+          ]
         },
         {
           "action": "fourth_progress",
@@ -164,7 +195,7 @@
     },
     "H44": {
       "title": "王都 · 伤兵后撤门",
-      "hint": "面对对象确认；南口返回地图",
+      "hint": "到后撤门前询问伤员去向",
       "floor": [
         ".....ppp......",
         ".....ppp......",
@@ -201,13 +232,26 @@
           ],
           "blocking": true,
           "sprite_path": "res://assets/chapter2/modules/fishing_hut.png"
+        },
+        {
+          "name": "stone_gate",
+          "position": [
+            5,
+            0
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "blocking": true,
+          "sprite_path": "res://assets/battle_tiles/modules/stone_gate.png"
         }
       ],
       "biome_override": "grass"
     },
     "H45": {
       "title": "沙城 · 井台",
-      "hint": "面对对象确认；南口返回地图",
+      "hint": "到井边向向导问路",
       "floor": [
         "aaaaapppaaaaaa",
         "aaaaapppaaaaaa",
@@ -233,24 +277,37 @@
       ],
       "scenery": [
         {
-          "name": "fishing_hut",
+          "name": "public_well",
           "position": [
             9,
-            1
+            2
           ],
           "footprint": [
-            3,
+            2,
             2
           ],
           "blocking": true,
-          "sprite_path": "res://assets/chapter2/modules/fishing_hut.png"
+          "sprite_path": "res://assets/f25-gardens-20261130/public_well.png"
+        },
+        {
+          "name": "fishing_cottage",
+          "position": [
+            1,
+            0
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "blocking": true,
+          "sprite_path": "res://assets/battlefield-0.3.0/modules/fishing_cottage.png"
         }
       ],
       "biome_override": "salt"
     },
     "H46": {
       "title": "盐原观测台 · 东楼",
-      "hint": "面对对象确认；南口返回地图",
+      "hint": "核对东楼保存的观测记录",
       "floor": [
         "aaaaapppaaaaaa",
         "aaaaapppaaaaaa",
@@ -287,6 +344,19 @@
           ],
           "blocking": true,
           "sprite_path": "res://assets/chapter2/modules/fishing_hut.png"
+        },
+        {
+          "name": "archive-bay",
+          "position": [
+            1,
+            0
+          ],
+          "footprint": [
+            3,
+            3
+          ],
+          "blocking": true,
+          "sprite_path": "res://assets/chapter5-spatial-20261022/library/archive-bay.png"
         }
       ],
       "biome_override": "salt"
@@ -346,7 +416,7 @@
     },
     "H48": {
       "title": "沉没祭所 · 调节庭",
-      "hint": "面对对象确认；南口返回地图",
+      "hint": "在试验台核对水泵的读数",
       "floor": [
         "~~pppppppppp~~",
         "~~pppppppppp~~",
@@ -361,13 +431,18 @@
       "objects": [
         {
           "action": "fourth_island_verify",
-          "name": "隔离试验台",
+          "name": "水泵试验台",
           "position": [
             7,
             3
           ],
           "sprite": "sun_altar",
-          "source": 5
+          "source": 5,
+          "footprint": [
+            2,
+            2
+          ],
+          "footprint_from_base": true
         },
         {
           "action": "fourth_d42",
@@ -409,7 +484,7 @@
     },
     "H49": {
       "title": "黑钟村 · 避难院",
-      "hint": "面对对象确认；南口返回地图",
+      "hint": "向院内居民核对名册",
       "floor": [
         "nnnnnpppnnnnnn",
         "nnnnnpppnnnnnn",
@@ -456,13 +531,26 @@
           ],
           "blocking": true,
           "sprite_path": "res://assets/battle_tiles/modules/snow_cottage.png"
+        },
+        {
+          "name": "snow_cottage",
+          "position": [
+            2,
+            1
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "blocking": true,
+          "sprite_path": "res://assets/battle_tiles/modules/snow_cottage.png"
         }
       ],
       "biome_override": "snow"
     },
     "H50": {
       "title": "沼泽孤岛 · 诊疗处",
-      "hint": "面对对象确认；南口返回地图",
+      "hint": "到诊疗屋前查看安置情况",
       "floor": [
         "~~pppppppppp~~",
         "~~pppppppppp~~",

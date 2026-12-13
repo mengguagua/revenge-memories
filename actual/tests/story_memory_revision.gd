@@ -35,14 +35,14 @@ func run():
  g.flags.F22_confirmed=true
  check(text(g,'F22').contains('箭伤不治') and not text(g,'F22').contains('亲历对话'),'handover reveals narrated testimony')
  g.cleared_stages.append(303)
- check(not text(g,'M33').contains('前一年') and text(g,'M33').contains(Rules.REDACTED),'stone-fort win waits for ledger report')
+ check(not text(g,'M33').contains('赶出村子') and text(g,'M33').contains(Rules.REDACTED),'stone-fort win waits for ledger report')
  g.flags.M33_confirmed=true;g.flags.village_ready=true
- check(text(g,'M33').contains('前一年') and text(g,'memory-075').contains('前一年也带队强迁'),'ledger report reveals brother earlier actions')
+ check(text(g,'M33').contains('赶出村子') and text(g,'memory-075').contains('凯尔亲自到村口念名字'),'ledger report reveals brother earlier actions')
  g.cleared_stages.append(306)
  check(Rules.unlocked(g,entry('memory-053')) and entry('memory-053').unlock_hint.contains('F33'),'lore before fracture unlocks at F33 and names condition')
- check(not text(g,'F33').contains('原先竟是院里的人'),'institute win waits for names and number comparison')
+ check(not text(g,'F33').contains('四十七号'),'institute win waits for names and number comparison')
  g.flags.F33_confirmed=true
- check(text(g,'F33').contains('原先竟是院里的人'),'finished institute report reveals reef origin')
+ check(text(g,'F33').contains('四十七号') and text(g,'F33').contains('转送途中失踪'),'finished report matches the clasp without inventing the patient’s fate')
  g.cleared_stages.append(408);g.flags.prometheus_outcome='maintenance'
  check(not text(g,'F44').contains('最终击毁') and text(g,'F44').contains('同意停机'),'maintenance excludes destruction prose')
  check(not text(g,'F44').contains(Rules.REDACTED),'finished chosen outcome has no scribbled alternative ending')
@@ -50,8 +50,18 @@ func run():
  check(text(g,'F44').contains('最终击毁') and not text(g,'F44').contains('终于让开'),'destruction excludes living outcome')
  g.cleared_stages.append(411);g.flags.S41_register_saved=true
  check(not text(g,'memory-041').contains(Rules.REDACTED) and not text(g,'memory-041').contains('遭到焚毁'),'saved register has no scribbled destroyed alternative')
- g.flags.S41_register_saved=false
+ g.flags.S41_register_saved=false;g.flags.S41_register_burned=true
  check(text(g,'memory-041').contains('遭到焚毁') and not text(g,'memory-041').contains('保下的名册'),'destroyed register keeps only surviving evidence')
+ g.flags.S41_witness_heard=true;g.flags.S41_register_burned=false
+ check(text(g,'memory-041').contains('围裙') and not text(g,'memory-041').contains('遭到焚毁') and not text(g,'memory-041').contains('保下的名册'),'witness alone confirms the family entered the village')
+ g=fresh();g.cleared_stages=[206]
+ check(text(g,'F26').contains('鱼干') and not text(g,'F26').contains('打破封印'),'reaching the quay does not finish the ceremony')
+ g.flags.chapter2_complete=true
+ check(text(g,'F26').contains('打破封印') and not text(g,'F26').contains('伤者'),'the tide and the towboat force the decision')
+ g.cleared_stages.append(501)
+ check(not text(g,'M51').contains('大帆船'),'the order precedes the port reports')
+ g.flags.M51_confirmed=true
+ check(text(g,'M51').contains('盐船进了港') and text(g,'M51').contains('窄缝'),'lifting the military order does not lift the outer barrier')
  var viewport=SubViewport.new();viewport.size=Vector2i(426,240);root.add_child(viewport)
  ui=load('res://scenes/main.tscn').instantiate();ui.game.slot_directory='/private/tmp/memory-rewrite-20261116/slots';viewport.add_child(ui);await process_frame
  ui.set_process(false);ui.game=fresh();g=ui.game;g.chapter=2;g.flags.prologue_done=true;g.flags.chapter1_complete=true;g.flags.village_ready=true

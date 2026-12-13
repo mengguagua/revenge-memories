@@ -47,13 +47,17 @@ def compile_script():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--only', choices=sorted(AREAS))
+    parser.add_argument('--only', choices=sorted(AREAS | {'H23', 'H27'}))
     args = parser.parse_args()
     target = ROOT / 'actual/data/dialogue_ch2_tail.json'
     compiled = compile_script()
-    if args.only:
+    # The compatibility maps use frozen dialogue not present in the manuscript.
+    if target.exists():
         current = json.loads(target.read_text())
-        current['sections'][args.only] = compiled['sections'][args.only]
+        for area, groups in compiled['sections'].items():
+            if not args.only or area == args.only:
+                current['sections'][area] = groups
+        current['revision'] = compiled['revision']
         compiled = current
     target.write_text(json.dumps(compiled, ensure_ascii=False, indent=2) + '\n')
     print(target)

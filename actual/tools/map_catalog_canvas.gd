@@ -6,6 +6,10 @@ func _ready() -> void:
  nature_layouts=GameState.read_json("res://data/nature-layouts.json")
  for sprite in GameState.read_json("res://assets/nature/nature.json").get("sprites",[]):nature_sprites[str(sprite.key)]=sprite
  set_process(false);set_process_input(false);game.mode="battle";view="catalog"
+func _tex(path:String) -> Texture2D:
+ # The static catalog never constructs the combat animation controller.
+ if not textures.has(path):textures[path]=load(path)
+ return textures[path]
 func _canvas_offset() -> Vector2:return Vector2.ZERO
 func prepare(id:int) -> void:
  game.stage_id=id;game.battle_data=game.stages[id].duplicate(true);game.chapter=int(game.battle_data.chapter);game.route="celica" if game.battle_data.route=="celica" else "alm"
@@ -35,9 +39,9 @@ func _draw() -> void:
  _draw_nature_props(d.get("natural_props",[]),origin,tint)
  _draw_art_props(d.get("art_props",[]),origin,tint)
  for obj in d.objects:
-  if obj.get("kind","")=="visit":continue
+  if obj.get("kind","")=="visit" or obj.get("marker_only",false):continue
   var at=origin+Vector2(obj.position[0],obj.position[1])*16
-  if obj.kind=="control":_draw_camp_control_flag(at,game.stage_id==405);continue
+  if obj.kind=="control" and not obj.has("sprite_path"):_draw_camp_control_flag(at,game.stage_id==405);continue
   if obj.get("sprite","")=="treasure_chest":
    TreasureArt.draw_map_chest(self,at,game.flags.quest.objects.get(str(obj.id),false))
    continue

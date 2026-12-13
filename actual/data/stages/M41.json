@@ -851,14 +851,14 @@
     "^^^^^##n,n##ffffffffffnn~~~nn^^^",
     "^^^^^##n,n##ffffffffffn~~~~nn^^^",
     "^^^nnn,,,,,,nnfff,,,,,n~~~nnnn^^",
-    "^^^nnn#,,,,,,,,,,,fnnssssss,nf^^",
-    "^^^n##n,,,,n##nffffnn~~~~nn,ffff",
+    "^^^nnn#,,,,,,,,,,,f,,ssssss,nf^^",
+    "^^^n##n,,,,n##nffffn,~~~~nn,ffff",
     "^^^n##nn,,,n##nnnnnn~~~~nnn,ffff",
     "^^^nn,,,,n,nn,nnnnn~~~~nnn,,ffff",
     "^^^n###nnn,,,,,nnn~~~~nnnn,fffff",
     "^^nnnnnnnn,,,,,,~~~nnnnnnn,ffnff",
     "^nnfnnnnnnnnn,,sssss,,nnn,,nffff",
-    "fffffffnnnnnn,,sssss,,nnn,ffffff",
+    "fffffffnnnnnn,,sssss,,n,,,ffffff",
     "fffffffnnnnnnnnn~~~,,,,,###fffff",
     "ffffffffnnnnn~~~~nnn,,,,###fffff",
     "fffffffnnnnn~~~~nnnnnn,,,,,#ffff",
@@ -1065,10 +1065,10 @@
         5,
         7,
         5106,
-        5110,
-        5110,
-        5111,
-        5117,
+        5113,
+        5092,
+        5099,
+        5102,
         7,
         5118,
         5124,
@@ -1100,8 +1100,8 @@
         5110,
         5146,
         7,
-        7,
-        4,
+        5153,
+        10,
         3916,
         3949,
         3946,
@@ -1135,7 +1135,7 @@
         7,
         5,
         7,
-        4,
+        5241,
         5163,
         5167,
         5173,
@@ -1342,9 +1342,9 @@
         5131,
         5158,
         6,
-        6,
-        5,
-        5241,
+        10,
+        9,
+        8,
         5,
         5,
         4,
@@ -3749,7 +3749,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "存放各家麦种的雪峡粮仓"
+      "purpose": "存放各家麦种的雪峡粮仓",
+      "terrain_label": "东侧粮仓"
     },
     {
       "name": "snow_cottage",
@@ -7465,10 +7466,10 @@
         21,
         22
       ],
-      "label": "开南口分运种粮",
+      "label": "开南口送麦种",
       "adjacent": false,
       "sprite": "white_flag",
-      "name_zh": "开南口分运种粮",
+      "name_zh": "南口",
       "completed_label": "粮车已放行",
       "optional": true
     },
@@ -7482,7 +7483,7 @@
       "label": "揭开粮仓封条",
       "adjacent": false,
       "sprite": "white_flag",
-      "name_zh": "揭开粮仓封条",
+      "name_zh": "东边粮仓",
       "completed_label": "粮仓已启封",
       "optional": false
     }
@@ -7639,10 +7640,10 @@
       17
     ]
   ],
-  "goal": "揭开东侧粮仓封条，击败封路指挥官。开南口分运种粮，或派正式队员在粮仓旗上守过一个敌方阶段。",
-  "before": "奥托或村民：看粮袋上的布条。这是各家留下做种的，怎么都上了军车？／封路指挥官：王都不能断粮。统帅有令，封仓，连种粮一起走！／村民：麦子是我一粒一粒挑的。运走了，开春你叫我种什么？／胡纳普：把封条揭了。这几袋算谁家的，让种田的人自己来点。",
-  "during": "村民：每家的袋口都有记号，都点齐了。我留在仓里看着。",
-  "after": "村民：这袋口上有三针红线，是我的。小伙子，南口见，我还有件事想问你。",
+  "goal": "揭开东侧粮仓封条，击败封路指挥官。打开南口把麦种分送各村，或让一名正式队员在粮仓旗帜所在格守过整个敌方阶段。",
+  "before": "奥托或村民：袋口缝了红线。连麦种也收？／村民：大人，这是我家留的种。都拉走了，开春我种什么？／胡纳普：请把这几袋留下。村里人认得自己的记号。／封路指挥官：王都等着这批粮。统帅有令，种粮也得装车。封上仓门！／胡纳普：拦住车！把粮仓打开，请各家来认。／战场提示：揭开粮仓封条。可打开南口分送麦种，或让一名正式队员在粮仓旗帜所在格守过整个敌方阶段。击败封路指挥官。",
+  "during": "村民：都数过了，一袋不少。我留下看仓。",
+  "after": "村民：找着了！你看，三针红线。小伙子，到南口歇歇吧，我还有件事想问你。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
@@ -7650,8 +7651,8 @@
     "中央宽桥通向东侧粮仓，东北林缘小桥可以绕到封路军侧后，南口从两侧山肩间穿出。"
   ],
   "tactical_notes": [
-    "揭开东侧粮仓封条，击败封路指挥官。开南口分运种粮，或派正式队员在粮仓旗上守过一个敌方阶段。",
-    "先到东侧粮仓。守仓须同一名正式队员站在旗格，从敌方阶段开始守到下个己方阶段；也可直接开南口。"
+    "揭开东侧粮仓封条，击败封路指挥官。打开南口把麦种分送各村，或让一名正式队员在粮仓旗帜所在格守过整个敌方阶段。",
+    "想把麦种留在仓里，揭开封条后要有同一名队员站在粮仓的旗子下，从敌人开始行动守到下回合我方行动。"
   ],
   "visual_ground": [
     "nnnnnnnn,nnnnnnnnnnnnnnnn~~~~nnn",
@@ -7660,14 +7661,14 @@
     "nnnnnnnn,nnnnnnnnnnnnnnn~~~nnnnn",
     "nnnnnnnn,nnnnnnnnnnnnnn~~~~nnnnn",
     "nnnnnn,,,,,,nnnnn,,,,,n~~~nnnnnn",
-    "nnnnnnn,,,,,,,,,,,nnnssssss,nnnn",
-    "nnnnnnn,,,,nnnnnnnnnn~~~~nn,nnnn",
+    "nnnnnnn,,,,,,,,,,,n,,ssssss,nnnn",
+    "nnnnnnn,,,,nnnnnnnnn,~~~~nn,nnnn",
     "nnnnnnnn,,,nnnnnnnnn~~~~nnn,nnnn",
     "nnnnn,,,,n,nn,nnnnn~~~~nnn,,nnnn",
     "nnnnnnnnnn,,,,,nnn~~~~nnnn,nnnnn",
     "nnnnnnnnnn,,,,,,~~~nnnnnnn,nnnnn",
     "nnnnnnnnnnnnn,,sssss,,nnn,,nnnnn",
-    "nnnnnnnnnnnnn,,sssss,,nnn,nnnnnn",
+    "nnnnnnnnnnnnn,,sssss,,n,,,nnnnnn",
     "nnnnnnnnnnnnnnnn~~~,,,,,nnnnnnnn",
     "nnnnnnnnnnnnn~~~~nnn,,,,nnnnnnnn",
     "nnnnnnnnnnnn~~~~nnnnnn,,,,,nnnnn",
@@ -7783,10 +7784,6 @@
           6
         ],
         [
-          12,
-          6
-        ],
-        [
           17,
           6
         ],
@@ -7795,11 +7792,11 @@
           5
         ],
         [
-          21,
+          20,
           5
         ],
         [
-          21,
+          20,
           6
         ],
         [
@@ -7821,6 +7818,18 @@
         [
           25,
           12
+        ],
+        [
+          25,
+          13
+        ],
+        [
+          23,
+          13
+        ],
+        [
+          23,
+          16
         ],
         [
           25,
@@ -7839,7 +7848,7 @@
     "conclusion": "雪峡积雪、雪松、清扫土道、木桥与流水保持已确认构图；医舍换同尺寸冬季屋顶，裸露大岩换既有冬岩。",
     "geometry_and_rules_unchanged": true
   },
-  "dialogue_revision": "2026-11-20",
+  "dialogue_revision": "2026-12-12",
   "objective_revision": 2,
   "retired_npcs": [
     "snow_group0",

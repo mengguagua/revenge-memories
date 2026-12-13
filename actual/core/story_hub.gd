@@ -101,7 +101,7 @@ func enter_room(id: String,resuming: bool=false,checkpoint: bool=true) -> void:
 			title="序章 · 海峡城庆典";hint="走向传光台，面对人物确认"
 			obj("guard",[4,5],"教团守卫","actor",0,"胡纳普，赫兰大人在传光台等你。")
 			obj("prologue",[9,2],"赫兰","actor",4);obj("prologue",[4,3],"艾琳","actor",2)
-			obj("altar",[8,1],"传光台","sun_altar")
+			obj("altar",[8,1],"传光台","sun_altar",0,"",Vector2i(2,2))
 			obj("guard",[3,3],"教团守卫","actor",0);obj("guard",[5,3],"教团守卫","actor",0)
 		"H01":
 			title="半年前 · 雪原村";hint="墓前交谈后，向南离村"
@@ -114,7 +114,7 @@ func enter_room(id: String,resuming: bool=false,checkpoint: bool=true) -> void:
 		"H03":
 			title="南岗押送所 · 战后";hint="查看军令，再到东侧教堂"
 			obj("orders",[6,3],"军令箱","orders_case");obj("lena",[3,5],"蕾娜","actor",9)
-			obj("church",[11,2],"教堂入口","stairs_up")
+			obj("church",[11,2],"教堂入口","stairs_up",0,"",Vector2i(2,2))
 		"H04":
 			title="押送所旁 · 旧塔教堂";hint="与赫兰确认合作，兰斯同行"
 			obj("cooperate",[6,3],"赫兰","actor",4);obj("lance",[10,5],"兰斯","actor",10)
@@ -126,7 +126,7 @@ func enter_room(id: String,resuming: bool=false,checkpoint: bool=true) -> void:
 		"H06":
 			title="海峡城 · 旧塔内院";hint="与女医者安置伤者，再到日塔确认仪式"
 			obj("treat",[6,5],"女医者","actor")
-			obj("ceremony",[7,2],"日返仪式","sun_altar")
+			obj("ceremony",[7,2],"日返仪式","sun_altar",0,"",Vector2i(2,2))
 		"H07":
 			title="林路营地";hint="查看矿道和诊所的求助，再选道路"
 			obj("invite",[6,3],"村民","actor",7)
@@ -144,7 +144,7 @@ func enter_room(id: String,resuming: bool=false,checkpoint: bool=true) -> void:
 			obj("staff",[4,3],"管理员","actor",7);obj("hervi",[9,5],"赫维","actor",27)
 			if ui.game.stage_cleared(112):
 				obj("transport",[5,4],"运药员","actor",3)
-				obj("delivery",[7,3],"送达的药车","medicine_wagon")
+				obj("delivery",[7,3],"送达的药车","medicine_wagon",0,"",Vector2i(2,1))
 	for o in objects.duplicate():
 		if o.action=="hervi" and ui.game.flags.get("clinic_hervi_unavailable",false):objects.erase(o);continue
 		if o.action in ui.game.characters:
@@ -156,16 +156,21 @@ func enter_room(id: String,resuming: bool=false,checkpoint: bool=true) -> void:
 	 "H02":[["grain_store",9,0],["grain_sacks",1,2],["crates",1,5]],"H03":[["barracks",1,0],["barracks",10,0]],
 	 "H04":[["stone_gate",7,0],["north_wall",1,0]],"H05":[["barracks",9,0],["north_fence",1,0]],
 	 "H06":[["tower_entry",10,0],["north_wall",1,0]],"H07":[["pine_patch",0,5],["grain_sacks",11,1]],
-	 "H08":[["cave_entry",1,0],["rock_face",9,0]],"H09":[["clinic_door",1,1],["snow_cottage",10,0],["flowers",1,6]]}
+	 "H08":[["cave_entry",1,0],["rock_face",9,0]],"H09":[["snow_cottage",10,0],["flowers",1,6]]}
 	for entry in plans.get(room,[]):
 		for module in ui.battle_pack.modules:
 			if module.name==entry[0]:
 				scenery.append({"name":entry[0],"rect":Rect2i(entry[1],entry[2],module.footprint[0],module.footprint[1])});break
+	if room=="H09":
+		scenery.append({"name":"village_clinic","rect":Rect2i(1,0,3,2),"sprite_path":"res://assets/chapter1-climate-20261022/grain-prison/modules/village_clinic.png"})
+	if room in ["H05","H07"]:
+		scenery.append({"name":"command_pavilion","rect":Rect2i(5 if room=="H07" else 2,1,2,2),"sprite_path":"res://assets/chapter1-climate-20261022/camp-fort/command_pavilion-winter.png"})
 	if room=="H06":scenery.append({"name":"medicine_wagon","rect":Rect2i(4,5,2,1)})
 	if chapter2_rooms.has(room):_configure_east_room()
 	# A rebuilt room may place a legacy saved position under a new building.
-	if room in ["H23","H25"] and not east_walkable(ui.game.hub_position):
-		ui.game.hub_position=Vector2i(east_data.spawn[0],east_data.spawn[1])
+	if not east_data.is_empty() and not east_walkable(ui.game.hub_position):
+		var spawn=east_data.get("spawn",[6,7])
+		ui.game.hub_position=Vector2i(spawn[0],spawn[1])
 		render_position=Vector2(ui.game.hub_position)*16;motion_origin=render_position;motion_target=render_position
 	if room=="H21":
 		var martin=_martin_cell()
@@ -186,10 +191,9 @@ func enter_room(id: String,resuming: bool=false,checkpoint: bool=true) -> void:
 	if room=="H04" and (scenery.any(func(d):return d.rect.has_point(ui.game.hub_position)) or objects.any(func(o):return object_occupies(o,ui.game.hub_position))):
 		ui.game.hub_position=Vector2i(6,7);render_position=Vector2(ui.game.hub_position)*16;motion_origin=render_position;motion_target=render_position
 
-	# A pre-fix journal may place the player inside the wagon's missing half.
-	# Move to an adjacent free tile once; keep the handover and party intact.
-	if room in ["H02","H06"] and (objects.any(func(o):return object_occupies(o,ui.game.hub_position)) or scenery.any(func(d):return d.rect.has_point(ui.game.hub_position))):
-		for offset in [Vector2i.DOWN,Vector2i.RIGHT,Vector2i.UP,Vector2i.LEFT]:
+	# A resumed journal may place the player inside a corrected building or wagon.
+	if room in ["P00","H02","H03","H05","H06","H07","H09"] and (objects.any(func(o):return object_occupies(o,ui.game.hub_position)) or scenery.any(func(d):return d.rect.has_point(ui.game.hub_position))):
+		for offset in [Vector2i.DOWN,Vector2i.RIGHT,Vector2i.UP,Vector2i.LEFT,Vector2i(6,7)-ui.game.hub_position]:
 			var next=ui.game.hub_position+offset
 			if next.x<1 or next.x>12 or next.y<1 or next.y>7:continue
 			if objects.any(func(o):return object_occupies(o,next)) or scenery.any(func(d):return d.rect.has_point(next)):continue
@@ -209,7 +213,11 @@ func _chapter_two_arrival(after_chart: bool=false) -> void:
 	await preload("res://core/chapter2_tail_story.gd").arrival(self)
 
 func obj(action: String,at: Array,name: String,sprite: String,source: int=0,text: String="",footprint: Vector2i=Vector2i.ONE) -> void:
-	objects.append({"action":action,"position":at,"name":name,"sprite":sprite,"source":source,"text":text,"footprint":[footprint.x,footprint.y]})
+	objects.append({"action":action,"position":at,"name":name,"sprite":sprite,"source":source,"text":text,"footprint":[footprint.x,footprint.y],"footprint_from_base":footprint.y>1})
+
+func object_origin(object: Dictionary,at: Vector2,texture: Texture2D) -> Vector2:
+	var offset=object.get("sprite_offset",[0,16-texture.get_height()])
+	return at+Vector2(offset[0],offset[1])
 
 func object_occupies(object: Dictionary,cell: Vector2i) -> bool:
 	var size=object.get("footprint",[1,1])
@@ -555,7 +563,7 @@ func draw() -> void:
 		ui.prologue_scene.draw_plaza(false)
 		var caption=hint
 		for o in objects:
-			if ui.game.hub_position+facing==Vector2i(o.position[0],o.position[1]):caption="确认:"+str(o.name)
+			if object_occupies(o,ui.game.hub_position+facing):caption="确认:"+str(o.name)
 		ui._draw_hub_caption(title,caption);return
 	var material="snow" if room=="H01" else "cave" if room=="H08" else "cobble" if room in ["P00","H04","H06"] else "grass"
 	var atlas=ui._tex("res://assets/battle_tiles/battle-tiles.png")
@@ -597,7 +605,8 @@ func draw() -> void:
 		else:
 			if treasure.is_chest(o):treasure.draw_chest(o,at)
 			else:
-				var tex=ui._tex(str(o.get("sprite_path","res://assets/battle_tiles/modules/"+str(o.sprite)+".png")));ui.draw_texture(tex,at-Vector2(0,tex.get_height()-16),Color.WHITE if o.sprite in ["sun_altar","lit_brazier","ritual_lamp","well"] else _east_environment_tint())
+				var tex=ui._tex(str(o.get("sprite_path","res://assets/battle_tiles/modules/"+str(o.sprite)+".png")))
+				ui.draw_texture(tex,object_origin(o,at,tex),Color.WHITE if o.sprite in ["sun_altar","lit_brazier","ritual_lamp","well"] else _east_environment_tint())
 		if object_occupies(o,ui.game.hub_position+facing):ui._draw_map_indicator("down",at+Vector2(4,marker_y))
 	treasure.draw_effect()
 	ui._draw_map_indicator("down",ORIGIN+Vector2(6,8)*16+Vector2(4,-2))
@@ -636,6 +645,9 @@ func _configure_east_room() -> void:
 			var remaining: int = ui.game.ChapterTwo.lighthouse_spring_remaining(ui.game.flags)
 			o.name="抗性泉 · 剩余%d次"%remaining if remaining>0 else "抗性泉 · 已用尽"
 		if o.action=="treatment":o.name=("共享救治 · 剩余" if ui.game.chapter>=3 else "救治泉 · 东队剩余")+str(ui.game.treatment_remaining())+"份"
+		if o.action=="fourth_herlan" and ui.game.flags.get("herlan_handover_seen",false):
+			o.name="医者"
+			o.source=14
 		if ui.game.chapter==4 and o.action=="fourth_celine" and not ui.game.flags.get("celine_ready",false):o.name="安置记录";o.sprite="orders_case"
 		if ui.game.chapter==3 and o.action in ["third_german","third_noya"]:
 			var member="german" if o.action=="third_german" else "noya"
@@ -657,10 +669,7 @@ func east_walkable(at: Vector2i) -> bool:
 	if at.x<0 or at.x>=14 or at.y<0 or at.y>=9:return false
 	if str(east_data.floor[at.y])[at.x]=="~":return false
 	for o in objects:
-		var p=Vector2i(int(o.position[0]),int(o.position[1]));var shape=Vector2i(1,1)
-		if o.sprite!="actor":
-			var fp=o.get("footprint",[1,1]);shape=Vector2i(int(fp[0]),int(fp[1]));p.y-=shape.y-1
-		if Rect2i(p,shape).has_point(at):return false
+		if object_occupies(o,at):return false
 	return not scenery.any(func(d):return bool(d.get("blocking",true)) and d.rect.has_point(at))
 
 func _east_exit_allowed() -> bool:
@@ -695,18 +704,16 @@ func _east_environment_tint() -> Color:
 func _draw_east_floor(atlas: Texture2D) -> void:
 	var visible: Rect2=ui._visible_native_rect()
 	var tint=_east_environment_tint()
-	var environment: Dictionary=chapter2_environment.get("rooms",{}).get(room,{}) if ui.game.chapter==2 else {}
-	if ui.game.chapter==3:environment=chapter3_environment.get("rooms",{}).get(room,{})
-	if ui.game.chapter==4:environment=chapter4_environment.get("rooms",{}).get(room,{})
-	if ui.game.chapter==5:environment=chapter5_environment.get("rooms",{}).get(room,{})
-	var environment_atlas=chapter3_environment.get("atlas","") if ui.game.chapter==3 else environment.get("source_atlas",chapter2_environment.get("atlas",""))
-	if ui.game.chapter==4:environment_atlas=environment.get("source_atlas",chapter4_environment.get("atlas",""))
-	if ui.game.chapter==5:environment_atlas=chapter5_environment.get("atlas","")
+	var library: Dictionary={2:chapter2_environment,3:chapter3_environment,4:chapter4_environment,5:chapter5_environment}.get(ui.game.chapter,{})
+	var environment: Dictionary=library.get("rooms",{}).get(room,{})
+	var environment_atlas=environment.get("source_atlas",library.get("atlas",""))
 	var background=str(environment.get("background",east_data.get("biome_override","sea")))
 	for y in range(floori((visible.position.y-ORIGIN.y)/16),ceili((visible.end.y-ORIGIN.y)/16)):
 		for x in range(floori((visible.position.x-ORIGIN.x)/16),ceili((visible.end.x-ORIGIN.x)/16)):
 			var variant=posmod((x*73856093)^(y*19349663),4)
-			var id=int(ui.battle_pack.base[background][variant])
+			var outside=background
+			if environment.get("south_coast",false) and y>=10+int(x>=2 and x<=10)+int(x>=5 and x<=7):outside="sea"
+			var id=int(ui.battle_pack.base[outside][variant])
 			ui.draw_texture_rect_region(atlas,Rect2(Vector2(x,y)*16+ORIGIN,Vector2(16,16)),Rect2(id%32*16,id/32*16,16,16),tint*Color(float(environment.get("background_darkness",1.0)),float(environment.get("background_darkness",1.0)),float(environment.get("background_darkness",1.0))))
 	var patches: Array=environment.get("native_patches",[])
 	if not patches.is_empty():
@@ -912,12 +919,16 @@ func _east_action(key: String) -> void:
 		"east_finale":
 			if g.flags.get("chapter2_complete",false):g.mode="chapter_end";ui.view="chapter_end";return
 			if not g.stage_cleared(206):ui._notice("先护送船团通过断航古道");return
+			# 演出 D26：马丁下石阶回码头。教团守卫堵住入口。码头号角响，拖船抛缆，艾琳才打破封印。
+			# 骑士来报时，缆绳绷紧，岛民望向岸边，堤外已露出一排礁石。赫兰让骑士退开，传光台始终亮着。
+			# 两名守卫把艾琳押到台旁，露出腕上的绳结。停在 D00 相认之前，第三章直接续接伸手。
 			await L.say(self,L.join_groups("H27","D26",[0,1]),"east_finale")
 
 		"arrival_captain":
 			await L.say(self,L.lines("H27","广场"))
 
 		"arrival_altar":
+			# 实景 H27 可选查看：只让玩家认出七羽日冠。封印破碎的图留到守卫挡路、拖船收缆后。
 			await L.say(self,L.lines("H27","认出"))
 
 		_:

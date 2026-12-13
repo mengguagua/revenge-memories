@@ -926,11 +926,11 @@
     "aaaaaa,aaaaaab##bb#aab###b,aaaaa",
     "aaaaaa,aaaaaabbbbb#aabbbbb,aaaaa",
     "aaaaaa,,aaaaabbbbb,aabbbbbaaaaaa",
-    "aaaaaaa,aaaaa,,,,,,,,,,,,aaaaaaa",
-    "^^^^aaa,##aaa,,aaaaaaaa,,aaaaa~a",
-    "^^^^aaa##aa,,,,aaaaaaaa,,aaaa~~a",
-    "^^^^^aa##aa,,,,aaaaa,,,,,aa~~~~~",
-    "^^^^^aa,,,,,,aaaaaaa,,,,,aa~~~~~",
+    "aaaaaa,,aaaaa,,,,,,,,,,,,aaaaaaa",
+    "^^^^aa,,##aaa,,aaaaaaaa,,aaaaa~a",
+    "^^^^aa,##aa,,,,aaaaaaaa,,aaaa~~a",
+    "^^^^^a,##aa,,,,aaaaa,,,,,aa~~~~~",
+    "^^^^^a,,,,,,,aaaaaaa,,,,,aa~~~~~",
     "^^^^^^a,,,,,,,,,,,,,,,aaaa~~~~~~",
     "^^^^^^aaaa+,,,,,,,,,,,aaaa~~~~~~",
     "^^^^^^aaaaa,,aaaaaaaaaaaa~~~~~~~",
@@ -1493,8 +1493,8 @@
         40,
         42,
         41,
-        5367,
-        5373,
+        10,
+        5363,
         43,
         41,
         40,
@@ -1527,8 +1527,8 @@
         42,
         42,
         43,
-        41,
-        5352,
+        5437,
+        5460,
         42,
         40,
         41,
@@ -1561,8 +1561,8 @@
         41,
         40,
         41,
-        41,
-        5483,
+        8,
+        5445,
         43,
         42,
         42,
@@ -1595,7 +1595,7 @@
         40,
         43,
         40,
-        42,
+        5351,
         42,
         40,
         41,
@@ -1629,7 +1629,7 @@
         43,
         40,
         41,
-        42,
+        5352,
         40,
         42,
         40,
@@ -1663,8 +1663,8 @@
         42,
         43,
         40,
-        40,
-        5490,
+        5369,
+        5356,
         5361,
         5361,
         5360,
@@ -1698,7 +1698,7 @@
         42,
         43,
         42,
-        5522,
+        5525,
         5469,
         5466,
         5478,
@@ -3835,7 +3835,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "完整中央观测设备"
+      "purpose": "完整中央观测设备",
+      "terrain_label": "中央观测仪器"
     },
     {
       "name": "quay_warehouse",
@@ -3875,7 +3876,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "东楼记录室，南门朝抢救线"
+      "purpose": "东楼记录室，南门朝抢救线",
+      "terrain_label": "东楼记录室"
     },
     {
       "name": "coastal_keep",
@@ -4095,7 +4097,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "仪器货箱"
     },
     {
       "name": "grain_sacks",
@@ -4127,7 +4130,7 @@
       ]
     },
     {
-      "path": "res://assets/battlefield-0.3.0/modules/quay_warehouse.png",
+      "path": "res://assets/f25-gardens-20261130/ledger_house_western.png",
       "position": [
         352,
         208
@@ -4169,7 +4172,7 @@
       ]
     },
     {
-      "path": "res://assets/battle_tiles/modules/crates.png",
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
       "position": [
         128,
         288
@@ -6959,14 +6962,20 @@
         15,
         15
       ],
-      "label": "复制观测设备",
+      "label": "核对仪器读数",
       "adjacent": true,
       "sprite": "orders_case",
       "approach": [
         15,
         16
       ],
-      "completed_label": "已复制观测设备"
+      "completed_label": "读数已抄好",
+      "sprite_path": "res://assets/world_tiles/modules/observatory.png",
+      "sprite_offset": [
+        -8,
+        0
+      ],
+      "persistent_visual": true
     }
   ],
   "reinforcements": [],
@@ -6986,21 +6995,21 @@
       15
     ]
   ],
-  "goal": "保护东楼记录、复制设备，击败萨弥。",
-  "before": "萨弥：奉神令，烧掉东楼的记录。供用照旧，不准再让各地自行调节！／维瑟：里边的设备是我们一点点修出来的。把火把拿远些！／艾琳：东楼还有人。拦住拿火把的，别让他们进去！／技术员：飞枭傀儡在追搬记录的人。独眼傀儡留在楼前给守军治伤。／战场提示：先保护东楼记录，再到中央设备南面复制。",
-  "during": "萨弥半血或接近记录室：讨论地方控制；若诺娅在场，她主动承认曾泄露藏船处。",
-  "after": "信使：我在东楼等。记录核对完，就送去北境日塔。／旁白：战后整理出魔道戒，已收入本队行囊，可在部队整备中分配。",
+  "goal": "先保住东楼的观测记录，再到中央的仪器旁核对并抄下读数。击败萨弥。",
+  "before": "萨弥：奉神令，烧掉东楼的观测记录。／维瑟：萨弥大人，我的仪器还在楼里！／萨弥：当年有人照着那些记录改了装置。我亲眼看着邻村的灯一盏接一盏地灭了。你还想再试一次？／维瑟：把仪器搬上车！叫拿火把的离远些！／技术员：飞枭傀儡在追抱着原册的那个人！东楼门前还有独眼傀儡。／艾琳：别让他们进楼！原册一烧，北境日塔就没法停了。／战场提示：先保住东楼的观测记录，再到中央仪器的南面核对读数。／战场提示：焚毁兵第6回合出发。连续两次在门前点火会烧毁记录。／战场提示：东侧的隙行术师会用火球。从第 2 回合起，每隔三回合能移形到四格内的空地。移形后本次行动结束。",
+  "during": "艾琳：记录保住了。拿到中央那台仪器旁边，照着查一遍。",
+  "after": "信使：我在东楼等你们。跟原件对过，我就把副本送去北境日塔。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
   "visual_notes": [
     "盐原观测院分为南抄录住区、中央设备台、东楼记录室和北值守楼，露盐地与小块铺石台面交错，岩脊与旧塔刻出院落边界。",
     "东侧抢救线从部署区直抵记录楼南门；中央主道较短但会接触萨弥前的守军，西岩脊维护路较窄且更长，可从侧面接近北庭。",
-    "东楼对象与唯一南门操作格、burn_target完整对应；仍须先保护记录，再在观测设备南面复制。第5回合预告、第6回合出发及连续两次点火焚毁的规则保持。"
+    "东楼南门是焚毁兵要去的地方。第 5 回合预告，第 6 回合出发。第一次到门前时跟拍焚毁兵，连续两次点火后记录才会烧毁。保护好原册再去中央仪器旁核对。"
   ],
   "tactical_notes": [
-    "先到东楼记录室南门保护记录，再到中央设备南面复制。东侧道路可较快抵达记录室。",
-    "焚毁兵第6回合出发，第5回合会预警。须在门前连续点火两次才烧毁记录，及时截住或抢先保护。"
+    "先到东楼记录室南门保住记录，再到中央仪器南面核对读数。走东边的路能更快到达记录室。",
+    "第 5 回合会有警告，第 6 回合焚毁兵出发。连续两次在门前点火才会烧掉记录。赶在他前面取走记录，或在路上拦住他。"
   ],
   "burn_target": [
     23,
@@ -7025,11 +7034,11 @@
     "aaaaaa,aaaaaabbbbbaaabbbbb,aaaaa",
     "aaaaaa,aaaaaabbbbbaaabbbbb,aaaaa",
     "aaaaaa,,aaaaabbbbb,aabbbbbaaaaaa",
-    "aaaaaaa,aaaaa,,,,,,,,,,,,aaaaaaa",
-    "^^^^aaa,aaaaa,,aaaaaaaa,,aaaaa~a",
-    "^^^^aaaaaaa,,,,aaaaaaaa,,aaaa~~a",
-    "^^^^^aaaaaa,,,,aaaaa,,,,,aa~~~~~",
-    "^^^^^aa,,,,,,aaaaaaa,,,,,aa~~~~~",
+    "aaaaaa,,aaaaa,,,,,,,,,,,,aaaaaaa",
+    "^^^^aa,,aaaaa,,aaaaaaaa,,aaaaa~a",
+    "^^^^aa,aaaa,,,,aaaaaaaa,,aaaa~~a",
+    "^^^^^a,aaaa,,,,aaaaa,,,,,aa~~~~~",
+    "^^^^^a,,,,,,,aaaaaaa,,,,,aa~~~~~",
     "^^^^^^a,,,,,,,,,,,,,,,aaaa~~~~~~",
     "^^^^^^aaaa+,,,,,,,,,,,aaaa~~~~~~",
     "^^^^^^aaaaa,,aaaaaaaaaaaa~~~~~~~",
@@ -7140,11 +7149,11 @@
         ],
         [
           7,
-          16
+          21
         ],
         [
           6,
-          15
+          21
         ],
         [
           6,
@@ -7152,14 +7161,14 @@
         ],
         [
           9,
-          9
+          10
         ],
         [
           9,
           6
         ],
         [
-          15,
+          17,
           6
         ],
         [
@@ -7221,6 +7230,6 @@
     "geometry_and_rules_unchanged": true
   },
   "enemy_role_hint": "地方技术员：东侧的隙行术师会火球。从第2回合起，每隔三回合可短移至四格内；移形占满这次行动，下一轮才会攻击。",
-  "dialogue_revision": "2026-11-07",
+  "dialogue_revision": "2026-12-12",
   "mechanical_revision": "story-20261107"
 }

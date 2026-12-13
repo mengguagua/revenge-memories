@@ -12,6 +12,9 @@ static func data() -> Dictionary:
 static func award_clear(game, stage: int, announce: bool = true) -> void:
 	Armaments.award_clear(game,stage,announce)
 	Knockback.award_clear(game,stage,announce)
+	# 黑钟村的银弓只随取回的名册交付。回到据点或读取旧档补发时，
+	# 单凭过关记录无法确定名册还在。已经入手的装备保留原状。
+	if stage == 411 and not game.flags.get("S41_register_saved", false): return
 	var rewards: Array = data().clear_rewards.get(str(stage), [])
 	var taken: Dictionary = game.flags.get("equipment_clear_rewards", {})
 	if rewards.is_empty() or taken.get(str(stage), false): return

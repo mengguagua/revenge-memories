@@ -2693,24 +2693,24 @@
         null,
         484,
         null,
-        null,
-        null,
-        484,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
+        411,
         null,
         484,
         null,
         null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        484,
+        null,
+        496,
         null,
         484,
         null,
@@ -3930,7 +3930,8 @@
       "logic": "#",
       "walk_through_cells": [],
       "runtime_prop": true,
-      "purpose": "值守院器材"
+      "purpose": "值守院器材",
+      "terrain_label": "看守货箱"
     }
   ],
   "art_props": [
@@ -3991,7 +3992,7 @@
       ]
     },
     {
-      "path": "res://assets/battle_tiles/modules/crates.png",
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
       "position": [
         320,
         160
@@ -7013,7 +7014,7 @@
         8,
         8
       ],
-      "label": "收回西房军印",
+      "label": "取回西屋军印",
       "adjacent": true,
       "sprite": "jail_door",
       "opens": [
@@ -7035,6 +7036,17 @@
             1,
             2
           ]
+        },
+        {
+          "position": [
+            8,
+            6
+          ],
+          "base_tile": 5506,
+          "clear_layers": [
+            1,
+            2
+          ]
         }
       ],
       "completed_label": "军印已收回",
@@ -7047,7 +7059,7 @@
         25,
         8
       ],
-      "label": "取东房押送底册",
+      "label": "取东屋押送底册",
       "adjacent": true,
       "sprite": "jail_door",
       "opens": [
@@ -7065,6 +7077,17 @@
             8
           ],
           "base_tile": 20,
+          "clear_layers": [
+            1,
+            2
+          ]
+        },
+        {
+          "position": [
+            25,
+            6
+          ],
+          "base_tile": 5512,
           "clear_layers": [
             1,
             2
@@ -7093,9 +7116,9 @@
     ]
   ],
   "goal": "取回西房军印。蕾娜可让一名旧部作证；无人作证时，取东房底册并击败狱卒首领。",
-  "before": "蕾娜：是我的印。可上个月我就离营了，这张单子是昨天盖的。／狱卒首领：印是营里的。人走了，差事还得办。／蕾娜：那你为什么不签自己的名字？把印交出来。",
-  "during": "蕾娜：你替我送过军印。昨天是谁叫你拿出来的？／旧部：是首领。村里人问起，我当面说。把印拿走吧。",
-  "after": "村民：把那张押送单也带上。我得回去给我娘看，她还以为明早就得送我走。",
+  "before": "蕾娜：你们还在用我的印？我早就离营了，这张押送单怎么还署我的名字？／狱卒首领：村里只认你的印。换了我的名字，他们还肯来吗？／蕾娜：那就签你自己的名字。把印还我。／狱卒首领：关门！谁也不许进来！／战场提示：取回西房军印。让蕾娜走到一名枪兵身旁，请他作证。无人作证时，另取东房底册并击败狱卒首领。",
+  "during": "蕾娜：你从前替我保管过这枚印。这回是谁让你拿出来的？／旧部：蕾娜大人，是狱卒首领叫我取的印。我愿意跟您回村，当面作证。",
+  "after": "村民：那张押送单还给我吧。我娘还在给我收拾行李呢，我这就回去告诉她。",
   "optional": true,
   "event_boats": [],
   "clear_training_exp": 20,
@@ -7104,7 +7127,7 @@
   ],
   "tactical_notes": [
     "取回西房军印。蕾娜可让一名旧部作证；无人作证时，取东房底册并击败狱卒首领。",
-    "蕾娜与非首领枪兵邻接可交涉。其余队伍照样能凭军印和底册作证。"
+    "蕾娜在场时，让她走到一名枪兵身旁，请他回村作证。狱卒首领不会答应。没有人作证，就去东屋找押送底册。"
   ],
   "visual_ground": [
     "..............................",
@@ -7268,11 +7291,11 @@
         ],
         [
           18,
-          5
+          6
         ],
         [
           21,
-          5
+          6
         ],
         [
           21,
@@ -7458,7 +7481,7 @@
     "conclusion": "日返后山村的草地、土道与室内牢室石地保持；两栋积雪房舍改同尺寸无雪家屋。",
     "geometry_and_rules_unchanged": true
   },
-  "dialogue_revision": "2026-11-20",
+  "dialogue_revision": "2026-12-12",
   "objective_revision": 2,
   "retired_npcs": [
     "family0",

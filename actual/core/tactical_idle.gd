@@ -23,5 +23,6 @@ static func sprite(original:Dictionary,actor:Dictionary,clock:float)->Dictionary
 	art.tile_origin=[foot_x/density-8,float(pose.bottom)/density-16]
 	art.anchor=[foot_x/density,float(pose.bottom)/density]
 	if art.has("ground_shadow"):art.ground_shadow.offset=[0,-float(art.ground_shadow.size[1])/2]
-	art.idle_alignment={"frame":frame,"facing":target,"foot":[8,16],"source_bounds":pose.bounds}
+	var bounds: Array = Reviewed.style(art.path).get("bounds",[])
+	art.idle_alignment={"frame":frame,"facing":target,"foot":[8,16],"source_bounds":bounds[frame] if frame < bounds.size() else pose.bounds}
 	return art

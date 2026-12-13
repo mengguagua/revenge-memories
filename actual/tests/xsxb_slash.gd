@@ -1,6 +1,7 @@
 extends SceneTree
 const FX=preload("res://core/xsxb_slash.gd")
 const Programs=preload("res://core/animation_programs.gd")
+const Reviewed=preload("res://core/reviewed_animations.gd")
 const Review=preload("res://core/reviewed_battle_fx.gd")
 var checks=0
 var errors=[]
@@ -35,19 +36,20 @@ func run():
 			var at=float(fx.onsets[phase])
 			check(not fx.phase_sample(phase,at+.10).is_empty(),"readable blade lasts at least 100ms "+str(job.id)+" "+str(phase))
 			check(fx.phase_sample(phase,at+float(cfg.fade_end)+.01).is_empty(),"clean tail ending "+str(job.id)+" "+str(phase))
-		var art_key="23_ally" if expected=="blue" else "eileen_promoted" if expected=="red" else "10_enemy" if job.actor.side=="enemy" else "10_ally"
-		var graphic:Dictionary=Programs.metadata("reviewed").battle[art_key]
+		# Use the same anchor override as the on-screen actor, including promoted Hunapu.
+		var graphic:Dictionary=Reviewed.battle_art(job.actor)
+		check(str(job.program) in graphic.reviewed_variants.values(),"runtime body "+str(job.id))
 		var left=job.actor.side=="enemy"
 		var origin=Vector2(64 if left else 176,128)
 		var endpoints=[
-			[Vector2(92.75,111),Vector2(73.25,111)],
-			[Vector2(118.75,97.25),Vector2(134.75,85)]
+			[Vector2(92.75,107),Vector2(73.25,107)],
+			[Vector2(118.75,93.25),Vector2(134.75,81)]
 		] if expected=="blue" else [
-			[Vector2(99.25,124),Vector2(84.5,126)],
-			[Vector2(99.25,124),Vector2(84.5,126)]
+			[Vector2(99.25,123),Vector2(84.5,125)],
+			[Vector2(99.25,123),Vector2(84.5,125)]
 		] if expected=="red" else [
-			[Vector2(151.75,120.5) if left else Vector2(104.25,120.5),Vector2(177.25,124) if left else Vector2(78.75,124)],
-			[Vector2(151.75,120.5) if left else Vector2(104.25,120.5),Vector2(177.25,124) if left else Vector2(78.75,124)]
+			[Vector2(151.75,119.5) if left else Vector2(104.25,119.5),Vector2(177.25,123) if left else Vector2(78.75,123)],
+			[Vector2(151.75,119.5) if left else Vector2(104.25,119.5),Vector2(177.25,123) if left else Vector2(78.75,123)]
 		]
 		for phase in range(2):
 			for source_frame in [3,7,12]:

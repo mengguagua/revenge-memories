@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>蕾娜 · 休息室 | 3D 环视</title>
+  <link rel="stylesheet" href="view.css">
+  <script defer src="view.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>蕾娜 <span id="view-status" aria-live="polite">休息室</span></h1>
+      <a class="download" href="lena.blend" aria-label="下载新版 Blender 模型" download>新版模型 <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <section id="turntable" data-theme="day" data-mode="body" data-costume="home" aria-label="蕾娜 3D 环视">
+      <div class="toolbar">
+        <div class="switch" role="group" aria-label="观察部位">
+          <button data-mode="body" aria-pressed="true">全身</button>
+          <button data-mode="bust" aria-pressed="false">半身</button>
+          <button data-mode="head" aria-pressed="false">头部</button>
+        </div>
+        <div class="switch costume" role="group" aria-label="服装显示">
+          <button data-costume="home" aria-pressed="true">居家装</button>
+          <button data-costume="base" aria-pressed="false">无衣素体</button>
+        </div>
+        <div class="options">
+          <div class="scale" role="group" aria-label="缩放">
+            <button id="smaller" aria-label="缩小" disabled>−</button>
+            <button id="size" aria-label="恢复原始大小">100%</button>
+            <button id="larger" aria-label="放大">＋</button>
+          </div>
+          <button id="shade" aria-pressed="false">深色底</button>
+          <button id="compare" aria-pressed="false">查看上版</button>
+        </div>
+      </div>
+      <div class="layout">
+        <div class="stage" id="viewer" role="group" tabindex="0" aria-label="左右拖动或用方向键旋转，空格播放或暂停，Home 键回到主视">
+          <div id="subject">
+            <img id="hero" alt="蕾娜全身，345 度" src="views/body/069.webp" fetchpriority="high" draggable="false">
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="transport">
+            <button id="auto" class="accent" aria-pressed="false">自动环视</button>
+            <button id="previous" class="arrow" aria-label="左转五度">‹</button>
+            <input id="angle" type="range" min="0" max="71" step="1" value="69" aria-label="环视角度" aria-valuetext="345 度">
+            <button id="next" class="arrow" aria-label="右转五度">›</button>
+            <output for="angle" id="degrees">345°</output>
+          </div>
+          <div class="angles" role="group" aria-label="常用视角">
+            <button data-frame="69" aria-pressed="true">主视</button>
+            <button data-frame="0" aria-pressed="false">正面</button>
+            <button data-frame="18" aria-pressed="false">左侧</button>
+            <button data-frame="36" aria-pressed="false">背面</button>
+            <button data-frame="54" aria-pressed="false">右侧</button>
+            <span id="hint">左右拖动旋转</span>
+          </div>
+          <p id="notice" role="status" hidden>这个角度暂时无法加载，请重新选择视角。</p>
+        </div>
+
+        <aside>
+          <button class="stage" id="detail" aria-label="放大查看头部">
+            <img id="alternate" src="views/head/069.webp" alt="同角度头部近景" draggable="false">
+            <span id="detail-label">头部近景　↗</span>
+          </button>
+          <div class="originals">
+            <h2>角色原画</h2>
+            <div class="references">
+              <a href="../lena-standing.webp" target="_blank" rel="noopener">
+                <img src="../lena-standing.webp" alt="蕾娜休息室全身原画">全身
+              </a>
+              <a href="../inochi/layers/bust.webp" target="_blank" rel="noopener">
+                <img src="../inochi/layers/bust.webp" alt="蕾娜休息室半身原画">半身
+              </a>
+              <a href="../portrait.png" target="_blank" rel="noopener">
+                <img class="pixel" src="../portrait.png" alt="蕾娜游戏像素肖像">游戏肖像
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

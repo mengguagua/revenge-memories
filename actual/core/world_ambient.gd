@@ -15,6 +15,29 @@ func mask_for(cells:Dictionary,cell:Vector2i)->int:
 		if not (mask&int(p[1]) and mask&int(p[2])):mask&=~int(p[0])
 	return mask
 
+# The road layer and world graph stay intact as the snow retreats from the west.
+func _thaw_edge(visual:Dictionary, props:Array) -> void:
+	if visual.has("node_climates"):return
+	var line := [46,46,46,45,45,44,44,44,45,45,46,46,45,45,44,44,44,45,45,46,46,45,44,44,45]
+	var snow := {}
+	for x in range(2,line.size()):
+		for y in range(line[x],48):
+			if visual.ground[y][x] != "sea":snow[Vector2i(x,y)] = true
+	var edge = tiles.families.filter(func(f):return f.name=="snow_edge")[0].tiles_by_mask
+	for p in snow:
+		if p.y>=46 or p.x==2:continue
+		var mask = mask_for(snow,p)
+		reef_cache.layers[0][p.y][p.x]=tiles.base_tiles.grass[posmod(p.x*3+p.y,4)]
+		reef_cache.layers[1][p.y][p.x]=edge[str(mask)]
+		var road=visual.layers[3][p.y][p.x]
+		if road!=null and road in tiles.roads.grass.values():
+			var direction=tiles.roads.grass.find_key(road)
+			reef_cache.layers[3][p.y][p.x]=tiles.roads.snow[direction]
+	for prop in props:
+		var cell = Vector2i(int(prop.position[0])/16,int(prop.position[1])/16)
+		if snow.has(cell) and str(prop.key).begins_with("pine_"):
+			prop.key=str(prop.key).replace("pine_","snow_")
+
 func reef_visual(visual:Dictionary,world:Dictionary)->Dictionary:
 	var key=str(visual.atlas)+str(visual.layers[0].hash())
 	if key==reef_key:return reef_cache
@@ -43,6 +66,7 @@ func reef_visual(visual:Dictionary,world:Dictionary)->Dictionary:
 		reef_cache.layers[1][y][x]=int(coast[str(mask_for(island,cell))])
 		reef_cache.layers[2][y][x]=int(sand[str(mask_for(sand_cells,cell))]) if sand_cells.has(cell) else null
 	var props=visual.get("natural_props",[]).duplicate(true)
+	_thaw_edge(visual,props)
 	for p in [[38,44],[45,43],[44,48]]:
 		props.append({"key":"outcrop","position":[p[0]*16,p[1]*16],"size":[32,24],"flip":p[0]%2==0})
 	for p in [[39,47],[46,46],[42,42]]:props.append({"key":"boulder","position":[p[0]*16,p[1]*16],"size":[16,16]})

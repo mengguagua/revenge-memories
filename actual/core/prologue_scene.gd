@@ -104,6 +104,9 @@ func _finish() -> void:
 	ui.game.flags.prologue_done=true;ui.game.world_node=1;ui.hub_controller.enter_room("H01")
 
 func reprise() -> void:
+	# 演出 D31：从 D00 伸手停点续接。神借传光台显现，实体仍在神宫。
+	# 艾琳先拿出禁航令，再对照军港航灯记录与各岛日照日期；调光去向等神答复才揭示。
+	# 雷蒙下令后，西街两辆粮车被赶出西门，推车的居民被押进院子。码头的士兵赶去接管船只。
 	resume_reprise()
 	await ui.play_pages(ui.game.campaign.scenes.D31,"hub","third_prologue")
 
@@ -181,7 +184,7 @@ func draw_plaza(cinematic:bool) -> void:
 	var direction="up" if hub.facing.y<0 else "left" if hub.facing.x<0 else "right" if hub.facing.x>0 else "down"
 	var travel_frame=_hero("hunapu",hub.render_position+ORIGIN+Vector2(8,16),direction,hub.motion_left>0)
 	for object in hub.objects:
-		if ui.game.hub_position+hub.facing==Vector2i(object.position[0],object.position[1]):ui._draw_indicator("down",ORIGIN+Vector2(object.position[0],object.position[1])*16+Vector2(4,-8))
+		if hub.object_occupies(object,ui.game.hub_position+hub.facing):ui._draw_indicator("down",ORIGIN+Vector2(object.position[0],object.position[1])*16+Vector2(4,-8))
 	audit={"kind":"prepared_plaza","captive":true,"guard_count":3,"refugees":3,"snow_edges":true,"korlan_flag_raised":false,"map_body_height":16,"guard_profile":str(guard_art.reviewed_profile),"hero_walking":hub.motion_left>0,"hero_travel_frame":travel_frame}
 
 func _kind() -> String:

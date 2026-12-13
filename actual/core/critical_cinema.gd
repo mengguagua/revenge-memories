@@ -204,6 +204,12 @@ static func cutin_text_layout(scene_tick:float,width:float)->Vector2:
 	var leave := smoothstep(49.0,55.0,scene_tick)
 	return Vector2(160.0-18.0*(1.0-enter)-12.0*leave-width*.5,enter*(1.0-leave))
 
+func _replace_scene_rects(frame:int,replace:bool)->bool:
+	if not replace or elapsed<2.65:return false
+	# The two bow FX recipes replace only the impact. Their arrows and the
+	# close-up are pixel runs in the original 30 fps scene, not sprite layers.
+	return spec.weapon!="弓" or float(frame)/float(program.fps)>=float(spec.hit)
+
 func _draw_scene(origin:Vector2,scale:float,opacity:float)->void:
 	var ui=_ui();var bg=ui._tex(str(data().backgrounds[background_key]));var pan=-(elapsed-3.8)*12. if spec.weapon=="弓" and elapsed>3.8 and elapsed<float(spec.hit) else 0.
 	var upright := Transform2D(0.0,origin).scaled_local(Vector2.ONE*scale)
@@ -221,6 +227,7 @@ func _draw_scene(origin:Vector2,scale:float,opacity:float)->void:
 	var frame := clampi(floori(scene_tick),0,program.frames.size()-1)
 	var staged := _fx.actor_pose()
 	var replace := _fx.replaces_native()
+	var replace_rects := _replace_scene_rects(frame,replace)
 	var target := Vector2(502,290)
 	_fx.draw_layer(ui,"back",FIELD,opacity)
 	var ops: Array = program.frames[frame]
@@ -228,7 +235,7 @@ func _draw_scene(origin:Vector2,scale:float,opacity:float)->void:
 		var op: Array = ops[index]
 		match int(op[0]):
 			0:
-				if replace and index>0 and elapsed>=2.65 and (
+				if replace_rects and index>0 and (
 					(float(op[2])>=39.0 and float(op[2])<316.0)
 					or (float(op[3])>=628.0 and float(op[4])>=345.0)):
 					continue

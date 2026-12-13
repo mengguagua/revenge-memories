@@ -888,8 +888,8 @@
         4,
         4,
         4,
-        7,
-        5260,
+        5301,
+        5314,
         4,
         4,
         4
@@ -919,9 +919,9 @@
         5275,
         5276,
         5279,
-        5280,
-        5,
-        5263,
+        5279,
+        5304,
+        5293,
         6,
         7,
         5
@@ -951,9 +951,9 @@
         5286,
         5288,
         5289,
-        5294,
-        5,
-        5263,
+        5290,
+        5291,
+        5292,
         7,
         4,
         6
@@ -983,9 +983,9 @@
         5307,
         5291,
         5289,
-        5311,
-        5279,
-        5315,
+        5289,
+        5290,
+        5295,
         6,
         6,
         5
@@ -3163,7 +3163,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "西南居民接应医舍"
+      "purpose": "西南居民接应医舍",
+      "terrain_label": "村医诊所"
     },
     {
       "name": "grain_wagon",
@@ -3187,10 +3188,11 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "坡脚车场"
+      "purpose": "坡脚车场",
+      "terrain_label": "粮车"
     },
     {
-      "name": "grain_sacks",
+      "name": "crates",
       "origin": [
         21,
         7
@@ -3207,7 +3209,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货箱"
     },
     {
       "name": "crates",
@@ -3227,7 +3230,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货箱"
     },
     {
       "name": "camp_palisade",
@@ -5631,12 +5635,16 @@
         ]
       ],
       "adjacent": true,
-      "door_visual": "native_building_art",
+      "door_visual": "custom_facade",
       "show_indicator": false,
       "optional": true,
       "dialogue": "仓吏：这些天，士兵来要粮，一次比一次多。",
       "reward_item": 48,
-      "building": "hill_granary"
+      "building": "hill_granary",
+      "dialogue_marker_offset": [
+        2,
+        -19
+      ]
     }
   ],
   "reinforcements": [],
@@ -7578,7 +7586,7 @@
       ]
     },
     {
-      "path": "res://assets/battle_tiles/modules/grain_sacks.png",
+      "path": "res://assets/battle_tiles/modules/crates.png",
       "position": [
         336,
         112
@@ -7672,9 +7680,9 @@
     "..........................ppp.",
     "..........................p...",
     "..........................p...",
-    "..................p.......p...",
-    "................ppppppppp.p...",
-    "................p....pppp.p...",
+    "..................p......pp...",
+    "................ppppppppppp...",
+    "................p....pppppp...",
     "..........ppppppp...ppppppp...",
     "..........p.........ppppppp...",
     "..........p.........ppppppp...",

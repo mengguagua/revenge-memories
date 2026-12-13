@@ -21,6 +21,8 @@ static func name_at(stage:Dictionary,cell:Vector2i)->String:
 	if not visit.is_empty():return str(visit.get("name_zh",str(visit.label).trim_prefix("访问")))
 	for module in stage.get("art_modules",[]):
 		if not module.get("cells",[]).any(func(p):return cell==Vector2i(p[0],p[1])):continue
+		if module.get("logic","")=="inherits_ground" or [cell.x,cell.y] in module.get("walk_through_cells",[]):continue
+		if not str(module.get("terrain_label","")).is_empty():return str(module.terrain_label)
 		return str({"command_pavilion":"封闭军帐","grain_store":"封闭粮料库","hill_granary":"封闭粮仓","barracks":"封闭兵营","coastal_keep":"堡垒墙体","captain_cabin":"封闭船舱","snow_cottage":"封闭村舍","village_clinic":"封闭房屋","quay_warehouse":"封闭港仓","harbor_house":"港区房屋","ruined_watchtower":"废弃瞭望塔"}.get(str(module.name),""))
 	return ""
 static func props(stage:Dictionary)->Array:

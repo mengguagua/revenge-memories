@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复仇与回忆 · 全地图前后对照</title>
+<style>
+:root{color-scheme:dark;--bg:#101e25;--surface:#192e37;--raise:#213b46;--ink:#f1f1e8;--muted:#b2c6ca;--gold:#f1d39f;--mint:#91d5c1;--dim:#37525c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif}
+h1,h2,p,figure,fieldset{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,select,summary,input[type=range]{cursor:pointer}
+button,select{appearance:none;border:0;min-height:42px;padding:9px 16px;border-radius:9px;background:var(--raise);font-weight:600;line-height:1.55}
+button:hover,select:hover{background:#31505a}
+button[aria-pressed=true]{color:#16292f;background:var(--gold);box-shadow:0 3px 10px #0a1a2344}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:0;box-shadow:0 0 4px 3px #f4d09268,0 0 15px 4px #ffd98b2f}
+button:active{transform:translateY(1px)}
+[hidden]{display:none!important}
+.shell{max-width:1570px;margin:auto;padding:0 clamp(15px,3vw,48px) 36px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:25px 0 22px}
+h1{font-size:clamp(22px,2.1vw,32px);font-weight:700;line-height:1.4;letter-spacing:.04em}
+h1 span{font-size:14px;color:var(--mint);display:block;font-weight:550;letter-spacing:.18em;margin-bottom:4px}
+.small{font-size:14px;color:var(--muted)}
+.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#types{background:#0b171e;padding:5px;border-radius:13px}
+#types button{background:transparent;font-size:15px;color:var(--muted)}
+#types button[aria-pressed=true]{color:var(--ink);background:#35545d}
+#types button span{margin-left:6px;font-size:13px;font-weight:500;color:var(--mint)}
+#types button:hover{color:white}
+#chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:var(--surface);padding:7px;border-radius:12px}
+#chapters button:not([aria-pressed=true]){background:transparent;color:var(--muted)}
+#chapters button:hover:not([aria-pressed=true]){background:var(--raise);color:var(--ink)}
+.workspace{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start;margin-top:22px}
+aside{background:var(--surface);border-radius:14px;padding:12px;display:grid;gap:12px;position:sticky;top:12px;min-width:0}
+.search{padding:0 12px;height:43px;width:100%;font-size:14px;background:#10232c;border-radius:8px;border:0}
+.search::placeholder{color:#96acb2}
+#maps{display:grid;gap:5px;max-height:calc(100dvh - 241px);min-height:52px;overflow:auto;scrollbar-width:thin;scrollbar-color:#58757c transparent;padding:4px}
+#maps button{background:transparent;font-size:14px;font-weight:500;padding:10px;display:flex;align-items:center;gap:10px;text-align:left;line-height:1.45}
+#maps button:hover{background:#254550}
+#maps button[aria-pressed=true]{background:#365660;color:#fff;box-shadow:0 3px 8px #0a1b2133}
+#maps b{flex:none;color:var(--mint);font-size:13px;letter-spacing:.02em;min-width:32px;font-family:ui-monospace,Menlo,monospace}
+#maps button[aria-pressed=true] b{color:var(--gold)}
+#no-results{padding:4px 8px 10px;line-height:1.7}
+#viewer{min-width:0}
+.heading,.toolbar,.legend,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.heading{margin:1px 0 9px}
+h2{font-size:clamp(22px,2vw,30px);line-height:1.4;overflow-wrap:anywhere}
+#current-code{color:var(--gold);font:650 0.86em ui-monospace,Menlo,monospace;margin-right:12px}
+.arrows button,.toolbar button,.zoom,.close{font-size:14px}
+#note{font-size:16px;max-width:68em;line-height:1.8;color:#d7e5e4}
+#guard-detail{display:inline-block;color:var(--mint);font-size:15px;text-underline-offset:4px;padding:5px 0;border-radius:4px}
+.toolbar{margin:17px 0 12px}
+#mode{border-radius:12px;background:#0c1a21;gap:3px;padding:4px}
+#mode button{background:none;min-height:38px;padding:8px 14px;color:var(--muted)}
+#mode button[aria-pressed=true],#cost[aria-pressed=true]{background:#3b5962;color:#fff}
+#cost{color:var(--mint)}
+#states{margin:0 0 13px}
+#states button{font-size:14px;padding:8px 12px}
+#states::before{content:"修改后进度";font-size:14px;color:var(--mint);margin-right:5px}
+#compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+figure{overflow:hidden;border-radius:13px;background:var(--surface)}
+figcaption{font-weight:600;font-size:15px;letter-spacing:.03em;color:var(--muted);text-align:center;padding:12px}
+.new figcaption{color:var(--mint);background:#21443f}
+.frame{width:100%;position:relative;line-height:0;overflow:hidden;isolation:isolate;background:#0d191f}
+.frame img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.frame canvas{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;image-rendering:pixelated}
+#compare[data-mode=single],#compare[data-mode=wipe]{grid-template-columns:minmax(0,1fr);max-width:960px;margin-inline:auto}
+#compare[data-mode=single] #old,#compare[data-mode=wipe] #old{display:none}
+#wipe-old{position:absolute;inset:0;pointer-events:none}
+#boundary{position:absolute;top:0;bottom:0;width:2px;background:#fffbec;box-shadow:0 0 6px #101d24;pointer-events:none}
+#drag{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
+#grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#112831ee;color:white;font-weight:700;line-height:1;pointer-events:none;box-shadow:0 2px 8px #101d2466}
+#wipe:focus-within #grip{box-shadow:0 0 12px 6px #fff2a8}
+.legend{padding:12px 0 7px;color:var(--muted);font-size:14px}
+#cost-key{display:flex;flex-wrap:wrap;align-items:center;gap:9px 15px}
+#cost-key span{display:inline-flex;align-items:center;gap:7px}
+i{width:11px;height:11px;border-radius:3px;display:inline-block;background:var(--c)}
+#probe{background:var(--surface);padding:10px 15px;border-radius:8px;color:var(--gold);font-size:14px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
+.goal{margin-top:12px;display:flex;align-items:baseline;gap:16px;padding:15px 18px;background:var(--surface);border-radius:10px;color:#d9e5e6;font-size:15px}
+.goal strong{flex-shrink:0;font-weight:600;color:var(--gold)}
+footer{margin-top:28px;gap:8px 24px;color:var(--muted);font-size:13px}
+details{max-width:960px}
+summary{color:var(--mint);line-height:2.5;width:fit-content;border-radius:5px}
+details p{margin:5px 0}
+dialog{border:0;padding:0;background:#101f27;color:var(--ink);width:min(1500px,97vw);height:min(93dvh,1400px);border-radius:14px;overflow:hidden;box-shadow:0 20px 65px #0008}
+dialog::backdrop{background:#030a10df}
+#zoom-bar{display:flex;align-items:center;padding:12px 16px;flex-wrap:wrap;justify-content:space-between;gap:10px}
+#zoom-bar button{font-size:14px;padding:9px 14px}
+#zoom-box{display:flex;flex-direction:column;height:100%}
+#zoom-scroll{overflow:auto;flex:1;background:#08151c}
+#zoom-image{display:block;margin:auto;image-rendering:pixelated;max-width:none}
+#zoom-scroll.fit{display:flex}
+#zoom-scroll.fit #zoom-image{width:100%;height:100%;object-fit:contain}
+@media(max-width:1050px){.workspace{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:12px}aside{display:flex;align-items:center;padding:8px;gap:8px;position:static}.search{width:154px;flex:none}#maps{display:flex;overflow-x:auto;min-height:0;padding:4px}#maps button{flex:none;white-space:nowrap}#maps b{min-width:0}#no-results{padding:4px}header{padding:18px 0;gap:12px}}
+@media(max-width:720px){header{display:grid;grid-template-columns:1fr;text-align:center}h1 span{font-size:12px}#types{display:grid;grid-template-columns:1fr 1fr}#types button{font-size:14px;padding:9px 5px}#chapters{gap:2px;padding:4px}#chapters button{font-size:14px;padding:9px 1px}aside{display:block}.search{width:100%;height:39px;margin-bottom:5px}.heading{gap:12px}.arrows{gap:5px}.arrows button{padding:7px 11px}#compare{grid-template-columns:minmax(0,1fr)}.goal{display:grid;gap:5px;padding:13px 15px}#note{font-size:15px}.toolbar{gap:8px}#mode button{padding:8px 11px}.legend{line-height:1.6}.small{font-size:13px}.toolbar button{padding:8px 12px}#zoom-bar{justify-content:center;font-size:14px}#zoom-bar button{padding:8px 12px}#zoom-bar .actions{justify-content:center}}
+</style>
+<script src="maps.js"></script>
+</head>
+<body>
+<main class="shell">
+<header>
+<h1><span>复仇与回忆</span>全地图前后对照</h1>
+<nav id="types" class="actions" aria-label="地图类型"></nav>
+</header>
+<nav id="chapters" aria-label="章节"></nav>
+<div class="workspace">
+<aside>
+<input id="search" class="search" type="search" placeholder="搜索编号或地点" aria-label="在所有章节中搜索地图">
+<nav id="maps" aria-label="地图目录"></nav>
+<p id="no-results" hidden class="small">没有匹配的地图，请换个编号或地点。</p>
+</aside>
+<section id="viewer">
+<div class="heading">
+<h2 aria-live="polite"><span id="current-code"></span><span id="title"></span></h2>
+<div class="arrows actions"><button id="prev">‹ 上一张</button><button id="next">下一张 ›</button></div>
+</div>
+<p id="note"></p>
+<a id="guard-detail" href="H27.html" hidden>查看守卫局部对照与交谈画面 ↗</a>
+<div class="toolbar">
+<div id="mode" class="actions" role="group" aria-label="对比方式">
+<button data-mode="pair" aria-pressed="true">前后并排</button><button data-mode="wipe" aria-pressed="false">滑动对照</button><button data-mode="single" aria-pressed="false">只看修改后</button>
+</div>
+<div class="actions"><button id="cost" aria-pressed="false">步行地形</button><button class="zoom" id="zoom">放大查看</button></div>
+</div>
+<div class="actions" id="states" role="group" aria-label="修改后进度" hidden></div>
+<div id="compare" data-mode="pair">
+<figure id="old">
+<figcaption>修改前</figcaption>
+<div class="frame" data-side="old"><img id="before" alt="修改前"><canvas hidden></canvas></div>
+</figure>
+<figure class="new">
+<figcaption id="after-caption">修改后</figcaption>
+<div class="frame" data-side="now">
+<img id="after" alt="修改后"><canvas hidden></canvas>
+<div id="wipe" hidden>
+<img alt="" id="wipe-old"><div id="boundary"><span id="grip">↔</span></div>
+<input id="drag" type="range" min="0" max="100" value="50" aria-label="调整左侧旧图与右侧新图的分界">
+</div>
+</div>
+</figure>
+</div>
+<div class="legend">
+<div id="cost-key" hidden><span><i style="--c:#7ed7be"></i>消耗 1</span><span><i style="--c:#efbe66"></i>消耗 2 或更多</span><span><i style="--c:#b56175"></i>步兵无法通行</span></div>
+<span id="size" class="small"></span>
+</div>
+<div id="probe" hidden></div>
+<div class="goal" id="goal-row"><strong>关卡目标</strong><p id="goal"></p></div>
+</section>
+</div>
+<footer>
+<details><summary>图像来源与核对范围</summary>
+<p>2026 年 12 月 12 日，按同一视角从 Godot 地图绘制层获取前后画面。战斗全图展示开场的地形、建筑、机关和目标，隐藏作战单位与操作面板。绿色旗帜标记出口或演习格，地图中已有机关或占领旗时直接显示该物件。</p>
+<p>F22、S22、F43、M52、J53 另有事件画面，按游戏规则在引擎内依次触发。切换进度只改变修改后的地图，修改前保留开场画面。选“前后并排”或“只看修改后”，可查看步行地形。</p>
+<p>颜色按所选画面的普通步兵移动消耗绘制。单位占位、剩余移动力和特定职业的能力另行计算。坐标从左上角 (0,0) 起算。</p>
+<p>40 张剧情战斗图包括支线。16 张补练图复用对应地区地形。43 个据点画面包含序章与第三、四章分别访问会合营站的状态。11 张世界图分别展示剧情时间和光照阶段，部分时点会共用相同地貌。</p>
+</details>
+<span>可用键盘 ← → 切换地图</span>
+</footer>
+</main>
+<dialog id="large" aria-label="放大地图">
+<div id="zoom-box"><div id="zoom-bar">
+<strong id="zoom-title"></strong>
+<div class="actions"><button id="old-large">修改前</button><button id="new-large">修改后</button><button id="scale">原图 2 倍</button><button class="close" id="close">关闭</button></div>
+</div><div id="zoom-scroll" class="fit"><img id="zoom-image" alt=""></div></div>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+const all = window.mapReview;
+const types = {battle:"战斗地图",hub:"据点",drill:"补练",world:"世界地图"};
+const chapters = ["第一章","第二章","第三章","第四章","第五章"];
+const startCode=new URLSearchParams(location.search).get("map");
+const ui = {entry:all.find(r=>r.code===startCode)||all.find(r=>r.code==="M13"), mode:matchMedia("(max-width:720px)").matches?"wipe":"pair", tint:false, items:[], zoom:"now", state:"now"};
+function group(parent, value) {
+  for(const button of parent.children) button.setAttribute("aria-pressed",String(button.dataset.value===String(value)));
+}
+function addButton(parent, label, key, run) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.value = key;
+  button.textContent = label;
+  button.onclick = run;
+  parent.append(button);
+  return button;
+}
+function selectGroup(type,chapter){
+  $("search").value="";
+  show(all.find(r=>r.type===type&&r.chapter===chapter));
+}
+for (const [type, label] of Object.entries(types)){
+  const button=addButton($("types"),label,type,()=>selectGroup(type,ui.entry.chapter));
+  const count=document.createElement("span");
+  count.textContent=all.filter(r=>r.type===type).length;
+  button.append(count);
+}
+chapters.forEach((label,index)=>addButton($("chapters"),label,index+1,()=>selectGroup(ui.entry.type,index+1)));
+function list(){
+  const term=$("search").value.trim().toLowerCase();
+  const active=ui.entry;
+  ui.items=all.filter(r=>term?(r.code+" "+r.title).toLowerCase().includes(term):r.chapter===active.chapter&&r.type===active.type);
+  $("maps").replaceChildren();
+  $("no-results").hidden=!!ui.items.length;
+  for(const item of ui.items) {
+    const btn=addButton($("maps"),item.title,item.code,()=>show(item));
+    const code=document.createElement("b");
+    code.textContent=item.code;
+    btn.prepend(code);
+  }
+  group($("maps"),active.code);
+  const current=$("maps").querySelector('[aria-pressed="true"]');
+  if(current){
+    const nav=$("maps");
+    if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=current.offsetLeft-nav.offsetLeft-(nav.clientWidth-current.offsetWidth)/2;
+    if(nav.scrollHeight>nav.clientHeight)nav.scrollTop=current.offsetTop-nav.offsetTop-(nav.clientHeight-current.offsetHeight)/2;
+  }
+}
+function path(record,old=false){
+  const name=old?record.code+"-before":ui.state==="now"?record.code+"-after":ui.state;
+  return "images/"+name+".webp";
+}
+function progressLabel(){
+  return ui.entry.states?.find(s=>s.id===ui.state)?.title||"开场";
+}
+function show(entry) {
+  if(!entry)return;
+  ui.entry=entry;
+  ui.state="now";
+  const states=$("states");
+  states.replaceChildren();
+  states.hidden=!entry.states;
+  if(entry.states){
+    for(const s of [{id:"now",title:"开场"},...entry.states]){
+      addButton(states,s.title,s.id,()=>{
+        ui.state=s.id;
+        group(states,ui.state);
+        $("after").src=path(entry);
+        $("after").alt=entry.title+" · 修改后 · "+s.title;
+        renderMode();
+      });
+    }
+    group(states,ui.state);
+  }
+  $("current-code").textContent=entry.code;
+  $("title").textContent=entry.title;
+  $("note").textContent=entry.note;
+  $("guard-detail").hidden=entry.code!=="H27";
+  $("goal").textContent=entry.goal;
+  $("goal-row").hidden=!entry.goal;
+  group($("types"),entry.type);
+  group($("chapters"),entry.chapter);
+  list();
+  for (const id of ["before","after","wipe-old"]){
+    const img=$(id);
+    img.width=entry.size[0];img.height=entry.size[1];
+    img.src=path(entry,id!=="after");
+    if(id!=="wipe-old")img.alt=entry.title+" · "+(id==="before"?"修改前":"修改后");
+  }
+  $("size").textContent=entry.grid?entry.grid.join(" × ")+" 格 · 点选或悬停查看地形":chapters[entry.chapter-1]+" · "+types[entry.type];
+  renderMode();
+}
+function step(dir) {
+  const index=ui.items.indexOf(ui.entry);
+  if(!ui.items.length)return;
+  show(ui.items[(index+dir+ui.items.length)%ui.items.length]);
+}
+$("search").oninput=list;
+$("search").onkeydown=event=>{
+  if(event.key==="Enter"&&ui.items.length){show(ui.items[0]);$("search").blur()}
+  if(event.key==="Escape"){$("search").value="";list()}
+};
+$("prev").onclick=()=>step(-1);
+$("next").onclick=()=>step(1);
+function wipe(){
+  const p=$("drag").value;
+  $("wipe-old").style.clipPath="inset(0 "+(100-p)+"% 0 0)";
+  $("boundary").style.left=p+"%";
+}
+$("drag").oninput=wipe;
+function renderMode(){
+  const entry=ui.entry, isWipe=ui.mode==="wipe";
+  $("compare").dataset.mode=ui.mode;
+  for (const b of $("mode").children) b.setAttribute("aria-pressed",String(b.dataset.mode===ui.mode));
+  const label=ui.state==="now"&&entry.same?"复核后 · 保留原貌":"修改后"+(entry.states?" · "+progressLabel():"");
+  $("after-caption").textContent=(isWipe?"左侧修改前 · 右侧":"")+label;
+  $("wipe").hidden=!isWipe;
+  $("cost").hidden=!entry.grid||isWipe;
+  const tinted=ui.tint&&entry.grid&&!isWipe;
+  $("cost").setAttribute("aria-pressed",String(!!tinted));
+  $("cost-key").hidden=!tinted;
+  $("probe").hidden=!entry.grid||isWipe;
+  $("probe").textContent="选中地图上的一格，可对照修改前后的名称和步兵移动消耗。";
+  $("size").textContent=isWipe?"拖动分界线，比较同一位置":entry.grid?entry.grid.join(" × ")+" 格 · 坐标从左上角 (0,0) 起算":chapters[entry.chapter-1]+" · "+types[entry.type];
+  for (const frame of document.querySelectorAll(".frame")){
+    const canvas=frame.querySelector("canvas");
+    canvas.hidden=!tinted;
+    if(!tinted)continue;
+    [canvas.width,canvas.height]=entry.size;
+    const ctx=canvas.getContext("2d");
+    const data=entry[frame.dataset.side==="old"?"old":ui.state];
+    for(let i=0;i<data.tile.length;i++){
+      const cost=data.names[data.tile.charCodeAt(i)-48][1];
+      ctx.fillStyle=cost>=255?"#982c4c7a":cost>1?"#ffb83f56":"#49e3b426";
+      ctx.fillRect(32+(i%entry.grid[0])*16,32+Math.floor(i/entry.grid[0])*16,15,15);
+    }
+  }
+  wipe();
+}
+for (const b of $("mode").children) b.onclick=()=>{ui.mode=b.dataset.mode;renderMode()};
+$("cost").onclick=()=>{ui.tint=!ui.tint;renderMode()};
+function inspect(event){
+  const entry=ui.entry;
+  if(!entry.grid||ui.mode==="wipe")return;
+  const box=event.currentTarget.getBoundingClientRect();
+  const x=Math.floor(((event.clientX-box.left)*entry.size[0]/box.width-32)/16);
+  const y=Math.floor(((event.clientY-box.top)*entry.size[1]/box.height-32)/16);
+  if (x<0||y<0||x>=entry.grid[0]||y>=entry.grid[1]){
+    $("probe").textContent="地图边缘的背景位于可操作范围之外。";
+    return;
+  }
+  function describe(data){
+    const [name,cost]=data.names[data.tile.charCodeAt(x+y*entry.grid[0])-48];
+    return name+" · "+(cost>=255?"步兵无法通行":"步行消耗 "+cost);
+  }
+  const a=describe(entry.old), b=describe(entry[ui.state]);
+  $("probe").textContent="("+x+","+y+")　"+(a===b?b:"修改前　"+a+"　→　"+(ui.state==="now"?"修改后":progressLabel())+"　"+b);
+}
+for(const frame of document.querySelectorAll(".frame")){
+  frame.onpointermove=inspect;
+  frame.onpointerdown=inspect;
+}
+function large(side) {
+  ui.zoom=side;
+  $("zoom-title").textContent=ui.entry.code+" "+ui.entry.title+(ui.entry.states&&side!=="old"?" · "+progressLabel():"");
+  $("zoom-image").src=path(ui.entry,side==="old");
+  $("zoom-image").alt=ui.entry.title+(side==="old"?"修改前":"修改后");
+  $("zoom-image").width=ui.entry.size[0]*2;
+  $("old-large").setAttribute("aria-pressed",String(side==="old"));
+  $("new-large").setAttribute("aria-pressed",String(side==="now"));
+  if(!$("large").open)$("large").showModal();
+}
+$("zoom").onclick=()=>large("now");
+$("old-large").onclick=()=>large("old");
+$("new-large").onclick=()=>large("now");
+$("scale").onclick=()=>{
+  const fit=$("zoom-scroll").classList.toggle("fit");
+  $("scale").textContent=fit?"原图 2 倍":"适应窗口";
+};
+$("close").onclick=()=>$("large").close();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(!["ArrowLeft","ArrowRight"].includes(e.key))return;
+  e.preventDefault();
+  if($("large").open)large(e.key==="ArrowLeft"?"old":"now");
+  else step(e.key==="ArrowLeft"?-1:1);
+});
+show(ui.entry);
+</script>
+</body></html>

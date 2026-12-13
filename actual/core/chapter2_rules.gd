@@ -245,7 +245,7 @@ static func before_phase(g) -> void:
 					boat.stopped=true;break
 				boat.path_index=index;boat.position=boat.path[index].duplicate()
 				if index>=boat.path.size()-1:boat.arrived=true;break
-			if int(boat.path_index)>=boat.path.size()/2:g.queue_lines(_mid_lines(g),"F26-MID")
+			if int(boat.path_index)>=boat.path.size()/2:g.queue_pages([],"F26-MID",boat.position)
 		else:
 			var at=Vector2i(boat.position[0],boat.position[1]);var damage=0
 			for enemy in g.living("enemy"):
@@ -254,7 +254,7 @@ static func before_phase(g) -> void:
 				if distance>=maxi(1,reach.x) and distance<=reach.y:damage+=maxi(1,int(enemy.strength)/3)
 			if damage>0:
 				boat.hp=maxi(0,int(boat.hp)-damage)
-				g.queue_lines("舵手：岸上的敌人正在射击居民船。请先清出沿岸的通路！","F26-BOAT-HIT")
+				if int(boat.hp)>0:g.queue_pages([],"F26-BOAT-HIT",boat.position)
 	g.check_outcome()
 
 static func alert_f22_commander(g) -> void:

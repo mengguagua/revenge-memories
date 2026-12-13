@@ -117,8 +117,8 @@ static func paragraphs(g,e:Dictionary)->Array:
 		elif g.parties.alm.has(character) or g.parties.celica.has(character):result.append("本次旅程："+str(e.person)+"已加入远征队。")
 	if e.code=="F44" and done:
 		match str(g.flags.get("prometheus_outcome","")):
-			"maintenance":result.append("本次结果：普罗米修斯接受维护，保留记忆。医者与工匠接手当地供用。")
-			"destroyed":result.append("本次结果：普罗米修斯已经毁坏，无法再唤醒。医者继续接走病人。")
+			"maintenance":result.append("本次结果：普罗米修斯接受维护，保留记忆。医者留下照看病房，工匠照管水泵和照明。")
+			"destroyed":result.append("本次结果：普罗米修斯已经毁坏，无法再唤醒。一位医者随船离开，其余人留下照看病房。")
 	var rows=records(g,e)
 	if not e.has("narrative") and e.category!="main" and not rows.is_empty():
 		result.append("亲历对话")

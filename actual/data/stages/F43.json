@@ -974,11 +974,11 @@
     "~mffffffmmmmmmmfmmmmm~~...,,,,,,.~",
     "~mffffffmmmmmmmmmmmmm~~...,,,,,,.~",
     "~mmfffmmmmmmmmmmmmmmm~~.....,,,,~~",
-    "~mmmfmmmmmmmmmmmmmm~~~~.....,,,,~~",
+    "~mmmfmmmmmmmmmmmmmm~~~~....,,,,,~~",
     "~mmmmmmmmmm~~~~~~~~~~~~...ss,,.~~~",
     "~mmmmmmmmmm~~~~~~~~~~~~~~.ss,,.~~m",
     "~mmmmmmmmmm~~~.........~~~ss~~~mmm",
-    "~~mmmmmmmm~~~~.......sssssssmmmmmm",
+    "~~mmmmmmmm~~~~....,,,sssssssmmmmmm",
     "~~mmmmmmmm~~~.....,,,sssssssmmmmmm",
     "~~~mmmmmm~~~~.....,,,,,.~~mmmmmmmm",
     "~~~msmmmm~~~~....#,,....~mmmmmmmfm",
@@ -986,7 +986,7 @@
     "~~~~s##.....~~~.ss,,.~~~mmmmmffffm",
     "~~~~s##......~~~ss~~~~~~~mmmfffffm",
     "~~~.,,,,..ssssssss~~~~~~~mmmfffffm",
-    "~~~.......ssssssss~~~~~~~mmmmffffm",
+    "~~~....,,,ssssssss~~~~~~~mmmmffffm",
     "~~~ssssss,,,..m~~~~~~~~~~~mmmfmmmm",
     "~~~ssss+s,,,..mm~~~~~~~~~~~mmmmmmm",
     "~~~....,,.....fff~~~~~~~~~~mmmmmmm",
@@ -1315,7 +1315,7 @@
         2,
         3,
         2,
-        5099,
+        5098,
         5144,
         5142,
         5102,
@@ -1350,8 +1350,8 @@
         0,
         1,
         0,
-        2,
-        5101,
+        5080,
+        5127,
         5160,
         5137,
         5165,
@@ -1387,7 +1387,7 @@
         3,
         3996,
         4020,
-        5100,
+        5144,
         5103,
         0,
         5173,
@@ -1485,9 +1485,9 @@
         1,
         2,
         0,
-        3,
-        1,
-        1,
+        5081,
+        5124,
+        5123,
         3933,
         3965,
         3962,
@@ -1521,9 +1521,9 @@
         0,
         3,
         1,
-        5081,
-        5125,
-        5082,
+        5098,
+        5145,
+        5144,
         3918,
         3953,
         3953,
@@ -1725,8 +1725,8 @@
         3,
         5280,
         5224,
-        5223,
-        5228,
+        5224,
+        9,
         3,
         1,
         3931,
@@ -1762,9 +1762,9 @@
         2,
         1,
         2,
-        1,
-        0,
-        1,
+        5120,
+        5123,
+        5122,
         3920,
         3950,
         3951,
@@ -1800,8 +1800,8 @@
         3965,
         3947,
         3954,
-        5081,
-        5123,
+        5143,
+        5142,
         5083,
         0,
         1,
@@ -4155,7 +4155,8 @@
       "logic": "#",
       "walk_through_cells": [],
       "runtime_prop": true,
-      "purpose": "中央干岛转运物资"
+      "purpose": "中央干岛转运物资",
+      "terrain_label": "中转货箱"
     },
     {
       "name": "flowers",
@@ -4241,7 +4242,7 @@
       ]
     },
     {
-      "path": "res://assets/battle_tiles/modules/crates.png",
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
       "position": [
         272,
         256
@@ -6275,8 +6276,8 @@
       "label": "熄灭南岸军灯",
       "adjacent": false,
       "sprite": "lit_brazier",
-      "name_zh": "熄灭南岸军灯",
-      "completed_label": "南灯已灭",
+      "name_zh": "南岸军灯",
+      "completed_label": "南岸军灯已灭",
       "optional": true,
       "open_sprite_path": "res://assets/battle_tiles/modules/brazier.png",
       "persistent_visual": true
@@ -6291,8 +6292,8 @@
       "label": "熄灭中央军灯",
       "adjacent": false,
       "sprite": "lit_brazier",
-      "name_zh": "熄灭中央军灯",
-      "completed_label": "中灯已灭",
+      "name_zh": "中央军灯",
+      "completed_label": "中央军灯已灭",
       "optional": true,
       "open_sprite_path": "res://assets/battle_tiles/modules/brazier.png",
       "persistent_visual": true
@@ -6307,11 +6308,27 @@
       "label": "点亮高台回船灯",
       "adjacent": false,
       "sprite": "brazier",
-      "name_zh": "点亮高台回船灯",
-      "completed_label": "运件船已靠岸",
+      "name_zh": "高台回船灯",
+      "completed_label": "运货船已靠岸",
       "optional": false,
       "open_sprite_path": "res://assets/battle_tiles/modules/lit_brazier.png",
-      "persistent_visual": true
+      "persistent_visual": true,
+      "open_art_props": [
+        {
+          "path": "res://assets/chapter2/modules/rowboat.png",
+          "position": [
+            16,
+            288
+          ]
+        },
+        {
+          "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
+          "position": [
+            24,
+            304
+          ]
+        }
+      ]
     }
   ],
   "reinforcements": [],
@@ -6335,10 +6352,10 @@
       9
     ]
   ],
-  "goal": "点亮东北高台的回船灯，截下运件船并击败召唤神官。南、中央两处军灯可熄灭。",
-  "before": "马丁：前面那条船一直跟着岸上的灯走。再过去，就是维瑟的人了。／缇可：船尾那盏小灯，我在研究院见过。这条船也给病房送管子。／马丁：难怪船吃水这么深。能不能让他们改向？／缇可：高台上亮一盏回船灯，他们就知道这边有人接货。／舵手：水猴傀儡堵在船口。那两段木栈上空还有飞枭傀儡。／艾琳：好。马丁，你在岔口接船。高台交给我。／神官：把南岸和木栈上的军灯点起来！谁敢抢高台，就叫沼泽里的魔物上来。",
-  "during": "缇可：他们回灯了。马丁，船头在往你那边转！／马丁：看见了！把要送病房的那箱另放，我来接。",
-  "after": "马丁：船底压着维瑟的催货单。看，连病房订的铜管，他都要送去祭所东门。／艾琳：病房的那一箱送回去。给我看看去东门的水路。",
+  "goal": "点亮东北高台的回船灯，截下运货船并击败召唤神官。南、中央两处军灯可熄灭。",
+  "before": "马丁：船头叫芦苇挡住了。谁看清它走的是哪一岔？我们吃水深，走错了就得搁浅。／缇可：我认得那盏灯！那条船常给研究院的工房运货。／艾琳：能叫他们回来带路吗？／缇可：东北高台有盏回船灯。那盏灯一亮，船家就会掉头，回岔口交货。／马丁：我把船停在岔口。缇可，帮我看着船尾那盏灯。／舵手：水猴傀儡堵着船口，木栈上还有飞枭傀儡！／艾琳：我们走木栈去点灯。马丁，船回来就靠过去。／神官：守住两盏军灯！我还要借那灯火把魔物召来！／战场提示：点亮东北高台、击败神官。第4回合敌军行动前熄灭南岸和中央两盏军灯，可阻止这一波召唤。／战场提示：西北驭魔师可另外召来骸卫。熄军灯只对守高台的神官有效。",
+  "during": "缇可：马丁船长，他们在船尾闪灯了！／马丁：看见了！靠这边来，把缆绳给我！",
+  "after": "缇可：两头都有水井的记号。跟沙城那个工匠说的一样。／艾琳：船家，沙城修水泵的铜管，怎么送到亡潮沼泽来了？／船家：原本要送沙城。开船前工房又送来一张货单，叫我改道。／马丁：箱号一样。后面这张写着送到沉没祭所东门，签字的是维瑟。／艾琳：沙城还在等这批铜管。马丁，能匀出一条船吗？／马丁：能。让水手来搬吧。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
@@ -6346,9 +6363,9 @@
     "南岸、中央干岛、东北高台各有一盏灯。两道高木栈跨过水沟，西侧窄栈通向神官后方。"
   ],
   "tactical_notes": [
-    "点亮东北高台的回船灯，截下运件船并击败召唤神官。南、中央两处军灯可熄灭。",
-    "两处军灯不限顺序。第4回合敌军行动前都熄灭可截断召唤；未熄也能夺高台。击败神官仅驱散他召来的魔物。",
-    "西北驭魔师从第3回合起可召唤两次，每次至多两名骸卫，间隔三回合。裂目兽只分裂一次。"
+    "点亮东北高台的回船灯，截下运货船并击败召唤神官。南、中央两处军灯可熄灭。",
+    "两处军灯先熄哪一处都可以。赶在第 4 回合敌军行动前全部熄灭，神官就召不来魔物。就算没赶上，也能去高台点灯。",
+    "西北边的驭魔师从第 3 回合起，最多能召来两批骸卫，每批最多两名，间隔三回合。击败神官只能驱散神官召来的魔物。裂目兽只分裂一次。"
   ],
   "summon_template": {
     "id": "F43_summon_template",
@@ -6429,11 +6446,11 @@
     "~m......mmmmmmm.mmmmm~~...,,,,,,.~",
     "~m......mmmmmmmmmmmmm~~...,,,,,,.~",
     "~mm...mmmmmmmmmmmmmmm~~.....,,,,~~",
-    "~mmm.mmmmmmmmmmmmmm~~~~.....,,,,~~",
+    "~mmm.mmmmmmmmmmmmmm~~~~....,,,,,~~",
     "~mmmmmmmmmm~~~~~~~~~~~~...ss,,.~~~",
     "~mmmmmmmmmm~~~~~~~~~~~~~~.ss,,.~~m",
     "~mmmmmmmmmm~~~.........~~~ss~~~mmm",
-    "~~mmmmmmmm~~~~.......sssssssmmmmmm",
+    "~~mmmmmmmm~~~~....,,,sssssssmmmmmm",
     "~~mmmmmmmm~~~.....,,,sssssssmmmmmm",
     "~~~mmmmmm~~~~.....,,,,,.~~mmmmmmmm",
     "~~~msmmmm~~~~.....,,....~mmmmmmm.m",
@@ -6441,7 +6458,7 @@
     "~~~~s.......~~~.ss,,.~~~mmmmm....m",
     "~~~~s........~~~ss~~~~~~~mmm.....m",
     "~~~.,,,,..ssssssss~~~~~~~mmm.....m",
-    "~~~.......ssssssss~~~~~~~mmmm....m",
+    "~~~....,,,ssssssss~~~~~~~mmmm....m",
     "~~~ssssss,,,..m~~~~~~~~~~~mmm.mmmm",
     "~~~ssss+s,,,..mm~~~~~~~~~~~mmmmmmm",
     "~~~....,,........~~~~~~~~~~mmmmmmm",
@@ -6767,7 +6784,7 @@
     "geometry_and_rules_unchanged": true
   },
   "enemy_role_hint": "战场提示：西北驭魔师从第3回合起最多召唤两次，每次至多两名骸卫，间隔三回合；击败他只会清除他的召唤物。裂目兽只会分裂一次，子代不会再分裂，仍为近身攻击。",
-  "dialogue_revision": "2026-11-20",
+  "dialogue_revision": "2026-12-12",
   "mechanical_revision": "story-20261107",
   "objective_revision": 2,
   "retired_npcs": [

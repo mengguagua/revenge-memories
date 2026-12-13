@@ -189,7 +189,7 @@ func exit_marker() -> Dictionary:
 	if stage_id in [401,407,412]:
 		var target_id={401:"rest_station",407:"dry_3",412:"landing"}[stage_id]
 		for obj in battle_data.objects:
-			if obj.id==target_id:return {"position":obj.position,"label":{401:"粮仓旗",407:"高台回船灯",412:"船口核礁处"}[stage_id]}
+			if obj.id==target_id:return {"position":obj.position,"label":{401:"粮仓旗",407:"高台回船灯",412:"船口核对礁石"}[stage_id]}
 	if stage_id in [301,302,304,305]:return {"position":battle_data.exit,"label":"西门出口" if stage_id==301 else "运输车北口" if stage_id==302 else "己方船口" if stage_id==304 else "盐路出口"}
 	if stage_id==112:return {"position":battle_data.targets[0],"label":"药车目的地"}
 	if stage_id==105:return {"position":battle_data.exit,"label":"北门敌军退路"}
@@ -334,6 +334,7 @@ func retry_battle() -> bool:
 	ChapterTwo.prepare_f22_prisoners(stage_id,units)
 	ChapterTwo.restore_f23_camp(self)
 	ChapterThree.restore_story_objectives(self)
+	_restore_late_story_map()
 	ChapterTwoStory.restore(self)
 	cursor=pos(find_unit(leader_id()));victory_rewards.clear();ShipInterception.prepare(self,units,true);ShipInterception.restore(self);Battlefield.restore(self);Cover.refresh(self)
 	_refresh_chapter_one_opening()
@@ -342,11 +343,14 @@ func retry_battle() -> bool:
 			if event.get("kind","")=="new_story":event.pages=preload("res://core/late_battle_dialogue.gd").resolve(self,event.get("pages",[]),str(event.get("key","")))
 	M15Story.restore(self);Rewind.reset(self);return true
 
-func queue_pages(pages: Array,key: String="") -> void:
+# 有台本的事件可只传事件名。先选出本次的对白，再记下触发时的地图位置，保存和读档共用。
+func queue_pages(pages: Array,key: String="",focus_cell:Array=[]) -> void:
 	pages=preload("res://core/late_battle_dialogue.gd").resolve(self,pages,key)
 	if pages.is_empty():return
 	if not key.is_empty() and flags.get("seen_"+key,false):return
 	if not key.is_empty():flags["seen_"+key]=true
+	if focus_cell.size()==2:
+		for page in pages:page.focus_cell=focus_cell.duplicate()
 	story_events.append({"kind":"new_story","pages":pages,"key":key})
 func speaker_alive(name: String) -> bool:
 	for id in characters:
@@ -354,7 +358,7 @@ func speaker_alive(name: String) -> bool:
 			var u: Dictionary=find_unit(id)
 			if u.is_empty():u=roster.get(id,{})
 			if u.is_empty():return bool(flags.get("east_recruit_ready",{}).get(id,false))
-			return int(u.get("hp",0))>0 and not bool(u.get("dead",false))
+			return can_deploy(u)
 	return true
 func queue_lines(text: String,key: String="") -> void:
 	queue_pages(dialogue_pages(text),key)
@@ -896,6 +900,8 @@ func interaction_hint(cell: Vector2i) -> Dictionary:
 	return {}
 
 func _objective_wait_reason(id:String, actor:Dictionary) -> String:
+	if stage_id==533:return ChapterFive.gate_wait_reason(self,id)
+	if stage_id==411:return ChapterFour.witness_wait_reason(self,id)
 	var used:Dictionary=flags.get("quest",{}).get("objects",{})
 	match id:
 		"myth_box","f25_departure":
@@ -908,18 +914,18 @@ func _objective_wait_reason(id:String, actor:Dictionary) -> String:
 		"beacon":
 			if ChapterTwo.beacon_needs_retake(self) and not ChapterTwo._beacon_enemy(self).is_empty():return "先击退灯座上的守兵"
 		"guide_notes":
-			if stage_id==305 and not actor.is_empty() and actor.id!="eileen":return "由艾琳取抄单绕关"
+			if stage_id==305 and not actor.is_empty() and actor.id!="eileen":return "由艾琳取交货单的抄本"
 		"clinic_note","landing":
 			if stage_id==412:
-				if not actor.is_empty() and actor.id!="eileen":return "由艾琳携原簿核图"
-				if id=="landing" and not used.get("clinic_note",false):return "先到诊疗屋查原簿"
+				if not actor.is_empty() and actor.id!="eileen":return "由艾琳带航海簿核对礁石"
+				if id=="landing" and not used.get("clinic_note",false):return "先到诊疗屋查航海簿"
 		"regulation_record":
 			if not (used.get("workers_gate",false) and used.get("control_array",false)):return "先接通工房和中央阵台"
 		"south_gate":
 			if stage_id==401 and not used.get("rest_station",false):return "先揭开粮仓封条"
 		"port_order":
 			if not ChapterThree.boss_down(self):return "先击败雷蒙"
-			if not actor.is_empty() and actor.id!="hunapu":return "由胡纳普到令案前撤令"
+			if not actor.is_empty() and actor.id!="hunapu":return "由胡纳普去北殿让雷蒙放船"
 	return ""
 
 func interactions_for(unit: Dictionary) -> Array:
@@ -1078,9 +1084,7 @@ func story_on_victory() -> void:
 	if stage_id>=500:
 		ChapterFive.on_victory(self);Equipment.award_clear(self,stage_id);return
 	if stage_id>=400:
-		ChapterFour.on_victory(self)
-		if stage_id!=411 or flags.get("S41_register_saved",false):Equipment.award_clear(self,stage_id)
-		return
+		ChapterFour.on_victory(self);Equipment.award_clear(self,stage_id);return
 	if stage_id>=300:
 		ChapterThree.on_victory(self);Equipment.award_clear(self,stage_id);return
 	if stage_id>=200:
@@ -1346,6 +1350,10 @@ func load_game() -> bool:
 	play_seconds=maxf(0.0,float(seconds)) if seconds is float or seconds is int else 0.0
 	return true
 
+func _restore_late_story_map() -> void:
+	if stage_id==411:ChapterFour.restore_story_map(self)
+	if stage_id==533:ChapterFive.restore_story_map(self)
+
 func _restore_battle_geometry() -> void:
 	_f25_pending_move.clear()
 	phase_recoveries.clear()
@@ -1353,6 +1361,7 @@ func _restore_battle_geometry() -> void:
 	ChapterTwo.prepare_f22_prisoners(stage_id,units)
 	ChapterTwo.restore_f23_camp(self)
 	ChapterThree.restore_story_objectives(self)
+	_restore_late_story_map()
 	EnemyExperience.prepare_stage(battle_data)
 	EnemyExperience.prepare(stage_id,units)
 	ShipInterception.restore(self)

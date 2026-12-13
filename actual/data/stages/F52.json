@@ -5003,7 +5003,8 @@
           18,
           25
         ]
-      ]
+      ],
+      "terrain_label": "室内石墙"
     },
     {
       "name": "continuous_stone_screen",
@@ -5056,7 +5057,8 @@
           8,
           19
         ]
-      ]
+      ],
+      "terrain_label": "石隔墙"
     },
     {
       "name": "continuous_stone_screen",
@@ -5113,7 +5115,8 @@
           28,
           22
         ]
-      ]
+      ],
+      "terrain_label": "石隔墙"
     },
     {
       "name": "muted_regulator",
@@ -5193,7 +5196,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "法阵"
     },
     {
       "name": "muted_regulator",
@@ -5273,7 +5277,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "法阵"
     },
     {
       "name": "muted_column",
@@ -5329,7 +5334,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石柱"
     },
     {
       "name": "muted_column",
@@ -5385,7 +5391,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石柱"
     },
     {
       "name": "muted_column",
@@ -5441,7 +5448,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石柱"
     },
     {
       "name": "muted_column",
@@ -5497,7 +5505,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石柱"
     },
     {
       "name": "ritual_lamp",
@@ -5521,7 +5530,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石灯"
     },
     {
       "name": "ritual_lamp",
@@ -5545,7 +5555,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石灯"
     },
     {
       "name": "ritual_lamp",
@@ -5569,7 +5580,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石灯"
     },
     {
       "name": "ritual_lamp",
@@ -5593,7 +5605,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石灯"
     },
     {
       "name": "roofless_north_gate",
@@ -5779,10 +5792,18 @@
         ]
       ],
       "runtime_prop": true,
-      "purpose": "门框柱脚实体阻挡，中央门洞连接北通廊"
+      "purpose": "门框柱脚实体阻挡，中央门洞连接北通廊",
+      "terrain_label": "神宫东门门柱"
     }
   ],
   "art_props": [
+    {
+      "path": "res://assets/palace-maps-20261212/gate-inlay.png",
+      "position": [
+        88,
+        80
+      ]
+    },
     {
       "path": "res://assets/chapter5/regulator.png",
       "position": [
@@ -7526,15 +7547,15 @@
         8,
         12
       ],
-      "label": "确认西门阵",
+      "label": "确认西侧法阵",
       "adjacent": false,
       "sprite": "orders_case",
       "approach": [
         8,
         13
       ],
-      "name_zh": "确认西门阵",
-      "completed_label": "已确认西门阵"
+      "name_zh": "西侧法阵",
+      "completed_label": "西侧已确认"
     },
     {
       "id": "lower_east",
@@ -7543,15 +7564,15 @@
         28,
         15
       ],
-      "label": "确认东门阵",
+      "label": "确认东侧法阵",
       "adjacent": false,
       "sprite": "orders_case",
       "approach": [
         28,
         16
       ],
-      "name_zh": "确认东门阵",
-      "completed_label": "已确认东门阵"
+      "name_zh": "东侧法阵",
+      "completed_label": "东侧已确认"
     }
   ],
   "reinforcements": [],
@@ -7571,10 +7592,10 @@
       15
     ]
   ],
-  "goal": "确认两处门阵，击败下层神官。",
-  "before": "艾琳：解开锁东门的两处法阵。给岸上送光的装置别碰。／战场提示：从装置南面分别核对两处门阵。",
-  "during": "第一阵解除：莉莎或术士观察神卫防御变化，提示另一阵位置。",
-  "after": "记录官：东门开了。日宫下层南边有条小路，通神宫旧书库。灾后头几年的档案都在里面。要去就趁现在。／旁白：战后整理出银枪，已收入本队行囊，可在部队整备中分配。",
+  "goal": "确认锁住神宫东门的两处法阵，击败下层神官。",
+  "before": "下层神官：封住神宫东门！两边各留一队人，别让他们上来！／艾琳：东门在前面，怎么西边也有一道法阵？／技术员：看地上的纹路。两道法阵合起来锁这一扇门，跟底下的水泵已经分开了。／艾琳：两边都去看看。解开门上的封印，我们就能从这里上神宫前庭了。／战场提示：到两处法阵南面，分别确认。",
+  "during": "",
+  "after": "记录官：请等一等。我是神宫旧书库的记录官。／记录官：这几家人想知道，大断裂以后，家里人被送去了哪里。守卫封了书库，我连当年登记的原册也查不了。／艾琳：书库在哪儿？／记录官：从日宫下层往南，沿小路走就到。要是能帮我取回原册，我在书库南门接你们。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
@@ -7584,8 +7605,8 @@
     "中央水池是室内蓄水庭，石沿围合；两格石桥接两端地板，侧廊可回转。两门阵与神官判定、所有单位及操作坐标保持。"
   ],
   "tactical_notes": [
-    "分别到西、东门阵的南侧确认，并击败下层神官。中央水池可从石桥或侧廊绕行。",
-    "战后可选择探索旧书库；两军确认合流出发后，这条支路会关闭。"
+    "分别到东西两处法阵的南面确认，击败下层神官。中央的水池可以从石桥或侧廊绕过。",
+    "战后可以去神宫旧书库。想去就先查完书库，再到神宫前庭合流。两队合流后就回不去了。"
   ],
   "tactical_routes": [
     {
@@ -7727,5 +7748,5 @@
     "###cccccbbcccccccbbcccccccccccc#####",
     "####################################"
   ],
-  "dialogue_revision": "2026-11-07"
+  "dialogue_revision": "2026-12-12"
 }

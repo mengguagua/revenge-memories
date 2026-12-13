@@ -104,6 +104,9 @@ func run():
 		for variant in (["success","no_refuge","burned"] if stage==411 else ["success","one_only","one_dead"]):
 			g=fixture(stage);prepare(g,variant);settle(g)
 			check(g.Accessories.eligible(g,id)==(variant=="success"),"exact saved reward eligibility: "+str(stage)+" / "+variant)
+			if variant!="success":
+				var reason="名册烧毁" if variant=="burned" else "没有确认避难院" if variant=="no_refuge" else "没有全部撤到南门"
+				check(g.Accessories.closing_reminder(g,id).contains(reason),"closure reminder describes the battle result: "+variant)
 			check(count_item(g,id)==0,"no automatic clear reward: "+str(stage)+" / "+variant)
 			hub(g);var h=room(g);var held={}
 			for key in g.roster:held[key]=g.roster[key].item_id
@@ -111,6 +114,8 @@ func run():
 			var other=g.convoy.celica.duplicate();var before_hp=g.roster.hunapu.hp
 			if stage==411:await Fourth.action(h,"fourth_ring_keeper")
 			else:await Fifth.action(h,"fifth_shield_keeper")
+			if variant!="success":
+				check(h.ui.pages.size()==1 and h.ui.pages[0].text==g.Accessories.unavailable_reason(g,id),"hub shows only the recorded reason: "+variant)
 			check(count_item(g,id)==(1 if variant=="success" else 0),"NPC grants only qualifying result: "+str(stage)+" / "+variant)
 			check(g.convoy.alm.size()==(41 if variant=="success" else 40),"full convoy preserves handover: "+str(stage)+" / "+variant)
 			check(g.convoy.celica==other and g.roster.hunapu.hp==before_hp and g.roster.keys().all(func(key):return g.roster[key].item_id==held[key]),"handover preserves gear, HP and other convoy: "+str(stage)+" / "+variant)
@@ -148,6 +153,7 @@ func run():
 		# A historical clear or silver-bow reconciliation must never invent facts.
 		g=fixture(stage);g.cleared_stages.append(stage);hub(g);g.Equipment.reconcile(g)
 		check(not g.Accessories.eligible(g,id) and not g.Accessories.claim(g,id),"clear alone cannot create accessory eligibility: "+str(id))
+		check(g.Accessories.closing_reminder(g,id).contains("没有当时的战果"),"old saves get no invented outcome: "+str(id))
 		check(g.save_game() and g.load_game() and not g.Accessories.eligible(g,id),"old clear remains unrewarded after reload: "+str(id))
 	# Wrong room, route and early claim guards, before and after permanent closure.
 	for stage in [411,501]:

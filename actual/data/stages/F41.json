@@ -230,8 +230,8 @@
       196,
       242,
       48,
-      48,
-      242,
+      196,
+      196,
       242,
       242,
       48,
@@ -261,7 +261,7 @@
       48,
       48,
       196,
-      48,
+      196,
       242,
       242,
       48,
@@ -593,8 +593,8 @@
       196,
       242,
       242,
-      48,
-      48,
+      196,
+      196,
       48,
       242,
       242,
@@ -624,7 +624,7 @@
       48,
       48,
       196,
-      48,
+      196,
       48,
       242,
       242,
@@ -860,9 +860,9 @@
     "^^^^^^ddd##ddddddd##ddd####,,,",
     "^^^^^dddd##dd##dddd,,dd####,,d",
     "^^^^^d##dd,dd##dd###,dddddd,,d",
-    "^^^^dd##d,,ddd,dd###,dddddd,,d",
-    "^^^dddd,,,#bdd,dddd,,,,,,,,,,d",
-    "ddddddddb,bbdd,dddd,,,,,,,,,,d",
+    "^^^^dd##d,##dd,dd###,dddddd,,d",
+    "^^^dddd,,,##dd,dddd,,,,,,,,,,d",
+    "ddddddddbbbbdd,dddd,,,,,,,,,,d",
     "dddd,,,,bbbb,d,d,,,,,ddddddddd",
     "dddd,dddbbbb,,,,,,,,,ddddddddd",
     "dddd,ddddd,,,,,,,,dd,ddddddddd",
@@ -872,8 +872,8 @@
     "dddd,d,d##ddd,,,dddddd,ddddddd",
     "dddd,,,dd,,,d,,,dd##dd,ddddddd",
     "dddddd,dd##,,,,,dd##dd,ddddddd",
-    "dddddd,dd##dd,,,ddd,dd,ddddddd",
-    "^ddddd,ddd,,b#bbdd,,,,,dddddd^",
+    "dddddd,dd##dd##,ddd,dd,ddddddd",
+    "^ddddd,ddd,,b##bdd,,,,,dddddd^",
     "^^^ddd,ddddbbbbbdd,dd##dddd^^^",
     "^^^^dd,,,,,bbbbb,,,d,##ddd^^^^",
     "^^^^ddd##d,+bbbbdddd,,,ddd^^^^",
@@ -1151,8 +1151,8 @@
         39,
         36,
         5113,
-        5139,
-        5142,
+        5138,
+        5145,
         5149,
         5152,
         38,
@@ -1183,9 +1183,9 @@
         38,
         38,
         37,
-        5160,
-        5163,
-        5167,
+        5159,
+        5166,
+        5169,
         5173,
         39,
         39,
@@ -1216,8 +1216,8 @@
         5182,
         5184,
         5188,
-        5169,
-        5168,
+        5167,
+        5166,
         5148,
         5094,
         36,
@@ -3585,41 +3585,67 @@
       "name": "well",
       "origin": [
         10,
-        8
+        7
       ],
       "footprint": [
-        1,
-        1
+        2,
+        2
       ],
       "cells": [
         [
           10,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
           8
         ]
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "北井"
     },
     {
       "name": "well",
       "origin": [
         13,
-        20
+        19
       ],
       "footprint": [
-        1,
-        1
+        2,
+        2
       ],
       "cells": [
         [
           13,
+          19
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          13,
+          20
+        ],
+        [
+          14,
           20
         ]
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "南井"
     },
     {
       "name": "fishing_cottage",
@@ -3787,7 +3813,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "北区粮料库"
     },
     {
       "name": "coastal_keep",
@@ -4099,7 +4126,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "南区粮料库"
     },
     {
       "name": "crates",
@@ -4119,7 +4147,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "仓房货箱"
     },
     {
       "name": "grain_sacks",
@@ -4184,17 +4213,17 @@
   ],
   "art_props": [
     {
-      "path": "res://assets/battle_tiles/modules/well.png",
+      "path": "res://assets/f25-gardens-20261130/public_well.png",
       "position": [
         160,
-        128
+        112
       ]
     },
     {
-      "path": "res://assets/battle_tiles/modules/well.png",
+      "path": "res://assets/f25-gardens-20261130/public_well.png",
       "position": [
         208,
-        320
+        304
       ]
     },
     {
@@ -4226,7 +4255,7 @@
       ]
     },
     {
-      "path": "res://assets/battlefield-0.3.0/modules/quay_warehouse.png",
+      "path": "res://assets/battle_tiles/modules/grain_store.png",
       "position": [
         272,
         96
@@ -4282,14 +4311,14 @@
       ]
     },
     {
-      "path": "res://assets/battlefield-0.3.0/modules/quay_warehouse.png",
+      "path": "res://assets/battle_tiles/modules/grain_store.png",
       "position": [
         288,
         384
       ]
     },
     {
-      "path": "res://assets/battle_tiles/modules/crates.png",
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
       "position": [
         336,
         384
@@ -16429,21 +16458,21 @@
       21
     ]
   ],
-  "goal": "保住至少一井至第6己方回合，并击败强迁队长。",
-  "before": "艾琳：这是你签的征调令。家属来要人时，你知道他们还被关着吗？／玛尔塔：有人来过。维瑟说还在养伤，我就没准家属进去。／获救者：这只手是院里治好的。我想回去干自己的活，他们不让。／艾琳：先撤掉征调，让他们出来。／玛尔塔：去开沙城的粮仓。守备带车接人，我签过的征调令，从今天停下。／传令兵：井台不听。他们拿萨弥神官的命令，说您管不到王都的军队。／玛尔塔：萨弥还管着进港的粮药。他一停船，仓里的撑不了多久。／艾琳：先让人取水领粮。船和药，我们再一起想办法。／居民：伪泰坦傀儡堵着井台，独眼傀儡在后头给守军治伤。／莉莎：南北两口井都留人！／战场提示：守至第6己方回合并击败队长。敌军连续占井整轮才失守，可夺回；两井同时失守则失败。",
-  "during": "第4己方回合：莉莎主动要求守另一口井，避免所有法师挤在一点。",
-  "after": "居民：水取够了。有人会把去盐原观测台的路画下来，图就留在井台。／旁白：战后整理出银盾，已收入本队行囊，可在部队整备中分配。",
+  "goal": "至少守住一口井，直到第 6 回合我方行动时，并击败强迁队长。",
+  "before": "强迁队长：这家还差一个人。谁去研究院？／居民：我哥哥已经去修水泵了！／强迁队长：少一个也不行。人上车了，再给你们打水。／居民：我哥还没回来，他们又要我上车。家里连烧饭的水都没了。／艾琳：执政官大人，北井的士兵说，每家都得交人去研究院，才准打水。您签的征调令里有这条吗？／玛尔塔：我叫他们征人修水泵。谁让他们封井的？／获救者：大人，您看看我这行。说好去修水泵，进了院子，我的名字就上了试验名册。我一说要回家，他们就锁门。／玛尔塔：你家里人来过。水泵没修好，我怕工匠都走了，没让他们进去。／艾琳：请您下令停止征调。再晚一步，井台那边又要送人进院了。／玛尔塔：送到南北两口井去。沙城从今天起停止征调。叫守备开仓放粮，派车去研究院接人。／艾琳：海灯岛还有三个人，名册上只写了转走。您能帮忙查查吗？／玛尔塔：把名字抄给我。我查沙城接人的记录。／传令兵：大人，守井的队长不接。他说只听萨弥神官的，连南井也拦住了。／玛尔塔：运粮船的许可还在萨弥手里。他扣下那几条船，沙城的粮撑不了多久。／传令兵：那……还开仓吗？／玛尔塔：开。把各家的粮分下去。我带守备去接人。／艾琳：井台交给我们。请把空车留两辆，给远处的人家送水。／莉莎：我去北井！南井也得留人！／战场提示：至少守住一口井到第 6 回合，并击败队长。敌军占住井台一整轮才算夺走水井。两口井同时失守就会失败。",
+  "during": "",
+  "after": "居民：这车水够送到街尾了。你看，井边还落了张军令。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
   "visual_notes": [
     "两处井台分别围出北住区与南取水院，屋门、小仓院和取水巷共同构成紧凑沙城；井口是实体，南侧台阶才是守井目标。",
     "南井就在部署前方，可先留守；通北井的主巷直接但会接触守军，西住户窄巷更长，东后巷能侧援但受到高处弓手与术士威胁。",
-    "南北well_target追井身份保持，北井可暂失后夺回；第3回合援兵从东北城关进入，至少保住一井到第6己方回合并击败队长的规则不变。"
+    "敌军分头赶往南北两口井。北井失守后还可以夺回。第 3 回合，东北城关会来援军。守住至少一口井到第 6 回合，再确认强迁队长已败。战后不再用士兵拦住水井的图。"
   ],
   "tactical_notes": [
-    "井口不能站人，南侧台阶才是守井位置。南井靠近出发点，可先留人守住。",
-    "敌军连续占井整轮才会失守，站回井台可夺回。两井同时失守则失败；第3回合东北城关有援兵。"
+    "守井要站在插旗的井台上。南井离出发的地方近，可以先派人守住。",
+    "敌人占住井台一整轮，井才会失守。让队员站回井台就能夺回来。两口井同时失守就会失败。第 3 回合，东北城关会来援军。"
   ],
   "visual_ground": [
     "^^^^^^^^^^dddddddddddddddddddd",
@@ -16455,7 +16484,7 @@
     "^^^^^ddddd,ddddddddd,dddddd,,d",
     "^^^^ddddd,,ddd,ddddd,dddddd,,d",
     "^^^dddd,,,bbdd,dddd,,,,,,,,,,d",
-    "ddddddddb,bbdd,dddd,,,,,,,,,,d",
+    "ddddddddbbbbdd,dddd,,,,,,,,,,d",
     "dddd,,,,bbbb,d,d,,,,,ddddddddd",
     "dddd,dddbbbb,,,,,,,,,ddddddddd",
     "dddd,ddddd,,,,,,,,dd,ddddddddd",
@@ -16485,14 +16514,26 @@
         ],
         [
           13,
-          22
+          21
         ],
         [
-          13,
+          15,
+          21
+        ],
+        [
+          15,
           18
         ],
         [
           14,
+          18
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          13,
           16
         ],
         [
@@ -16639,6 +16680,6 @@
     "conclusion": "沙城保留沙地、压实土路、石制井台和居民区；冷暗光延续东部黑昼，据点同步沙地而非盐地。",
     "geometry_and_rules_unchanged": true
   },
-  "dialogue_revision": "2026-11-07",
+  "dialogue_revision": "2026-12-12",
   "mechanical_revision": "story-20261107"
 }

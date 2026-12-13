@@ -1,7 +1,21 @@
 extends RefCounted
 ## Selected art only. The existing controller owns combat contacts and save data.
 static var cache: Dictionary = {}
+static var _style: Dictionary = {}
+const Poses = preload("res://core/character_poses.gd")
 const Programs = preload("res://core/animation_programs.gd")
+
+# Keep the original atlas keys used by the various animation programs and
+# the acted-pose cache. Resolve their shared texture once on a cache miss.
+static func style(path: String) -> Dictionary:
+	if _style.is_empty():
+		_style = JSON.parse_string(FileAccess.get_file_as_string("res://data/character_style_20261212.json"))
+	return _style.get(path,{})
+
+static func texture_path(path: String) -> String:
+	var replacement: String = style(path).get("path","")
+	var base := replacement if not replacement.is_empty() and ResourceLoader.exists(replacement) else path
+	return Poses.texture_path(base)
 
 static func data() -> Dictionary:
 	if cache.is_empty():
@@ -20,6 +34,14 @@ static func battle_art(actor: Dictionary) -> Dictionary:
 	if profile == "9_ally":
 		art = art.duplicate(false)
 		art.path = "res://assets/h25-20261126/swordsman-ally-battle.png"
+	elif profile == "23_ally":
+		# Soles extend to source row 272 at 4×. Use the same ground plane
+		# for idle, reactions, attacks, afterimages and blade registration.
+		art = art.duplicate(false)
+		art.anchor = [40,68]
+	if Poses.data().extended.has(profile):
+		art = art.duplicate(false)
+		art.frames = int(Poses.data().extended[profile])
 	return art
 
 static func key(actor: Dictionary) -> String:

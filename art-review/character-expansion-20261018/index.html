@@ -9,10 +9,65 @@
 
 .water-monkey-intro{display:grid;grid-template-columns:minmax(240px,420px) minmax(0,1fr);gap:28px;align-items:center;margin:18px 0 24px}.water-monkey-intro>img{width:100%;height:auto;border-radius:12px;background:#24343b}.water-monkey-intro .action-note{margin:14px 0}.water-monkey-current .links a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:10px 16px}.links a:focus-visible,button:focus-visible,select:focus-visible{outline:none;box-shadow:0 0 0 5px #a8d6c829,0 5px 24px #a8d6c83a}.revision-history-content{padding:22px 0 0}.revision-history>summary{min-height:54px;padding:14px 18px}.revision-history>summary span{display:inline-block}@media(max-width:700px){.water-monkey-intro{grid-template-columns:1fr;gap:18px}.water-monkey-intro>img{max-width:420px;justify-self:center}.revision-history>summary span{display:block;margin-left:0}.water-monkey-current .heading{align-items:flex-start;gap:8px;flex-wrap:wrap}}
 .trio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:24px 0}.trio-grid>article{min-width:0;background:var(--panel2);border-radius:12px;padding:24px;text-align:center}.trio-grid>article>img{filter:saturate(.72);height:168px;width:auto;max-width:100%;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto 18px}.trio-grid h3{margin:12px 0;line-height:1.6}.trio-grid p{font-size:14px;line-height:1.9;color:var(--muted);overflow-wrap:anywhere}.trio-grid .links{justify-content:center;margin-top:18px}.trio-grid .links a{padding:10px 12px;line-height:1.6}@media(max-width:1000px){.trio-grid{grid-template-columns:1fr}.trio-grid>article{padding:22px 18px}}
-</style></head><body data-default-action="puppet-trio-cyclops-intact-aura"><main><header><div class="header"><div><p class="eyebrow">CHARACTER ART / MOTION REVIEW</p><h1>角色重绘 · 全动作对照</h1><p class="lead">角色形象与地图、战斗动作集中验收。既有角色保留原作对照；新增角色以形象基准对照新动作。</p></div><span class="badge">三类机械傀儡 · V3修订</span></div><div class="stats" id="stats"></div></header>
+</style><link rel="stylesheet" href="tools/review-changes.css?v=20261213-audit2"></head><body data-default-action="professions-class-12-enemy-battle--class_12_enemy_bow"><main><header><div class="header"><div><p class="eyebrow">CHARACTER ART / MOTION REVIEW</p><h1>角色重绘 · 全动作对照</h1><p class="lead">已修改的动作默认停在差异帧。左侧可切换到原作，右侧显示本轮修正。</p></div><span class="badge">2026.12.13 · 两轮复核</span></div><div class="stats" id="stats"></div></header>
+<section id="poses-20261213" aria-labelledby="review-heading">
+<div class="rev-head"><div><h2 id="review-heading">复核后保留的修改</h2><p id="change-counts" class="muted">正在读取动作表…</p></div>
+ <nav class="links" aria-label="查看修改记录"><a href="poses-20261213/changes.html">逐项列表</a><a href="poses-20261213/changes.csv" download>下载 CSV</a><a href="#revision-index">历次验收</a></nav>
+</div>
+<div class="rev-audit">
+ <p id="audit-summary"></p>
+ <nav class="links" aria-label="核对回退动作"><a href="?action=professions-class-12-ally-maps-tactical-walk--walk-right#motion-player">弓箭手 · 第 46 帧</a><a href="?action=hunapu-battle--original_class_21_normal#motion-player">胡纳普 · 第 140 帧</a><a href="poses-20261213/audit/index.html">复核明细</a></nav>
+</div>
+<div class="rev-layout">
+<aside id="change-list" class="panel" aria-label="按角色查看修改">
+ <div class="rev-filter"><label for="change-search">筛选角色或修改内容</label><input type="search" id="change-search" autocomplete="off" placeholder="如　弓箭手、长发、盾牌"></div>
+ <div id="change-tabs" role="group" aria-label="修改范围"><button data-type="all" aria-pressed="true">全部</button><button data-type="battle">战斗</button><button data-type="map">地图</button><button data-type="cinema">必杀</button></div>
+ <div id="change-actors"></div>
+ <div class="rev-foot"><span id="change-results"></span><button id="only-unseen" aria-pressed="false">只看未查看</button></div>
+</aside>
+<div class="rev-work" id="review-player">
+<div class="rev-browse" id="change-browse">
+ <div class="rev-browse-group"><select id="change-mode" aria-label="浏览方式"><option value="group">合并同动作变体</option><option value="each">逐条看变体</option></select><strong id="change-position"></strong></div>
+ <div class="rev-browse-group"><button id="prev-change">← 上一项</button><button id="next-change">下一项 →</button><button id="seen-change" aria-pressed="false">标为已看</button></div>
+</div>
+<section class="panel" id="motion-player" aria-label="动作对照播放器">
+<div class="selectors"><label>角色<select id="actor"></select></label><label>职业 / 场景<select id="profile"></select></label><label>动作<select id="action"></select></label></div>
+
+<div class="rev-caption" id="change-meta" hidden>
+ <div><strong id="change-title"></strong><p id="change-text"></p></div>
+ <div class="rev-pair" id="comparison" role="group" aria-label="左侧对照">
+  <button id="compare-last" aria-pressed="true">上一版</button><button id="compare-original" aria-pressed="false">原作</button>
+ </div>
+</div>
+<div class="screens"><div><div class="screen-title"><strong id="source-label">原作</strong><small id="source-size"></small></div><div class="stage"><canvas id="original" width="1152" height="704"></canvas><div id="old-missing" class="unavailable" hidden>原作资源加载失败</div></div></div><div><div class="screen-title"><strong id="new-label">四倍像素重绘</strong><small id="ready-state"></small></div><div class="stage"><canvas id="redrawn" width="1152" height="704"></canvas><div id="new-missing" class="unavailable" hidden><strong>本动作素材未齐</strong><span></span></div></div></div></div>
+<div class="timeline"><div class="timeline-info"><span id="time-info"></span><span id="contact-info"></span></div><div id="change-rail" hidden aria-hidden="true"></div><input class="scrub" id="scrub" aria-label="逐帧定位" type="range" min="0" max="202" value="0"></div>
+<div class="controls"><div><button class="primary" id="play">播放</button><button id="previous" aria-label="前一帧">← 前一帧</button><button id="next" aria-label="后一帧">后一帧 →</button><button id="restart">回到开头</button></div><div><button id="normal-speed" aria-pressed="true">原速</button><button id="half-speed" aria-pressed="false">半速</button><button id="quarter-speed" aria-pressed="false">¼ 慢放</button></div></div>
+<div class="subcontrols"><div><span>画面</span><button id="scene" aria-pressed="true">完整场景</button><button id="close" aria-pressed="false">角色近看</button></div><div><span>底色</span><button id="review-sound" aria-pressed="false" hidden>音效：关</button><button id="map-ground" aria-pressed="false" hidden>项目地面</button><button id="dark" aria-pressed="true">深色</button><button id="light" aria-pressed="false">浅色</button></div></div>
+<div id="change-jumps" hidden></div><p class="action-note" id="action-note"></p>
+</section>
+
+</div></div>
+<div id="change-relevant" hidden><div class="heading"><h3 id="change-relevant-name"></h3><p>选择动作后可在播放器内切换远近距离、先手和重甲目标。</p></div><div id="change-choices"></div></div>
+</section>
+<section class="section"><div class="heading"><h2>当前动作 · 姿势检查</h2><p id="pose-comment">按源帧列出全部姿势；不以旧图补齐缺失的新稿。</p></div><div id="poses" class="cards"></div></section>
+<section class="section"><div class="heading"><h2>对照图与视频</h2><p id="export-comment">导出文件保留制作时的版本。</p></div><div id="links" class="links"></div></section>
+
+<section class="section"><div class="heading"><h2>动作目录</h2><p>带「已修改」的动作可直接查看两版画面。</p></div><div id="catalog" class="catalog"></div></section>
+
+<details id="revision-index" class="revision-history"><summary>其他预览与历次验收<span>角色演出、机械傀儡和过往记录</span></summary>
+<section class="panel" id="poses-20261213-standalone" style="margin-bottom:24px">
+<div class="heading"><h2>角色动作 · 局部修正对照</h2><p>2026-12-13 · 已接入游戏工程</p></div>
+<p class="action-note">以 12 月 12 日版为准，查看紫衣弓箭手去帽、施法遮挡、骑乘回位和地图投影。各动作均有基线说明，关键姿势可点选逐帧对比。</p>
+<nav class="links" aria-label="最新角色修正"><a href="poses-20261213/index.html">查看局部修正前后</a><a href="poses-20261213/critical/index.html">查看弓必杀飞行修复</a></nav>
+</section>
+<section class="panel" id="continuity-20261212" style="margin-bottom:24px">
+<div class="heading"><h2>角色动画 · 优化前后对照</h2><p>2026-12-12 · 已接入游戏工程</p></div>
+<p class="action-note">并排检查骑兵回身、艾琳起落、破晓勇士的脚底和战术地图步态。两侧共用时间轴，支持慢放与逐帧查看。下方历次验收记录保留当时版本。</p>
+<nav class="links" aria-label="上一轮角色动画"><a href="continuity-20261212/index.html">打开优化前后对照</a></nav>
+</section>
 <section class="panel" id="hunapu-warrior-3d" aria-labelledby="hunapu-warrior-title" style="margin-bottom:24px">
-<div class="heading"><h2 id="hunapu-warrior-title">胡纳普 · 战士动作与造型环视</h2><p>1080p 动图与肖像清晰度对照</p></div>
-<nav class="links" aria-label="胡纳普战士试作"><a href="hunapu-warrior-3d-20261118/index.html#gif-downloads">四项动作与环视 GIF</a><a href="hunapu-warrior-3d-20261118/index.html#portrait-lab">头像清晰度</a><a href="hunapu-warrior-3d-20261118/index.html#integration">勘察旧物玩法提案</a><a href="hunapu-warrior-3d-20261118/index.html#turntable">手动环视</a></nav>
+<div class="heading"><h2 id="hunapu-warrior-title">胡纳普 · 战士动作与造型环视</h2><p>第九版 · 同角度对照与动作逐帧预览</p></div>
+<nav class="links" aria-label="胡纳普战士试作"><a href="hunapu-warrior-3d-20261118/warrior-v9.html">第九版造型环视</a><a href="hunapu-warrior-3d-20261118/warrior-v9.html#actions">四项动作</a><a href="hunapu-warrior-3d-20261118/atelier-v9/hunapu-warrior-v9-1080p.gif" download target="_blank" rel="noopener">第九版 1080p 连播 GIF</a></nav>
 </section>
 <!-- XSXB SLASH INTEGRATED START -->
 <section class="panel" id="xsxb-integrated" aria-label="三职业剑光实机接入对照" style="margin-bottom:24px">
@@ -407,16 +462,6 @@
 <!-- 后续修订记录追加位置 -->
 </div>
 </details>
-<section class="panel" id="motion-player" aria-label="动作对照播放器">
-<div class="selectors"><label>角色<select id="actor"></select></label><label>职业 / 场景<select id="profile"></select></label><label>动作<select id="action"></select></label></div>
-<div class="screens"><div><div class="screen-title"><strong id="source-label">原作</strong><small id="source-size"></small></div><div class="stage"><canvas id="original" width="1152" height="704"></canvas><div id="old-missing" class="unavailable" hidden>原作资源加载失败</div></div></div><div><div class="screen-title"><strong id="new-label">四倍像素重绘</strong><small id="ready-state"></small></div><div class="stage"><canvas id="redrawn" width="1152" height="704"></canvas><div id="new-missing" class="unavailable" hidden><strong>本动作素材未齐</strong><span></span></div></div></div></div>
-<div class="timeline"><div class="timeline-info"><span id="time-info"></span><span id="contact-info"></span></div><input class="scrub" id="scrub" aria-label="逐帧定位" type="range" min="0" max="202" value="0"></div>
-<div class="controls"><div><button class="primary" id="play">播放</button><button id="previous" aria-label="前一帧">← 前一帧</button><button id="next" aria-label="后一帧">后一帧 →</button><button id="restart">回到开头</button></div><div><button id="normal-speed" aria-pressed="true">原速</button><button id="half-speed" aria-pressed="false">半速</button><button id="quarter-speed" aria-pressed="false">¼ 慢放</button></div></div>
-<div class="subcontrols"><div><span>画面</span><button id="scene" aria-pressed="true">完整场景</button><button id="close" aria-pressed="false">角色近看</button></div><div><span>底色</span><button id="review-sound" aria-pressed="false" hidden>音效：关</button><button id="map-ground" aria-pressed="false" hidden>项目地面</button><button id="dark" aria-pressed="true">深色</button><button id="light" aria-pressed="false">浅色</button></div></div>
-<p class="action-note" id="action-note"></p>
-</section>
-<section class="section"><div class="heading"><h2>当前动作 · 姿势检查</h2><p>按源帧列出全部姿势；不以旧图补齐缺失的新稿。</p></div><div id="poses" class="cards"></div></section>
-<section class="section"><div class="heading"><h2>对照图与视频</h2><p>下载文件与页面采用同一时间线。</p></div><div id="links" class="links"></div></section>
-<section class="section"><div class="heading"><h2>动作目录</h2><p>素材齐备仅表示可完整播放，新增稿仍需视觉验收。</p></div><div id="catalog" class="catalog"></div></section>
-<footer><p id="policy"></p><p>空格播放／暂停，方向键逐帧。切换动作会暂停在首帧。页面从本地脚本载入数据，不依赖联网服务。</p><p>本轮水猴预览与历史收纳已完成后台浏览器检查，覆盖桌面与390像素窄屏；其它既有角色未全量复验。</p></footer>
-</main><script src="gallery-data.js?v=runtime-sync-20261102&art=mount-consistency-v2-20261101&previous=battle-appearance-v1-20261031&eileen-anticipation-v7-20261024&hunapu_dawn=map-unify-v5-20261024&divine_body=v1-20261024&divine_sun=v2-20261024&stone_wing=legacy-battle-v2-20261024&bone_wing=v1-20261024&bone_sonic=v3-down-20261024"></script><script src="water-monkey-v1-20261104/gallery-extension.js?v=motion-v2-20261104"></script><script src="pseudo-titan-v1-20261105/gallery-extension.js?v=runtime-v1-20261105"></script><script src="puppet-trio-v3-20261105/gallery-extension.js?v=prometheus-holds"></script><script src="tools/gallery.js?v=water-monkey-motion-v2-20261104&previous=v=mount-consistency-v2-20261101&eileen-anticipation-v7-20261024&divine_body=v1-20261024&divine_sun=v2-20261024&bone_wing=v1-20261024&bone_sonic=v3-down-20261024&puppet_trio=prometheus-down-v1-20261105"></script><script>function revealHistoricalAnchor(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);if(!el)return;for(let p=el.parentElement;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}revealHistoricalAnchor();addEventListener('hashchange',revealHistoricalAnchor);</script></body></html>
+</details>
+<footer><p id="policy"></p><p>空格播放／暂停，方向键逐帧。切换动作会暂停在首帧。页面从本地脚本载入数据，不依赖联网服务。</p><p>本轮前后对比使用 12 月 12 日与 13 日的角色图集和动作数据。场景特效沿用本页已有的演示层。静止方向复用行走首姿，单独的地图待机不计入。</p></footer>
+</main><script src="gallery-data.js?v=runtime-sync-20261102&art=mount-consistency-v2-20261101&previous=battle-appearance-v1-20261031&eileen-anticipation-v7-20261024&hunapu_dawn=map-unify-v5-20261024&divine_body=v1-20261024&divine_sun=v2-20261024&stone_wing=legacy-battle-v2-20261024&bone_wing=v1-20261024&bone_sonic=v3-down-20261024"></script><script src="water-monkey-v1-20261104/gallery-extension.js?v=motion-v2-20261104"></script><script src="pseudo-titan-v1-20261105/gallery-extension.js?v=runtime-v1-20261105"></script><script src="puppet-trio-v3-20261105/gallery-extension.js?v=prometheus-holds"></script><script src="poses-20261213/review.js?v=20261213-audit2"></script><script src="poses-20261213/critical/frames.js"></script><script src="poses-20261213/critical/draw.js"></script><script src="poses-20261213/decisions.js?v=20261213-audit2"></script><script src="tools/review-changes.js?v=20261213-audit2"></script><script src="tools/gallery.js?v=20261213-audit2&previous=water-monkey-motion-v2-20261104&previous=v=mount-consistency-v2-20261101&eileen-anticipation-v7-20261024&divine_body=v1-20261024&divine_sun=v2-20261024&bone_wing=v1-20261024&bone_sonic=v3-down-20261024&puppet_trio=prometheus-down-v1-20261105"></script><script>function revealHistoricalAnchor(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);if(!el)return;for(let p=el.parentElement;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}revealHistoricalAnchor();addEventListener('hashchange',revealHistoricalAnchor);</script></body></html>

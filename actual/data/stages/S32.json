@@ -858,9 +858,9 @@
     "aaaaa#####aaaa,,,,,,,bbbb,baa^^^",
     "aaaaaaa,aaaaaaa,##,,,###a,,###aa",
     "aaaa,,,,,,,,aaa,##aaa###aa,aaaad",
-    "aaaa,aaaa,,,,,,,,,aa#####a,ddddd",
-    "aa###aaaa,,,,#,,,aaa#ccc#a,ddddd",
-    "aaaa,aaaa,,,,,,,,aaa#ccc#a,ddddd",
+    "aaaa,,aaa,,,,,,,,,aa#####a,ddddd",
+    "aa###,aaa,,,,#,,,aaa#ccc#a,ddddd",
+    "aaaa,,aaa,,,,,,,,aaa#ccc#a,ddddd",
     "aa^a,aaaa,,,,,,,,,,a#####a,ddddd",
     "^^^a,aaaa,,,,,,,,a,aaa,,,,,,ddaa",
     "^^^a,aaaa###,dd###,,,,,,,,,,daaa",
@@ -1323,8 +1323,8 @@
         40,
         41,
         40,
-        5435,
-        41,
+        9,
+        8,
         43,
         40,
         43,
@@ -1358,7 +1358,7 @@
         43,
         42,
         43,
-        41,
+        9,
         43,
         41,
         41,
@@ -1391,8 +1391,8 @@
         43,
         42,
         42,
-        5326,
-        40,
+        11,
+        10,
         43,
         43,
         41,
@@ -2928,7 +2928,7 @@
         null,
         484,
         null,
-        null,
+        496,
         null,
         484,
         null,
@@ -3730,7 +3730,8 @@
       "logic": "#",
       "walk_through_cells": [],
       "runtime_prop": true,
-      "purpose": "拘押营房后屋，南侧围院是唯一出入口"
+      "purpose": "拘押营房后屋，南侧围院是唯一出入口",
+      "terrain_label": "西营房"
     },
     {
       "name": "jail_bars_h",
@@ -3927,7 +3928,8 @@
       "logic": "#",
       "walk_through_cells": [],
       "runtime_prop": true,
-      "purpose": "拘押营房后屋，南侧围院是唯一出入口"
+      "purpose": "拘押营房后屋，南侧围院是唯一出入口",
+      "terrain_label": "东营房"
     },
     {
       "name": "command_pavilion",
@@ -4109,7 +4111,8 @@
       "logic": "#",
       "walk_through_cells": [],
       "runtime_prop": true,
-      "purpose": "北营箱垛"
+      "purpose": "北营箱垛",
+      "terrain_label": "营地货箱"
     },
     {
       "name": "camp_palisade",
@@ -4308,7 +4311,7 @@
       ]
     },
     {
-      "path": "res://assets/battle_tiles/modules/crates.png",
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
       "position": [
         272,
         128
@@ -6832,6 +6835,17 @@
             1,
             2
           ]
+        },
+        {
+          "position": [
+            7,
+            8
+          ],
+          "base_tile": 5506,
+          "clear_layers": [
+            1,
+            2
+          ]
         }
       ],
       "completed_label": "航线册已取",
@@ -6844,7 +6858,7 @@
         22,
         16
       ],
-      "label": "查看东营",
+      "label": "打开东营房门",
       "adjacent": true,
       "sprite": "jail_door",
       "opens": [
@@ -6892,9 +6906,9 @@
     ]
   ],
   "goal": "取回西营航线册并击败营长。东营关着诺娅的弟弟，可在交战期间探视。",
-  "before": "诺娅：是我说的。他们扣着我弟弟，问我船藏在哪个湾。我连退潮走哪条路都告诉了他们。／艾琳：还有谁知道？／诺娅：营长。他把我画的册子锁在西营。要是下一条船也到那儿……／艾琳：我去拿。你弟弟在哪间房，我也让人去看。",
-  "during": "医者：诺娅的弟弟还活着！来，搭把手，把他抬出去。／医者：没能救下他。把他的名字记下来吧。",
-  "after": "艾琳：航线册我拿到了。诺娅，跟马丁讲讲，哪些地方已经不能泊船。",
+  "before": "艾琳：请问，写信的诺娅在这儿吗？／诺娅：我就是。还有船往湾里去吗？／艾琳：我已经捎信叫他们绕开了。／诺娅：绕到哪儿去了？退潮走的那条路，我也画给他们了。／艾琳：你还告诉过营长哪些地方？／诺娅：沿途能藏船的水湾，我都画了。他们把我弟弟关在东营，说我画出来就放他走。／艾琳：那本航线册呢？／诺娅：就锁在我身后这间屋里。营长随时能拿着它去抓人。／艾琳：我们去把册子取回来。得赶紧叫别的船也换地方。／战场提示：取回西营的航线册，击败营长。可到东营提前查看诺娅弟弟的情况。",
+  "during": "",
+  "after": "艾琳：诺娅，航线册拿回来了。等到了安置处，请你把画过的水湾都指给马丁船长看。",
   "optional": true,
   "event_boats": [],
   "clear_training_exp": 20,
@@ -6903,7 +6917,7 @@
   ],
   "tactical_notes": [
     "取回西营航线册并击败营长。东营关着诺娅的弟弟，可在交战期间探视。",
-    "西营是任务目标。东营可提前开门察看弟弟。营长败后全营开放，医者按实际生死报告。"
+    "想先去看诺娅的弟弟，就从南边的路去东营开门。如果先取回航线册并击败营长，战斗就结束了。"
   ],
   "visual_ground": [
     "aaaaaaaaaaaddddddaaaaaaaaaaaaaaa",
@@ -6919,9 +6933,9 @@
     "aaaaa#ccc#aaaa,,,,,,,bbbb,baaaaa",
     "aaaaaaa,aaaaaaa,aa,,,aaaa,,aaaaa",
     "aaaa,,,,,,,,aaa,aaaaaaaaaa,aaaad",
-    "aaaa,aaaa,,,,,,,,,aaccccca,ddddd",
-    "aaaaaaaaa,,,,,,,,aaaccccca,ddddd",
-    "aaaa,aaaa,,,,,,,,aaaccccca,ddddd",
+    "aaaa,,aaa,,,,,,,,,aaccccca,ddddd",
+    "aaaaa,aaa,,,,,,,,aaaccccca,ddddd",
+    "aaaa,,aaa,,,,,,,,aaaccccca,ddddd",
     "aaaa,aaaa,,,,,,,,,,a#ccc#a,ddddd",
     "aaaa,aaaa,,,,,,,,a,aaa,,,,,,ddaa",
     "aaaa,aaaaaaa,ddaaa,,,,,,,,,,daaa",
@@ -6946,11 +6960,11 @@
           21
         ],
         [
-          11,
+          12,
           21
         ],
         [
-          11,
+          12,
           16
         ],
         [
@@ -6994,6 +7008,22 @@
         ],
         [
           4,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
           12
         ],
         [
@@ -7016,7 +7046,19 @@
           21
         ],
         [
-          23,
+          18,
+          21
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          22,
           21
         ],
         [
@@ -7282,7 +7324,7 @@
     "conclusion": "露天盐土、黄砂区与室内拘押营房石地保持；光照衔接仍处黑昼的东部盐原。",
     "geometry_and_rules_unchanged": true
   },
-  "dialogue_revision": "2026-11-20",
+  "dialogue_revision": "2026-12-12",
   "objective_revision": 2,
   "retired_npcs": [
     "salt_residents"

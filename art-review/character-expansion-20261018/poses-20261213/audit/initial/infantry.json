@@ -1,0 +1,932 @@
+{
+  "checked": [
+    "21_ally",
+    "eileen",
+    "23_ally",
+    "eileen_promoted",
+    "2_ally",
+    "2_enemy",
+    "6_ally",
+    "6_enemy",
+    "8_ally",
+    "8_enemy",
+    "9_ally",
+    "9_enemy",
+    "10_ally",
+    "10_enemy",
+    "11_ally",
+    "12_ally",
+    "12_enemy",
+    "13_ally",
+    "13_enemy",
+    "14_ally",
+    "14_enemy",
+    "22_ally",
+    "22_enemy"
+  ],
+  "replacements": {
+    "res://assets/character-art-sync-20261024/professions-class-12-enemy-battle.png": "res://assets/character-poses-20261213/infantry/12_enemy.png",
+    "res://assets/character-art-sync-20261024/professions-class-13-enemy-battle.png": "res://assets/character-poses-20261213/infantry/13_enemy.png",
+    "res://assets/character-art-sync-20261024/professions-class-13-ally-battle.png": "res://assets/character-poses-20261213/infantry/13_ally.png",
+    "res://assets/h25-20261126/swordsman-ally-battle.png": "res://assets/character-poses-20261213/infantry/9_ally.png",
+    "res://assets/character-art-sync-20261024/professions-class-9-enemy-battle.png": "res://assets/character-poses-20261213/infantry/9_enemy.png",
+    "res://assets/character-art-sync-20261024/eileen-battle.png": "res://assets/character-poses-20261213/infantry/eileen.png",
+    "res://assets/character-art-sync-20261024/eileen-promoted-battle.png": "res://assets/character-poses-20261213/infantry/eileen_promoted.png",
+    "res://assets/character-art-sync-20261024/professions-class-11-ally-battle.png": "res://assets/character-poses-20261213/infantry/11_ally.png",
+    "res://assets/character-palette-20261212/8_ally-battle.png": "res://assets/character-poses-20261213/infantry/8_ally.png",
+    "res://assets/character-art-sync-20261024/professions-class-8-enemy-battle.png": "res://assets/character-poses-20261213/infantry/8_enemy.png",
+    "res://assets/character-art-sync-20261024/hunapu-battle.png": "res://assets/character-poses-20261213/infantry/21_ally.png",
+    "res://assets/character-art-sync-20261024/hunapu-promoted-battle.png": "res://assets/character-poses-20261213/infantry/23_ally.png",
+    "res://assets/character-art-sync-20261024/professions-class-22-ally-battle.png": "res://assets/character-poses-20261213/infantry/22_ally.png",
+    "res://assets/character-art-sync-20261024/professions-class-22-enemy-battle.png": "res://assets/character-poses-20261213/infantry/22_enemy.png",
+    "res://assets/character-art-sync-20261024/professions-class-2-ally-battle.png": "res://assets/character-poses-20261213/infantry/2_ally.png",
+    "res://assets/character-art-sync-20261024/professions-class-2-enemy-battle.png": "res://assets/character-poses-20261213/infantry/2_enemy.png",
+    "res://assets/character-palette-20261212/6_ally-battle.png": "res://assets/character-poses-20261213/infantry/6_ally.png",
+    "res://assets/character-art-sync-20261024/professions-class-6-enemy-battle.png": "res://assets/character-poses-20261213/infantry/6_enemy.png",
+    "res://assets/character-art-sync-20261024/professions-class-14-ally-battle.png": "res://assets/character-poses-20261213/infantry/14_ally.png",
+    "res://assets/character-art-sync-20261024/professions-class-14-enemy-battle.png": "res://assets/character-poses-20261213/infantry/14_enemy.png"
+  },
+  "notes": {
+    "12_enemy": "去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。",
+    "13_enemy": "保留抬手、蓄力和松手姿势，只修正握点附近突然缩成三角形的弓身和弓弦。",
+    "13_ally": "保留抬弓、满弦与松弦动作。抬手经过胸前时弓梢保持原有长度。",
+    "9_ally": "盾牌跟随前臂。落地时保留盾尖，屈膝和回跳时在前臂外侧露出盾缘。",
+    "9_enemy": "盾牌跟随前臂。落地时保留盾尖，屈膝和回跳时在前臂外侧露出盾缘。",
+    "eileen": "起跳前原本闪回了四帧站姿。改用屈膝过渡，落地撑手后先抬起后膝，再接原来的回跳。",
+    "eileen_promoted": "起跳前原本闪回了四帧站姿。改用屈膝过渡，落地撑手后先抬起后膝，再接原来的回跳。",
+    "11_ally": "起跳前原本闪回了四帧站姿。改用屈膝过渡，落地撑手后先抬起后膝，再接原来的回跳。",
+    "8_ally": "后跳沿用原有抛物线，收腿时把手臂放低，避免重复起攻姿势。",
+    "8_enemy": "后跳沿用原有抛物线，收腿时把手臂放低，避免重复起攻姿势。",
+    "21_ally": "仅在两个转向点短暂露出背面，衔接前进和回程。沿用原迈步、攻击与返回姿势。",
+    "23_ally": "原来回跑时直接翻转，盾面一直朝外。转身时露出背甲，回程让盾牌退到身体远侧，按原步点迈步。",
+    "22_ally": "原来回跑时直接翻转，盾面一直朝外。转身时露出背甲，回程让盾牌退到身体远侧，按原步点迈步。",
+    "22_enemy": "原来回跑时直接翻转，盾面一直朝外。转身时露出背甲，回程让盾牌退到身体远侧，按原步点迈步。",
+    "2_ally": "仅在两个转向点短暂露出背面，衔接前进和回程。沿用原迈步、攻击与返回姿势。",
+    "2_enemy": "仅在两个转向点短暂露出背面，衔接前进和回程。沿用原迈步、攻击与返回姿势。",
+    "6_ally": "仅在两个转向点短暂露出背面，衔接前进和回程。沿用原迈步、攻击与返回姿势。",
+    "6_enemy": "仅在两个转向点短暂露出背面，衔接前进和回程。沿用原迈步、攻击与返回姿势。",
+    "14_ally": "仅在两个转向点短暂露出背面，衔接前进和回程。沿用原迈步、攻击与返回姿势。",
+    "14_enemy": "仅在两个转向点短暂露出背面，衔接前进和回程。沿用原迈步、攻击与返回姿势。"
+  },
+  "tracks": {
+    "reviewed/eileen-battle/original_class_11_normal": [
+      [
+        52,
+        53,
+        34,
+        null,
+        0,
+        0
+      ],
+      [
+        54,
+        55,
+        37,
+        null,
+        0,
+        -1
+      ],
+      [
+        169,
+        174,
+        35,
+        null,
+        0,
+        0
+      ],
+      [
+        175,
+        181,
+        36,
+        null,
+        0,
+        0
+      ]
+    ],
+    "reviewed/eileen-promoted-battle/original_class_11_normal": [
+      [
+        52,
+        53,
+        34,
+        null,
+        0,
+        0
+      ],
+      [
+        54,
+        55,
+        37,
+        null,
+        0,
+        -1
+      ],
+      [
+        169,
+        174,
+        35,
+        null,
+        0,
+        0
+      ],
+      [
+        175,
+        181,
+        36,
+        null,
+        0,
+        0
+      ]
+    ],
+    "reviewed/professions-class-11-ally-battle/original_class_11_normal": [
+      [
+        52,
+        53,
+        34,
+        null,
+        0,
+        0
+      ],
+      [
+        54,
+        55,
+        37,
+        null,
+        0,
+        -1
+      ],
+      [
+        169,
+        174,
+        35,
+        null,
+        0,
+        0
+      ],
+      [
+        175,
+        181,
+        36,
+        null,
+        0,
+        0
+      ]
+    ],
+    "reviewed/professions-class-8-ally-battle/original_class_8_normal": [
+      [
+        103,
+        105,
+        10,
+        null,
+        0,
+        2
+      ],
+      [
+        106,
+        134,
+        10,
+        null,
+        0,
+        0
+      ],
+      [
+        135,
+        150,
+        2,
+        null,
+        0,
+        0
+      ],
+      [
+        158,
+        159,
+        11,
+        null,
+        -3,
+        -2
+      ],
+      [
+        160,
+        161,
+        11,
+        null,
+        -2,
+        -1
+      ],
+      [
+        162,
+        163,
+        11,
+        null,
+        -1,
+        0
+      ],
+      [
+        164,
+        164,
+        11,
+        null,
+        0,
+        0
+      ]
+    ],
+    "reviewed/professions-class-8-enemy-battle/original_class_8_enemy_normal": [
+      [
+        103,
+        105,
+        10,
+        null,
+        0,
+        2
+      ],
+      [
+        106,
+        134,
+        10,
+        null,
+        0,
+        0
+      ],
+      [
+        135,
+        150,
+        2,
+        null,
+        0,
+        0
+      ],
+      [
+        158,
+        159,
+        11,
+        null,
+        3,
+        -2
+      ],
+      [
+        160,
+        161,
+        11,
+        null,
+        2,
+        -1
+      ],
+      [
+        162,
+        163,
+        11,
+        null,
+        1,
+        0
+      ],
+      [
+        164,
+        164,
+        11,
+        null,
+        0,
+        0
+      ]
+    ],
+    "reviewed/hunapu-battle/original_class_21_normal": [
+      [
+        136,
+        139,
+        22,
+        true,
+        0,
+        0
+      ],
+      [
+        194,
+        197,
+        22,
+        true,
+        0,
+        0
+      ]
+    ],
+    "reviewed/hunapu-promoted-battle/original_class_21_promoted": [
+      [
+        138,
+        144,
+        26,
+        true,
+        0,
+        0
+      ],
+      [
+        145,
+        145,
+        28,
+        true,
+        0,
+        0
+      ],
+      [
+        146,
+        152,
+        29,
+        true,
+        0,
+        0
+      ],
+      [
+        153,
+        157,
+        28,
+        true,
+        0,
+        0
+      ],
+      [
+        158,
+        164,
+        27,
+        true,
+        0,
+        0
+      ],
+      [
+        165,
+        169,
+        28,
+        true,
+        0,
+        0
+      ],
+      [
+        170,
+        176,
+        29,
+        true,
+        0,
+        0
+      ],
+      [
+        177,
+        181,
+        28,
+        true,
+        0,
+        0
+      ],
+      [
+        182,
+        188,
+        27,
+        true,
+        0,
+        0
+      ],
+      [
+        189,
+        193,
+        28,
+        true,
+        0,
+        0
+      ],
+      [
+        194,
+        198,
+        29,
+        true,
+        0,
+        0
+      ],
+      [
+        199,
+        202,
+        26,
+        true,
+        0,
+        0
+      ]
+    ],
+    "reviewed/professions-class-22-ally-battle/original_class_22_normal": [
+      [
+        326,
+        395,
+        14,
+        true,
+        0,
+        0
+      ],
+      [
+        396,
+        401,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        402,
+        411,
+        15,
+        true,
+        0,
+        0
+      ],
+      [
+        412,
+        421,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        422,
+        435,
+        17,
+        true,
+        0,
+        0
+      ],
+      [
+        436,
+        448,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        449,
+        458,
+        15,
+        true,
+        0,
+        0
+      ],
+      [
+        459,
+        468,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        469,
+        482,
+        17,
+        true,
+        0,
+        0
+      ],
+      [
+        483,
+        495,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        496,
+        505,
+        15,
+        true,
+        0,
+        0
+      ],
+      [
+        506,
+        515,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        516,
+        524,
+        17,
+        true,
+        0,
+        0
+      ],
+      [
+        525,
+        530,
+        14,
+        true,
+        0,
+        0
+      ]
+    ],
+    "reviewed/professions-class-22-enemy-battle/original_class_22_enemy_normal": [
+      [
+        326,
+        395,
+        14,
+        true,
+        0,
+        0
+      ],
+      [
+        396,
+        401,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        402,
+        411,
+        15,
+        true,
+        0,
+        0
+      ],
+      [
+        412,
+        421,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        422,
+        435,
+        17,
+        true,
+        0,
+        0
+      ],
+      [
+        436,
+        448,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        449,
+        458,
+        15,
+        true,
+        0,
+        0
+      ],
+      [
+        459,
+        468,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        469,
+        482,
+        17,
+        true,
+        0,
+        0
+      ],
+      [
+        483,
+        495,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        496,
+        505,
+        15,
+        true,
+        0,
+        0
+      ],
+      [
+        506,
+        515,
+        16,
+        true,
+        0,
+        0
+      ],
+      [
+        516,
+        524,
+        17,
+        true,
+        0,
+        0
+      ],
+      [
+        525,
+        530,
+        14,
+        true,
+        0,
+        0
+      ]
+    ],
+    "reviewed/professions-class-2-ally-battle/original_class_2_normal": [
+      [
+        181,
+        188,
+        1,
+        true,
+        0,
+        0
+      ],
+      [
+        328,
+        331,
+        1,
+        true,
+        0,
+        0
+      ]
+    ],
+    "reviewed/professions-class-2-enemy-battle/original_class_2_enemy_normal": [
+      [
+        181,
+        188,
+        1,
+        true,
+        0,
+        0
+      ],
+      [
+        328,
+        331,
+        1,
+        true,
+        0,
+        0
+      ]
+    ],
+    "reviewed/professions-class-6-ally-battle/original_class_6_normal": [
+      [
+        149,
+        150,
+        6,
+        true,
+        0,
+        0
+      ],
+      [
+        151,
+        152,
+        6,
+        true,
+        -2,
+        0
+      ],
+      [
+        212,
+        215,
+        6,
+        true,
+        -2,
+        0
+      ]
+    ],
+    "reviewed/professions-class-6-enemy-battle/original_class_6_enemy_normal": [
+      [
+        149,
+        152,
+        0,
+        true,
+        0,
+        0
+      ],
+      [
+        212,
+        215,
+        0,
+        true,
+        0,
+        0
+      ]
+    ],
+    "reviewed/professions-class-14-ally-battle/original_class_14_normal": [
+      [
+        127,
+        130,
+        8,
+        true,
+        1,
+        0
+      ],
+      [
+        185,
+        188,
+        8,
+        true,
+        0,
+        0
+      ]
+    ],
+    "reviewed/professions-class-14-enemy-battle/original_class_14_enemy_normal": [
+      [
+        118,
+        121,
+        0,
+        true,
+        0,
+        0
+      ],
+      [
+        172,
+        175,
+        0,
+        true,
+        0,
+        0
+      ]
+    ]
+  },
+  "extended": {},
+  "inventory": [
+    {
+      "key": "12_enemy",
+      "path": "res://assets/character-poses-20261213/infantry/12_enemy.png",
+      "slots": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "key": "13_enemy",
+      "path": "res://assets/character-poses-20261213/infantry/13_enemy.png",
+      "slots": [
+        1,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "key": "13_ally",
+      "path": "res://assets/character-poses-20261213/infantry/13_ally.png",
+      "slots": [
+        10
+      ]
+    },
+    {
+      "key": "9_ally",
+      "path": "res://assets/character-poses-20261213/infantry/9_ally.png",
+      "slots": [
+        8,
+        10,
+        11
+      ]
+    },
+    {
+      "key": "9_enemy",
+      "path": "res://assets/character-poses-20261213/infantry/9_enemy.png",
+      "slots": [
+        8,
+        10,
+        11
+      ]
+    },
+    {
+      "key": "eileen",
+      "path": "res://assets/character-poses-20261213/infantry/eileen.png",
+      "slots": [
+        34,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "key": "eileen_promoted",
+      "path": "res://assets/character-poses-20261213/infantry/eileen_promoted.png",
+      "slots": [
+        34,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "key": "11_ally",
+      "path": "res://assets/character-poses-20261213/infantry/11_ally.png",
+      "slots": [
+        34,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "key": "8_ally",
+      "path": "res://assets/character-poses-20261213/infantry/8_ally.png",
+      "slots": [
+        10,
+        11
+      ]
+    },
+    {
+      "key": "8_enemy",
+      "path": "res://assets/character-poses-20261213/infantry/8_enemy.png",
+      "slots": [
+        10,
+        11
+      ]
+    },
+    {
+      "key": "21_ally",
+      "path": "res://assets/character-poses-20261213/infantry/21_ally.png",
+      "slots": [
+        22
+      ]
+    },
+    {
+      "key": "23_ally",
+      "path": "res://assets/character-poses-20261213/infantry/23_ally.png",
+      "slots": [
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "key": "22_ally",
+      "path": "res://assets/character-poses-20261213/infantry/22_ally.png",
+      "slots": [
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "key": "22_enemy",
+      "path": "res://assets/character-poses-20261213/infantry/22_enemy.png",
+      "slots": [
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "key": "2_ally",
+      "path": "res://assets/character-poses-20261213/infantry/2_ally.png",
+      "slots": [
+        1
+      ]
+    },
+    {
+      "key": "2_enemy",
+      "path": "res://assets/character-poses-20261213/infantry/2_enemy.png",
+      "slots": [
+        1
+      ]
+    },
+    {
+      "key": "6_ally",
+      "path": "res://assets/character-poses-20261213/infantry/6_ally.png",
+      "slots": [
+        6
+      ]
+    },
+    {
+      "key": "6_enemy",
+      "path": "res://assets/character-poses-20261213/infantry/6_enemy.png",
+      "slots": [
+        0
+      ]
+    },
+    {
+      "key": "14_ally",
+      "path": "res://assets/character-poses-20261213/infantry/14_ally.png",
+      "slots": [
+        8
+      ]
+    },
+    {
+      "key": "14_enemy",
+      "path": "res://assets/character-poses-20261213/infantry/14_enemy.png",
+      "slots": [
+        0
+      ]
+    }
+  ]
+}

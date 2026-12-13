@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>胡纳普 · 弓必杀前后对照</title>
+<style>
+:root{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color-scheme:dark;color:#e6eeef;background:#10191f;--mint:#ade2ce;--muted:#afc4cf}
+*{box-sizing:border-box}body,h1,figure,p{margin:0}main{width:min(1360px,96%);margin:auto;padding:30px 8px}
+header,nav,footer,.meta,.controls,figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.5}a{color:var(--mint);font-size:14px;text-decoration:none}
+a:hover{text-decoration:underline}nav{justify-content:flex-start;margin:24px 0 14px}
+button,input{font:inherit;cursor:pointer}button{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:10px 16px;font-size:14px;line-height:1.5;background:#263c49;color:#ebf2f4;border-radius:11px;border:none}
+button:hover{background:#345367}button[aria-pressed=true],#play{background:var(--mint);color:#123b32;font-weight:600}
+:is(button,a,input):focus-visible{outline:0;box-shadow:0 0 0 5px #8bccbc33,0 0 18px #bdebdc55}
+section{padding:22px;background:#182831;border-radius:18px}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:20px}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:9px;image-rendering:pixelated;background:#263d48}
+figcaption{margin:0 4px 11px;font-size:16px;font-weight:600}
+small,.meta,p{font-size:14px;color:var(--muted);font-weight:400}
+#now{color:var(--mint)}.meta{margin:18px 0 6px;font-variant-numeric:tabular-nums}input[type=range]{display:block;width:100%;height:24px;accent-color:var(--mint);margin:8px 0 10px}
+.controls{justify-content:flex-start;gap:7px}p{line-height:1.8;margin:17px 2px 0}p b{color:#f1e4bd}
+#error{color:#ffb8a2}#error:empty{display:none}
+@media(max-width:780px){main{padding-top:17px}.views{grid-template-columns:1fr;gap:14px}section{padding:14px}figcaption{margin-bottom:7px}button{padding:8px 12px;font-size:13px}small,.meta,p{font-size:13px}nav{margin-top:13px}header{gap:6px}}
+</style>
+</head>
+<body><main>
+<header><h1>胡纳普 · 弓必杀前后对照</h1><a href="../index.html">← 返回角色动作对照</a></header>
+<nav aria-label="必杀招式"><button data-choice="0" aria-pressed="true">基础 · 满弓贯击</button><button data-choice="1" aria-pressed="false">进阶 · 破晓贯心</button></nav>
+<section>
+<div class="views">
+<figure><figcaption>修改前<small>松手后箭矢消失</small></figcaption><canvas id="before" width="640" height="360" aria-label="修改前"></canvas></figure>
+<figure><figcaption>修改后<small id="summary">恢复单箭飞行</small></figcaption><canvas id="after" width="640" height="360" aria-label="修改后"></canvas></figure>
+</div>
+<div class="meta"><span id="now">加载中…</span><span id="clock"></span></div>
+<input type="range" id="frame" aria-label="必杀片段帧数" step="1">
+<footer><div class="controls"><button id="play">播放</button><button id="prev">← 上一帧</button><button id="next">下一帧 →</button><button id="release">定位松手</button></div><div class="controls" aria-label="速度"><button data-speed="1" aria-pressed="false">原速</button><button data-speed=".5" aria-pressed="true">半速</button><button data-speed=".25" aria-pressed="false">¼ 慢放</button></div></footer>
+<p id="error" role="alert"></p>
+</section>
+<p><b>观察松手到命中之间的轨迹。</b> 两侧使用游戏里的同一段动作、同一个目标与命中特效。进阶招式中间切入近景，再切回全景，始终只有一支箭。片段按原演出的 30 帧每秒采样，省略开场与收尾。</p>
+</main>
+<script src="./frames.js"></script><script src="./draw.js"></script>
+<script>
+const byId=id=>document.getElementById(id),icons={},buttons=k=>Array.from(document.querySelectorAll('[data-'+k+']'));
+let v,frame,play=false,speed=.5,stamp=0,amount=0;
+function draw(canvas,after){drawBowReview(canvas,after,v,frame,icons)}
+function render(){
+ byId('frame').value=frame;draw(byId('before'),false);draw(byId('after'),true);
+ const pos=frame/v.fps;
+ let stage=pos>=v.hit?'命中':frame===v.release?'松手':frame<v.release?'蓄力':v.frames[frame-v.from].some(a=>a[0]===0&&a[1]===0&&a[2]>60&&a[2]<316&&a[3]===640)?'飞行近景':'飞行';
+ byId('now').textContent=stage+' · 原演出第 '+(frame+1)+' 帧';
+ byId('clock').textContent=pos.toFixed(3)+' 秒 · '+(Math.ceil(v.hit*v.fps)-v.release)+' 帧飞行';
+}
+function pause(){play=false;byId('play').textContent='播放';amount=0}
+function go(i){pause();frame=Math.min(v.to,Math.max(v.from,i));render()}
+function choose(i){
+ v=cinema.versions[i];byId('frame').min=v.from;byId('frame').max=v.to;
+ byId('summary').textContent=i?'恢复飞行近景和落点':'恢复单箭飞行';
+ buttons('choice').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+ go(v.release+(i?8:6));
+}
+function tick(now){
+ if(play){amount+=Math.min(120,now-stamp)*speed*v.fps/1000;const step=Math.floor(amount);
+ if(step){amount-=step;frame=v.from+(frame-v.from+step)%(v.to-v.from+1);render()}}
+ stamp=now;requestAnimationFrame(tick);
+}
+Promise.all(Object.entries(cinema.images).map(async ([id,path])=>{
+ const im=new Image();im.src=path;await im.decode();icons[id]=im;
+})).then(()=>{
+ buttons('choice').forEach(b=>b.onclick=()=>choose(+b.dataset.choice));
+ buttons('speed').forEach(b=>b.onclick=()=>{speed=+b.dataset.speed;buttons('speed').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+ byId('prev').onclick=()=>go(frame-1);byId('next').onclick=()=>go(frame+1);
+ byId('release').onclick=()=>go(v.release);byId('frame').oninput=e=>go(+e.target.value);
+ byId('play').onclick=()=>{if(play)return pause();play=true;byId('play').textContent='暂停';stamp=performance.now()};
+ choose(location.hash==='#advanced'?1:0);requestAnimationFrame(tick);
+}).catch(()=>byId('error').textContent='无法读取演出图片。请从项目中的本地文件夹打开本页。')
+</script>
+</body></html>

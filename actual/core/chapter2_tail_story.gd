@@ -130,6 +130,9 @@ static func replace_speaker(lines:Array,who:String,replacement:Array)->Array:
 		else:result.append(line)
 	return result
 static func opening(g,code:String)->Array:
+	# 演出 F26 开场：船主揭开装鱼干的竹筐，艾琳摊开母亲的航图。切到断航古道，涨潮淹过礁尖。
+	# 两条居民船分走内外水道。士兵来夺图抓人时，艾琳已在岸上，马丁收起跳板。
+	# 首领下令后弓手才转向水面。给后船打旗号的人按莉莎能否到场选择。
 	var area="F24_LEGACY" if code=="F24" and not g.ChapterTwo.f24_defense(g) else code
 	if code=="F25":area=f25_area(g)
 	var lines=rows(area,"开场")
@@ -141,7 +144,10 @@ static func opening(g,code:String)->Array:
 		lines=lines.filter(func(line):return not str(line).begins_with("战场提示："))
 		lines.append("战场提示：击退守在中央石坪的士兵，击败海灯岛防卫首领。艾琳与女骑士相邻时可选择「对话」。")
 	if code=="F23" and not member(g,"carlo"):lines=replace_speaker(lines,"卡洛",rows(code,"开场",1))
-	if code in ["F24","F26"] and not member(g,"lisa"):lines=replace_speaker(lines,"莉莎",rows(area,"开场",1))
+	if code=="F24" and not member(g,"lisa"):lines=replace_speaker(lines,"莉莎",rows(area,"开场",1))
+	if code=="F26":
+		# The reply is an addition to the common opening, not a replacement in it.
+		lines+=rows(area,"开场",1 if member(g,"lisa") and alive(g,"lisa") else 2)
 	if code=="S22":
 		if not member(g,"carlo"):lines=rows(code,"开场",1)
 		if g.battle_data.has("tides"):lines.append("战场提示：第3回合南口将被潮水淹没。请先离开南口，第5回合可从西洞口撤离。")
@@ -186,6 +192,9 @@ static func ending(g,code:String)->Array:
 			lines=rows(area,heading,common)
 			if member(g,"mireille"):lines+=rows(area,heading,common+1)
 			elif area=="F25":lines+=rows(area,heading,common+2)
+		# 演出 F26 战后：只画已抵达的居民船。第一筐鱼干刚上岸，守卫就抽走跳板，把其余人留在船上。
+		# 守卫查过船牌交还马丁。水手拎着鱼干去西街报信，拖船等号角，尚未接缆。
+		# 两人走上石阶，告示上要能读到昨日旧塔堡日返、今日表彰胡纳普，再进入 H27。
 		"F26":lines=rows(code,heading)
 	return lines
 static func handles(g,key:String)->bool:
@@ -225,8 +234,9 @@ static func resolve(g,key:String)->Array:
 	elif key=="F24-BEACON-WARNING":
 		if g.ChapterTwo.f24_defense(g):return []
 		lines=rows("F24_LEGACY","战中交互")
-	elif key=="F26-MID":lines=rows(code,"战中推进",1 if member(g,"carlo") else 2)
+	elif key=="F26-MID":lines=rows(code,"战中推进",1 if member(g,"carlo") and alive(g,"carlo") else 2)
 	elif key=="F26-BOAT-HIT":lines=rows(code,"战中交互")
+	# 实景 F26 追船：只跟随已出发且尚未过弯的船。待出发的船不会画在战场上，不能提前触发。
 	elif key=="F26-OWL-CHASE":lines=rows(code,"战中推进")
 	elif key=="D22-FIRST":lines=rows(f25_area(g),"D22_FIRST")
 	elif key=="D22-DEFEAT":

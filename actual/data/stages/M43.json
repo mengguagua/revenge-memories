@@ -681,8 +681,8 @@
       48,
       48,
       48,
-      48,
-      48,
+      196,
+      196,
       48,
       48,
       48,
@@ -869,13 +869,13 @@
     "nnnfnnpnnnnnnnn=========nn#^^^",
     "nnfffnpnnn#nnnn==nnnnnnnnn#^^^",
     "fffffnpnnn#nnnn==nn###nnnn#^^^",
-    "ffffffpnnn#nnnn==nn###nnnn#^^^",
-    "ffffff###n#nnnn==nnn==nnnn#^^^",
-    "fffffn###n#nnnn=======nnnn#^^^",
-    "fffffnppnn#nnnn=======nnnn#^^^",
+    "ffffffpppp#nnnn==nn###nnnn#^^^",
+    "ffffff###p#nnnn==nnn==nnnn#^^^",
+    "fffffn###p#nnnn=======nnnn#^^^",
+    "fffffnpppp#nnnn=======nnnn#^^^",
     "fffffnppnn####n==##########^^^",
-    "fffnnnppnnnnnnn==nnnnnnnnn^^^^",
-    "ffnnnnpppppppppp=nnnfnnnn^^^^^",
+    "fffnnnppnnppppn==nnnnnnnnn^^^^",
+    "ffnnnnppppp##ppp=nnnfnnnn^^^^^",
     "nnnnnnpnnnn##nn==ffffffnn^^^^^",
     "nnnnnnpnnnnnpppp=ffffffff^^^^^",
     "nnnnnnn==========ffffffffn^^^^",
@@ -1373,7 +1373,7 @@
         7,
         6,
         7,
-        5218,
+        5217,
         5,
         5,
         5,
@@ -1405,10 +1405,10 @@
         7,
         6,
         5,
-        5274,
-        4,
-        4,
-        4,
+        5414,
+        5209,
+        5208,
+        5383,
         7,
         6,
         5,
@@ -1440,7 +1440,7 @@
         7,
         6,
         6,
-        5,
+        5216,
         5,
         7,
         7,
@@ -1472,7 +1472,7 @@
         7,
         4,
         6,
-        6,
+        5217,
         7,
         4,
         4,
@@ -1502,9 +1502,9 @@
         7,
         7,
         5283,
-        5287,
-        6,
-        4,
+        5376,
+        5211,
+        5246,
         5,
         4,
         6,
@@ -1534,7 +1534,7 @@
         4,
         5,
         5290,
-        5294,
+        5293,
         7,
         5,
         4,
@@ -1569,10 +1569,10 @@
         5295,
         6,
         4,
-        5,
-        6,
-        4,
-        4,
+        5207,
+        5210,
+        5209,
+        5380,
         6,
         5442,
         5441,
@@ -1600,12 +1600,12 @@
         5299,
         5301,
         5209,
-        5211,
-        5208,
         5209,
-        5210,
-        5210,
-        5210,
+        5244,
+        7,
+        6,
+        5413,
+        5208,
         5306,
         5442,
         6,
@@ -4257,7 +4257,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "院内控制室，南面操作"
+      "purpose": "院内控制室，南面操作",
+      "terrain_label": "日塔控制室"
     },
     {
       "name": "village_clinic",
@@ -4372,7 +4373,7 @@
       ]
     },
     {
-      "path": "res://assets/chapter1-climate-20261022/grain-prison/modules/quay_warehouse.png",
+      "path": "res://assets/chapter1-climate-20261022/camp-fort/barracks-winter.png",
       "position": [
         304,
         240
@@ -7797,11 +7798,11 @@
         15,
         19
       ],
-      "label": "控制外院关卡",
+      "label": "接管外院",
       "adjacent": false,
       "sprite": "white_flag",
-      "name_zh": "外院关卡",
-      "completed_label": "已控制外院关卡"
+      "name_zh": "外院",
+      "completed_label": "外院已接管"
     },
     {
       "id": "tower_control",
@@ -7817,7 +7818,7 @@
         20,
         17
       ],
-      "completed_label": "接管已控制室"
+      "completed_label": "控制室已接管"
     }
   ],
   "reinforcements": [],
@@ -7838,9 +7839,9 @@
     ]
   ],
   "goal": "接管外院与控制室，击败塔卫统领。",
-  "before": "胡纳普：先夺控制室，谁都别拆塔。／芙拉：塔下还有病人。守住控制室，别惊动他们。",
-  "during": "到达控制室：工匠说明缺少调节步骤；字幕提示可转东线，不要求重试战斗。",
-  "after": "工匠：我留人守塔。盐原观测台的信到了，就拿来控制室。／旁白：战后整理出银弓，已收入本队行囊，可在部队整备中分配。",
+  "before": "工匠：这根通往雪峡村。接到塔里哪一处，得进去看。／塔卫统领：守住外院！没有王都的命令，谁也不准进控制室！／胡纳普：拿下外院，让工匠进控制室查。谁都别拆塔！／芙拉：我在教堂见过这样的铜管。别碰断了，村里还指着它引光呢。",
+  "during": "工匠：控制室拿下了。先别扳开关，还得拿盐原观测台的记录对一遍。",
+  "after": "工匠：我在控制室等你。山上查过的那几处，要在图上找出来。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
@@ -7850,8 +7851,8 @@
     "病人与工匠留在西南医舍侧后，避开初始守军射程和唯一门口；夺外院、接管控制室及等待东岸步骤的原流程保持。"
   ],
   "tactical_notes": [
-    "正面南门较宽；西侧小门可绕过门前重装，但通道较窄。病人与工匠在西南医舍。",
-    "先夺外院与控制室并击败统领。战后去控制室核对东岸观测步骤，未收到信也不必重打。"
+    "南门宽，门前有重装守军。西边的小门很窄，能绕开他们。西南边是医舍。",
+    "夺下北境日塔后，等东岸的信送到，再回控制室核对盐原观测台的记录。不必再打一次。"
   ],
   "visual_ground": [
     "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
@@ -7870,13 +7871,13 @@
     "nnnnnnpnnnnnnnn=========nnnnnn",
     "nnnnnnpnnnnnnnn==nnnnnnnnnnnnn",
     "nnnnnnpnnnnnnnn==nnnnnnnnnnnnn",
-    "nnnnnnpnnnnnnnn==nnnnnnnnnnnnn",
-    "nnnnnnnnnnnnnnn==nnn==nnnnnnnn",
-    "nnnnnnnnnnnnnnn=======nnnnnnnn",
-    "nnnnnnppnnnnnnn=======nnnnnnnn",
+    "nnnnnnppppnnnnn==nnnnnnnnnnnnn",
+    "nnnnnnnnnpnnnnn==nnn==nnnnnnnn",
+    "nnnnnnnnnpnnnnn=======nnnnnnnn",
+    "nnnnnnppppnnnnn=======nnnnnnnn",
     "nnnnnnppnnnnnnn==nnnnnnnnnnnnn",
-    "nnnnnnppnnnnnnn==nnnnnnnnnnnnn",
-    "nnnnnnpppppppppp=nnnnnnnnnnnnn",
+    "nnnnnnppnnppppn==nnnnnnnnnnnnn",
+    "nnnnnnpppppnnppp=nnnnnnnnnnnnn",
     "nnnnnnpnnnnnnnn==nnnnnnnnnnnnn",
     "nnnnnnpnnnnnpppp=nnnnnnnnnnnnn",
     "nnnnnnn==========nnnnnnnnnnnnn",
@@ -7924,10 +7925,22 @@
         ],
         [
           6,
-          12
+          19
         ],
         [
-          11,
+          9,
+          19
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          6,
           12
         ],
         [
@@ -7992,6 +8005,22 @@
           22
         ],
         [
+          10,
+          22
+        ],
+        [
+          10,
+          21
+        ],
+        [
+          13,
+          21
+        ],
+        [
+          13,
+          22
+        ],
+        [
           15,
           22
         ]
@@ -8008,5 +8037,5 @@
     "conclusion": "日塔外围仍是雪原；露天石廊换风化砌石，塔外仓房、医舍和主堡使用同尺寸冬季外观，岩脚残雪与周围一致。控制室室内在战后据点表达。",
     "geometry_and_rules_unchanged": true
   },
-  "dialogue_revision": "2026-11-07"
+  "dialogue_revision": "2026-12-12"
 }

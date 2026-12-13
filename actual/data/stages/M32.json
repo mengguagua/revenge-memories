@@ -739,15 +739,15 @@
     "fffffffffffff.^^^^pppp........",
     ".fffffffffff....^...pp.###....",
     ".fffffffffff.ppppppppp.###....",
-    ".fffffff.....p.....bppppp.....",
+    ".fffffff.....p.....bbbbbp.....",
     ".fffff.......p.....bbbbb.....f",
     "....f..ppppppp.....bbbbb.fffff",
     "..^....p............pp...fffff",
     "^^^....p..###.......pp...fffff",
     "^^^..ppp..###.......pp..ffffff",
-    "^^^^.pf....pppbb....pp..ffffff",
-    "^^^ffpff..#bbpbb....pp..ffffff",
-    "^^^ffpfff.#bbpbbpppppppp.fffff",
+    "^^^^.pf....bbbbb....pp..ffffff",
+    "^^^ffpff..#bbbbb....pp..ffffff",
+    "^^^ffpfff.#bbbbbpppppppp.fffff",
     "^^^ffpfff..bbbbbpppppppp..ffff",
     "^^^ffpfff....ppfff.ppppp...f..",
     "^^^..pf......ppffff.pp..###...",
@@ -942,8 +942,8 @@
         5169,
         5169,
         5167,
-        5170,
-        5225,
+        5326,
+        5192,
         5175,
         3,
         1,
@@ -974,12 +974,12 @@
         2,
         3,
         3,
-        5233,
-        5102,
-        5201,
-        5168,
-        5169,
-        5159,
+        5142,
+        5145,
+        21,
+        5131,
+        23,
+        5161,
         3,
         2,
         0,
@@ -1006,11 +1006,11 @@
         1,
         2,
         3,
-        5238,
-        5131,
-        5132,
-        5134,
-        5061,
+        5139,
+        5146,
+        5145,
+        5144,
+        5147,
         2,
         1,
         0,
@@ -1158,10 +1158,10 @@
         0,
         0,
         2,
-        5184,
-        5170,
-        5240,
-        5127,
+        5128,
+        5131,
+        5134,
+        5133,
         5062,
         1,
         2,
@@ -1190,10 +1190,10 @@
         2,
         1,
         5127,
-        5131,
-        5061,
-        5080,
-        5140,
+        22,
+        5144,
+        5143,
+        5146,
         5149,
         0,
         1,
@@ -1223,9 +1223,9 @@
         2,
         5074,
         5243,
-        5150,
-        5208,
-        5139,
+        5145,
+        5144,
+        5143,
         5147,
         5086,
         5090,
@@ -1255,9 +1255,9 @@
         3,
         3,
         5074,
-        5249,
-        5050,
-        5251,
+        5182,
+        5245,
+        21,
         5076,
         5099,
         5103,
@@ -3151,7 +3151,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "北站仓库"
+      "purpose": "北站仓库",
+      "terrain_label": "北站粮料库"
     },
     {
       "name": "command_pavilion",
@@ -3235,7 +3236,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货箱"
     },
     {
       "name": "grain_sacks",
@@ -3295,7 +3297,7 @@
       ]
     },
     {
-      "path": "res://assets/battlefield-0.3.0/modules/quay_warehouse.png",
+      "path": "res://assets/battle_tiles/modules/grain_store.png",
       "position": [
         368,
         64
@@ -3316,7 +3318,7 @@
       ]
     },
     {
-      "path": "res://assets/battle_tiles/modules/crates.png",
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
       "position": [
         160,
         208
@@ -6457,11 +6459,11 @@
         13,
         14
       ],
-      "label": "占西运输站",
+      "label": "占住西边运输站",
       "adjacent": false,
       "sprite": "white_flag",
-      "name_zh": "占西运输站",
-      "completed_label": "西站已控制",
+      "name_zh": "西边运输站",
+      "completed_label": "已占西边运输站",
       "optional": true
     },
     {
@@ -6471,11 +6473,11 @@
         20,
         7
       ],
-      "label": "占北运输站",
+      "label": "占住北边运输站",
       "adjacent": false,
       "sprite": "white_flag",
-      "name_zh": "占北运输站",
-      "completed_label": "北站已控制",
+      "name_zh": "北边运输站",
+      "completed_label": "已占北边运输站",
       "optional": true
     },
     {
@@ -6485,13 +6487,13 @@
         20,
         15
       ],
-      "label": "查验工具车锁",
+      "label": "打开车锁",
       "adjacent": true,
       "sprite": "orders_case",
       "follows_unit": "transport_cart",
       "optional": false,
       "sprite_path": "res://assets/battle_tiles/modules/grain_sacks.png",
-      "completed_label": "量尺和签收单已取"
+      "completed_label": "量尺和回执已取"
     }
   ],
   "reinforcements": [],
@@ -6516,9 +6518,9 @@
     ]
   ],
   "goal": "截停军需车，查验车锁，控制任一运输站并击败护送长。军需车驶出北口或损毁即败。",
-  "before": "兰斯或运输工：北边那辆车。捆在车上的长木箱，是量塔用的尺。／护送长：谁敢拆？雷蒙统帅要给石堡交货。少一件，拿我的脑袋抵！／胡纳普：我只问一句，哪一家把自家的尺卖给你们了？／工匠：没有。那把还是我师父留下的。／胡纳普：堵住车，别放火。",
-  "during": "运输工：站上换旗了，车夫不敢再往北走。",
-  "after": "胡纳普：把尺还给人家。谁认得单子上的印，来转运站找我。",
+  "before": "兰斯或运输工：看，长箱子还在车上！／工匠：你们借尺的时候，说量完塔就还。怎么装车了？／胡纳普：我们正找修北境日塔的工匠。把工具都收走了，他们拿什么干活？／护送长：雷蒙大人有令，整车送往沿海石堡！赶车的，往北走！／胡纳普：拦住车！当心箱子，别把尺撞断了！／战场提示：从第 6 回合起，军需车往北走。占住一座运输站或打开车锁，都能拦下车。两件事都办完，再击败护送长即可过关。",
+  "during": "运输工：站上换了旗，车夫不会再往北走了。",
+  "after": "胡纳普：把工具还给各家。麻烦你到转运站来一趟，帮我看看这张回执。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
@@ -6527,7 +6529,7 @@
   ],
   "tactical_notes": [
     "截停军需车，查验车锁，控制任一运输站并击败护送长。军需车驶出北口或损毁即败。",
-    "西站和北站任选其一。绕到车旁先开锁也能截车，但还要夺站并击败护送长，才能把工具带出军道。"
+    "打开车锁或占住一座运输站，都能让车停下。停稳后记得把另一件事也办完。"
   ],
   "transport_path": [
     [
@@ -6594,15 +6596,15 @@
     "..................pppp........",
     "....................pp........",
     ".............ppppppppp........",
-    ".............p.....bppppp.....",
+    ".............p.....bbbbbp.....",
     ".............p.....bbbbb......",
     ".......ppppppp.....bbbbb......",
     ".......p............pp........",
     ".......p............pp........",
     ".....ppp............pp........",
-    ".....p.....pppbb....pp........",
-    ".....p....bbbpbb....pp........",
-    ".....p....bbbpbbpppppppp......",
+    ".....p.....bbbbb....pp........",
+    ".....p....bbbbbb....pp........",
+    ".....p....bbbbbbpppppppp......",
     ".....p.....bbbbbpppppppp......",
     ".....p.......pp....ppppp......",
     ".....p.......pp.....pp........",
@@ -6712,6 +6714,6 @@
   "landscape_revision": "M41 approved composition method; chapter3 west",
   "location_theme": "贯通南北的军需大道、双运输站与林坡截运支路",
   "enemy_role_hint": "兰斯：护送骑士比普通骑兵跑得更远，能走八格。把修塔的人接到队伍后方。",
-  "dialogue_revision": "2026-11-20",
+  "dialogue_revision": "2026-12-12",
   "objective_revision": 2
 }

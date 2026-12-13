@@ -1,6 +1,8 @@
 extends SceneTree
 ## Controlled settlement fixtures, real authored objectives and isolated saves.
 const State=preload("res://core/game_state.gd")
+const ThirdHub=preload("res://core/chapter3_hub.gd")
+const Dialogue=preload("res://core/late_dialogue.gd")
 const FourthHub=preload("res://core/chapter4_hub.gd")
 const FifthHub=preload("res://core/chapter5_hub.gd")
 const OUT="res://reports/story-armaments-20261023/"
@@ -13,11 +15,18 @@ class FakeUI extends RefCounted:
 	var game
 	var pages=[]
 	var menu=[]
-	func play_pages(value,_back,_callback):pages.append_array(value)
+	var notices=[]
+	func play_pages(value,_back,callback):
+		pages.append_array(value)
+		if callback.begins_with("late:"):
+			var h=FakeHub.new()
+			h.ui=self
+			Dialogue.finish(h,callback)
 	func _open_menu(_kind,labels,_actions,_at):menu=labels
-	func _notice(_text,_seconds=0):pass
+	func _notice(message,_seconds=0):notices.append(message)
 class FakeHub extends RefCounted:
 	var ui
+	var room="H10"
 func _initialize():
 	DirAccess.make_dir_recursive_absolute(CACHE)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
@@ -52,6 +61,14 @@ func settle(g):
 	if g.stage_id==408:g.turn+=1
 	check(g.check_outcome()=="victory",str(g.stage_id)+" real objective contract succeeds")
 	check(g.complete_battle(),str(g.stage_id)+" victory settles")
+func testimony(g):
+	if g.stage_id!=303:return
+	check(not g.Armaments.claimed(g,18),"Oathkeeper waits for the stone fort ledger")
+	var h=room(g)
+	h.room="H33"
+	await ThirdHub.action(h,"third_records_w")
+	await ThirdHub.action(h,"third_records_w")
+	check(h.ui.pages.filter(func(page):return str(page.text).contains("守约剑已收入")).size()==1,"H33 ledger returns a single receipt")
 func run():
 	var g=State.new();g.new_game();g.save_path=CACHE+"first-chapter.json"
 	check(g.save_game() and g.load_game() and not g.flags.has("story_armaments_claimed"),"first-chapter record grants no new armaments")
@@ -105,6 +122,7 @@ func run():
 		g.convoy[side].clear();for i in range(40):g.convoy[side].append(49)
 		check(g.convoy[side].count(id)==0,"reward absent before clear: "+str(id))
 		settle(g)
+		await testimony(g)
 		check(g.Armaments.claimed(g,id) and g.convoy[side].count(id)==1 and g.convoy[side].size()>40,"one reward retained above manual capacity: "+str(id))
 		check(g.convoy[other]==other_before,"reward preserves other army convoy: "+str(id))
 		check(g.roster.keys().all(func(key):return int(g.roster[key].get("item_id",0))==int(held[key])),"reward never replaces carried gear: "+str(id))
@@ -120,7 +138,9 @@ func run():
 		var raw=State.read_json(g.save_path);raw.flags.story_armaments_claimed[str(id)]="yes"
 		check(not g.SaveValidation.campaign_valid(g,raw,g.SAVE_FIELDS),"malformed reward marker rejected: "+str(id))
 		check(loaded.retry_battle() and loaded.convoy[side].filter(func(value):return int(value)==id).size()==0 and not loaded.Armaments.claimed(loaded,id),"retry restores reward state before victory: "+str(id))
-		settle(loaded);check(loaded.convoy[side].filter(func(value):return int(value)==id).size()==1,"retry victory still yields exactly one: "+str(id))
+		settle(loaded)
+		await testimony(loaded)
+		check(loaded.convoy[side].filter(func(value):return int(value)==id).size()==1,"retry victory still yields exactly one: "+str(id))
 		outcomes.append({"stage":spec[0],"item_id":id,"route":side,"checkpoint":g.save_path})
 
 	g=fixture(408);var h=room(g)
@@ -140,12 +160,13 @@ func run():
 	check(light_reload.load_game() and light_reload.Armaments.claimed(light_reload,17) and light_reload.convoy.celica.filter(func(value):return int(value)==17).size()==1,"local-cycle sword persists through hub load")
 
 	g=fixture(412);h=room(g);g.cleared_stages.append_array([404,408]);g.flags.west_tower_safe=true;g.flags.island_loop_safe=true;g.flags.D42_done=true
+	g.flags.herlan_handover_seen=true
 	await FourthHub.action(h,"third_messenger")
-	check(h.ui.pages.any(func(page):return str(page.text).contains("定潮枪尚未取得")) and h.ui.menu.has("确认第四章收束"),"fourth-chapter warning names missing lance while preserving choice")
+	check(h.ui.notices.any(func(message):return message.contains("沼泽孤岛的航图")) and h.ui.menu.has("确认第四章收束"),"fourth-chapter warning names the missed island while preserving choice")
 	g=fixture(511);h=room(g);g.mode="hub";g.flags.west_palace_gate=true;g.flags.east_palace_gate=true;g.route_positions={"alm":15,"celica":15};g.flags.chapter5_ready={"alm":true,"celica":true}
 	g.ChapterFive.selection(g,"alm");g.ChapterFive.selection(g,"celica")
 	await FifthHub.action(h,"fifth_merge")
-	check(h.ui.pages.any(func(page):return str(page.text).contains("镇关枪尚未取得")),"fifth-chapter warning names unclaimed archive lance")
+	check(h.ui.pages.any(func(page):return str(page.text).contains("镇关枪还给你们留着")),"fifth-chapter warning names unclaimed archive lance")
 	check(g.ChapterFive.merge(g) and not g.Armaments.claimed(g,7),"skipping optional archive still permits merge")
 	var boss=g.stages[534].enemies.filter(func(unit):return str(unit.id)==str(g.stages[534].boss_id))[0]
 	west.item_id=59

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>胡纳普 · 战士 | 第九版造型与动作</title>
+  <link rel="stylesheet" href="atelier-v9/view.css">
+  <script src="atelier-v9/view.js" defer></script>
+</head>
+<body>
+<main>
+  <nav class="trail" aria-label="版本导航">
+    <a href="../index.html">‹　角色重绘 · 全动作对照</a>
+    <a href="atelier-v9/hunapu-warrior-v9-1080p.gif" download target="_blank" rel="noopener">1080p 连播 GIF ↓</a>
+  </nav>
+  <header>
+    <div class="identity"><h1>胡纳普</h1><span class="class-name">战士</span><span class="edition">第九版</span></div>
+    <div class="links">
+      <a href="#actions">查看动作</a>
+      <a class="download" href="atelier-v9/hunapu-warrior-v9.blend" download>Blender 模型 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <section id="turntable" aria-label="战士造型环视" data-theme="day" data-mode="body">
+    <div class="bar">
+      <div class="choices" role="group" aria-label="观察部位">
+        <button data-mode="body" aria-pressed="true">全身</button>
+        <button data-mode="head" aria-pressed="false">头部</button>
+        <button data-mode="gear" aria-pressed="false">衣甲</button>
+        <button data-mode="collar" aria-pressed="false">领口</button>
+        <button data-mode="hand" aria-pressed="false">握剑手</button>
+      </div>
+      <div class="options">
+        <button id="compare" aria-pressed="false">同角度对照</button>
+        <button id="shade" aria-pressed="false">深色底</button>
+      </div>
+    </div>
+    <div id="dual" class="dual">
+      <div class="showcase" id="viewer" tabindex="0" role="group" aria-label="左右拖动或使用方向键旋转，Home 键回到主视角">
+        <figure class="subject old" id="prior" hidden>
+          <div class="illust"><img id="former" alt="上一版全身" draggable="false" src="atelier-v9/views/before/body/00.webp"></div>
+          <figcaption>上一版</figcaption>
+        </figure>
+        <figure class="subject">
+          <div class="illust"><img id="hero" alt="第九版全身" draggable="false" fetchpriority="high" src="atelier-v9/views/current/body/00.webp"></div>
+          <figcaption id="current-label" hidden>第九版</figcaption>
+        </figure>
+      </div>
+      <aside id="notes">
+        <button id="detail" class="detail" aria-label="放大查看头部">
+          <img id="detail-img" src="atelier-v9/views/current/head/00.webp" draggable="false" alt="同角度头部近景">
+          <span id="detail-label">头部近景　↗</span>
+        </button>
+        <div class="sources">
+          <h2>游戏原画</h2>
+          <div class="reference">
+            <figure><div><img class="pixel" src="atelier-v9/reference/reference-sprite.png" alt="蓝发战士的持盾战斗帧"></div><figcaption>战斗帧</figcaption></figure>
+            <figure><div><img class="pixel" src="atelier-v9/reference/art-source.webp" alt="男主拔剑特写"></div><figcaption>拔剑特写</figcaption></figure>
+            <figure><div><img class="pixel" src="atelier-v9/reference/reference-portrait.png" alt="第一章男主像素肖像"></div><figcaption>肖像</figcaption></figure>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="transport">
+      <button id="auto" class="accent" aria-pressed="false">自动环视</button>
+      <button class="arrow" id="left" aria-label="左转十五度">‹</button>
+      <input type="range" id="angle" min="0" max="23" value="0" step="1" aria-label="环视角度">
+      <button class="arrow" id="right" aria-label="右转十五度">›</button>
+      <output id="degrees" for="angle">0°</output>
+      <button id="reset">回到主视</button>
+    </div>
+    <div class="hotspots" role="group" aria-label="常看角度">
+      <button data-pos="0" aria-pressed="true">主视</button>
+      <button data-pos="3" aria-pressed="false">正面</button>
+      <button data-pos="8" aria-pressed="false">持剑侧</button>
+      <button data-pos="15" aria-pressed="false">背面</button>
+      <button data-pos="20" aria-pressed="false">持盾侧</button>
+      <span>左右拖动切换角度 · 每格 15°</span>
+    </div>
+    <div class="warning" id="view-notice" role="status" hidden></div>
+  </section>
+  <section id="actions" aria-labelledby="action-title" data-theme="day">
+    <div class="bar"><h2 id="action-title">战斗动作</h2><div class="options"><button id="motion-shade" aria-pressed="false">深色底</button><a class="up" href="#turntable">回到环视 ↑</a></div></div>
+    <div class="motion-layout">
+      <div class="film">
+        <div class="screen" id="screen" tabindex="0" role="group" aria-label="按空格播放或暂停，按左右键逐帧查看">
+          <img id="frame" src="atelier-v9/motion/walk/00.webp" alt="胡纳普走动" width="720" height="720" draggable="false">
+        </div>
+        <div class="transport">
+          <button id="play" class="accent" aria-pressed="false">播放</button>
+          <button class="arrow" id="prev" aria-label="上一帧">‹</button>
+          <input type="range" id="seek" min="0" max="39" step="1" value="0" aria-label="动作播放进度">
+          <button class="arrow" id="next" aria-label="下一帧">›</button>
+          <output id="counter" for="seek">1 / 40</output>
+          <select id="speed" aria-label="播放速度"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+        </div>
+      </div>
+      <div class="clips" role="group" aria-label="动作片段">
+        <button data-clip="walk" aria-pressed="true"><img alt="" src="atelier-v9/motion/walk/06.webp"><span>走动<small>循环 · 40 帧</small></span></button>
+        <button data-clip="run" aria-pressed="false"><img alt="" src="atelier-v9/motion/run/07.webp"><span>跑动<small>循环 · 28 帧</small></span></button>
+        <button data-clip="slash" aria-pressed="false"><img alt="" src="atelier-v9/motion/slash/13.webp"><span>斩击<small>单次 · 47 帧</small></span></button>
+        <button data-clip="jump" aria-pressed="false"><img alt="" src="atelier-v9/motion/jump/23.webp"><span>跳跃<small>单次 · 63 帧</small></span></button>
+      </div>
+    </div>
+    <div class="warning" id="motion-notice" role="status" hidden></div>
+  </section>
+  <footer>
+    <p>两版均由 Blender 在相同机位渲染。新版模型包含可编辑的骨架、衣甲和独立动作。</p>
+    <div><a href="atelier-v9/reference/sources.json">素材来源</a><a href="atelier-v9/views/inventory.json">环视记录</a><a href="atelier-v9/motion/audit.json">动作记录</a></div>
+  </footer>
+</main>
+</body>
+</html>

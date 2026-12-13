@@ -451,12 +451,12 @@
       96,
       96,
       96,
-      48,
-      48,
       196,
-      48,
-      48,
-      48,
+      196,
+      196,
+      196,
+      196,
+      196,
       48,
       48,
       48,
@@ -807,7 +807,7 @@
     "a~~~~~~aaaaa#,,,,~~~~~a,aaaaaa",
     "~~~~~~~~aaaa,+,,a~~~~~a,aaaaaa",
     "^~~~~~~aaaaa,,,,a~~~~aa,aaaaaa",
-    "^~~~~~~aaaa,,,,,aa~~~aa#aaaaaa",
+    "^~~~~~~aaaa,,,,,aa~~~######aaa",
     "^^^^~^aaaaa,,,,,aa~aaaa,aaaaaa",
     "^^^^^^aaaaa,,aaaaaaaaaa,aaaaaa",
     "^^^^^^##a,,,,aaaaaaaaaa,aaaa^a",
@@ -3345,7 +3345,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "盐路旧井"
     },
     {
       "name": "fishing_cottage",
@@ -3506,6 +3507,58 @@
       "logic": "#",
       "runtime_prop": true,
       "purpose": ""
+    },
+    {
+      "name": "closed_gate",
+      "origin": [
+        21,
+        14
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "cells": [
+        [
+          21,
+          14
+        ],
+        [
+          22,
+          14
+        ]
+      ],
+      "logic": "#",
+      "runtime_prop": true,
+      "terrain_label": "东关木栅"
+    },
+    {
+      "name": "camp_palisade",
+      "origin": [
+        24,
+        14
+      ],
+      "footprint": [
+        3,
+        1
+      ],
+      "cells": [
+        [
+          24,
+          14
+        ],
+        [
+          25,
+          14
+        ],
+        [
+          26,
+          14
+        ]
+      ],
+      "logic": "#",
+      "runtime_prop": true,
+      "terrain_label": "东关木栅"
     }
   ],
   "art_props": [
@@ -3549,6 +3602,20 @@
       "position": [
         432,
         80
+      ]
+    },
+    {
+      "path": "res://assets/battle_tiles/modules/closed_gate.png",
+      "position": [
+        336,
+        224
+      ]
+    },
+    {
+      "path": "res://assets/battlefield-0.3.0/modules/camp_palisade.png",
+      "position": [
+        384,
+        224
       ]
     }
   ],
@@ -5811,7 +5878,9 @@
           ]
         }
       ],
-      "completed_label": "东关已开"
+      "completed_label": "东关已开",
+      "name_zh": "东关路障",
+      "sprite_path": "res://assets/f25-gardens-20261130/cargo_crate.png"
     },
     {
       "id": "guide_notes",
@@ -5820,11 +5889,11 @@
         8,
         19
       ],
-      "label": "取盐商的抄单",
+      "label": "取交货单的抄本",
       "adjacent": true,
       "sprite": "orders_case",
       "optional": true,
-      "completed_label": "抄单已取"
+      "completed_label": "抄本已取"
     }
   ],
   "reinforcements": [],
@@ -5844,10 +5913,10 @@
       19
     ]
   ],
-  "goal": "艾琳亲自取南侧抄单并抵达东北出口，或移开东侧路障并击败封路神官。",
-  "before": "盐商：给研究院送铜管，每一车我都抄了单。神官要收回去，说外人不能看。／封路神官：抄单一份不许留！关口的正本由我带走。／艾琳：你那份放在哪儿？／盐商：南边我家里。井后有条小路，从东北能绕出关。你若想拿正本，就要走东边路障了。／舵手：水猴傀儡在关前。边上那台独眼傀儡还在给守军治伤。",
-  "during": "艾琳：看见井了。往后面走，能绕到北关。",
-  "after": "艾琳：收货的地方写的是研究院后门。去井台，我要找在这张单上按过手印的人。",
+  "goal": "艾琳亲自到南侧取交货单的抄本并抵达东北出口，或移开东侧路障并击败封路神官。",
+  "before": "艾琳：这上面写着在盐路交货。您知道谁常给盐原邦的研究院送东西吗？我想找管引光装置的人。／盐商：我就给他们送铜管。上回送去的那一车，到今天还没给钱呢。／士兵：神官有令，交货单一张也不许留！关口收着的正本也要带走！／盐商：正本在关口，南边我家里还有份抄本。替我保住一份，我好去要账。你要找谁，我给你指路。／艾琳：好。拿到单子，怎么绕过他们？／盐商：井后头有条小路，从东北能绕出去。到船民井台等我。／舵手：东关也设了路障。水猴傀儡守着路口，后面还有台独眼傀儡在给守军治伤。／战场提示：艾琳亲自到南侧取交货单的抄本，再到东北出口。也可移开东侧路障并击败封路神官，取回正本。／战场提示：东关的两名剑士移动5格，魔防较高。",
+  "during": "艾琳：看见井了。后面那条路通东北。",
+  "after": "艾琳：这张单子上有收货人的印。走，去船民井台找盐商。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
@@ -5855,8 +5924,8 @@
     "西侧干道绕过井台通向东北出口；东侧关卡路短，路障后有术士。南侧盐商屋存有货单。"
   ],
   "tactical_notes": [
-    "艾琳亲自取南侧抄单并抵达东北出口，或移开东侧路障并击败封路神官。",
-    "西路以艾琳抵达出口为准，可以绕开首领。东路须开路并击败神官；走哪条路都能查到同一处交货门。"
+    "艾琳亲自到南侧取交货单的抄本并抵达东北出口，或移开东侧路障并击败封路神官。",
+    "想绕过守军，就让艾琳亲自去南边取交货单的抄本。要拿正本，得走东关。"
   ],
   "visual_ground": [
     "^^^^^^^^^aaaaaaaaaaaaaaaaaaaaa",
@@ -6027,7 +6096,7 @@
     "geometry_and_rules_unchanged": true
   },
   "enemy_role_hint": "卡洛或船团护卫：盐路前排有两名剑士，移动五格，也比普通佣兵耐法术。井后的干道可绕关。",
-  "dialogue_revision": "2026-11-20",
+  "dialogue_revision": "2026-12-12",
   "mechanical_revision": "story-20261107",
   "objective_revision": 2,
   "retired_npcs": [

@@ -1,0 +1,2869 @@
+{
+  "model_sha256": "ce71c54d3d1e8c881bea7443c03c811757567dc1db822f9d0159d34a9a9dd719",
+  "blender_scene": "Blender 5.3, Cycles CPU",
+  "camera": "Orthographic, tracks horizontal root displacement, fixed per action",
+  "game_action_mapping": {
+    "actor": "hunapu",
+    "class": "基础战士",
+    "equipment": {
+      "id": 59,
+      "name_zh": "铜剑",
+      "family": "sword",
+      "action": "attack",
+      "critical": 0
+    },
+    "ordinary_combat_variant": "hunapu-battle--original_class_21_normal",
+    "one_contact_per_attack": true,
+    "existing_program_contact_tick": 90,
+    "existing_program_native_fps": 60.0988,
+    "existing_program_contact_seconds": 1.4975,
+    "standalone_clip_reference_frame_one_based": 14,
+    "standalone_clip_reference_seconds": 0.4333,
+    "note": "胡纳普基础战士的单次普通攻击，预览第 14 帧为接触参考。原二维动作第 90 个逻辑刻结算。走、跑、跳用于展示。",
+    "files": [
+      "actual/data/equipment_progression.json",
+      "actual/data/reviewed_animations.json",
+      "actual/core/battle_animation.gd"
+    ]
+  },
+  "source": {
+    "author": "Quaternius",
+    "archive": "Universal Animation Library[Standard].zip",
+    "license": "CC0 1.0 Universal",
+    "actions_used": {
+      "展示待机": "Idle_Loop",
+      "走动": "Walk_Loop",
+      "跑动": "Jog_Fwd_Loop",
+      "斩击": "Sword_Attack",
+      "跳跃": [
+        "Jump_Start",
+        "Jump_Loop",
+        "Jump_Land"
+      ]
+    }
+  },
+  "frame_numbering": "zero-based WebP filenames, one-based display",
+  "frame_compositing": "straight-alpha WebP with a soft transparent contact shadow driven by the evaluated boots",
+  "clips": {
+    "walk": {
+      "loop_audit": {
+        "root_delta": [
+          0.0,
+          -1.4820001125335693,
+          0.0
+        ],
+        "knee_lateral_seam": {
+          "L": {
+            "last_two_and_first_three": [
+              0.18000349402427673,
+              0.1825772523880005,
+              0.18601259589195251,
+              0.18990379571914673,
+              0.19389936327934265
+            ],
+            "acceleration_at_first": 0.0004558563232421875,
+            "endpoint_offset": 1.3328003749250113e-07
+          },
+          "R": {
+            "last_two_and_first_three": [
+              -0.23036698997020721,
+              -0.22949941456317902,
+              -0.2280634641647339,
+              -0.22634586691856384,
+              -0.22488172352313995
+            ],
+            "acceleration_at_first": 0.00028164684772491455,
+            "endpoint_offset": 2.764004737369648e-07
+          }
+        }
+      },
+      "name": "01 · 走动",
+      "model_sha256": "ce71c54d3d1e8c881bea7443c03c811757567dc1db822f9d0159d34a9a9dd719",
+      "source_fps": 30,
+      "loop": true,
+      "unique_frames": 40,
+      "camera": {
+        "yaw": -28.0,
+        "pitch": 6.0,
+        "center": [
+          0.3267681896686554,
+          1.2507533551054053
+        ],
+        "span": 2.9354884194524105
+      },
+      "minimum_frame_margin_px": 35,
+      "max_file_bytes": 48850,
+      "total_bytes": 1897776,
+      "files": [
+        {
+          "path": "walk/00.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45428,
+          "character_bounds": [
+            134,
+            50,
+            477,
+            669
+          ],
+          "smallest_clearance": 50
+        },
+        {
+          "path": "walk/01.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45682,
+          "character_bounds": [
+            130,
+            51,
+            475,
+            668
+          ],
+          "smallest_clearance": 51
+        },
+        {
+          "path": "walk/02.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45474,
+          "character_bounds": [
+            127,
+            51,
+            476,
+            668
+          ],
+          "smallest_clearance": 51
+        },
+        {
+          "path": "walk/03.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45294,
+          "character_bounds": [
+            126,
+            50,
+            478,
+            667
+          ],
+          "smallest_clearance": 50
+        },
+        {
+          "path": "walk/04.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45662,
+          "character_bounds": [
+            125,
+            49,
+            483,
+            672
+          ],
+          "smallest_clearance": 48
+        },
+        {
+          "path": "walk/05.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45938,
+          "character_bounds": [
+            126,
+            48,
+            489,
+            675
+          ],
+          "smallest_clearance": 45
+        },
+        {
+          "path": "walk/06.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45994,
+          "character_bounds": [
+            126,
+            46,
+            497,
+            674
+          ],
+          "smallest_clearance": 46
+        },
+        {
+          "path": "walk/07.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45850,
+          "character_bounds": [
+            129,
+            44,
+            506,
+            673
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "walk/08.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46662,
+          "character_bounds": [
+            134,
+            41,
+            515,
+            673
+          ],
+          "smallest_clearance": 41
+        },
+        {
+          "path": "walk/09.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46924,
+          "character_bounds": [
+            141,
+            39,
+            526,
+            672
+          ],
+          "smallest_clearance": 39
+        },
+        {
+          "path": "walk/10.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46892,
+          "character_bounds": [
+            149,
+            37,
+            535,
+            671
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "walk/11.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47468,
+          "character_bounds": [
+            148,
+            36,
+            545,
+            670
+          ],
+          "smallest_clearance": 36
+        },
+        {
+          "path": "walk/12.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48028,
+          "character_bounds": [
+            146,
+            36,
+            554,
+            669
+          ],
+          "smallest_clearance": 36
+        },
+        {
+          "path": "walk/13.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48288,
+          "character_bounds": [
+            144,
+            36,
+            563,
+            668
+          ],
+          "smallest_clearance": 36
+        },
+        {
+          "path": "walk/14.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48770,
+          "character_bounds": [
+            141,
+            37,
+            570,
+            667
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "walk/15.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48432,
+          "character_bounds": [
+            139,
+            39,
+            577,
+            666
+          ],
+          "smallest_clearance": 39
+        },
+        {
+          "path": "walk/16.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48778,
+          "character_bounds": [
+            137,
+            41,
+            583,
+            665
+          ],
+          "smallest_clearance": 41
+        },
+        {
+          "path": "walk/17.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48548,
+          "character_bounds": [
+            135,
+            43,
+            588,
+            664
+          ],
+          "smallest_clearance": 43
+        },
+        {
+          "path": "walk/18.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48568,
+          "character_bounds": [
+            133,
+            46,
+            592,
+            670
+          ],
+          "smallest_clearance": 46
+        },
+        {
+          "path": "walk/19.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48646,
+          "character_bounds": [
+            131,
+            48,
+            594,
+            677
+          ],
+          "smallest_clearance": 43
+        },
+        {
+          "path": "walk/20.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48754,
+          "character_bounds": [
+            129,
+            50,
+            595,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "walk/21.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48306,
+          "character_bounds": [
+            128,
+            51,
+            596,
+            675
+          ],
+          "smallest_clearance": 45
+        },
+        {
+          "path": "walk/22.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48246,
+          "character_bounds": [
+            127,
+            52,
+            595,
+            675
+          ],
+          "smallest_clearance": 45
+        },
+        {
+          "path": "walk/23.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48292,
+          "character_bounds": [
+            126,
+            52,
+            591,
+            675
+          ],
+          "smallest_clearance": 45
+        },
+        {
+          "path": "walk/24.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48420,
+          "character_bounds": [
+            125,
+            51,
+            586,
+            680
+          ],
+          "smallest_clearance": 40
+        },
+        {
+          "path": "walk/25.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48394,
+          "character_bounds": [
+            124,
+            50,
+            579,
+            682
+          ],
+          "smallest_clearance": 38
+        },
+        {
+          "path": "walk/26.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48528,
+          "character_bounds": [
+            124,
+            47,
+            570,
+            681
+          ],
+          "smallest_clearance": 39
+        },
+        {
+          "path": "walk/27.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48732,
+          "character_bounds": [
+            124,
+            44,
+            560,
+            680
+          ],
+          "smallest_clearance": 40
+        },
+        {
+          "path": "walk/28.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48704,
+          "character_bounds": [
+            125,
+            41,
+            550,
+            679
+          ],
+          "smallest_clearance": 41
+        },
+        {
+          "path": "walk/29.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48850,
+          "character_bounds": [
+            126,
+            39,
+            540,
+            678
+          ],
+          "smallest_clearance": 39
+        },
+        {
+          "path": "walk/30.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48790,
+          "character_bounds": [
+            127,
+            37,
+            531,
+            677
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "walk/31.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48640,
+          "character_bounds": [
+            129,
+            36,
+            523,
+            677
+          ],
+          "smallest_clearance": 36
+        },
+        {
+          "path": "walk/32.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48246,
+          "character_bounds": [
+            132,
+            35,
+            515,
+            676
+          ],
+          "smallest_clearance": 35
+        },
+        {
+          "path": "walk/33.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47604,
+          "character_bounds": [
+            135,
+            36,
+            508,
+            675
+          ],
+          "smallest_clearance": 36
+        },
+        {
+          "path": "walk/34.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47318,
+          "character_bounds": [
+            138,
+            37,
+            502,
+            674
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "walk/35.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46786,
+          "character_bounds": [
+            142,
+            38,
+            496,
+            673
+          ],
+          "smallest_clearance": 38
+        },
+        {
+          "path": "walk/36.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46210,
+          "character_bounds": [
+            146,
+            40,
+            491,
+            672
+          ],
+          "smallest_clearance": 40
+        },
+        {
+          "path": "walk/37.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46078,
+          "character_bounds": [
+            146,
+            43,
+            487,
+            672
+          ],
+          "smallest_clearance": 43
+        },
+        {
+          "path": "walk/38.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46114,
+          "character_bounds": [
+            142,
+            46,
+            483,
+            671
+          ],
+          "smallest_clearance": 46
+        },
+        {
+          "path": "walk/39.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45438,
+          "character_bounds": [
+            138,
+            48,
+            479,
+            670
+          ],
+          "smallest_clearance": 48
+        }
+      ]
+    },
+    "run": {
+      "loop_audit": {
+        "root_delta": [
+          0.0,
+          -3.5500001907348633,
+          0.0
+        ],
+        "knee_lateral_seam": {
+          "L": {
+            "last_two_and_first_three": [
+              0.2075289934873581,
+              0.2129414677619934,
+              0.21418370306491852,
+              0.21706396341323853,
+              0.20883311331272125
+            ],
+            "acceleration_at_first": 0.0016380250453948975,
+            "endpoint_offset": 3.579381748874281e-07
+          },
+          "R": {
+            "last_two_and_first_three": [
+              -0.27697110176086426,
+              -0.2980669438838959,
+              -0.3244858384132385,
+              -0.33398494124412537,
+              -0.30690664052963257
+            ],
+            "acceleration_at_first": 0.01691979169845581,
+            "endpoint_offset": 1.7373118070012507e-06
+          }
+        }
+      },
+      "name": "02 · 跑动",
+      "model_sha256": "ce71c54d3d1e8c881bea7443c03c811757567dc1db822f9d0159d34a9a9dd719",
+      "source_fps": 30,
+      "loop": true,
+      "unique_frames": 28,
+      "camera": {
+        "yaw": -28.0,
+        "pitch": 6.0,
+        "center": [
+          0.4328387379646301,
+          1.2355128524133527
+        ],
+        "span": 2.9060816823359152
+      },
+      "minimum_frame_margin_px": 35,
+      "max_file_bytes": 49948,
+      "total_bytes": 1315714,
+      "files": [
+        {
+          "path": "run/00.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45134,
+          "character_bounds": [
+            67,
+            67,
+            530,
+            654
+          ],
+          "smallest_clearance": 66
+        },
+        {
+          "path": "run/01.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46944,
+          "character_bounds": [
+            71,
+            82,
+            546,
+            668
+          ],
+          "smallest_clearance": 52
+        },
+        {
+          "path": "run/02.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48504,
+          "character_bounds": [
+            81,
+            93,
+            579,
+            670
+          ],
+          "smallest_clearance": 50
+        },
+        {
+          "path": "run/03.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44496,
+          "character_bounds": [
+            97,
+            98,
+            609,
+            668
+          ],
+          "smallest_clearance": 52
+        },
+        {
+          "path": "run/04.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46412,
+          "character_bounds": [
+            119,
+            93,
+            622,
+            665
+          ],
+          "smallest_clearance": 55
+        },
+        {
+          "path": "run/05.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48188,
+          "character_bounds": [
+            105,
+            81,
+            620,
+            663
+          ],
+          "smallest_clearance": 57
+        },
+        {
+          "path": "run/06.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48586,
+          "character_bounds": [
+            90,
+            68,
+            613,
+            634
+          ],
+          "smallest_clearance": 68
+        },
+        {
+          "path": "run/07.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47978,
+          "character_bounds": [
+            79,
+            57,
+            603,
+            620
+          ],
+          "smallest_clearance": 57
+        },
+        {
+          "path": "run/08.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47924,
+          "character_bounds": [
+            73,
+            49,
+            595,
+            610
+          ],
+          "smallest_clearance": 49
+        },
+        {
+          "path": "run/09.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47164,
+          "character_bounds": [
+            68,
+            44,
+            588,
+            607
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "run/10.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46628,
+          "character_bounds": [
+            66,
+            44,
+            585,
+            600
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "run/11.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45966,
+          "character_bounds": [
+            65,
+            45,
+            585,
+            613
+          ],
+          "smallest_clearance": 45
+        },
+        {
+          "path": "run/12.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46486,
+          "character_bounds": [
+            65,
+            48,
+            588,
+            630
+          ],
+          "smallest_clearance": 48
+        },
+        {
+          "path": "run/13.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47630,
+          "character_bounds": [
+            65,
+            55,
+            591,
+            648
+          ],
+          "smallest_clearance": 55
+        },
+        {
+          "path": "run/14.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47214,
+          "character_bounds": [
+            66,
+            66,
+            594,
+            663
+          ],
+          "smallest_clearance": 57
+        },
+        {
+          "path": "run/15.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47052,
+          "character_bounds": [
+            69,
+            79,
+            610,
+            678
+          ],
+          "smallest_clearance": 42
+        },
+        {
+          "path": "run/16.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48800,
+          "character_bounds": [
+            77,
+            91,
+            638,
+            678
+          ],
+          "smallest_clearance": 42
+        },
+        {
+          "path": "run/17.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47030,
+          "character_bounds": [
+            95,
+            98,
+            655,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "run/18.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45854,
+          "character_bounds": [
+            115,
+            93,
+            654,
+            674
+          ],
+          "smallest_clearance": 46
+        },
+        {
+          "path": "run/19.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44782,
+          "character_bounds": [
+            102,
+            78,
+            642,
+            671
+          ],
+          "smallest_clearance": 49
+        },
+        {
+          "path": "run/20.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 49948,
+          "character_bounds": [
+            88,
+            63,
+            625,
+            643
+          ],
+          "smallest_clearance": 63
+        },
+        {
+          "path": "run/21.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48844,
+          "character_bounds": [
+            81,
+            49,
+            608,
+            628
+          ],
+          "smallest_clearance": 49
+        },
+        {
+          "path": "run/22.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47712,
+          "character_bounds": [
+            77,
+            38,
+            590,
+            619
+          ],
+          "smallest_clearance": 38
+        },
+        {
+          "path": "run/23.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47232,
+          "character_bounds": [
+            76,
+            35,
+            573,
+            615
+          ],
+          "smallest_clearance": 35
+        },
+        {
+          "path": "run/24.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47106,
+          "character_bounds": [
+            75,
+            36,
+            558,
+            608
+          ],
+          "smallest_clearance": 36
+        },
+        {
+          "path": "run/25.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45540,
+          "character_bounds": [
+            73,
+            39,
+            546,
+            606
+          ],
+          "smallest_clearance": 39
+        },
+        {
+          "path": "run/26.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45168,
+          "character_bounds": [
+            70,
+            46,
+            537,
+            623
+          ],
+          "smallest_clearance": 46
+        },
+        {
+          "path": "run/27.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45392,
+          "character_bounds": [
+            68,
+            55,
+            531,
+            641
+          ],
+          "smallest_clearance": 55
+        }
+      ]
+    },
+    "slash": {
+      "loop_audit": {},
+      "name": "03 · 斩击",
+      "model_sha256": "ce71c54d3d1e8c881bea7443c03c811757567dc1db822f9d0159d34a9a9dd719",
+      "source_fps": 30,
+      "loop": false,
+      "unique_frames": 47,
+      "camera": {
+        "yaw": -28.0,
+        "pitch": 6.0,
+        "center": [
+          0.2149885892868042,
+          1.449352165977246
+        ],
+        "span": 3.3825344694865906
+      },
+      "minimum_frame_margin_px": 35,
+      "max_file_bytes": 46664,
+      "total_bytes": 1763914,
+      "files": [
+        {
+          "path": "slash/00.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 36066,
+          "character_bounds": [
+            232,
+            167,
+            553,
+            683
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "slash/01.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 36156,
+          "character_bounds": [
+            232,
+            166,
+            554,
+            683
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "slash/02.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 36936,
+          "character_bounds": [
+            232,
+            162,
+            555,
+            683
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "slash/03.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 36732,
+          "character_bounds": [
+            232,
+            158,
+            552,
+            683
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "slash/04.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 36318,
+          "character_bounds": [
+            232,
+            153,
+            547,
+            683
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "slash/05.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 36076,
+          "character_bounds": [
+            232,
+            148,
+            544,
+            683
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "slash/06.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 35588,
+          "character_bounds": [
+            232,
+            144,
+            531,
+            683
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "slash/07.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 35366,
+          "character_bounds": [
+            229,
+            141,
+            513,
+            683
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "slash/08.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 35518,
+          "character_bounds": [
+            220,
+            131,
+            476,
+            683
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "slash/09.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 35890,
+          "character_bounds": [
+            211,
+            67,
+            475,
+            683
+          ],
+          "smallest_clearance": 37
+        },
+        {
+          "path": "slash/10.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 37680,
+          "character_bounds": [
+            215,
+            35,
+            467,
+            680
+          ],
+          "smallest_clearance": 35
+        },
+        {
+          "path": "slash/11.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44380,
+          "character_bounds": [
+            175,
+            73,
+            459,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "slash/12.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46664,
+          "character_bounds": [
+            157,
+            197,
+            630,
+            673
+          ],
+          "smallest_clearance": 47
+        },
+        {
+          "path": "slash/13.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 40968,
+          "character_bounds": [
+            167,
+            208,
+            512,
+            670
+          ],
+          "smallest_clearance": 50
+        },
+        {
+          "path": "slash/14.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 38284,
+          "character_bounds": [
+            167,
+            225,
+            427,
+            670
+          ],
+          "smallest_clearance": 50
+        },
+        {
+          "path": "slash/15.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 36330,
+          "character_bounds": [
+            105,
+            231,
+            422,
+            681
+          ],
+          "smallest_clearance": 39
+        },
+        {
+          "path": "slash/16.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 35230,
+          "character_bounds": [
+            94,
+            229,
+            420,
+            678
+          ],
+          "smallest_clearance": 42
+        },
+        {
+          "path": "slash/17.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 35560,
+          "character_bounds": [
+            90,
+            228,
+            419,
+            674
+          ],
+          "smallest_clearance": 46
+        },
+        {
+          "path": "slash/18.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 36126,
+          "character_bounds": [
+            91,
+            226,
+            419,
+            671
+          ],
+          "smallest_clearance": 49
+        },
+        {
+          "path": "slash/19.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 36310,
+          "character_bounds": [
+            95,
+            225,
+            420,
+            669
+          ],
+          "smallest_clearance": 51
+        },
+        {
+          "path": "slash/20.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 37016,
+          "character_bounds": [
+            102,
+            224,
+            420,
+            669
+          ],
+          "smallest_clearance": 51
+        },
+        {
+          "path": "slash/21.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 37786,
+          "character_bounds": [
+            111,
+            223,
+            422,
+            669
+          ],
+          "smallest_clearance": 51
+        },
+        {
+          "path": "slash/22.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 38102,
+          "character_bounds": [
+            124,
+            222,
+            423,
+            669
+          ],
+          "smallest_clearance": 51
+        },
+        {
+          "path": "slash/23.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 38082,
+          "character_bounds": [
+            141,
+            221,
+            423,
+            669
+          ],
+          "smallest_clearance": 51
+        },
+        {
+          "path": "slash/24.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 38520,
+          "character_bounds": [
+            163,
+            217,
+            419,
+            669
+          ],
+          "smallest_clearance": 51
+        },
+        {
+          "path": "slash/25.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 38580,
+          "character_bounds": [
+            155,
+            207,
+            413,
+            667
+          ],
+          "smallest_clearance": 53
+        },
+        {
+          "path": "slash/26.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 41334,
+          "character_bounds": [
+            149,
+            196,
+            423,
+            666
+          ],
+          "smallest_clearance": 54
+        },
+        {
+          "path": "slash/27.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43186,
+          "character_bounds": [
+            147,
+            183,
+            468,
+            663
+          ],
+          "smallest_clearance": 57
+        },
+        {
+          "path": "slash/28.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44172,
+          "character_bounds": [
+            148,
+            171,
+            495,
+            662
+          ],
+          "smallest_clearance": 58
+        },
+        {
+          "path": "slash/29.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43854,
+          "character_bounds": [
+            151,
+            161,
+            508,
+            661
+          ],
+          "smallest_clearance": 59
+        },
+        {
+          "path": "slash/30.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43544,
+          "character_bounds": [
+            160,
+            153,
+            508,
+            660
+          ],
+          "smallest_clearance": 60
+        },
+        {
+          "path": "slash/31.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43110,
+          "character_bounds": [
+            172,
+            151,
+            497,
+            663
+          ],
+          "smallest_clearance": 57
+        },
+        {
+          "path": "slash/32.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 41570,
+          "character_bounds": [
+            185,
+            150,
+            487,
+            672
+          ],
+          "smallest_clearance": 48
+        },
+        {
+          "path": "slash/33.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 40628,
+          "character_bounds": [
+            199,
+            152,
+            519,
+            679
+          ],
+          "smallest_clearance": 41
+        },
+        {
+          "path": "slash/34.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 38668,
+          "character_bounds": [
+            211,
+            154,
+            552,
+            680
+          ],
+          "smallest_clearance": 40
+        },
+        {
+          "path": "slash/35.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 37722,
+          "character_bounds": [
+            218,
+            157,
+            567,
+            680
+          ],
+          "smallest_clearance": 40
+        },
+        {
+          "path": "slash/36.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 36374,
+          "character_bounds": [
+            215,
+            160,
+            568,
+            680
+          ],
+          "smallest_clearance": 40
+        },
+        {
+          "path": "slash/37.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 34950,
+          "character_bounds": [
+            212,
+            168,
+            564,
+            679
+          ],
+          "smallest_clearance": 41
+        },
+        {
+          "path": "slash/38.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 34060,
+          "character_bounds": [
+            209,
+            178,
+            559,
+            679
+          ],
+          "smallest_clearance": 41
+        },
+        {
+          "path": "slash/39.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 33378,
+          "character_bounds": [
+            205,
+            188,
+            555,
+            678
+          ],
+          "smallest_clearance": 42
+        },
+        {
+          "path": "slash/40.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 33514,
+          "character_bounds": [
+            205,
+            190,
+            553,
+            678
+          ],
+          "smallest_clearance": 42
+        },
+        {
+          "path": "slash/41.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 33000,
+          "character_bounds": [
+            205,
+            191,
+            551,
+            678
+          ],
+          "smallest_clearance": 42
+        },
+        {
+          "path": "slash/42.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 32932,
+          "character_bounds": [
+            205,
+            192,
+            551,
+            678
+          ],
+          "smallest_clearance": 42
+        },
+        {
+          "path": "slash/43.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 32968,
+          "character_bounds": [
+            205,
+            192,
+            552,
+            678
+          ],
+          "smallest_clearance": 42
+        },
+        {
+          "path": "slash/44.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 32820,
+          "character_bounds": [
+            205,
+            192,
+            552,
+            678
+          ],
+          "smallest_clearance": 42
+        },
+        {
+          "path": "slash/45.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 32980,
+          "character_bounds": [
+            205,
+            192,
+            553,
+            678
+          ],
+          "smallest_clearance": 42
+        },
+        {
+          "path": "slash/46.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 32886,
+          "character_bounds": [
+            205,
+            192,
+            553,
+            678
+          ],
+          "smallest_clearance": 42
+        }
+      ]
+    },
+    "jump": {
+      "loop_audit": {},
+      "name": "04 · 跳跃",
+      "model_sha256": "ce71c54d3d1e8c881bea7443c03c811757567dc1db822f9d0159d34a9a9dd719",
+      "source_fps": 30,
+      "loop": false,
+      "unique_frames": 63,
+      "camera": {
+        "yaw": -28.0,
+        "pitch": 6.0,
+        "center": [
+          0.40973976254463196,
+          1.4316364309312173
+        ],
+        "span": 3.327540225940095
+      },
+      "minimum_frame_margin_px": 35,
+      "max_file_bytes": 49926,
+      "total_bytes": 2916772,
+      "files": [
+        {
+          "path": "jump/00.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 49014,
+          "character_bounds": [
+            135,
+            119,
+            545,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/01.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47746,
+          "character_bounds": [
+            138,
+            123,
+            546,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/02.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47280,
+          "character_bounds": [
+            139,
+            130,
+            547,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/03.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47078,
+          "character_bounds": [
+            141,
+            141,
+            547,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/04.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46388,
+          "character_bounds": [
+            142,
+            155,
+            547,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/05.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45210,
+          "character_bounds": [
+            142,
+            172,
+            547,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/06.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44754,
+          "character_bounds": [
+            142,
+            190,
+            547,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/07.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44396,
+          "character_bounds": [
+            142,
+            203,
+            550,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/08.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43380,
+          "character_bounds": [
+            140,
+            208,
+            556,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/09.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43890,
+          "character_bounds": [
+            136,
+            209,
+            568,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/10.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44186,
+          "character_bounds": [
+            127,
+            209,
+            583,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/11.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45258,
+          "character_bounds": [
+            117,
+            210,
+            599,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/12.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45564,
+          "character_bounds": [
+            122,
+            203,
+            591,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/13.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45498,
+          "character_bounds": [
+            127,
+            200,
+            583,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/14.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45522,
+          "character_bounds": [
+            133,
+            202,
+            575,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/15.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48484,
+          "character_bounds": [
+            124,
+            150,
+            541,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/16.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 42550,
+          "character_bounds": [
+            117,
+            120,
+            526,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/17.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43432,
+          "character_bounds": [
+            114,
+            108,
+            532,
+            662
+          ],
+          "smallest_clearance": 58
+        },
+        {
+          "path": "jump/18.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48852,
+          "character_bounds": [
+            110,
+            101,
+            545,
+            650
+          ],
+          "smallest_clearance": 70
+        },
+        {
+          "path": "jump/19.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47362,
+          "character_bounds": [
+            104,
+            84,
+            569,
+            617
+          ],
+          "smallest_clearance": 84
+        },
+        {
+          "path": "jump/20.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44354,
+          "character_bounds": [
+            97,
+            74,
+            601,
+            565
+          ],
+          "smallest_clearance": 74
+        },
+        {
+          "path": "jump/21.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43646,
+          "character_bounds": [
+            94,
+            68,
+            627,
+            544
+          ],
+          "smallest_clearance": 68
+        },
+        {
+          "path": "jump/22.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 42544,
+          "character_bounds": [
+            94,
+            63,
+            642,
+            535
+          ],
+          "smallest_clearance": 63
+        },
+        {
+          "path": "jump/23.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43068,
+          "character_bounds": [
+            92,
+            59,
+            648,
+            532
+          ],
+          "smallest_clearance": 59
+        },
+        {
+          "path": "jump/24.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43788,
+          "character_bounds": [
+            90,
+            54,
+            651,
+            532
+          ],
+          "smallest_clearance": 54
+        },
+        {
+          "path": "jump/25.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43778,
+          "character_bounds": [
+            89,
+            49,
+            651,
+            534
+          ],
+          "smallest_clearance": 49
+        },
+        {
+          "path": "jump/26.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44612,
+          "character_bounds": [
+            87,
+            46,
+            651,
+            539
+          ],
+          "smallest_clearance": 46
+        },
+        {
+          "path": "jump/27.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46062,
+          "character_bounds": [
+            82,
+            41,
+            650,
+            555
+          ],
+          "smallest_clearance": 41
+        },
+        {
+          "path": "jump/28.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45982,
+          "character_bounds": [
+            77,
+            38,
+            650,
+            571
+          ],
+          "smallest_clearance": 38
+        },
+        {
+          "path": "jump/29.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46882,
+          "character_bounds": [
+            72,
+            36,
+            649,
+            589
+          ],
+          "smallest_clearance": 36
+        },
+        {
+          "path": "jump/30.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48416,
+          "character_bounds": [
+            69,
+            35,
+            649,
+            593
+          ],
+          "smallest_clearance": 35
+        },
+        {
+          "path": "jump/31.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48226,
+          "character_bounds": [
+            66,
+            35,
+            648,
+            595
+          ],
+          "smallest_clearance": 35
+        },
+        {
+          "path": "jump/32.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48676,
+          "character_bounds": [
+            66,
+            38,
+            648,
+            598
+          ],
+          "smallest_clearance": 38
+        },
+        {
+          "path": "jump/33.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47644,
+          "character_bounds": [
+            66,
+            43,
+            648,
+            602
+          ],
+          "smallest_clearance": 43
+        },
+        {
+          "path": "jump/34.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47486,
+          "character_bounds": [
+            67,
+            48,
+            648,
+            608
+          ],
+          "smallest_clearance": 48
+        },
+        {
+          "path": "jump/35.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 49752,
+          "character_bounds": [
+            67,
+            55,
+            647,
+            614
+          ],
+          "smallest_clearance": 55
+        },
+        {
+          "path": "jump/36.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 49268,
+          "character_bounds": [
+            70,
+            60,
+            648,
+            622
+          ],
+          "smallest_clearance": 60
+        },
+        {
+          "path": "jump/37.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 49106,
+          "character_bounds": [
+            73,
+            67,
+            650,
+            631
+          ],
+          "smallest_clearance": 67
+        },
+        {
+          "path": "jump/38.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 49520,
+          "character_bounds": [
+            75,
+            75,
+            651,
+            641
+          ],
+          "smallest_clearance": 69
+        },
+        {
+          "path": "jump/39.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 49864,
+          "character_bounds": [
+            78,
+            84,
+            652,
+            651
+          ],
+          "smallest_clearance": 68
+        },
+        {
+          "path": "jump/40.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 49922,
+          "character_bounds": [
+            81,
+            94,
+            653,
+            663
+          ],
+          "smallest_clearance": 57
+        },
+        {
+          "path": "jump/41.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 49926,
+          "character_bounds": [
+            83,
+            104,
+            654,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/42.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47908,
+          "character_bounds": [
+            85,
+            145,
+            647,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/43.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47454,
+          "character_bounds": [
+            92,
+            172,
+            632,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/44.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46230,
+          "character_bounds": [
+            101,
+            192,
+            620,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/45.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45406,
+          "character_bounds": [
+            110,
+            206,
+            608,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/46.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 45080,
+          "character_bounds": [
+            119,
+            210,
+            596,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/47.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44584,
+          "character_bounds": [
+            127,
+            210,
+            583,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/48.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44768,
+          "character_bounds": [
+            134,
+            210,
+            572,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/49.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43518,
+          "character_bounds": [
+            139,
+            209,
+            562,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/50.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43554,
+          "character_bounds": [
+            141,
+            208,
+            554,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/51.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 43562,
+          "character_bounds": [
+            142,
+            203,
+            549,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/52.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44336,
+          "character_bounds": [
+            142,
+            195,
+            548,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/53.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 44756,
+          "character_bounds": [
+            143,
+            182,
+            547,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/54.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46204,
+          "character_bounds": [
+            142,
+            168,
+            547,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/55.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46582,
+          "character_bounds": [
+            142,
+            154,
+            547,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/56.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47026,
+          "character_bounds": [
+            141,
+            143,
+            547,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/57.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 46988,
+          "character_bounds": [
+            140,
+            134,
+            546,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/58.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47242,
+          "character_bounds": [
+            138,
+            127,
+            546,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/59.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47580,
+          "character_bounds": [
+            137,
+            122,
+            546,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/60.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48754,
+          "character_bounds": [
+            135,
+            118,
+            545,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/61.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 47996,
+          "character_bounds": [
+            134,
+            117,
+            544,
+            676
+          ],
+          "smallest_clearance": 44
+        },
+        {
+          "path": "jump/62.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 48878,
+          "character_bounds": [
+            133,
+            117,
+            544,
+            676
+          ],
+          "smallest_clearance": 44
+        }
+      ]
+    }
+  },
+  "total_frames": 178,
+  "total_bytes": 7894176
+}

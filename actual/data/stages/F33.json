@@ -803,7 +803,7 @@
     "^^^^#bbbbbb,,bbbbbbbbbbbb,,#^^",
     "^^^^#bbbbbbbb#bbbbbb#bbbb,,#^a",
     "^^^^#bbbbbbbb#b,,,,,#,,bb,,#aa",
-    "^^^^#,fff,,,,b~~~~~~,,,bb,,#aa",
+    "^^^^#,fff,,,bb~~~~~~,,,bb,,#aa",
     "^^aa#,ffff,,,b~====~,,,bb,,#aa",
     "^aaa,#######sss=b==ssbbbb,,#aa",
     "aaaa,####bb#,b~====~,,,bb,,#aa",
@@ -1093,7 +1093,7 @@
         5640,
         5645,
         5613,
-        5613,
+        20,
         5648,
         5652,
         5656,
@@ -1125,7 +1125,7 @@
         5656,
         5659,
         5656,
-        5657,
+        21,
         5682,
         5662,
         5492,
@@ -1157,8 +1157,8 @@
         5494,
         5472,
         5352,
-        5560,
-        5571,
+        22,
+        21,
         5689,
         5694,
         5693,
@@ -4079,7 +4079,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "工房内部设备间"
+      "purpose": "工房内部设备间",
+      "terrain_label": "工房仪表台"
     },
     {
       "name": "quay_warehouse",
@@ -4119,7 +4120,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "调节档案屋"
+      "purpose": "调节档案屋",
+      "terrain_label": "西北记录室"
     },
     {
       "name": "coastal_keep",
@@ -4267,7 +4269,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "工房货箱"
     },
     {
       "name": "grain_sacks",
@@ -4319,7 +4322,7 @@
       ]
     },
     {
-      "path": "res://assets/battlefield-0.3.0/modules/quay_warehouse.png",
+      "path": "res://assets/f25-gardens-20261130/ledger_house_western.png",
       "position": [
         96,
         64
@@ -4347,7 +4350,7 @@
       ]
     },
     {
-      "path": "res://assets/battle_tiles/modules/crates.png",
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
       "position": [
         160,
         320
@@ -6684,7 +6687,7 @@
         8,
         18
       ],
-      "label": "开启工房仪表",
+      "label": "打开工房门",
       "adjacent": true,
       "sprite": "jail_door",
       "opens": [
@@ -6719,7 +6722,7 @@
           ]
         }
       ],
-      "completed_label": "工房已接通",
+      "completed_label": "仪表已接通",
       "optional": false
     },
     {
@@ -6729,7 +6732,7 @@
         7,
         6
       ],
-      "label": "抄下调节读数",
+      "label": "抄下仪表读数",
       "adjacent": true,
       "sprite": "orders_case",
       "approach": [
@@ -6750,7 +6753,7 @@
       "adjacent": false,
       "sprite": "white_flag",
       "completed_label": "阵台已稳定",
-      "name_zh": "稳定中央阵台",
+      "name_zh": "中央阵台",
       "optional": false
     }
   ],
@@ -6776,9 +6779,9 @@
     ]
   ],
   "goal": "打开工房、稳定中央阵台，再到西北记录室抄下读数，并击败控制神官。",
-  "before": "控制神官：封工房！把抄在屋里的读数都交上来。／术士：别砍门外那根管！病房的水也从这儿走。开工房，我把表接上。／艾琳：你来看表，我们去稳住中央阵台。西北屋有了读数，就把它抄下来。／术士：门口有伪泰坦傀儡，飞枭傀儡会从侧门出来。留神头顶。",
-  "during": "术士：大断裂以前，各地的装置能互相补上。现在力量都归神幕调。这个阵拆不得。",
-  "after": "艾琳：这份我来带。／术士：这把引霆剑是看守扣下的。你们带走吧。",
+  "before": "控制神官：拆掉工房里的仪表！西北记录室的簿子也收走！／术士：姑娘，劳你把地上那根铜管递进来。再迟一会儿，连仪表都得叫他们拆了。／艾琳：您这块表能量出神幕从东岸调走了多少日光吗？／术士：能。帮我把门打开。接好这根管子，等中央阵台稳下来，西北记录室就能读出数来。／艾琳：好。您接管子，我带人去阵台。／术士：当心门前那台伪泰坦傀儡。侧门还有飞枭傀儡！／战场提示：打开工房、稳定中央阵台后，到西北记录室抄下读数。还须击败控制神官。门前的骸卫只会近身攻击。",
+  "during": "术士：大断裂前，各地的装置能互相补上。现在全靠神幕调光。铜管留着别动，先试试这块表。",
+  "after": "艾琳：这根管子通到医舍。走，去看看那头接着什么。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
@@ -6787,7 +6790,7 @@
   ],
   "tactical_notes": [
     "打开工房、稳定中央阵台，再到西北记录室抄下读数，并击败控制神官。",
-    "先接通工房、阵台两端，再抄真实读数。术士留在屋内指导，不随军移动。"
+    "打开工房门，术士会留在屋里接好仪表。等中央阵台稳下来，再到西北记录室的南门抄下读数。"
   ],
   "visual_ground": [
     "^^^^^^^^^^^^^^^aaaaaaaaaaa^^^^",
@@ -6800,7 +6803,7 @@
     "^^^^bbbbbbb,,bbbbbbbbbbbb,,b^^",
     "^^^^bbbbbbbbbbbbbbbb,bbbb,,b^a",
     "^^^^bbbbbbbbbbb,,,,,,,,bb,,baa",
-    "^^^^b,aaa,,,,b~~~~~~,,,bb,,baa",
+    "^^^^b,aaa,,,bb~~~~~~,,,bb,,baa",
     "^^aab,aaaa,,,b~====~,,,bb,,baa",
     "^aaa,bbbbbbbsss=b==ssbbbb,,baa",
     "aaaa,bbbbbbb,b~====~,,,bb,,baa",
@@ -6835,6 +6838,14 @@
         ],
         [
           13,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          12,
           7
         ],
         [
@@ -6869,10 +6880,14 @@
       "waypoints": [
         [
           7,
-          8
+          7
         ],
         [
-          13,
+          12,
+          7
+        ],
+        [
+          12,
           8
         ]
       ],
@@ -6910,7 +6925,7 @@
     "geometry_and_rules_unchanged": true
   },
   "enemy_role_hint": "艾琳：遗迹门旁是骸卫，骨架只能近身攻击，不会治疗或传送。别把它们当成院里的神官。",
-  "dialogue_revision": "2026-11-20",
+  "dialogue_revision": "2026-12-12",
   "mechanical_revision": "story-20261107",
   "objective_revision": 2,
   "retired_npcs": [

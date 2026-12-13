@@ -44,8 +44,11 @@ func run():
   check(loaded.retry_battle() and loaded.turn==1,str(id)+" retry restores")
   if id==511:
    use(b,"archive_exit");check(not b.flags.quest.objects.get("archive_exit",false),"cannot exit without record and boss")
-  for o in b.battle_data.objects:
-   if o.id not in ["archive_exit","port_order"]:use(b,o.id)
+  if id==533:
+   use(b,"court_east");use(b,"court_inside_west")
+  else:
+   for o in b.battle_data.objects:
+    if o.id not in ["archive_exit","port_order"]:use(b,o.id)
   if id==501:
    var u=b.find_unit("royal_wounded0");u.position=b.battle_data.exit.duplicate();b.mark_wait(u.id)
   if id==503:b.turn+=1;b.phase="player";b.ChapterFive.after_phase(b)

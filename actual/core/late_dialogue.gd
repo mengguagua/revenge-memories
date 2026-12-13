@@ -18,6 +18,9 @@ static func join_groups(area:String,heading:String,indices:Array)->Array:
  var result=[]
  for i in indices:result.append_array(lines(area,heading,int(i)))
  return result
+# 没在海灯岛受过贝丝的嘱托，也能从名册查到这三人。配图索引沿用同一处改词。
+static func without_beth_request(line:String)->String:
+ return line.replace("我答应过家里人，要替他们打听。","我到那儿也问问他们的下落。").replace("海灯岛的贝丝托我们找的","海灯岛的乡亲托我们找的").replace("她弟弟和两个同乡，","这三个人").replace("交给贝丝","交给那三个人的家属").replace("海灯岛的贝丝托我打听她弟弟和两个同乡。","海灯岛那三个人，")
 static func pages(g,rows:Array,fallbacks:Dictionary={})->Array:
  var result=[]
  for row in rows:

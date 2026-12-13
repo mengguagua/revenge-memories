@@ -114,6 +114,7 @@ var village_motion_time := 0.0
 const VILLAGE_STEP_SECONDS := 16.0 / 60.0988
 var moving_direction := Vector2i.DOWN
 var moving_frame := 0
+var _stride_tick := -1
 var enemy_range_key := ""
 var enemy_range_cells: Array = []
 var player_range_key := ""
@@ -1257,6 +1258,7 @@ func _animate_move(unit: Dictionary, path: Array, open_action: bool = false) -> 
 	busy = true
 	moving_id = str(unit.id)
 	moving_position = Vector2(GameState.pos(unit)) * TILE
+	var puppet := GameState.Mechanical.is_puppet(unit)
 	for i in range(1, path.size()):
 		var from = Vector2(path[i - 1]) * TILE
 		var to = Vector2(path[i]) * TILE
@@ -1264,13 +1266,17 @@ func _animate_move(unit: Dictionary, path: Array, open_action: bool = false) -> 
 		var native_ticks=int(_map_unit_sprite(unit).get("native_move_ticks",4))
 		if not instant_mode:audio.play_map_step(unit)
 		for tick in range(native_ticks):
-			moving_frame = (int(elapsed*60.0988)>>4)&1 if native_ticks==16 else tick / 2
+			# Measure progress along the whole path, including turns and
+			# accelerated waits. Two-pose escort strips use moving_frame.
+			_stride_tick = (i - 1) * native_ticks + tick if native_ticks == 16 or puppet else -1
+			moving_frame = (_stride_tick >> 3) & 1 if native_ticks == 16 else tick / 2
 			moving_position = from.lerp(to, float(tick + 1) / float(native_ticks))
 			_focus_battle(Vector2i(moving_position / TILE))
 			await _wait(1.0/60.0988 if native_ticks==16 else 0.035)
 	unit.position = [path[-1].x, path[-1].y]
 	game.cursor = path[-1]
 	_focus_battle(game.cursor)
+	_stride_tick = -1
 	moving_id = ""
 	busy = false
 	if open_action:
@@ -1639,7 +1645,7 @@ func _tex(path: String) -> Texture2D:
 		push_error("Blocked source-game texture: "+path)
 		path=str(graphics.panel.path)
 	if not textures.has(path):
-		textures[path] = load(path)
+		textures[path] = load(CampaignArt.Reviewed.texture_path(path))
 	texture_last_used[path] = texture_cache_clock
 	return textures[path]
 
@@ -2053,7 +2059,7 @@ func _draw_battle() -> void:
 		var is_moving = moving_id == str(unit.id)
 		if is_moving and sprite.directions.has("left") and moving_direction.x != 0:
 			direction = "left" if moving_direction.x < 0 else "right"
-		var frame = _native_map_pose(sprite) if sprite.has("native_cycle") else int(sprite.directions[direction][moving_frame]) if is_moving else int(sprite.directions.down[0])
+		var frame = _native_map_pose(sprite, is_moving) if sprite.has("native_cycle") else int(sprite.directions[direction][moving_frame]) if is_moving else int(sprite.directions.down[0])
 		var tile_origin=sprite.get("tile_origin",[4,4])
 		var map_flip=not sprite.get("static_facing",false) and is_moving and (moving_direction.x > 0 if sprite.get("default_facing","right")=="left" else moving_direction.x < 0)
 		if sprite.directions.has("left"): map_flip = false
@@ -2142,11 +2148,19 @@ func _map_unit_sprite(unit: Dictionary) -> Dictionary:
 	result.path = cache_key
 	return result
 
-func _native_map_pose(sprite: Dictionary) -> int:
+func _native_map_pose(sprite: Dictionary, is_moving: bool = false) -> int:
 	var period=0
 	for ticks in sprite.get("cycle_ticks",[]):period+=int(ticks)
 	if period<=0:return 0
-	var at=int(elapsed*60.0988)%period
+	var at = int(elapsed * 60.0988) % period
+	if _stride_tick >= 0 and not sprite.get("direction_cycles", {}).is_empty():
+		if int(sprite.get("native_move_ticks", 0)) == 16:
+			# Dedicated walk strips, including the medicine wagon worker.
+			at = (2 * _stride_tick) % period
+		elif is_moving:
+			# Puppets share an atlas with their idle poses. Only the moving
+			# actor advances through one four-pose cycle per two tiles.
+			at = (_stride_tick % 8) * period / 8
 	for i in range(sprite.native_cycle.size()):
 		if at<int(sprite.cycle_ticks[i]):return int(sprite.native_cycle[i])
 		at-=int(sprite.cycle_ticks[i])

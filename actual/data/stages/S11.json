@@ -1097,7 +1097,7 @@
         13,
         12,
         5346,
-        5351,
+        5350,
         13,
         12,
         12,
@@ -1125,9 +1125,9 @@
         12,
         12,
         5348,
-        5353,
-        12,
-        12,
+        5381,
+        5358,
+        5359,
         12,
         13,
         12,
@@ -1153,7 +1153,7 @@
         12,
         15,
         5348,
-        5351,
+        5352,
         13,
         13,
         14,
@@ -2503,7 +2503,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "装卸厅边缘停放运矿车"
+      "purpose": "装卸厅边缘停放运矿车",
+      "terrain_label": "矿车"
     },
     {
       "name": "crates",
@@ -2523,7 +2524,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "装卸厅侧壁物资"
+      "purpose": "装卸厅侧壁物资",
+      "terrain_label": "货箱"
     },
     {
       "name": "camp_palisade",
@@ -4955,12 +4957,16 @@
         ]
       ],
       "adjacent": true,
-      "door_visual": "native_building_art",
+      "door_visual": "custom_facade",
       "show_indicator": false,
       "optional": true,
       "dialogue": "矿工：工具留在这里，你们救人。",
       "reward_item": 64,
-      "building": "mine_adit"
+      "building": "mine_adit",
+      "dialogue_marker_offset": [
+        2,
+        -19
+      ]
     }
   ],
   "reinforcements": [],
@@ -5286,7 +5292,7 @@
     "^^...ppppppppppp.^^^^^^^^^",
     "^^...ppppppppppp^^^^^^^^^^",
     "^^...pp.....^^^^^^^^^^^^^^",
-    "^^...pp.....^^^^^^^^^^^^^^",
+    "^^...ppppp..^^^^^^^^^^^^^^",
     "^^^..pp.....^^^^^^^^^^^^^^",
     "^^^..pp..^^^^^^^^^^^^^^^^^"
   ],

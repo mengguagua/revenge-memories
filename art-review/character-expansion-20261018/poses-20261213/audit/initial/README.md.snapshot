@@ -1,0 +1,29 @@
+# 角色动作局部修正 · 2026-12-13
+
+直接打开本目录的 [index.html](index.html)。上一版取自相邻的 continuity-20261212，包含当时的颜色、脚底定位与步态校准。两侧共用时间轴。原有验收页和已有素材保留，游戏读取独立目录下的运行图集和选帧表。
+
+## 动作来源
+
+以项目内保存的盟军原表、盟军修正表和敌军原表为对照。页面的动作基线说明只比较底层动作程序。身体图格、镜像补偿、脚底位置、特效过滤和移动换步是另一个层次。单段的绿色范围按实际选帧、贴图和位置的差异计算，各条目可在 [逐动作记录](checks/library.json) 中查询。记录中的帧编号从 0 开始，播放器从 1 开始。
+
+近距、远距、不同先手和目标共用动作素材。462 个有画面变化的播放条目包括这些变体，以及受到同一图格影响的反应动作。战斗修正了 41 个已有图格，另填入 96 个局部复用或补画的图格。地图调整了 69 个走动图格。图集实际用途、尺寸、字节数和保留超出参考体积图集的理由见 [图集记录](checks/atlases.json)。
+
+## 美术范围
+
+保留本作已验收的造型，以盟军剑豪与艾琳的轮廓、色阶和明暗块为参考。紫衣弓箭手只替换帽子覆盖的发顶，使用原来露出的棕色头发。狙击手保留原身体和握持姿势，使用同类装备的像素修复弓梢。男主、卫士和普通步兵保留原攻击与回程路径，回身时切换可见侧。女主与女魔剑士在起跳、落地撑手的停留时间里补上重心转移。
+
+source、caster-source、mounted-source 和 map-source 是离线源稿及检查记录。候选大改稿 bows、steady、raise、stride 没有接入。其他源稿也只摘取个别姿势或局部。实际运行素材以 actual/data/character_poses_20261213.json 为准。胡纳普两段弓必杀的单独演出修正在 [弓必杀对照](critical/index.html)。
+
+## 重建与验证
+
+在仓库根目录使用 Node.js、pngjs 和 oxipng。重新出图时依次运行 actual/tools 下的 build_infantry_poses_20261213.cjs、build_caster_poses_20261213.cjs、build_mounted_poses_20261213.cjs、build_map_poses_20261213.cjs。再运行 check_pose_baseline_20261213.cjs 和 build_pose_review_20261213.cjs。后者从同一份清单生成游戏用表和离线播放器数据。预览不依赖本地服务。
+
+Godot 以无窗口方式导入后，使用 actual/tests 下的 character_poses_20261213.gd、battle_registration_20261212.gd、stride_continuity_20261212.gd 和 critical_cinema_flight.gd 验证。浏览器检查使用 Playwright 和无窗口 Chromium，脚本为 actual/tools/check_pose_review_20261213.cjs。未在手机上安装或更新。
+
+## 全动作对照入口
+
+[角色重绘 · 全动作对照](../index.html) 的修改清单使用本目录 review.js 与主站原动作表的角色、职业和动作编号关联。首选按同动作合并远近、先手和重甲变体，共 182 项。切到逐条查看后，共 537 条，涵盖 454 条战斗攻击与法术、8 条待机与反应、43 个行走方向、30 个方向静止姿势和 2 段弓必杀。战术地图沿用主页面的原地分解帧序，方向静止与行走共用首姿。
+
+[逐项修改清单](changes.html) 与 [CSV](changes.csv) 按主站逐条模式排序。每条给出角色、动作、修改内容、从 1 开始的变化帧号和对应入口。弓必杀帧号沿用原演出的编号。主站的「已看」标记保存在当前浏览器本地，合并模式会同时标记同一动作下的全部变体。
+
+重新构建清单使用 node tools/build-change-list-20261213.cjs，路径相对于主站目录。tools/check-gallery-changes.cjs 用无窗口浏览器检查 537 条链接、前后图像加载、关键姿势定位与不同宽度的布局，记录在 [主站验证结果](checks/gallery.json)。

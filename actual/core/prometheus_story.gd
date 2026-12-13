@@ -13,8 +13,10 @@ static func death(g,u:Dictionary)->void:
   g.flags.quest.viser_captured=true
   for guard in g.units:
    if guard.get("viser_guard",false) and int(guard.hp)>0:guard.side="neutral";guard.surrendered=true;guard.no_counter=true;guard.acted=true
+  # 配图 F44：维瑟把钥匙交给工匠，只开检修门。画面不带普罗米修斯，兼容本体先被击毁。
   L.queue(g,L.lines("F44","战中交互",0),"F44-VISER")
  elif str(u.id)==str(g.battle_data.boss_id) and int(u.hp)<=0:
+  # 演出：仅最终击毁后显示残骸、医者扶住病人。生命核心触发复苏时仍保留本体。
   g.flags.prometheus_outcome="destroyed"
   L.queue(g,L.lines("F44","两条",0),"F44-DESTROYED")
 static func action(g,u:Dictionary)->Dictionary:
@@ -25,14 +27,15 @@ static func action(g,u:Dictionary)->Dictionary:
 static func interact(g,id:String)->bool:
  if not applies(g) or id!="maintenance_panel":return false
  if not captured(g):g.queue_lines("战场提示：先制服维瑟，取得检修门的钥匙。","F44-KEY-NEEDED");return true
- if str(g.flags.get("prometheus_outcome",""))=="destroyed":g.queue_lines("工匠：它已经醒不过来了。病房还有人，我们先去接。","F44-TOO-LATE");return true
- if not tested(g):g.queue_lines("战场提示：三处装置都接管后，保护工匠至下一己方回合。","F44-TEST-NEEDED");return true
+ if str(g.flags.get("prometheus_outcome",""))=="destroyed":g.queue_lines("工匠：它已经醒不过来了。这把钥匙只能开检修门。","F44-TOO-LATE");return true
+ if g.flags.quest.get("maintenance_pending",false) or g.flags.get("prometheus_outcome","")=="maintenance":return true
+ if not tested(g):g.queue_lines("战场提示：接管三处装置后，保护工匠到下一回合我方行动时。","F44-TEST-NEEDED");return true
  var nearby=false
  for id2 in ["repairer0","repairer1"]:
   var u=g.find_unit(id2)
   if not u.is_empty() and int(u.hp)>0 and g.pos(u).distance_to(PANEL)<=1.1:nearby=true
- if not nearby:g.queue_lines("战场提示：工匠还没到检修台。清出西侧通道，让存活工匠抵达。","F44-WORKER-NEEDED");return true
- if g.flags.quest.get("maintenance_pending",false):return true
+ if not nearby:g.queue_lines("战场提示：工匠还没到检修台。先打通西边的路，让一名工匠过来。","F44-WORKER-NEEDED");return true
+ # 演出：缇可分别问两位病人。普罗米修斯先让路，病人绕开横梁，待它答应检修后才停机。
  g.flags.quest.maintenance_pending=true
  g.story_events.append({"kind":"new_story","key":"F44-MAINTENANCE","pages":L.pages(g,L.lines("F44","两条",1)),"callback":"prometheus_maintenance"})
  return true

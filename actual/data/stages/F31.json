@@ -129,8 +129,8 @@
       48,
       48,
       196,
-      48,
-      48,
+      196,
+      196,
       48,
       48,
       48,
@@ -165,7 +165,7 @@
       48,
       48,
       48,
-      48,
+      196,
       196,
       48,
       48,
@@ -513,11 +513,11 @@
       48,
       48,
       196,
+      196,
       48,
       48,
-      48,
-      48,
-      48,
+      196,
+      196,
       196,
       48,
       48,
@@ -848,8 +848,8 @@
     "~~~~~~~~~~~~bb,,,,,,,,,,,,,,,,,,",
     "~~~~~~~~~~~~bb,,,,,,bb,,,,,,,,,,",
     "~~~~~~~~~~~~bb,###,,bb#######bb,",
-    "~~~~~~~~~~~~bb,###,,bb#bbbbb#bb,",
-    "~~~~~~~~~~~~bb,,,,,,bb#bbbbb#bb,",
+    "~~~~~~~~~~~~bb,###,,bb###bbb#bb,",
+    "~~~~~~~~~~~~bb,,,,,,bb#bbbb##bb,",
     "~~~~~~~~~~~~bb,,,,,,bb#bbbbb#bb,",
     "~~~~~~~~~~~~bbbbbbbbbb#bbbbb#bb,",
     "~~~~~~~~~~~~bbbbbbbbbb#######bb,",
@@ -860,7 +860,7 @@
     "~~~~~~~~~~ssssbbbbbbbbbbbbbbbbb,",
     "~~~~~~~~~~,,bbbbb##bbbbbbbbbbbb,",
     "~~~sss~~~~,,bbbb,,,,,,#######bb,",
-    "~~sssss~~~~~bbbb###,,,#bbbbb#bb,",
+    "~~sssss~~~~~bbbb###,,,##bb###bb,",
     "~~##sss~~~~~bbbb###,,,#bbbbb#bb,",
     "~s##ssss~~~,bbbb,,,,,,#bbbbb#bb,",
     "~s##ssss~~~,bbbb,,##,,#bbbbb#bb,",
@@ -2844,7 +2844,7 @@
         485,
         null,
         null,
-        null,
+        496,
         null,
         null,
         485,
@@ -3252,7 +3252,7 @@
         485,
         null,
         null,
-        null,
+        411,
         null,
         null,
         485,
@@ -3725,7 +3725,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "船上货车"
     },
     {
       "name": "jail_bars_h",
@@ -4321,7 +4322,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "码头货箱"
     },
     {
       "name": "grain_wagon",
@@ -4406,6 +4408,126 @@
       "logic": "#",
       "runtime_prop": true,
       "purpose": ""
+    },
+    {
+      "name": "cargo_crate",
+      "origin": [
+        23,
+        3
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          23,
+          3
+        ]
+      ],
+      "logic": "#",
+      "runtime_prop": true,
+      "terrain_label": "封存货箱"
+    },
+    {
+      "name": "cargo_crate",
+      "origin": [
+        24,
+        3
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          24,
+          3
+        ]
+      ],
+      "logic": "#",
+      "runtime_prop": true,
+      "terrain_label": "封存货箱"
+    },
+    {
+      "name": "cargo_crate",
+      "origin": [
+        27,
+        4
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          27,
+          4
+        ]
+      ],
+      "logic": "#",
+      "runtime_prop": true,
+      "terrain_label": "封存货箱"
+    },
+    {
+      "name": "cargo_crate",
+      "origin": [
+        23,
+        15
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          23,
+          15
+        ]
+      ],
+      "logic": "#",
+      "runtime_prop": true,
+      "terrain_label": "封存货箱"
+    },
+    {
+      "name": "cargo_crate",
+      "origin": [
+        26,
+        15
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          26,
+          15
+        ]
+      ],
+      "logic": "#",
+      "runtime_prop": true,
+      "terrain_label": "封存货箱"
+    },
+    {
+      "name": "cargo_crate",
+      "origin": [
+        27,
+        15
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          27,
+          15
+        ]
+      ],
+      "logic": "#",
+      "runtime_prop": true,
+      "terrain_label": "封存货箱"
     }
   ],
   "art_props": [
@@ -4446,7 +4568,7 @@
       ]
     },
     {
-      "path": "res://assets/battle_tiles/modules/medicine_wagon.png",
+      "path": "res://assets/battle_tiles/modules/grain_wagon.png",
       "position": [
         80,
         352
@@ -4488,7 +4610,7 @@
       ]
     },
     {
-      "path": "res://assets/battle_tiles/modules/crates.png",
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
       "position": [
         272,
         160
@@ -4520,6 +4642,48 @@
       "position": [
         256,
         384
+      ]
+    },
+    {
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
+      "position": [
+        368,
+        48
+      ]
+    },
+    {
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
+      "position": [
+        384,
+        48
+      ]
+    },
+    {
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
+      "position": [
+        432,
+        64
+      ]
+    },
+    {
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
+      "position": [
+        368,
+        240
+      ]
+    },
+    {
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
+      "position": [
+        416,
+        240
+      ]
+    },
+    {
+      "path": "res://assets/f25-gardens-20261130/cargo_crate.png",
+      "position": [
+        432,
+        240
       ]
     }
   ],
@@ -6223,6 +6387,17 @@
             1,
             2
           ]
+        },
+        {
+          "position": [
+            25,
+            5
+          ],
+          "base_tile": 5129,
+          "clear_layers": [
+            1,
+            2
+          ]
         }
       ],
       "completed_label": "船牌已取",
@@ -6264,6 +6439,17 @@
             19
           ],
           "base_tile": 20,
+          "clear_layers": [
+            1,
+            2
+          ]
+        },
+        {
+          "position": [
+            25,
+            17
+          ],
+          "base_tile": 5127,
           "clear_layers": [
             1,
             2
@@ -6429,9 +6615,9 @@
     ]
   ],
   "goal": "取回北院的船牌和南院的舵柄，击败扣船队长，艾琳回到西南船口。",
-  "before": "马丁：伤者送到西门了，医者在那儿等着。你看，头船的舵柄都让他们拆下来了。／扣船队长：船牌收进北院，舵柄锁进南院！明早各队来领船。／艾琳：这些船是跟我过海的。谁答应给你们了？／扣船队长：雷蒙统帅亲口下的令。想要船，自己来拿！／艾琳：马丁，你守着船。我们去拿舵柄和船牌，外港的巡船还要验牌。",
-  "during": "船匠：找到了！我把舵柄送回船上，你们到西南跳板会合。",
-  "after": "马丁：舵装好了，船牌也齐了。起锚！／艾琳：到西门停一下。我答应在那儿见胡纳普。",
+  "before": "艾琳：马丁，船上的人呢？／马丁：趁他们拆舵，我让大家从另一边下了船。去西街报信的水手领他们去西门了。／艾琳：那快开船吧。／马丁：你看船尾。舵柄叫他们拆了，船牌也收走了。／扣船队长：船牌锁进北院，舵柄收在南院。等我们的人来了再装回去。／士兵：大人，送完人，船还给他们吗？／扣船队长：雷蒙大人有令。先把人押回东岸，回程用这些船运兵。／士兵：这船要留给军队运兵。都下去！／马丁：这是我的船。雷蒙要征船，叫他拿文书来。／艾琳：马丁，他们把东西拿到哪儿去了？／马丁：舵柄送进了南院。北院的船牌也得拿回来，出港时巡逻船要验。／艾琳：船上就拜托你了。我们去拿。／战场提示：取回北院的船牌和南院的舵柄，击败扣船队长，让艾琳回到西南船口。",
+  "during": "船匠：是头船的舵柄！我送去给马丁。西南边的跳板见！",
+  "after": "马丁：舵装好了，船牌也齐了。起锚！／艾琳：出了这条水道，找个地方让我上岸。胡纳普在西门外等我。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
@@ -6440,7 +6626,7 @@
   ],
   "tactical_notes": [
     "取回北院的船牌和南院的舵柄，击败扣船队长，艾琳回到西南船口。",
-    "两处院门都从仓街进入，可分队夺回。其他人可以动手取牌和舵柄，最后上西南船口的是艾琳。"
+    "船牌和舵柄可以分头去拿。最后让艾琳站在西南船口。"
   ],
   "visual_ground": [
     "~~~~~~~~~~~~bb,,,,,,,,,,,,,,,,,,",
@@ -6536,11 +6722,11 @@
       "name": "北院门前接驳",
       "waypoints": [
         [
-          24,
-          7
+          25,
+          8
         ],
         [
-          24,
+          25,
           9
         ],
         [
@@ -6559,11 +6745,11 @@
       "name": "南院门前接驳",
       "waypoints": [
         [
-          24,
-          19
+          25,
+          20
         ],
         [
-          24,
+          25,
           21
         ]
       ],
@@ -6579,7 +6765,7 @@
     "conclusion": "日返西岸码头保持自然光，院落石地、风化岸栈、船板区别保留；舰上房舍沿用第二章同尺寸低矮船舱。",
     "geometry_and_rules_unchanged": true
   },
-  "dialogue_revision": "2026-11-20",
+  "dialogue_revision": "2026-12-12",
   "objective_revision": 2,
   "retired_npcs": [
     "dock_patients0",

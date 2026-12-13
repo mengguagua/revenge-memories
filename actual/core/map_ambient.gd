@@ -104,6 +104,7 @@ func draw_surface(ui,origin:Vector2,tint:Color) -> void:
 			if surroundings=="coastal_city" and y<shore:continue
 			for x in range(floori((visible.position.x-origin.x)/16),ceili((visible.end.x-origin.x)/16)):
 				if x>=0 and y>=0 and x<footprint.x/16 and y<footprint.y/16:continue
+				if ui.EnvironmentBorder.continues_bank(ui.game.battle_data,Vector2i(x,y)):continue
 				if posmod(x*37+y*19,13)<4:_sheet(ui,"sheen",origin+Vector2(x,y)*16,time+posmod(x+y,7)*.19,tint)
 	for edge in shores:
 		var at=origin+Vector2(edge.cell)*16

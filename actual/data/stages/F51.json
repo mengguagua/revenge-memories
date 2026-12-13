@@ -1551,13 +1551,13 @@
         5568,
         5569,
         5570,
-        21,
-        21,
+        3962,
+        3965,
         3963,
         3962,
         3965,
-        23,
-        20,
+        3963,
+        3962,
         5570,
         5571,
         5568,
@@ -1587,13 +1587,13 @@
         5574,
         5575,
         5572,
-        22,
-        21,
+        3952,
+        3952,
         3953,
         3952,
         3952,
-        22,
-        23,
+        3953,
+        3952,
         5572,
         5573,
         5574,
@@ -1983,13 +1983,13 @@
         5568,
         5569,
         5570,
-        20,
-        20,
+        3949,
+        3946,
         3949,
         3949,
         3946,
-        20,
-        20,
+        3949,
+        3949,
         5570,
         5571,
         60,
@@ -4483,7 +4483,8 @@
           9,
           15
         ]
-      ]
+      ],
+      "terrain_label": "室内石墙"
     },
     {
       "name": "continuous_stone_enclosure",
@@ -4677,7 +4678,8 @@
           27,
           21
         ]
-      ]
+      ],
+      "terrain_label": "室内石墙"
     },
     {
       "name": "muted_regulator",
@@ -4757,7 +4759,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "水泵"
     },
     {
       "name": "muted_regulator",
@@ -4837,7 +4840,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "水泵"
     },
     {
       "name": "muted_stair",
@@ -4951,7 +4955,8 @@
           25,
           4
         ]
-      ]
+      ],
+      "terrain_label": "楼梯石栏"
     },
     {
       "name": "ritual_lamp",
@@ -4975,7 +4980,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石灯"
     },
     {
       "name": "ritual_lamp",
@@ -4999,7 +5005,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石灯"
     },
     {
       "name": "ritual_lamp",
@@ -5023,7 +5030,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石灯"
     },
     {
       "name": "ritual_lamp",
@@ -5047,7 +5055,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "石灯"
     },
     {
       "name": "crates",
@@ -5067,7 +5076,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货箱"
     },
     {
       "name": "grain_sacks",
@@ -5087,7 +5097,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "粮袋"
     },
     {
       "name": "crates",
@@ -5107,7 +5118,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货箱"
     },
     {
       "name": "brazier",
@@ -5127,7 +5139,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "火盆"
     },
     {
       "name": "south_return_stair",
@@ -5180,6 +5193,21 @@
     }
   ],
   "art_props": [
+    {
+      "path": "res://assets/palace-maps-20261212/west-intake.png",
+      "position": [
+        117,
+        120
+      ]
+    },
+    {
+      "path": "res://assets/palace-maps-20261212/east-intake.png",
+      "position": [
+        304,
+        184
+      ],
+      "flip": true
+    },
     {
       "path": "res://assets/chapter5/regulator.png",
       "position": [
@@ -7101,15 +7129,15 @@
         7,
         9
       ],
-      "label": "交接第1修复区",
+      "label": "请西边工匠开工",
       "adjacent": false,
       "sprite": "orders_case",
       "approach": [
         7,
         10
       ],
-      "name_zh": "交接第1修复区",
-      "completed_label": "已交接第1修复区"
+      "name_zh": "西边修复区",
+      "completed_label": "西边已开工"
     },
     {
       "id": "repair_2",
@@ -7118,15 +7146,15 @@
         26,
         13
       ],
-      "label": "交接第2修复区",
+      "label": "请东边工匠开工",
       "adjacent": false,
       "sprite": "orders_case",
       "approach": [
         26,
         14
       ],
-      "name_zh": "交接第2修复区",
-      "completed_label": "已交接第2修复区"
+      "name_zh": "东边修复区",
+      "completed_label": "东边已开工"
     }
   ],
   "reinforcements": [
@@ -7281,21 +7309,21 @@
       13
     ]
   ],
-  "goal": "交接两处修复区，分别保护至下一己方回合，并击败守卫长。",
-  "before": "守卫长：神宫有令，等大典完成，再准地方接手。／艾琳：医舍还在用备用的供给，等不了。把两处装置交给工班。",
-  "during": "第二修复区开启：技术员分工，艾琳将记录交给多人，不出现唯一血脉钥匙。",
-  "after": "技术员：两处接好了，能给查过的住处和医舍供用。其他地方还要修。",
+  "goal": "到两处修复区让工匠开工，分别保护他们到下一回合我方行动时，并击败守卫长。",
+  "before": "艾琳：上回试的时候，水泵一直转着。怎么又停了？／技术员：临时接的管子漏了。这两头还得靠神宫送光。大典一开始，光往西调，水泵就要停。／艾琳：那就趁现在把两头都接到祭所来。／守卫长：神宫有令，大典办完以前，谁也不许改动这里的装置！／艾琳：维瑟已经被扣下了。岛上的水泵还要等谁来修？／守卫长：维瑟管不了这里。守住两边！谁敢碰管线，就把他拿下！／技术员：管子一拆就得接上。动了手，我们可没法躲。／艾琳：我们过去护着你们。听见招呼再动手。／战场提示：分别到两处装置南面通知工匠开工。每处开工后，保护这队工匠到下一回合我方行动时。",
+  "during": "工匠：扶稳了，我拆管子！",
+  "after": "技术员：两头都接上了！到修复间来，看看水往哪儿送。",
   "optional": false,
   "event_boats": [],
   "clear_training_exp": 20,
   "visual_notes": [
     "祭所底层是剖顶表现的地下水工层：两处装置、石砌工作间和贯通主渠保留；不摆屋顶房舍或室外树木。",
-    "北端楼梯中央两格为真实踏步，栏柱仍阻挡；南侧返回阶梯连接原接应口，战斗胜利仍按两处交接、各保护一回合和首领处理。",
+    "北端楼梯中央两格能走，栏柱挡路。南面的台阶接回入口。两处装置可以先后开工，各自守到下回合我方行动时。两边都接通并击败守卫长，才切到水泵出水。",
     "两座检修桥的两端都落在可走岸上；主渠边补石砌渠沿，区别于地表自然河流。"
   ],
   "tactical_notes": [
-    "分别到两处装置南侧交接，交接后保护工班至下一己方回合。",
-    "两侧修复区由检修桥连接。先清理附近守军，再开始交接；未交接和已接通的工班处于防护区。"
+    "分别从两处装置的南面通知工匠开工。每处开工后，护住工匠到下回合我方行动时。",
+    "两边可以分开动工。先赶走附近的守军，等人手到齐再开工。还没动工和已经完工的工匠都在墙后。"
   ],
   "tactical_routes": [
     {
@@ -7502,5 +7530,5 @@
     "conclusion": "祭所底层是地下水工层，两处装置、室内工作间、检修木桥和贯通人工水渠保留；石砌工作地与主通廊统一室内磨损石板，配合较冷的地下光，区别露天砌石。",
     "geometry_and_rules_unchanged": true
   },
-  "dialogue_revision": "2026-11-07"
+  "dialogue_revision": "2026-12-12"
 }

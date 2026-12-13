@@ -772,7 +772,7 @@
         2,
         2,
         3,
-        4,
+        0,
         1,
         3
       ],
@@ -802,7 +802,7 @@
         0,
         3,
         2,
-        5,
+        1,
         3,
         0
       ],
@@ -2883,7 +2883,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "南村西屋围住装车院"
+      "purpose": "南村西屋围住装车院",
+      "terrain_label": "林村民居"
     },
     {
       "name": "fishing_cottage",
@@ -2915,7 +2916,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "南村东屋与药车道"
+      "purpose": "南村东屋与药车道",
+      "terrain_label": "林村民居"
     },
     {
       "name": "well",
@@ -2935,7 +2937,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "装车院边的生活水井"
+      "purpose": "装车院边的生活水井",
+      "terrain_label": "水井"
     },
     {
       "name": "village_clinic",
@@ -2975,7 +2978,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "北村医舍，南门与药车终点对齐"
+      "purpose": "北村医舍，南门与药车终点对齐",
+      "terrain_label": "村医诊所"
     },
     {
       "name": "fishing_cottage",
@@ -3007,7 +3011,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "诊所东侧住屋"
+      "purpose": "诊所东侧住屋",
+      "terrain_label": "林村民居"
     },
     {
       "name": "fishing_cottage",
@@ -3039,7 +3044,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "诊所西侧住屋"
+      "purpose": "诊所西侧住屋",
+      "terrain_label": "林村民居"
     },
     {
       "name": "tactical_house",
@@ -3093,8 +3099,8 @@
   "logic_grid": [
     "ffffffffffff..............^^",
     "fffffffffffff.......###...^^",
-    "ffffffffffffff...........p^^",
-    "fffffffffffff....##..###.p.^",
+    "ffffffffffffff............^^",
+    "fffffffffffff....##..###...^",
     "fffffffffffff....##..###.##.",
     "...f.....f........p.ppppp##.",
     "..^...........pppppppppppp..",
@@ -5334,12 +5340,16 @@
         ]
       ],
       "adjacent": true,
-      "door_visual": "native_building_art",
+      "door_visual": "custom_facade",
       "show_indicator": false,
       "optional": true,
       "dialogue": "医师：药车从桥过来。林地能掩护人，诊所前的小路通向村北。",
       "reward_item": 48,
-      "building": "village_clinic"
+      "building": "village_clinic",
+      "dialogue_marker_offset": [
+        2,
+        -19
+      ]
     }
   ],
   "reinforcements": [],
@@ -6570,8 +6580,8 @@
   "visual_ground": [
     "..........................^^",
     "..........................^^",
-    ".........................p^^",
-    ".........................p.^",
+    "..........................^^",
+    "...........................^",
     "............................",
     "..................p.ppppp...",
     "..^...........pppppppppppp..",

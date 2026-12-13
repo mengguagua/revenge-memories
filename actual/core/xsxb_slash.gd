@@ -4,6 +4,7 @@ extends RefCounted
 const DATA := "res://data/xsxb_slash.json"
 const SHADER := preload("res://assets/xsxb-slash-20261114/composite.gdshader")
 const Professions := preload("res://core/hero_professions.gd")
+const Registration := preload("res://core/battle_registration.gd")
 const SWORDS := [0,11,12,13,14,16,17,18]
 static var _data: Dictionary = {}
 var _owner: WeakRef
@@ -15,6 +16,7 @@ var event: Dictionary = {}
 var prepared := 0
 var _warm_page := -1
 var _frames: Array = []
+var _program := ""
 var _strokes: Array = []
 var registration: Array = [{},{}]
 
@@ -87,6 +89,7 @@ func prepare(actor: Dictionary, value: Dictionary, selection: Dictionary) -> boo
 				second=float(tick-int(variant.contact_tick))/float(variant.native_fps);break
 	onsets=[first,second]
 	_frames=selection.get("variant",{}).get("frames",[])
+	_program=str(selection.get("key",""))
 	var contact=int(selection.get("variant",{}).get("contact_tick",0))
 	var fps=float(selection.get("variant",{}).get("native_fps",60.0988))
 	for i in range(2):
@@ -109,6 +112,7 @@ func prepare(actor: Dictionary, value: Dictionary, selection: Dictionary) -> boo
 
 func reset() -> void:
 	enabled=false;profile="";event={};onsets=[];_warm_page=-1
+	_program=""
 	_frames=[];_strokes=[];registration=[{},{}]
 	if is_instance_valid(layer):layer.hide()
 
@@ -164,7 +168,8 @@ func weapon_registration(index: int, bank_frame: int, graphic: Dictionary, actor
 	if _frames.is_empty() or _strokes.size()!=2:return {}
 	var stroke:Dictionary=_strokes[index]
 	# Once the real cut ends, its fading trail stays in the swept space.
-	var stamp:Dictionary=_frames[clampi(tick,int(stroke.start),int(stroke.end))]
+	var source_tick := clampi(tick,int(stroke.start),int(stroke.end))
+	var stamp:Dictionary=_frames[source_tick]
 	var spec:Dictionary=data().registration.profiles[profile]
 	var motion:Dictionary=spec.motions[index]
 	var anchors:Dictionary=spec.anchors.get(str(int(stamp.frame)),spec.anchors[str(int(motion.end_pose))])
@@ -174,6 +179,7 @@ func weapon_registration(index: int, bank_frame: int, graphic: Dictionary, actor
 	var local_tip=Vector2(float(anchors.tip[0])/float(spec.frame_size[0]),float(anchors.tip[1])/float(spec.frame_size[1]))*logical
 	var flip=left!=bool(stamp.get("flip",false))
 	var at=actor_origin+Vector2(float(stamp.offset[0])+float(stamp.get("shake",0)),float(stamp.offset[1]))-Vector2(float(graphic.anchor[0]),float(graphic.anchor[1]))
+	at+=Registration.offset(_program,source_tick)
 	if flip and int(stamp.frame)<int(graphic.get("source_oam_frame_count",0)):
 		var extra: Array=graphic.get("oam_flip_origin_offset",[0,0]);at+=Vector2(float(extra[0]),float(extra[1]))
 	var hilt=at+Vector2(logical.x-local_hilt.x if flip else local_hilt.x,local_hilt.y)

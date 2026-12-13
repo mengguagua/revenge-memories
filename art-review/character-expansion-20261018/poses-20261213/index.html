@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色动作 · 局部修正对照</title>
+<style>
+:root{color-scheme:dark;--bg:#10181e;--panel:#19262f;--stage:#263943;--paper:#e2dfd1;--fg:#edf1ee;--muted:#a8bac4;--green:#a9e0cd;--gold:#e5c398;--well:#233640;--shade:#0d161d;--rule:#31434d;font-family:system-ui,-apple-system,"PingFang SC","Microsoft Yahei",sans-serif;font-size:15px;line-height:1.6;color:var(--fg);background:var(--bg)}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}body{background:radial-gradient(ellipse 75% 400px at 55% 0%,#24403f5c,transparent)}main{width:min(1456px,95vw);margin:auto;padding:24px 8px 44px}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}small,.muted{color:var(--muted)}small{font-size:12px}.inline,.between,.row,header,nav,.group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between,header{justify-content:space-between}header{margin:12px 0 20px}h1{font-size:clamp(26px,3.2vw,39px);letter-spacing:.02em;line-height:1.35;font-weight:670}h2{font-size:18px;font-weight:600}.sub{font-size:14px;color:var(--muted);margin-top:6px}.meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.05em}.ref{gap:0;font-size:12px;text-align:center;color:var(--muted);flex-wrap:nowrap}.ref figure{width:87px;display:grid;justify-items:center;gap:2px}.ref canvas{display:block;image-rendering:pixelated}.ref .pair{display:grid;gap:4px;text-align:right;margin-right:10px;color:var(--green)}.sw{display:flex;gap:4px;justify-content:flex-end}.sw i{width:12px;height:12px;border-radius:3px;background:var(--c);box-shadow:0 1px 3px #0006}
+button,select,input{font:inherit;cursor:pointer;max-width:100%;min-width:0}select,button{border:0;background:var(--well);color:var(--fg);font-size:14px;border-radius:10px;line-height:1.5;min-height:40px;padding:9px 14px;text-align:center;transition:background .15s,box-shadow .15s}select{text-align:left;width:100%;min-height:44px;padding:10px 12px;text-overflow:ellipsis}button:hover,select:hover{background:#314b56}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:none;box-shadow:0 0 0 4px #85dabe35,0 0 15px #85dabe38}button[aria-pressed=true],.primary{color:#123e35;background:var(--green);font-weight:600;box-shadow:0 4px 16px #64c59e14}button[aria-pressed=true]:hover,.primary:hover{background:#b9f0df}
+nav{gap:8px;margin-bottom:14px}nav button{font-weight:500;color:#cedeeb;min-height:37px;padding:8px 14px;font-size:13px}nav .muted{font-size:13px;margin-right:4px}.panel{padding:20px;background:var(--panel);border-radius:20px;box-shadow:0 16px 34px #080d122e}.selectors{display:grid;grid-template-columns:1.2fr 1fr 1.3fr .82fr .65fr;gap:12px}label{display:grid;gap:6px;min-width:0;font-size:12px;color:var(--muted)}.sel{padding-left:3px}.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.views figure{background:var(--shade);border-radius:14px;overflow:hidden;min-width:0}.views figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;font-size:14px}.views figcaption strong{display:flex;align-items:center;gap:9px;font-size:15px}.views strong:before{content:"";width:7px;height:7px;background:var(--gold);border-radius:50%}.views figure:last-child strong{color:var(--green)}.views figure:last-child strong:before{background:var(--green);box-shadow:0 0 12px #9af6d97a}.views canvas{display:block;width:100%;height:clamp(265px,34vh,425px);image-rendering:pixelated;background:var(--stage)}.views small{font-variant-numeric:tabular-nums;text-align:right}
+#alert{font-size:14px;color:#ffb0a6}.timeline{margin-top:14px}.timeline .between{font-variant-numeric:tabular-nums;font-size:13px}.timeline strong{font-weight:550}#clock{color:var(--muted);font-variant-numeric:tabular-nums}.rail{position:relative;height:36px;display:flex;align-items:center;margin:2px 1px 5px}.rail>div{position:absolute;inset:0 9px;pointer-events:none}.rail b{position:absolute;bottom:0;height:7px;width:2px;background:var(--gold);border-radius:2px}.rail i{position:absolute;top:3px;height:3px;border-radius:4px;background:#73bba7a1;min-width:3px}
+input[type=range]{appearance:none;width:100%;display:block;margin:0;background:transparent;height:22px;border-radius:11px;position:relative}input[type=range]::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,var(--green) var(--at),#425661 var(--at));border-radius:6px}input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-5.5px;background:#d4f7ec;box-shadow:0 1px 6px #0a1618a0;border-radius:50%}input[type=range]::-moz-range-track{height:5px;background:#425661}input[type=range]::-moz-range-progress{background:var(--green)}input[type=range]::-moz-range-thumb{background:#d4f7ec}
+.group{gap:6px}.group button{font-size:13px;min-height:38px;padding:8px 13px}.group .primary{min-width:84px}.timeline .row{justify-content:space-between}.speed{background:#101c24a6;padding:3px;border-radius:11px}.speed button{min-height:32px;padding:6px 12px}.speed button[aria-pressed=false]{background:transparent;color:#abc1cb}.speed button:hover{color:white}
+.inspect{margin-top:16px;padding:15px 16px;border-radius:12px;background:#101d24a1;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.inspect>div:first-child{flex:1 1 370px}.inspect h2{font-size:15px}.inspect p{margin-top:4px;color:#b4c6cf;font-size:13px}.inspect button{font-size:13px;background:#2c454b;color:#c6ecdf;padding:8px 12px;min-height:34px}.inspect button:hover{background:#426467}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}.summary article{padding:18px 20px;border-radius:15px;background:var(--panel)}.summary h2{color:var(--green);font-size:21px;font-variant-numeric:tabular-nums;margin:3px 0 6px}.summary p,details,.notes{font-size:13px;color:var(--muted)}.summary small{color:#cad6db}.notes{margin:14px 0 0;display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:space-between}.notes span{max-width:920px}details{padding:16px 20px;border-radius:14px;background:var(--panel)}summary{cursor:pointer;color:var(--fg);font-weight:550;min-height:24px}details p{margin-top:10px;max-width:990px}.links{display:flex;gap:12px 22px;flex-wrap:wrap;margin:14px 0 4px}.checks{max-width:100%;overflow:auto}table{border-collapse:collapse;margin:15px 0;width:100%;font-size:13px}td,th{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left}th{color:#dee7e9;font-weight:500}td:nth-child(3),td:nth-child(4){font-variant-numeric:tabular-nums}td:last-child{color:var(--green)}[hidden]{display:none!important}
+@media(min-width:1400px){.panel{padding:24px}.group button{font-size:14px}.views canvas{height:clamp(338px,38vh,440px)}}
+@media(max-width:1020px){.selectors{grid-template-columns:1fr 1fr 1.3fr}.selectors label:nth-child(4),.selectors label:nth-child(5){display:flex;align-items:center;gap:12px}.selectors label:nth-child(4) span,.selectors label:nth-child(5) span{white-space:nowrap}.selectors label:nth-child(n+4) select{min-height:36px;padding:7px 10px}.panel{padding:16px}.group{gap:5px}.group button{padding:8px 11px}.ref figure{width:80px}header{margin-bottom:16px}.views canvas{height:265px}.summary{gap:9px}.summary article{padding:14px}}
+@media(max-width:760px){main{width:100%;padding:14px 12px 32px}.panel{padding:12px;border-radius:15px}.meta{font-size:11px}.selectors{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.selectors label:nth-child(3){grid-column:span 2}.selectors label:nth-child(n+4){display:grid;gap:4px}.views{gap:7px;margin-top:10px}.views canvas{height:clamp(165px,45vw,270px)}.views figcaption{padding:9px;gap:3px;flex-wrap:wrap}.views figcaption strong{font-size:13px}.views small{font-size:11px}.summary{grid-template-columns:1fr}.group button{font-size:12px;min-height:36px;padding:8px 11px}.notes{font-size:12px}.inspect{padding:12px}.ref{display:none}h1{font-size:25px}.sub{font-size:13px}nav .muted{display:none}nav{flex-wrap:nowrap;overflow-x:auto;padding:5px 1px;scrollbar-width:thin;scrollbar-color:#3b565a transparent;margin-bottom:8px}nav button{flex-shrink:0;min-height:35px;padding:7px 12px}.timeline .between{gap:4px;font-size:12px}.timeline .row{gap:10px}.speed button{min-height:31px}.group .primary{min-width:73px}header{margin:14px 0 10px}.summary article{padding:12px 16px}select{font-size:13px}}
+@media(max-width:430px){.group button{padding:7px 9px}.group .primary{min-width:65px}.meta>span{display:none}td,th{padding:8px 4px}.views figcaption{display:grid;gap:3px}.views small{text-align:left}}
+button{transition:box-shadow .15s}
+@media(max-width:1230px){.selectors{grid-template-columns:1.3fr .94fr 1.6fr .88fr .67fr}.selectors select{font-size:13px;padding-left:8px;padding-right:4px}}
+@media(max-width:1140px){.selectors{grid-template-columns:1.23fr 1fr 1.55fr}.selectors label:nth-child(4),.selectors label:nth-child(5){display:flex;align-items:center;gap:12px}.selectors label:nth-child(n+4) span{white-space:nowrap}.selectors label:nth-child(n+4) select{min-height:36px;padding:7px 10px}}
+@media(max-width:890px){.selectors{grid-template-columns:1.35fr 1fr 1.65fr}.selectors select{font-size:12px}}
+@media(max-width:760px){
+ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;gap:6px}
+ nav button{padding:8px 3px;font-size:12px;white-space:normal}
+ .selectors{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .selectors label:first-child,.selectors label:nth-child(2){grid-column:span 2;grid-template-columns:78px 1fr;align-items:center}
+ .selectors label:nth-child(-n+3) select{min-height:38px;padding:8px}
+ .selectors label:nth-child(3){grid-template-columns:78px 1fr;align-items:center}
+}
+@media(max-width:430px){
+ nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ nav button{min-height:32px;padding:6px 4px}
+ .selectors label:nth-child(-n+3){grid-template-columns:58px 1fr}
+ .ref{display:none}.sub{display:none}
+}
+@media(max-width:380px){.selectors label:nth-child(-n+3){grid-template-columns:1fr;gap:3px}}
+@media(max-width:760px){.selectors label:nth-child(4),.selectors label:nth-child(5){display:grid;gap:4px}}
+
+#origin{color:#8fccbd;font-size:12px}#origin:empty{display:none}#strip{margin-top:20px}#strip h2{font-size:15px}#film{display:grid;grid-template-columns:repeat(var(--cells,5),minmax(0,1fr));gap:10px;margin:10px 0}
+#film button{padding:6px 6px 9px;display:grid;gap:6px;background:#21333e;color:#dce8e5;font-variant-numeric:tabular-nums;font-size:12px}#film canvas{background:#53656f;width:100%;display:block;image-rendering:pixelated;border-radius:6px}#film button:hover,#film button[aria-pressed=true]{color:var(--green);background:#35514f;box-shadow:0 3px 14px #6dc0ab26}#film button:focus-visible{box-shadow:0 0 0 4px #85dabe35,0 0 15px #85dabe38}
+#strip[hidden]{display:none}#report{margin-top:14px}#numbers button{font-size:13px;line-height:1.5;padding:6px 12px;min-height:34px;color:#c2eada}#numbers td:nth-child(1){min-width:137px}#numbers td:nth-child(2){min-width:120px}#numbers td:nth-child(3){min-width:235px}#numbers td:nth-child(4){min-width:200px;color:#bcd7d2}
+.basis{color:#bcd2d1;font-size:13px;margin:0 0 16px}.basis p{margin:4px 0}.basis .links{margin-top:10px}#targets{justify-content:center}.inspect>div:nth-child(2){max-width:45%}
+@media(max-width:940px){.inspect>div:nth-child(2){max-width:100%}#film{gap:5px}}
+@media(max-width:760px){#film{grid-template-columns:repeat(3,minmax(0,1fr))}#film button{padding:4px 4px 6px}#film button.extra{display:none}#strip .between{gap:5px}.selectors label:nth-child(-n+3){grid-template-columns:48px 1fr}.selectors label:nth-child(3){grid-column:1/-1}}
+@media(max-width:480px){.selectors label:nth-child(-n+3){grid-template-columns:1fr;gap:3px}.selectors select{font-size:12px}nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:350px){#film{gap:4px}.timeline .between{font-size:11px}.timeline .group{gap:4px}.timeline .group button{padding:6px 8px}}
+</style>
+</head>
+<body>
+<main>
+<div class="between meta"><a href="../index.html">← 角色重绘 · 全动作对照</a><span>游戏工程　/　2026.12.13</span></div>
+<header>
+ <div><h1>角色动作 · 局部修正对照</h1><p class="sub">左侧为上一版游戏，右侧为本次修正。两边共用时间轴和机位。</p></div>
+ <div class="inline ref"><div class="pair">画风参照<div class="sw"><i style="--c:#172638"></i><i style="--c:#3976b5"></i><i style="--c:#9e4247"></i><i style="--c:#dda77d"></i><i style="--c:#e4e1c8"></i></div></div>
+ <figure><canvas id="hero" width="84" height="75"></canvas><figcaption>盟军剑豪</figcaption></figure><figure><canvas id="heroine" width="84" height="75"></canvas><figcaption>艾琳</figcaption></figure></div>
+</header>
+<nav id="presets" aria-label="重点片段"><span class="muted">重点看</span></nav>
+<section class="panel" aria-label="动画对照播放器">
+ <div class="selectors">
+ <label><span class="sel">角色</span><select id="actor"></select></label>
+ <label><span class="sel">场景</span><select id="scene"></select></label>
+ <label><span class="sel">动作</span><select id="action"></select></label>
+ <label><span class="sel">显示比例</span><select id="zoom"><option value="auto">自适应</option><option value="1">逻辑 1×</option><option value="2">2×</option><option value="4">手机 4×</option><option value="6">细看 6×</option></select></label>
+ <label><span class="sel">背景</span><select id="bg"><option value="dark">深色</option><option value="light">浅色</option><option value="grid">网格</option></select></label>
+ </div>
+ <div class="views">
+  <figure><figcaption><strong>上一版</strong><small id="oldPose"></small></figcaption><canvas id="before" aria-label="优化前动画"></canvas></figure>
+  <figure><figcaption><strong>本次修正</strong><small id="newPose"></small></figcaption><canvas id="after" aria-label="优化后动画"></canvas></figure>
+ </div>
+ <p id="alert" role="alert" hidden></p>
+ <div class="timeline">
+ <div class="between"><strong id="frame"></strong><span id="clock"></span><span id="mark"></span></div>
+ <div class="rail"><div id="markers"></div><input id="seek" type="range" min="0" value="0" max="1" aria-label="逐帧定位"></div>
+ <div class="row">
+  <div class="group"><button class="primary" id="play">暂停</button><button id="prev">← 前一帧</button><button id="next">后一帧 →</button><button id="reset">回开头</button></div>
+  <div class="group"><div class="group speed" id="rates"><button data-rate="0.25">¼ 速</button><button data-rate="0.5">半速</button><button data-rate="1">原速</button></div><button id="loop" aria-pressed="true">循环</button><button id="focus" aria-pressed="false">重点片段</button><button id="line" aria-pressed="true">基准线</button></div>
+ </div>
+ </div>
+ <div class="inspect"><div><h2 id="title"></h2><p id="desc"></p><p id="origin"></p></div><div class="group" id="targets"></div></div>
+ <section id="strip"><div class="between"><h2>关键姿势</h2><small>上排为上一版，下排为本次修正。点选可定位到对应帧。</small></div><div id="film"></div></section><div class="notes"><span id="scope"></span><span>空格播放或暂停　← → 逐帧</span></div>
+</section>
+
+<section class="summary" aria-label="核查结果">
+ <article><small>战斗图集</small><h2 id="s1"></h2><p>只计变化的图格。同一姿势经过多次播放，或用于多种距离和目标，都只计一次。</p></article>
+ <article><small>战术地图</small><h2 id="s2"></h2><p>沿用已有移动距离和换步节奏。重点检查脚步是否交替，以及回身后披风和持物手的位置。</p></article>
+ <article><small>主角必杀 · 单独对比</small><h2>弓箭飞行 39 帧</h2><p>补回被命中特效提前遮住的飞行画面。<a href="critical/index.html">胡纳普</a>　<a href="critical/index.html#advanced">进阶胡纳普</a></p></article>
+</section>
+<section class="panel basis">
+<h2>动作基线怎么定</h2>
+<p>先对照项目保存的《火焰纹章外传》动作表和已校正的盟军表，再看上一版游戏如何选姿势。胡纳普进阶沿用职业 21 的进阶动作，艾琳两个阶段沿用职业 11 的动作。剑豪和艾琳是这次补画的像素风格参照。</p>
+<p>876 条战斗动作有对应表，移动轨迹、翻转指令、帧率与结算时刻均匹配。790 条连姿势编号、总帧数也匹配，44 条此前调整过姿势，42 条此前加过收尾。其余为 8 条自定义攻击、6 条独立反击、190 条待机或反应。这里核对的是动作程序，实际显示还会应用角色图、定位与局部选帧修正。</p>
+<p id="coverage"></p>
+<div class="links"><a href="../continuity-20261212/index.html">12 月 12 日版</a><a href="../index.html">角色重绘 · 全动作对照</a><a href="critical/index.html">弓必杀对照</a></div>
+</section>
+<details id="report"><summary>各角色改动清单 · 点角色跳转</summary>
+<div class="checks"><table><thead><tr><th>角色</th><th>动作来源</th><th>战斗修正</th><th>地图修正</th></tr></thead><tbody id="numbers"></tbody></table></div>
+<p>本页按游戏数据重放身体动作，保留镜像、姿势替换、战斗画面裁切与壁垒卫士的演出覆盖。为便于查看轮廓，省略对手、场景特效、音效和伤害数字。剑豪和蚀躯短暂消失属于原演出。地图按移动距离选帧，手机 4× 仅为比例模拟。其他必杀、机械战斗和剧情演出未在此播放器重放。</p>
+<div class="links"><a href="checks/library.json">逐动作记录</a><a href="checks/atlases.json">图集与改动位置</a><a href="checks/combat.json">游戏选帧验证</a><a href="checks/browser.json">页面检查</a></div>
+</details>
+</main>
+<script src="review.js?v=20261213-audit2"></script>
+<script src="player.js?v=20261213-audit2"></script>
+</body></html>

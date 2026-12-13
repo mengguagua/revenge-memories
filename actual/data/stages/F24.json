@@ -3909,7 +3909,8 @@
       "walk_through_cells": [],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "岛民南侧住屋"
+      "purpose": "岛民南侧住屋",
+      "terrain_label": "渔家小屋"
     },
     {
       "name": "fishing_cottage",
@@ -3942,7 +3943,8 @@
       "walk_through_cells": [],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "南岸住屋"
+      "purpose": "南岸住屋",
+      "terrain_label": "渔家小屋"
     },
     {
       "name": "camp_palisade",
@@ -4063,7 +4065,8 @@
       "walk_through_cells": [],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "避难所后勤物资"
+      "purpose": "避难所后勤物资",
+      "terrain_label": "货箱"
     }
   ],
   "natural_props": [
@@ -6937,7 +6940,8 @@
       "completed_label": "白灯已恢复",
       "optional": false,
       "persistent_visual": true,
-      "map_only": true
+      "map_only": true,
+      "marker_only": true
     },
     {
       "id": "shelter",
@@ -6971,7 +6975,8 @@
       ],
       "completed_label": "船只出入簿已取",
       "optional": false,
-      "map_only": true
+      "map_only": true,
+      "marker_only": true
     },
     {
       "id": "F24_visit_0",
@@ -7006,12 +7011,16 @@
         ]
       ],
       "adjacent": true,
-      "door_visual": "native_building_art",
+      "door_visual": "custom_facade",
       "show_indicator": false,
       "optional": true,
       "dialogue": "小屋里的岛民：上回我弟弟就是在岸边被带走的。／小屋里的岛民：女骑士是新来的，人很和蔼，听说叫希雅。",
       "reward_item": 62,
-      "building": "visit_lighthouse"
+      "building": "visit_lighthouse",
+      "dialogue_marker_offset": [
+        -6,
+        -19
+      ]
     }
   ],
   "reinforcements": [
@@ -7621,5 +7630,9 @@
       252,
       101
     ]
+  },
+  "terrain_labels": {
+    "16,10": "正门·控制航灯",
+    "15,10": "守灯人小屋门前"
   }
 }

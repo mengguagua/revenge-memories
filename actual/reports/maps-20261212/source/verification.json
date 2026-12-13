@@ -1,0 +1,403 @@
+{
+  "date": "2026-12-12",
+  "source": "Godot 4.7.1 关卡绘制层与据点画面，固定视角。补练复用主线地形。世界图按章节和剧情标记切换。",
+  "scope": {
+    "battle": 40,
+    "training": 16,
+    "hub_states": 43,
+    "world_states": 11,
+    "event_images": 11
+  },
+  "coverage": "按关卡规则、移动消耗、据点方向键走访和关键剧情分支检查。没有按五章顺序手动通关。部分旧测试的按键顺序和队伍与当前流程不符，改用当前可用的操作及队伍做针对性验证。",
+  "hub_checks": {
+    "errors": [],
+    "inputs": 1036,
+    "passed": true,
+    "rows": [
+      [
+        "P00",
+        6,
+        36
+      ],
+      [
+        "H01",
+        3,
+        55
+      ],
+      [
+        "H02",
+        3,
+        78
+      ],
+      [
+        "H03",
+        3,
+        109
+      ],
+      [
+        "H04",
+        4,
+        147
+      ],
+      [
+        "H05",
+        1,
+        158
+      ],
+      [
+        "H06",
+        2,
+        174
+      ],
+      [
+        "H07",
+        2,
+        192
+      ],
+      [
+        "H08",
+        3,
+        209
+      ],
+      [
+        "H09",
+        4,
+        231
+      ],
+      [
+        "H21",
+        5,
+        258
+      ],
+      [
+        "H22",
+        3,
+        281
+      ],
+      [
+        "H23",
+        3,
+        309
+      ],
+      [
+        "H24",
+        4,
+        344
+      ],
+      [
+        "H25",
+        7,
+        382
+      ],
+      [
+        "H26",
+        4,
+        415
+      ],
+      [
+        "H27",
+        3,
+        447
+      ],
+      [
+        "H30",
+        2,
+        467
+      ],
+      [
+        "H31",
+        2,
+        487
+      ],
+      [
+        "H32",
+        2,
+        507
+      ],
+      [
+        "H33",
+        2,
+        527
+      ],
+      [
+        "H34",
+        2,
+        550
+      ],
+      [
+        "H35",
+        1,
+        566
+      ],
+      [
+        "H36",
+        1,
+        579
+      ],
+      [
+        "H37",
+        2,
+        602
+      ],
+      [
+        "H10-3",
+        5,
+        638
+      ],
+      [
+        "H41",
+        2,
+        658
+      ],
+      [
+        "H42",
+        2,
+        678
+      ],
+      [
+        "H43",
+        2,
+        698
+      ],
+      [
+        "H44",
+        1,
+        714
+      ],
+      [
+        "H45",
+        1,
+        730
+      ],
+      [
+        "H46",
+        1,
+        746
+      ],
+      [
+        "H47",
+        2,
+        769
+      ],
+      [
+        "H48",
+        3,
+        805
+      ],
+      [
+        "H49",
+        2,
+        823
+      ],
+      [
+        "H50",
+        2,
+        849
+      ],
+      [
+        "H10-4",
+        5,
+        882
+      ],
+      [
+        "H51",
+        3,
+        904
+      ],
+      [
+        "H52",
+        1,
+        920
+      ],
+      [
+        "H53",
+        1,
+        944
+      ],
+      [
+        "H54",
+        2,
+        975
+      ],
+      [
+        "H55",
+        4,
+        1012
+      ],
+      [
+        "H56",
+        1,
+        1036
+      ]
+    ],
+    "visits": 114
+  },
+  "browser": {
+    "widths": [
+      1440,
+      1024,
+      768,
+      667,
+      390,
+      320
+    ],
+    "images_checked": 231,
+    "checks": [
+      "所有对照图与进度图解码",
+      "目录与搜索",
+      "滑动分界",
+      "步行消耗与地形读取",
+      "放大",
+      "横向溢出及按钮文字"
+    ]
+  },
+  "preview_sizes": "image-sizes.json",
+  "compression": "全部预览图为无损 WebP。世界地图保留原生 896 × 1024，部分预览与游戏总览超过 200 KB，以保留单像素道路、海岸和阶段光照，避免有损压缩干扰前后比较。",
+  "runtime": [
+    {
+      "path": "actual/assets/chapter1-climate-20261022/world/overview-winter.png",
+      "purpose": "世界地图总览",
+      "width": 896,
+      "height": 1024,
+      "bytes": 161084
+    },
+    {
+      "path": "actual/assets/world_tiles/formal-world-overview.png",
+      "purpose": "世界地图总览",
+      "width": 896,
+      "height": 1024,
+      "bytes": 156434
+    },
+    {
+      "path": "actual/assets/chapter2-environment-20261023/world/overview-blackday.png",
+      "purpose": "世界地图总览",
+      "width": 896,
+      "height": 1024,
+      "bytes": 205452
+    },
+    {
+      "path": "actual/assets/chapter3-environment-20261023/world/overview.png",
+      "purpose": "世界地图总览",
+      "width": 896,
+      "height": 1024,
+      "bytes": 219442
+    },
+    {
+      "path": "actual/assets/chapter4-environment-20261023/world/overview-before.png",
+      "purpose": "世界地图总览",
+      "width": 896,
+      "height": 1024,
+      "bytes": 232005
+    },
+    {
+      "path": "actual/assets/chapter4-environment-20261023/world/overview-trial.png",
+      "purpose": "世界地图总览",
+      "width": 896,
+      "height": 1024,
+      "bytes": 238846
+    },
+    {
+      "path": "actual/assets/chapter4-environment-20261023/world/overview-verified.png",
+      "purpose": "世界地图总览",
+      "width": 896,
+      "height": 1024,
+      "bytes": 247240
+    },
+    {
+      "path": "actual/assets/chapter5-environment-20261023/world/overview-arrival.png",
+      "purpose": "世界地图总览",
+      "width": 896,
+      "height": 1024,
+      "bytes": 249954
+    },
+    {
+      "path": "actual/assets/chapter5-environment-20261023/world/overview-network.png",
+      "purpose": "世界地图总览",
+      "width": 896,
+      "height": 1024,
+      "bytes": 250218
+    },
+    {
+      "path": "actual/assets/chapter5-environment-20261023/world/overview-clear.png",
+      "purpose": "世界地图总览",
+      "width": 896,
+      "height": 1024,
+      "bytes": 166665
+    },
+    {
+      "path": "actual/assets/palace-maps-20261212/archive-runner.png",
+      "purpose": "旧书库地毯",
+      "width": 48,
+      "height": 80,
+      "bytes": 1212
+    },
+    {
+      "path": "actual/assets/palace-maps-20261212/bridge-chain.png",
+      "purpose": "三段桥锁铁索",
+      "width": 462,
+      "height": 70,
+      "bytes": 1268
+    },
+    {
+      "path": "actual/assets/palace-maps-20261212/east-intake.png",
+      "purpose": "东侧进水管",
+      "width": 139,
+      "height": 16,
+      "bytes": 568
+    },
+    {
+      "path": "actual/assets/palace-maps-20261212/gate-inlay.png",
+      "purpose": "双法阵纹路",
+      "width": 402,
+      "height": 186,
+      "bytes": 2859
+    },
+    {
+      "path": "actual/assets/palace-maps-20261212/lock-closed.png",
+      "purpose": "关闭的桥锁",
+      "width": 17,
+      "height": 20,
+      "bytes": 316
+    },
+    {
+      "path": "actual/assets/palace-maps-20261212/lock-open.png",
+      "purpose": "打开的桥锁",
+      "width": 17,
+      "height": 20,
+      "bytes": 274
+    },
+    {
+      "path": "actual/assets/palace-maps-20261212/order-desk.png",
+      "purpose": "军令案桌",
+      "width": 20,
+      "height": 17,
+      "bytes": 486
+    },
+    {
+      "path": "actual/assets/palace-maps-20261212/sun-pavement.png",
+      "purpose": "神座地面纹章",
+      "width": 144,
+      "height": 112,
+      "bytes": 3604
+    },
+    {
+      "path": "actual/assets/palace-maps-20261212/west-intake.png",
+      "purpose": "西侧进水管",
+      "width": 139,
+      "height": 16,
+      "bytes": 588
+    }
+  ],
+  "H27_update": {
+    "date": "2026-12-13",
+    "scope": "海峡城广场教团守卫。与序章共用重甲守卫地图形象，交涉时使用西岸重甲头像。",
+    "before": "H27-previous.webp",
+    "after": "H27-after.webp",
+    "checks": [
+      "守卫所在格以外画面像素相同",
+      "载入 H27 副本，按方向键到 (7,4) 面向守卫并确认",
+      "交涉使用西岸重甲头像并正常进入第二章结尾",
+      "原存档未修改，未出现文字越界"
+    ]
+  }
+}

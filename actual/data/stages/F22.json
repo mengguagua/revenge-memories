@@ -4067,7 +4067,8 @@
       ],
       "logic": "inherits_ground",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "船头"
     },
     {
       "name": "stern",
@@ -4107,7 +4108,8 @@
       ],
       "logic": "inherits_ground",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "船尾"
     },
     {
       "name": "bow",
@@ -4147,7 +4149,8 @@
       ],
       "logic": "inherits_ground",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "船头"
     },
     {
       "name": "stern",
@@ -4187,7 +4190,8 @@
       ],
       "logic": "inherits_ground",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "船尾"
     },
     {
       "name": "captain_cabin",
@@ -4275,7 +4279,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "桅杆"
     },
     {
       "name": "hatch",
@@ -4307,7 +4312,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货舱口"
     },
     {
       "name": "medicine_wagon",
@@ -4331,7 +4337,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "药车"
     },
     {
       "name": "crates",
@@ -4351,7 +4358,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货箱"
     },
     {
       "name": "grain_sacks",
@@ -4371,7 +4379,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "粮袋"
     },
     {
       "name": "mast",
@@ -4419,7 +4428,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "桅杆"
     },
     {
       "name": "grain_sacks",
@@ -4439,7 +4449,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "粮袋"
     },
     {
       "name": "hatch",
@@ -4471,7 +4482,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货舱口"
     },
     {
       "name": "jail_bars_h",
@@ -7632,12 +7644,16 @@
         ]
       ],
       "adjacent": true,
-      "door_visual": "native_building_art",
+      "door_visual": "custom_facade",
       "show_indicator": false,
       "optional": true,
       "dialogue": "船员：过了跳板就能看见绿旗。打开旗旁的总闸，两间囚舱的门就会开。",
       "reward_item": 48,
-      "building": "captain_cabin"
+      "building": "captain_cabin",
+      "dialogue_marker_offset": [
+        2,
+        -19
+      ]
     }
   ],
   "reinforcements": [

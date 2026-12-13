@@ -53,7 +53,7 @@ static func room_for(g) -> String:
 
 static func transfer_supply(g,index: int) -> Dictionary:
 	if g.chapter not in [3,4] or g.mode!="hub" or g.hub_record!="H10" or not g.flags.get("D33_done",false) or int(g.route_positions.alm)!=9 or int(g.route_positions.celica)!=9:
-		return {"valid":false,"reason":"两队都在营站时才能当面交接"}
+		return {"valid":false,"reason":"两队都到会合营站谈过后，才能交换物品"}
 	var other="alm" if g.route=="celica" else "celica"
 	if index<0 or index>=g.convoy[other].size() or g.convoy[g.route].size()>=40:return {"valid":false,"reason":"物品已取走，或本队行囊已满"}
 	var previous=g.convoy.duplicate(true);var item=int(g.convoy[other][index])
@@ -165,6 +165,7 @@ static func interact(g,id: String) -> void:
 		g.flags.quest.german_decision="accepted" if id=="german_accept" else "disarmed"
 		lines(g,"格曼：我愿放下武器。工房的人不该再被带走。／胡纳普：先把押送记录交出来。接受投降，不等于免去责任。","M33-SURRENDER");return
 	if id.begins_with("old_unit:"):
+		# 演出 S31：旧部当面认出押送单，别提前画他交还军印。西房取印可在作证前，也可在作证后。
 		var u=g.find_unit(id.substr(9));u.side="neutral";u.surrendered=true;u.no_counter=true
 		g.flags.quest.seal_witness=true
 		lines(g,"蕾娜：看看落款。那天我已经不在军中了。／旧部：送印的是我。我跟你回村，当面认。",id);return
@@ -172,12 +173,15 @@ static func interact(g,id: String) -> void:
 		if str(o.id)!=id:continue
 		g.flags.quest.objects[id]=true;g.ChapterTwo.open_object(g,o)
 		match id:
+			# 演出 F31：船匠在南院只取到舵柄。船牌在北院，未取时不能画在船上。
 			"mooring":lines(g,"船匠：是头船的舵柄！我给马丁送回去。","F31-MID")
 			"court":lines(g,"达恩或居民：这里的人，刚才还在给我们送花。／胡纳普：先走西门。我们挡住追兵。","M31-MID")
 			"station_w","station_n":lines(g,"工匠：运输站已被截住，车停下来了。沿海石堡还在收我们的工具。","M32-MID")
 			"cart_release":
+				# 演出 M32：从长箱盖板下取出上趟的回执，尺仍在箱里。此时运输站未必已换旗。
 				g.find_unit("transport_cart").locked=false
 				lines(g,"工匠：量尺还在。箱盖里有一张收货单，签收的是沿海石堡。","M32-RELEASE")
+			# 演出 F33：开工房时接上仪表，中央阵台也已稳定才让指针停稳。记录室只抄读数，记载怎样改用村里装置的几页不见了。
 			"workers_gate":lines(g,"术士：不要强拆中央的阵。断裂以前，各地会互相调节；现在的庇护被集中送往神幕。","F33-MID")
 			"regulation_record":lines(g,"艾琳：先复制调节记录。还需要观测数据，才能知道怎样安全停用。","F33-RECORD")
 			"civilian_barrack":lines(g,"医者：诺娅的弟弟还活着，先把他交给照护处。" if alive(g,"noya_brother") else "医者：我们没能救下诺娅的弟弟。他的姓名会单独记在名单上。","S32-BROTHER")
@@ -193,7 +197,7 @@ static func after_phase(g) -> void:
 	q.transport_index=next;cart.position=path[next].duplicate()
 	for o in g.battle_data.objects:
 		if o.get("follows_unit","")=="transport_cart":o.position=cart.position.duplicate()
-	if next==path.size()-1:g._fail("装着量尺的军需车已出北口")
+	if next==path.size()-1:g._fail("装着量尺的车已经驶出北口")
 
 static func check_outcome(g) -> String:
 	if g.battle_outcome=="defeat":return g.battle_outcome
@@ -203,10 +207,10 @@ static func check_outcome(g) -> String:
 	var q: Dictionary=g.flags.quest;var ready=false
 	match g.stage_id:
 		301:
-			if not alive(g,"detained0") or not alive(g,"detained1"):return g._fail("被拘押居民未能全部获救")
+			if not alive(g,"detained0") or not alive(g,"detained1"):return g._fail("被扣在院里的居民有人遇难了")
 			ready=done(g,"court") and q.evacuated.has("detained0") and q.evacuated.has("detained1")
 		302:
-			if not alive(g,"transport_cart"):return g._fail("军需车损毁，量尺和签收单丢失")
+			if not alive(g,"transport_cart"):return g._fail("工具车被毁，量尺和收货的回执都丢了")
 			ready=(done(g,"station_w") or done(g,"station_n")) and done(g,"cart_release")
 		303:
 			var german=g.find_unit("german")
@@ -244,14 +248,32 @@ static func status(g) -> Array[String]:
 	var result: Array[String]=[str(g.battle_data.goal)]
 	var q: Dictionary=g.flags.quest
 	match g.stage_id:
-		301:result.append("拘押居民撤离：%d/2。西门在西侧绿旗处；必须救出两名被拘押者并击败队长。" % (["detained0","detained1"].filter(func(id):return q.evacuated.has(id)).size()))
-		302:result.append("运输车第6己方回合起北撤，每轮一格。控制任一运输站或打开车锁可停车；查验车锁、占领任一站，击败护送长。车逃走或损毁即失败。")
-		303:result.append("格曼："+("已处理" if not str(q.german_decision).is_empty() or not alive(g,"german") else "堡主败北后可邻接交涉；接受投降或只解除武装"))
-		304:result.append("取回南院舵柄、取回北院的船牌。击败扣船队长后，艾琳站上西南船口。")
-		305:result.append("带抄单绕关：艾琳亲自到南侧取抄单，再走到东北出口。强攻：移开东侧路障并击败神官，取关卡正本。任选一路。")
-		306:result.append("工房和中央阵台都接通后，才可到西北记录室抄下读数。击败控制神官。")
-		311:result.append("取回西房军印。有旧部作证即可撤离；否则取东房底册并击败狱卒首领。")
-		312:result.append("取回西营航线册、击败营长。东营可提前探望诺娅的弟弟。")
+		301:
+			var arrived=["detained0","detained1"].filter(func(id):return q.evacuated.has(id)).size()
+			result.append(["两组居民都还没到西门。西门就在地图左边的绿旗处。","一组居民已到西门。把另一组也送到绿旗处。","两组居民都已到达西门。"][arrived])
+		302:
+			if done(g,"station_w") or done(g,"station_n"):
+				result.append("运输站已占领，车停下来了。" if done(g,"cart_release") else "运输站已占领。走到工具车旁，打开车锁。")
+			elif done(g,"cart_release"):
+				result.append("车锁已打开。再去占领西边或北边的一座运输站。")
+			else:
+				result.append("从第 6 回合起，每次轮到我方行动前，工具车会往北走一格。先占领一座运输站，或到车旁开锁，都能把车拦下来。")
+		303:
+			if not alive(g,"german"):result.append("格曼已倒下，不用再去找他。")
+			elif q.german_decision=="accepted":result.append("格曼已投降。战后可以请他同行。")
+			elif q.german_decision=="disarmed":result.append("格曼已交出武器，留在沿海石堡。")
+			else:result.append("击败堡主后，走到格曼身旁。可以接受他投降，也可以只收走他的武器。要请他同行，须接受他投降。")
+		304:result.append("艾琳已回到西南船口。" if hero_at_exit(g,"eileen") else "船牌和舵柄可以分头去拿。最后让艾琳站在西南船口。")
+		305:
+			if done(g,"guide_notes"):result.append("艾琳已拿到交货单的抄本。让她走到东北出口，就能绕过守军。")
+			elif done(g,"salt_barrier"):result.append("东关的路障已移开。击败封路神官就能拿到交货单的正本。")
+			else:result.append("想绕过守军，就让艾琳亲自去南边取交货单的抄本。要拿正本，得走东关。")
+		306:result.append("工房的仪表和中央阵台都要接通。两处都办好后，去西北记录室抄下读数。")
+		311:
+			if q.get("seal_witness",false):result.append("已有旧部答应作证。拿到西屋的军印就能离开，不必再打狱卒首领。")
+			elif alive(g,"lena"):result.append("让蕾娜走到一名枪兵身旁，劝他放下武器、回村作证。狱卒首领不会答应。")
+			else:result.append("蕾娜不在场。取回西屋的军印和东屋的押送底册，再击败狱卒首领。")
+		312:result.append("东营的门已打开。" if done(g,"civilian_barrack") else "可先到东营开门，查看诺娅弟弟的情况。取回西营的航线册并击败营长后，医者也会去东营。")
 	for o in g.battle_data.objects:
 		if not o.get("optional",false):result.append(str(o.label)+("：已完成" if done(g,str(o.id)) else "：未完成"))
 	return result

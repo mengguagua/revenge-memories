@@ -3573,7 +3573,8 @@
       ],
       "logic": "inherits_ground",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "船头"
     },
     {
       "name": "stern",
@@ -3613,7 +3614,8 @@
       ],
       "logic": "inherits_ground",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "船尾"
     },
     {
       "name": "bow",
@@ -3653,7 +3655,8 @@
       ],
       "logic": "inherits_ground",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "船头"
     },
     {
       "name": "stern",
@@ -3693,7 +3696,8 @@
       ],
       "logic": "inherits_ground",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "船尾"
     },
     {
       "name": "captain_cabin",
@@ -3781,7 +3785,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "桅杆"
     },
     {
       "name": "hatch",
@@ -3813,7 +3818,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货舱口"
     },
     {
       "name": "crates",
@@ -3833,7 +3839,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货箱"
     },
     {
       "name": "grain_sacks",
@@ -3853,7 +3860,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "粮袋"
     },
     {
       "name": "mast",
@@ -3901,7 +3909,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "桅杆"
     },
     {
       "name": "hatch",
@@ -3933,7 +3942,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货舱口"
     },
     {
       "name": "captain_cabin",
@@ -3993,7 +4003,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "货箱"
     },
     {
       "name": "grain_sacks",
@@ -4013,7 +4024,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "粮袋"
     },
     {
       "name": "tactical_deck_post",
@@ -4053,7 +4065,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": ""
+      "purpose": "",
+      "terrain_label": "系船桩"
     }
   ],
   "natural_props": [],
@@ -6122,7 +6135,8 @@
       ],
       "label": "查看护船位置",
       "adjacent": true,
-      "sprite": "open_gate"
+      "sprite": "open_gate",
+      "marker_only": true
     },
     {
       "id": "mooring",
@@ -6133,7 +6147,8 @@
       ],
       "label": "确认停泊跳板",
       "adjacent": true,
-      "sprite": "open_gate"
+      "sprite": "open_gate",
+      "marker_only": true
     },
     {
       "id": "S21_visit_0",
@@ -6160,11 +6175,15 @@
         ]
       ],
       "adjacent": true,
-      "door_visual": "native_building_art",
+      "door_visual": "custom_facade",
       "show_indicator": false,
       "optional": true,
       "dialogue": "船员：这里有魔物，都是一些突变的怪异生物。",
-      "building": "captain_cabin"
+      "building": "captain_cabin",
+      "dialogue_marker_offset": [
+        2,
+        -19
+      ]
     }
   ],
   "reinforcements": [],
@@ -6298,7 +6317,7 @@
   },
   "visual_notes": [
     "两艘漂泊渔船错位相接，前后跳板把作业甲板连成可互援的船队；右船保留飞行魔物的侧面进攻空间。",
-    "两组病人位于护卫后方的左船后甲板，南侧短跳板通向真实沙岸停泊口，撤离方向与靠岸画面一致。",
+    "两组病人从右船后甲板经船间跳板撤到左船，再从左船南侧短跳板上岸。",
     "桅杆、船员舱和舷边货物划分护卫前线与病人区域；仍须清除全部魔物并至少一组病人存活靠岸，飞行敌人能绕过跳板。"
   ],
   "art_props": [

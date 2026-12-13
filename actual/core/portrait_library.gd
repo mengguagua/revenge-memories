@@ -2,7 +2,7 @@ extends RefCounted
 const PostbattleNpcs=preload("res://core/postbattle_npcs.gd")
 ## Campaign identities and regional uniforms, separate from inherited FE2 IDs.
 const STORY_FACES := {
-	"雷蒙":"raymond","玛尔塔":"marta","维瑟":"scholar","萨弥":"sami",
+	"雷蒙":"raymond","玛尔塔":"marta","维瑟":"viser","萨弥":"sami",
 	"赫兰":"herlan","科兰":"korlan","裴萨":"pesa","乌库布·卡基":"vucub",
 }
 const ACTOR_FACES := {
@@ -13,7 +13,7 @@ const MILITARY_SPEAKERS := [
 	"教团守卫","教团兵","教团守军","护日军士兵","指挥官","士兵","守军","焚毁兵","投降兵",
 	"斥候","甲板护卫","船团护卫","留守骑士","受伤护卫","跟随的护卫","码头守卫","守卫",
 	"城外军官","扣船队长","护送长","狱卒首领","封路指挥官","传令兵","守灯兵","清洗队长",
-	"守卫长","巡逻士兵","伤兵","旧部","旧同袍",
+	"教堂骑士","前庭斥候","书库守卫","守卫长","巡逻士兵","伤兵","旧部","旧同袍",
 ]
 static var cache: Dictionary={}
 static func data() -> Dictionary:
@@ -72,6 +72,8 @@ static func dialogue_emotion(page: Dictionary) -> String:
 	var text=str(page.get("text","")).replace("\n","")
 	return str(data().get("dialogue_emotions",{}).get(text,""))
 static func speaker(game, name: String, emotion: String="") -> Dictionary:
+	# 广场守卫属于西岸教团，艾琳从东线抵达时也穿同一身重甲。
+	if name=="教团守卫" and game.hub_record in ["P00","H27"]:return entry("west_armored")
 	if name=="费恩":return entry("old_sailor")
 	if name in ["罗恩","持弓的渔民","持弓的人"]:return entry("roan")
 	if name=="女骑士":return entry("shia")
@@ -89,6 +91,7 @@ static func speaker(game, name: String, emotion: String="") -> Dictionary:
 	if name=="普罗米修斯":
 		var current=game.find_unit(str(game.battle_data.get("boss_id","")))
 		if game.Mechanical.is_prometheus(current):return {"path":preload("res://core/mechanical_art.gd").portrait(current),"key":"prometheus"}
+	if name=="独眼傀儡七号":name="缇可"
 	if name in ["缇可","普罗米修斯"]:
 		var actor={"class_id":27 if name=="缇可" else 29,"mechanical_model":"cyclops" if name=="缇可" else "prometheus","unit_kind":"mechanical_puppet"}
 		preload("res://core/mechanical_puppets.gd").prepare(actor)
@@ -110,16 +113,17 @@ static func speaker(game, name: String, emotion: String="") -> Dictionary:
 		var actor_name := "祭所守卫长" if game.stage_id==503 and name=="守卫长" else name
 		for actor in game.units:
 			if actor.get("side","")=="enemy" and actor.get("name_zh","")==actor_name:return unit(game,actor)
-	var direct={"旧船员":"old_sailor","渔村长者":"island_elder","学舍导师":"scholar","马丁":"sailor","船长":"sailor","舵手":"sailor","固定舵手":"sailor","船员":"sailor","求救船员":"sailor","守灯人":"sailor","矿工":"miner","洞民":"miner","铁骑统领":"west_cavalry"}
+	var direct={"老人":"bell_clerk","老工匠":"fort_artisan","船主":"island_shipowner","旧船员":"old_sailor","渔村长者":"island_elder","学舍导师":"scholar","马丁":"sailor","船长":"sailor","舵手":"sailor","固定舵手":"sailor","船员":"sailor","求救船员":"sailor","守灯人":"sailor","矿工":"miner","洞民":"miner","铁骑统领":"west_cavalry"}
 	if direct.has(name):return entry(direct[name])
 	var region="east" if game.route=="celica" else "west"
 	if name in ["医者","岛上医者","岛内医者","地方医者","留守医者","船团医者","照护者","医师","船医"]:return entry("medic_"+region)
 	if name in ["管理员","仓吏","记录员","文书","账房","仓库管理员","记录官","军械官","盐商","保管人"]:return entry("administrator_"+region)
+	if name=="传令兵" and game.chapter>=3:return entry("capital_courier")
 	if name in MILITARY_SPEAKERS:return entry(region+"_infantry")
 	if name in ["神官","封路神官","控制神官"]:return entry(region+"_mage")
 	if name in ["术士","技术员","地方技术员"]:return entry("scholar")
-	if name in ["船主","船家","船民","守船人"]:return entry("rescued_pilot")
-	if name in ["船匠","工匠","固定工匠","另一位工匠","老工匠","守桥工","工班","运输工","运输人员","车夫"]:return entry("miner")
+	if name in ["船家","船民","守船人"]:return entry("rescued_pilot")
+	if name in ["船匠","工匠","守站工匠","固定工匠","另一位工匠","守桥工","工班","运输工","运输人员","车夫"]:return entry("miner")
 	if name in ["信使","船团信使"]:return entry(region+"_infantry")
 	return entry("civilian_"+region)
 static func source(game, source_id: int) -> Dictionary:

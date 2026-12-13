@@ -17,7 +17,7 @@ func run():
   check(label+"-world-data",str(selected.get("version",""))=="0.10.11-climate" if phase.winter else JSON.stringify(selected)==base_world)
   var overview=ui._world_overview_texture()
   check(label+"-overview",overview.resource_path==str(selected.overview) if phase.winter else overview==ui.OVERVIEW_IMAGE)
-  for room in ["H02","H03","H05","H06","H07","H09"]:
+  for room in ["H01","H02","H03","H05","H06","H07","H09"]:
    var visual=ui.hub_controller.winter_visual(room);var base=ui.nature_layouts.hubs[room];var out=ui.hub_controller.climate_surroundings(room,base)
    check(label+"-"+room,(not visual.is_empty())==phase.winter and (out.biome=="snow" if phase.winter else out==base))
    if phase.winter:
@@ -25,7 +25,7 @@ func run():
     for i in range(base.props.size()):
      var a=base.props[i].duplicate(true);var b=out.props[i].duplicate(true);a.erase("key");b.erase("key");shape_ok=shape_ok and a==b
     check(label+"-"+room+"-nature-geometry",shape_ok)
-  for room in ["P00","H01","H04","H08","H21","H31","H41","H51"]:
+  for room in ["P00","H04","H08","H21","H31","H41","H51"]:
    check(label+"-excluded-"+room,ui.hub_controller.winter_visual(room).is_empty())
  check("original-world-data-unchanged",JSON.stringify(ui.world)==base_world)
  check("original-nature-layouts-unchanged",JSON.stringify(ui.nature_layouts)==base_nature)

@@ -3566,7 +3566,8 @@
       "walk_through_cells": [],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "渔家小屋，南门面向营地"
+      "purpose": "渔家小屋，南门面向营地",
+      "terrain_label": "渔家小屋"
     },
     {
       "name": "fishing_cottage",
@@ -3599,7 +3600,8 @@
       "walk_through_cells": [],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "南村住屋"
+      "purpose": "南村住屋",
+      "terrain_label": "渔家小屋"
     },
     {
       "name": "crates",
@@ -3620,7 +3622,8 @@
       "walk_through_cells": [],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "营地货箱"
+      "purpose": "营地货箱",
+      "terrain_label": "货箱"
     },
     {
       "name": "grain_sacks",
@@ -3641,7 +3644,8 @@
       "walk_through_cells": [],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "营地储粮"
+      "purpose": "营地储粮",
+      "terrain_label": "粮袋"
     },
     {
       "name": "sea_cliff",
@@ -3722,7 +3726,8 @@
       "walk_through_cells": [],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "西岸完整海蚀崖"
+      "purpose": "西岸完整海蚀崖",
+      "terrain_label": "海崖"
     },
     {
       "name": "ruined_watchtower",
@@ -6980,7 +6985,9 @@
       ],
       "label": "确认登陆坡",
       "adjacent": true,
-      "sprite": "open_gate"
+      "sprite": "bollard",
+      "sprite_path": "res://assets/chapter2/modules/bollard.png",
+      "persistent_visual": true
     },
     {
       "id": "F23_visit_0",
@@ -7007,12 +7014,16 @@
         ]
       ],
       "adjacent": true,
-      "door_visual": "native_building_art",
+      "door_visual": "custom_facade",
       "show_indicator": false,
       "optional": true,
       "dialogue": "渔民：村里的渔棚都住满了，大家都躲在这里。感谢你们清理魔物。／渔民：这把钢剑给你们，拿去清理魔物。",
       "reward_item": 11,
-      "building": "fishing_cottage"
+      "building": "fishing_cottage",
+      "dialogue_marker_offset": [
+        -6,
+        -20
+      ]
     }
   ],
   "reinforcements": [],

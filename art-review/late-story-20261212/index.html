@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从断航古道到神座 · 复仇与回忆</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171f;color:#e1e5e9;font:16px/1.65 system-ui,"PingFang SC",sans-serif;--accent:#eed199}
+main{max-width:1190px;padding:28px clamp(14px,3vw,40px) 42px;margin:auto}
+header,.row,nav,.actions,.modes{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,aside{color:#a6b5c3;font-size:13px}small{letter-spacing:.1em}h1,h2{font-family:"Songti SC",serif;font-weight:650}
+h1{font-size:clamp(24px,3.3vw,37px);letter-spacing:.06em;margin:0 0 4px}h2{font-size:24px;line-height:1.4;margin:6px 0 8px;color:var(--accent)}
+nav{margin:20px 0;gap:6px}button{font:inherit;border:0;cursor:pointer;background:#202e3b;color:#b5c5d5;padding:9px 14px;border-radius:6px}
+button:hover,button:focus-visible{background:#33495c;color:white;outline:none;box-shadow:0 0 14px #83a5d64d}
+button[aria-pressed=true],.actions button:last-child{background:#e2c696;color:#172433;font-weight:600}
+nav button{flex:1;white-space:nowrap;font-size:15px}nav button span{display:block;font-size:.8em;opacity:.86}
+#stage{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;height:clamp(240px,50vw,480px);background:#080d14;border-radius:9px;overflow:hidden}
+img{display:block;max-height:100%;max-width:100%;object-fit:contain;image-rendering:pixelated}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(222px,24%);gap:17px}
+#list{height:clamp(240px,50vw,480px);overflow:auto;scrollbar-color:#577084 #192532}
+#list button{display:flex;gap:10px;width:100%;padding:10px;text-align:left;align-items:baseline;background:transparent;font-size:14px}
+#list button span{font-size:12px;letter-spacing:.02em;opacity:.75;font-family:monospace;flex-shrink:0}
+#list button[aria-pressed=true]{background:#2a3e4c;color:var(--accent)}
+.row{margin:15px 0}.modes{gap:6px}.modes button{font-size:13px;padding:6px 12px}
+.actions button{min-width:90px}.actions button:disabled{opacity:.36;cursor:default}
+article{max-width:850px;min-height:110px}p{margin:0;max-width:44em;line-height:1.8}footer{margin-top:18px;padding-top:13px;border-top:1px solid #293948;font-size:13px;color:#9eb0c2}
+@media(max-width:780px){main{padding-top:15px}.grid{display:flex;flex-direction:column;gap:9px}
+#list{height:auto;display:flex;overflow-x:auto;max-width:100%}#list button{flex:none;width:auto;white-space:nowrap;font-size:13px}
+nav{flex-wrap:nowrap;gap:4px;margin:12px 0}nav button{padding:8px 5px;font-size:14px}nav button span{display:none}
+#stage{height:min(480px,62vw);min-height:240px}#stage.narrow{height:min(480px,88vw)}.actions{gap:6px}.actions button{min-width:0;font-size:14px;padding:6px 12px}
+.row{gap:8px} .modes button{padding:6px 9px} h2{font-size:21px}article{min-height:0}}
+</style>
+<main>
+<header><div><small>复仇与回忆　／　剧情与关卡</small><h1>从断航古道到神座</h1></div><aside>含支线、互斥选择与结局剧透</aside></header>
+<nav id="chapters" aria-label="章节"></nav>
+<div class="grid"><div id="stage"><img id="shot" alt=""></div><div id="list" role="group" aria-label="本章片段"></div></div>
+<div class="row">
+<div class="modes" role="group" aria-label="画幅"><button id="wide">宽屏 426</button><button id="narrow">窄屏 256</button><button id="one">原大</button></div>
+<div class="actions"><button id="prev">上一幕</button><small id="count"></small><button id="next">下一幕</button></div>
+</div>
+<article aria-live="polite"><small id="where"></small><h2 id="title"></h2><p id="desc"></p></article>
+<footer>Godot 游戏画面节选　·　左右方向键翻页　·　剧情可在两队之间交替推进。这里把两条路线的片段放在一起，方便对照。长对白只展示当前页。</footer>
+</main>
+<script>
+const chapters=[["第二章", "趁涨潮过石门"], ["第三章", "两队各查一件事"], ["第四章", "谁能回家"], ["第五章", "放船的军令"], ["结局", "开春还换"]]
+const scenes=[[0, "fish", "F26", "西街留了麦子", "岛上麦子没长起来。船主想赶上这次涨潮，带鱼干去海峡城换粮。"], [0, "chart", "F26", "薇娅的航图", "马丁认得水道。艾琳惦记的是母亲画在图上的两座岛。"], [0, "channel", "F26", "两船分开走", "里头的船先走。另一条船要等马丁招手。"], [0, "takeaway", "F26", "收起跳板", "守军来夺航图。艾琳先叫马丁收起跳板。"], [0, "owl", "F26", "飞枭追上船尾", "实景。第一艘船还没出发时，飞枭即使靠得很近，也不会触发这句喊话。"], [0, "port", "F26", "不能卸货", "船进了海峡城，守卫先要看船牌。想留在港里，得请赫兰点头。"], [0, "notice", "F26", "告示上的名字", "艾琳读到“胡纳普”。她还不知道今天受表彰的就是小时候的朋友。"], [0, "seal", "H27", "广场入口", "查看封印时它还完好。码头响起号角，艾琳才动手。"], [0, "appeal", "H27", "宽限一夜", "艾琳要等明早涨潮。赫兰要给城外排队的人分粮。"], [0, "tow", "H27", "拖船开始收缆", "骑士从码头跑回来，请示要不要叫拖船停下。"], [0, "knot", "H27", "腕上的绳结", "守卫把艾琳带上台阶。下一章接回序章里胡纳普伸手的那一刻。"], [1, "daylight", "H30", "正午点灯的岛", "艾琳把母亲记下的日照和这几个月的变化拿来问神。"], [1, "vision", "H30", "日光去了哪里", "神借传光台显现。胡纳普追问昨天的日返和更早的调光有什么关系。"], [1, "carts", "H30", "西街的两户人家", "换粮的车被拖走，推车的人被关进院子。西队去开院门。"], [1, "tiller", "F31", "没了舵柄", "东队得跑两处院子。取回舵柄和船牌后，艾琳还得回船上。"], [1, "scales", "H31", "多了两条鱼", "两家人在西门外见了面。秤上放着一袋麦子和一筐鱼。"], [1, "extra", "H31", "给孩子的", "船主还记得上回来换鱼的孩子。"], [1, "reunion", "H31", "旧街重逢", "两人从一棵树说起，才说到两岸的田地。"], [1, "tools", "M32", "军需大道上的长箱", "车要往北走。占住运输站或开车锁都能把车截下来。"], [1, "forgery", "H32", "谁还在用蕾娜的印", "她在场时可以去找旧部作证。她不在，就得取回登记的底册。"], [1, "coat", "H33", "拿不回来的衣服", "胡纳普听说凯尔曾放人回家。老师傅说，他记得的是更早的那一次。"], [1, "market", "F32", "盐商的凭据", "拿抄本绕路走，或拆掉路障取正本。盐商会按带回来的东西答话。"], [1, "prison", "S32", "栅栏里的信", "先找写信的诺娅。东营里她弟弟的下落，要到那边才知道。"], [1, "clasp", "H35", "四十七号", "艾琳拿出从礁岛带回的铁扣，照护者翻到了试验名册上的同一个号码。"], [1, "tico", "H35", "缇可的决定", "有人想回家，也有人愿意留在医舍。缇可要等沙城的医者来接班。"], [1, "council", "H10", "会合营站", "西队带着石堡账册的抄本，东队带着研究院的读数。两边都到齐后才开会。"], [2, "seed", "M41", "袋口的三针红线", "雪峡村留的麦种也被收走了。开南口分送各家，或留一人在仓前守过敌方行动。"], [2, "witness", "S41", "黑钟村的回乡车", "老人当年在村口登记姓名。车会往西走，第五回合结束就出了村。"], [2, "cart", "S41", "老人记得一条围裙", "实景。第二回合在村路边问到了老人。他知道是谁把人押进村，却没看见谁后来回了家。"], [2, "register", "S41", "两张名单", "去东屋取回名册，才能对照押进村和放回家的人。取到名册才有银弓，领续愿戒还需确认避难院。"], [2, "transit", "M42", "铁骑关的援军", "先关掉投送站，沉没祭所就少一批援兵。已经打响的战斗保留进场时的情况。"], [2, "tower", "M43", "北境日塔还亮着", "占下日塔以后，工匠先去查哪里还能供水。能不能停塔，要等东岸来信。"], [2, "cistern", "F41", "打水还得交人", "守军拦住来打水的居民。两口井都失守就会失败。"], [2, "marta", "F41", "执政官开仓", "玛尔塔让守备去接人。井边的队长拒收她的命令。"], [2, "sami", "F42", "东楼的书还在", "萨弥下令焚毁观测记录。此时柜里的书还完好。"], [2, "alarm", "F42", "门前的火把", "实景。焚毁兵第一次到门前，还有机会拦住他，或赶在他之前保住记录。"], [2, "viser", "F42", "维瑟来取原册", "缇可愿意抄一份。院长要带走的却是原册和缇可。"], [2, "relocation", "H43", "先搬阁楼上的麦种", "东岸来信后，工匠仍接不上山上的井。村民得搬到南口和教堂。"], [2, "well", "H43", "给艾琳的回信", "井里有了水，灯亮着，地缝也没再张开，才停下北境日塔。"], [2, "lamp", "F43", "船尾的回信", "在高台点亮信号灯。运铜管的船看见了，在船尾亮灯回应。"], [2, "pipes", "F43", "货箱上的记号", "货到了，才看清箱子两头烙着水井的记号。"], [2, "reef", "H47", "旧图少了一处礁", "西南船口的礁石没画在旧图上。到沼泽孤岛，对照试航记录再改图。"], [2, "beam", "F44", "撑住房梁", "普罗米修斯把梁撑住，等担架过去。"], [2, "blocked", "F44", "挡在门口", "同一条胳膊拦住了一个想走的病人。他已经能自己走路了。"], [2, "key", "F44", "检修门的钥匙", "制服维瑟能拿到钥匙。开门以后还得让工匠试过三处装置。"], [2, "release", "F44", "答应检修 · 让路", "缇可分别问了想走的人和想留的人。普罗米修斯让出路，又叫了那人一声。"], [2, "repair", "F44", "答应检修 · 停机", "工匠答应只换损坏的零件。普罗米修斯这才点头。"], [2, "remains", "F44", "另一条路 · 击毁", "与检修互斥。只有本体彻底损毁后才出现这幅画面。后面的回信和结局也会改变。"], [3, "bar", "M51", "赫兰抬起门闩", "赫兰亲自开了南门。东西两间病房仍得分别去开。"], [3, "raymond", "M51", "雷蒙要来印章", "雷蒙缴械之后，胡纳普到北殿与他谈放船的条件。"], [3, "orders", "M51", "三份军令", "由雷蒙签字盖印，再让传令兵分送三处岗哨。两组伤兵都到了南门，战后才能领护途盾。"], [3, "bridge", "M52", "登天桥的三道锁", "从西头开始，沿着铁索一道道解开。"], [3, "pump", "F51", "水泵又转了", "工匠分两处开工。两边都接好，水泵才能一直转。"], [3, "lines", "F52", "神宫东门", "水泵已经接好。日宫下层两侧的法阵连着另一道门。"], [3, "help", "H55", "回信 · 检修之后", "胡纳普问那个病人出门时，普罗米修斯为什么又叫住了他。"], [3, "broken", "H55", "回信 · 击毁之后", "与上一幅互斥。艾琳转述那个人说的话。"], [3, "together", "J53", "两队到了前庭", "读完回信，确认两队的名单，一起进前庭。"], [3, "east", "J53", "西边的人打开东门", "实景。这一次从西边开始。也可以由东边的人先打开西门。"], [3, "middle", "J53", "从门内拉开中门", "实景。穿过刚打开的侧门，在门内拉动机关，中间的石桥就能走了。"], [3, "throne", "J54", "神座前", "神记得当年从地缝里拉起胡纳普的事。胡纳普也记得。"], [3, "sail", "J54", "方补丁", "艾琳看见帆角的方补丁，认出那是马丁一直在等的换粮船。"], [3, "wings", "J54", "邻村的灯", "神讲起当年一次引光的后果。两人把日塔和祭所试过的办法告诉他。"], [3, "closing", "J54", "来不及掉头", "神幕收窄，船还在往前走。"], [3, "passage", "J54", "从神幕外进港", "航道打开以后，艾琳才叫人去通知马丁。"], [4, "end1", "结局", "卸鱼装粮", "第二章要换的麦子装进了船舱。"], [4, "end2", "结局", "车夫送到最后一家", "雪峡村山上的房子还空着。南口的人捎了句话。"], [4, "end21", "结局", "把名字刻完", "回到第一章的雪原村。胡纳普在凯尔的墓前坐下。"], [4, "end23", "结局", "黑钟村那两份名单", "这次取回了名册。只问过老人的路线里，胡纳普不会说自己读过名单。"], [4, "end24", "结局", "门口的凳子", "医者一开口，画面才从雪原村切到缇可身边。"], [4, "end25", "结局", "醒来以后", "这一页来自检修后的结局。若普罗米修斯已被击毁，医舍里只留下它的名字。"], [4, "end26", "结局", "眠谷的山口", "几年后，艾琳给胡纳普寄来一封信。"]]
+const el=id=>document.getElementById(id)
+const state={index:0,chapter:-1,narrow:false,one:false}
+const selected=(b,flag)=>b.setAttribute('aria-pressed',String(flag))
+function row(parent,text,id,action){
+ const btn=document.createElement('button')
+ const label=document.createElement('span')
+ label.textContent=id
+ if(parent==='chapters')btn.append(document.createTextNode(text),label)
+ else btn.append(label,document.createTextNode(text))
+ btn.onclick=action
+ el(parent).append(btn)
+ return btn
+}
+chapters.forEach(([name,headline],i)=>row('chapters',name,headline,()=>go(scenes.findIndex(s=>s[0]===i))))
+function go(i){
+ if(i<0||i>=scenes.length)return
+ const [chapter,key,area,title,txt]=scenes[i]
+ state.index=i
+ if(chapter!==state.chapter){
+   state.chapter=chapter
+   Array.from(el('chapters').children).forEach((b,j)=>selected(b,j===chapter))
+   el('list').replaceChildren()
+   scenes.forEach(([c,k,a,t],j)=>{
+     if(chapter===c)row('list',t,String(j+1).padStart(2,'0'),()=>go(j)).dataset.step=j
+   })
+ }
+ for(const b of el('list').children){
+   const match=Number(b.dataset.step)===i
+   selected(b,match)
+   if(match){
+     const list=el('list'),box=list.getBoundingClientRect(),cell=b.getBoundingClientRect()
+     if(cell.top<box.top||cell.bottom>box.bottom)list.scrollTop+=cell.top-box.top-12
+     if(cell.left<box.left||cell.right>box.right)list.scrollLeft+=cell.left-box.left-12
+   }
+ }
+ const w=state.narrow?256:426
+ const photo=el('shot')
+ photo.src='screens/'+key+'-'+w+'.png'
+ photo.alt=title+'。'+txt
+ photo.style.width=w*(state.one?1:2)+'px'
+ el('stage').classList.toggle('narrow',state.narrow)
+ el('title').textContent=title
+ el('where').textContent=chapters[chapter][0]+(area==='结局'?'':'　·　'+area)
+ el('desc').textContent=txt
+ el('count').textContent=(i+1)+' / '+scenes.length
+ el('prev').disabled=i===0
+ el('next').disabled=i===scenes.length-1
+ selected(el('narrow'),state.narrow)
+ selected(el('wide'),!state.narrow)
+ selected(el('one'),state.one)
+}
+el('wide').onclick=()=>{state.narrow=false;go(state.index)}
+el('narrow').onclick=()=>{state.narrow=true;go(state.index)}
+el('one').onclick=()=>{state.one=!state.one;go(state.index)}
+el('prev').onclick=()=>go(state.index-1)
+el('next').onclick=()=>go(state.index+1)
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault()
+   go(state.index+(e.key==='ArrowLeft'?-1:1))
+ }
+})
+go(0)
+</script></html>

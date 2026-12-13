@@ -20,6 +20,7 @@ const PrologueScene = preload("res://core/prologue_scene.gd")
 const M15Scene = preload("res://core/m15_scene.gd")
 const F25Scene = preload("res://core/f25_scene.gd")
 const H26Illustrations = preload("res://core/h26_illustrations.gd")
+const LateIllustrations = preload("res://core/late_illustrations.gd")
 const ReefRestScene=preload("res://core/reef_rest_scene.gd")
 const HeroMapAnimation=preload("res://core/map_skill_animation.gd")
 const HookBridge=preload("res://core/hook_bridge.gd")
@@ -589,8 +590,11 @@ func _menu_action(action: String,context: String) -> void:
 				pages.append({"speaker":"战场提示","text":"至少开门解救一队劳工，并让其存活，再击败或劝降科兰即可获胜。劳工不必走到出口。两队劳工都开门解救且存活时，本队全体正式成员战后额外获得20经验，含未出阵成员；满级除外。"})
 				pages.append({"speaker":"战场提示","text":"开门后，劳工会在我方阶段结束时自动移动。他们会避开敌军能攻击到的路线；若仍停在原地，请清除沿途敌人，并让出通路。"})
 			if game.stage_id>=200:
-				for status in game.objective_status():pages.append({"speaker":"战场提示","text":status})
-			for note in game.battle_data.get("tactical_notes",[]):pages.append({"speaker":"战场提示","text":str(note)})
+				for status in game.objective_status():
+					if status!=str(game.battle_data.goal):pages.append({"speaker":"战场提示","text":status})
+			for note in game.battle_data.get("tactical_notes",[]):
+				if str(note)!=str(game.battle_data.goal) and not pages.any(func(p):return p.text==str(note)):
+					pages.append({"speaker":"战场提示","text":str(note)})
 			await play_pages(pages,"battle")
 		"new:overview":
 			overview_zoom=1;overview_center=Vector2(0.5,0.5);overview_mouse_drag=false;held_direction=Vector2i.ZERO;view="overview"
@@ -1045,8 +1049,8 @@ func _hub_caption_protected() -> Array:
 				marker_y=-18
 			else:
 				var texture=_tex(str(object.get("sprite_path","res://assets/battle_tiles/modules/"+str(object.sprite)+".png")))
-				protected.append(Rect2(at-Vector2(0,texture.get_height()-16),texture.get_size()).grow(4))
-		if game.hub_position+hub_controller.facing==Vector2i(object.position[0],object.position[1]):protected.append(Rect2(at+Vector2(0,marker_y-4),Vector2(16,16)))
+				protected.append(Rect2(hub_controller.object_origin(object,at,texture),texture.get_size()).grow(4))
+		if hub_controller.object_occupies(object,game.hub_position+hub_controller.facing):protected.append(Rect2(at+Vector2(0,marker_y-4),Vector2(16,16)))
 	var hero=_personal_hub_sprite(graphics.village_sprites["2" if game.route=="celica" else "1"])
 	var hero_size=Vector2(hero.frame_size[0],hero.frame_size[1])/maxf(1.0,float(hero.get("native_density",1)));var origin=hub_controller.ORIGIN-Vector2(hero.tile_origin[0],hero.tile_origin[1])
 	var hero_rect=Rect2(hub_controller.render_position+origin,hero_size)
@@ -1065,7 +1069,7 @@ func _draw_hub_caption(title: String,hint: String) -> void:
 	var widest=0.0
 	for line in title_lines+lines:widest=maxf(widest,_text_width(line))
 	var rect=Rect2(_visible_native_rect().position+Vector2(8,8),Vector2(widest+24,24+16*(title_lines.size()+lines.size())))
-	if bool(get_meta("phone",false)):
+	if bool(get_meta("phone",false)) or rect.intersects(Rect2(hub_controller.ORIGIN,Vector2(224,144))):
 		if phone_hub_caption_room!=hub_controller.room:phone_hub_caption=Rect2();phone_hub_caption_room=hub_controller.room
 		var protected=_hub_caption_protected()
 		var placed=HubCaption.place(rect.size,_visible_native_rect(),protected,phone_hub_caption)
@@ -1162,7 +1166,7 @@ func play_pages(pages: Array,return_view: String,callback: String="",persist:boo
 	# ordinary animation waits are accelerated. Do not leave busy latched.
 	while recruitment_paused():await get_tree().process_frame
 	reef_rest_scene.reset();f25_scene.reset();plot_pages.clear()
-	for page in pages:
+	for page in LateIllustrations.prepare(game,pages,return_view,callback):
 		plot_pages.append_array(_paginate_plot(page))
 	if plot_pages.is_empty():busy=previous_busy;return
 	plot_index=0;plot_return=return_view;plot_callback=callback;plot_finished=false;dialogue_reveal=0.0
@@ -1210,13 +1214,27 @@ func _plot_layout(speaker: String, page: Dictionary = {}) -> Dictionary:
 	return {"panel":panel,"portrait":Rect2(panel.position+Vector2(16,28),Vector2(48,48)),
 		"text":Rect2(left,panel.position.y+30,panel.end.x-20-left,48),"has_portrait":has_face}
 
+# 末行过短时略收行宽，仍须保留原行数和完整的标点。
+func _story_lines(text:String,width:float) -> Array[String]:
+	var lines:=_wrapped_lines(text,width)
+	if lines.size()>1 and _text_width(lines.back())<60:
+		for inset in [12,24,36]:
+			if width-inset<96:break
+			var adjusted:=_wrapped_lines(text,width-inset)
+			if adjusted.size()>lines.size():break
+			lines=adjusted
+			if _text_width(lines.back())>=72:break
+	return lines
+
 func _paginate_plot(page: Dictionary) -> Array:
 	# Pending and paused dialogue pages may come from an older journal.
 	if F25Scene.capital_caption(page):return [page]
 	var speaker=str(page.get("speaker","旁白")).replace("提炼院","研究院");var out: Array=[]
 	var emotion=Portraits.dialogue_emotion(page)
 	var text=str(page.text).replace("\n","").replace("提炼院","研究院")
-	var lines=_wrapped_lines(text,_plot_layout(speaker,page).text.size.x)
+	var width:float=_plot_layout(speaker,page).text.size.x
+	var late=game.chapter>=3 or (game.chapter==2 and (game.hub_record=="H27" or game.stage_id==206))
+	var lines=_story_lines(text,width) if late else _wrapped_lines(text,width)
 	for start in range(0,lines.size(),3):
 		var chunk=page.duplicate(true)
 		chunk.speaker=speaker;chunk.text="\n".join(lines.slice(start,mini(start+3,lines.size())))
@@ -1256,6 +1274,13 @@ func _advance_plot() -> void:
 
 func _draw() -> void:
 	draw_set_transform(_canvas_offset())
+	presentation_audit.erase("story_picture")
+	if view=="plot" and plot_index>=0 and plot_index<plot_pages.size() and plot_pages[plot_index].has("story_picture"):
+		var illustrated: Dictionary=plot_pages[plot_index]
+		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear()
+		if LateIllustrations.draw(self,str(illustrated.story_picture),_plot_layout(str(illustrated.speaker),illustrated).panel.position.y):
+			_draw_plot()
+			return
 	if view=="plot" and plot_index>=0 and plot_index<plot_pages.size() and H26Illustrations.active(plot_pages[plot_index]):
 		safe_panels.clear();text_checks.clear();layout_errors.clear();health_checks.clear()
 		var page: Dictionary=plot_pages[plot_index]
@@ -1309,7 +1334,7 @@ func _draw() -> void:
 		if view=="chapter_end":_draw_chapter_end()
 		elif plot_return=="hub":hub_controller.draw()
 		elif plot_return=="combat":_draw_combat(false)
-		elif plot_return in ["battle","victory","defeat"]:_draw_battle()
+		elif plot_return in ["battle","victory","defeat"]:_draw_plot_battle()
 		else:_draw_world()
 		if view=="plot":_draw_plot()
 		if not menu_items.is_empty():_draw_menu()
@@ -1319,6 +1344,26 @@ func _draw() -> void:
 
 func _draw_title() -> void:
 	journey.draw()
+
+func _draw_plot_battle() -> void:
+	# 车和门的位置随回合、开门顺序而变。只移动这一页的镜头，翻页后仍停在玩家原来的格子。
+	var previous=battle_camera
+	if plot_index>=0 and plot_index<plot_pages.size() and game.battle_data.has("map"):
+		var page:Dictionary=plot_pages[plot_index]
+		var target=page.get("focus_cell",[])
+		if target is Array and target.size()==2 and typeof(target[0]) in [TYPE_INT,TYPE_FLOAT] and typeof(target[1]) in [TYPE_INT,TYPE_FLOAT]:
+			var cell:=Vector2(target[0],target[1])
+			var extent:=Vector2(game.battle_data.map.width,game.battle_data.map.height)
+			if Rect2(Vector2.ZERO,extent).has_point(cell):
+				var bounds:=_visible_native_rect()
+				bounds.end.y=_plot_layout(str(page.speaker),page).panel.position.y
+				var center:=cell*16+Vector2(8,8)-bounds.get_center()
+				battle_camera=_clamp_map_camera(center,extent*16)
+				# 下沿按真正露出的地图计算，靠南航行的第二艘船才不会被对白框遮住。
+				if extent.y*16>=bounds.size.y:
+					battle_camera.y=roundf(clampf(center.y,-bounds.position.y,extent.y*16-bounds.end.y))
+	_draw_battle()
+	battle_camera=previous
 
 func _draw_layers(layers: Array,columns: int,atlas: Texture2D,origin: Vector2,tint: Color=Color.WHITE,skip_cells: Dictionary={}) -> void:
 	var bounds=_visible_native_rect().grow(16)
@@ -1371,10 +1416,16 @@ func _draw_nature_props(props: Array,origin: Vector2,tint: Color=Color.WHITE) ->
 		if p.get("flip",false):size.x=-size.x
 		draw_texture_rect(_tex(str(sprite.path)),Rect2(at,size),false,tint)
 
-func _draw_surroundings(origin: Vector2,footprint: Vector2i,layout: Dictionary) -> void:
+func _draw_surroundings(origin: Vector2,footprint: Vector2i,layout: Dictionary,tint: Color=Color.WHITE,stage: Dictionary={}) -> void:
 	var atlas=_tex("res://assets/battle_tiles/battle-tiles.png")
 	var biome=str(layout.get("biome","grass"))
-	var material=biome if biome in ["snow","salt","marsh"] else "cave" if biome=="rock" else "grass"
+	var material=biome if biome in ["snow","salt","marsh","sand"] else "cave" if biome=="rock" else "grass"
+	var ground_tint=tint
+	if material=="cave" and not stage.is_empty():
+		ground_tint*=Color(.38,.39,.45) if stage.code in ["S51","F52"] else Color(.67,.68,.72)
+	var edge_map: Array=stage.get("logic_grid",[])
+	if stage.get("code","")=="F32":edge_map=[]
+	var edge_atlas=_tex(str(stage.art_atlas)) if not edge_map.is_empty() else null
 	var bounds=_visible_native_rect()
 	for y in range(floori((bounds.position.y-origin.y)/16),ceili((bounds.end.y-origin.y)/16)):
 		for x in range(floori((bounds.position.x-origin.x)/16),ceili((bounds.end.x-origin.x)/16)):
@@ -1382,8 +1433,15 @@ func _draw_surroundings(origin: Vector2,footprint: Vector2i,layout: Dictionary) 
 			var at=origin+Vector2(x,y)*16
 			var hash_value=(x*73856093)^(y*19349663)
 			var variant=posmod(hash_value^(hash_value>>13),4)
-			_draw_atlas_cell(atlas,int(battle_pack.base[material][variant]),at)
-	_draw_nature_props(layout.get("props",[]),origin)
+			# Rivers and channels flow out of frame. Extend only water, never an extra walkable bank.
+			if not edge_map.is_empty():
+				var edge=Vector2i(clampi(x,0,footprint.x-1),clampi(y,0,footprint.y-1))
+				if edge.y<edge_map.size() and edge.x<str(edge_map[edge.y]).length() and edge_map[edge.y][edge.x]=="~":
+					if stage.code=="M41":_draw_atlas_cell(atlas,int(battle_pack.base.sea[variant]),at,tint)
+					else:_draw_atlas_cell(edge_atlas,int(stage.art_layers[0][edge.y][edge.x]),at,tint,int(stage.get("art_columns",32)))
+					continue
+			_draw_atlas_cell(atlas,int(battle_pack.base[material][variant]),at,ground_tint)
+	_draw_nature_props(layout.get("props",[]),origin,tint)
 
 func _draw_hub_surroundings(room: String,origin: Vector2) -> void:
 	if game.chapter>=4 and hub_controller.chapter2_rooms.has(room):
@@ -1406,16 +1464,23 @@ func _draw_battle_surroundings(origin: Vector2,tint: Color=Color.WHITE) -> void:
 		var atlas=_tex(str(game.battle_data.art_atlas) if city else "res://assets/battle_tiles/battle-tiles.png")
 		var columns=int(game.battle_data.art_columns) if city else 32
 		var field=Rect2i(0,0,game.battle_data.map.width,game.battle_data.map.height)
+		var bank_tiles:Array=game.battle_data.get("bank_tiles",[])
 		var shore=int(game.battle_data.get("shoreline_row",0))
 		for y in range(floori((bounds.position.y-origin.y)/16),ceili((bounds.end.y-origin.y)/16)):
 			for x in range(floori((bounds.position.x-origin.x)/16),ceili((bounds.end.x-origin.x)/16)):
-				if city and field.has_point(Vector2i(x,y)):continue
+				if (city or not bank_tiles.is_empty()) and field.has_point(Vector2i(x,y)):continue
+				if EnvironmentBorder.continues_bank(game.battle_data,Vector2i(x,y)):
+					var rock=int(bank_tiles[posmod(x+3*y,bank_tiles.size())])
+					_draw_atlas_cell(_tex(game.battle_data.art_atlas),rock,origin+Vector2(x,y)*16,tint,int(game.battle_data.art_columns))
+					continue
 				var variant=posmod((x*31)^(y*17),4)
 				var tile=int(battle_pack.base.sea[variant])
 				if city:tile=int(coast.paving[posmod(y,4)*4+posmod(x,4)] if y<shore else coast.water[variant])
 				_draw_atlas_cell(atlas,tile,origin+Vector2(x,y)*16,tint,columns)
 		return
-	_draw_surroundings(origin,Vector2i(game.battle_data.map.width,game.battle_data.map.height),game.battle_data.get("nature_layout",nature_layouts.get("battles",{}).get(str(game.battle_data.code),{})))
+	var stage=game.battle_data
+	var layout=stage.get("nature_layout",nature_layouts.get("battles",{}).get(str(stage.code),{}))
+	_draw_surroundings(origin,Vector2i(stage.map.width,stage.map.height),layout,tint,stage)
 
 func _draw_art_props(props: Array,origin: Vector2,tint: Color=Color.WHITE) -> void:
 	for prop in props:
@@ -1466,7 +1531,10 @@ func _draw_map(map: Dictionary,atlas: Texture2D,origin: Vector2) -> void:
 		var marker=game.exit_marker()
 		if not marker.is_empty():
 			var at=Vector2(marker.position[0],marker.position[1])*16+origin
-			_draw_camp_control_flag(at-Vector2(0,16),true,Color(.35,.85,.58))
+			# The whole flag is one tile high. Its foot belongs on the actual destination.
+			var has_landmark=game.battle_data.objects.any(func(obj):
+				return obj.position==marker.position and not obj.get("marker_only",false) and not obj.get("map_only",false) and not str(obj.get("sprite","")).is_empty())
+			if not has_landmark:_draw_camp_control_flag(at,true,Color(.35,.85,.58))
 			if _visible_native_rect().grow(32).has_point(at):
 				var label=str(marker.label);var width=_small_text_width(label)+24
 				var occupied=[Rect2(_battle_cell_screen(game.cursor)+Vector2(-6,-12),Vector2(28,36))]
@@ -1474,11 +1542,25 @@ func _draw_map(map: Dictionary,atlas: Texture2D,origin: Vector2) -> void:
 					if int(actor.hp)>0 and actor.side!="evacuated" and not actor.get("hidden",false):
 						var actor_at=moving_position-battle_camera if moving_id==str(actor.id) else Vector2(actor.position[0],actor.position[1])*16+origin
 						occupied.append(Rect2(actor_at+Vector2(-10 if str(actor.id)=="medicine_wagon" else -4,-8),Vector2(36 if str(actor.id)=="medicine_wagon" else 24,28)))
-				for offset in [Vector2(8-width/2,-44),Vector2(32,-12),Vector2(-width-16,-12),Vector2(8-width/2,32)]:
+				var background_obstacles=[]
+				for connection in game.battle_data.get("boarding_connections",[]):
+					var bounds=connection.bounds
+					var corner=Vector2(bounds[0],bounds[1])*16+origin
+					background_obstacles.append(Rect2(corner,Vector2(bounds[2]-bounds[0]+1,bounds[3]-bounds[1]+1)*16))
+				for module in game.battle_data.get("art_modules",[]):
+					if not module.has("origin") or not module.has("footprint") or module.footprint[1]<2:continue
+					var corner=Vector2(module.origin[0],module.origin[1])*16+origin
+					background_obstacles.append(Rect2(corner,Vector2(module.footprint[0],module.footprint[1])*16))
+				for offset in [Vector2(8-width/2,-44),Vector2(32,-12),Vector2(-width-16,-12),Vector2(8-width/2,32),Vector2(-width-12,-40),Vector2(28,-40),Vector2(-width-28,-12),Vector2(48,-44)]:
 					var badge=Rect2(at+offset,Vector2(width,28))
 					if not _visible_native_rect().grow(-4).encloses(badge) or occupied.any(func(rect):return badge.intersects(rect)):continue
-					objective_badge_rect=badge;_panel(badge)
-					_small_text(label,badge.position+Vector2(12,10),Color(.76,1.0,.82));break
+					if not objective_badge_rect.has_area():objective_badge_rect=badge
+					if background_obstacles.any(func(rect):return badge.intersects(rect)):continue
+					objective_badge_rect=badge
+					break
+				if objective_badge_rect.has_area():
+					_panel(objective_badge_rect)
+					_small_text(label,objective_badge_rect.position+Vector2(12,10),Color(.76,1.0,.82))
 		var boss=game.find_unit(str(game.battle_data.boss_id))
 		if not boss.is_empty() and int(boss.hp)>0 and not boss.get("surrendered",false):
 			var at=Vector2(boss.position[0],boss.position[1])*16+origin
@@ -1499,7 +1581,7 @@ func _draw_map(map: Dictionary,atlas: Texture2D,origin: Vector2) -> void:
 			if game.stage_id==405 and game.flags.quest.wells.has(str(obj.id)):done=bool(game.flags.quest.wells[str(obj.id)])
 			if game.stage_id in [406,411] and game.flags.quest.get("record_lost",false) and obj.id in ["observatory_record","black_register"]:
 				draw_texture(_tex("res://assets/battle_tiles/modules/brazier.png"),at);continue
-			if obj.kind=="control":
+			if obj.kind=="control" and not obj.has("sprite_path"):
 				_draw_camp_control_flag(at,done);continue
 			if done:
 				for cell in obj.get("open_art_cells",[]):
@@ -1651,8 +1733,7 @@ func _draw_world() -> void:
 		var actor_cell=Vector2i((world_actor/16).round())
 		for node in world.nodes.values():
 			if node.get("symbol","")=="camp" and actor_cell==Vector2i(node.position[0],node.position[1]):occupied_camps[actor_cell]=true
-	var visual=_world_visual_data()
-	if game.chapter==2:visual=world_ambient.reef_visual(visual,world)
+	var visual=world_ambient.reef_visual(_world_visual_data(),world)
 	if _world_has_eastern_blackday():_draw_second_chapter_world(visual,origin,occupied_camps)
 	else:
 		_draw_layers(visual.layers.slice(0,visual.layers.size()-1),32,_tex(visual.atlas),origin)
@@ -1730,6 +1811,9 @@ func _personal_hub_sprite(original: Dictionary) -> Dictionary:
 
 func _party_hub_sprite(object: Dictionary,original: Dictionary) -> Dictionary:
 	var action := str(object.get("action", ""))
+	# H27 从艾琳这侧回到序章的广场，守卫沿用庆典演出的盔甲和站姿。
+	if action in ["guard","east_finale"] and game.hub_record in ["P00","H27"]:
+		return prologue_scene.guard_art
 	if game.hub_record=="H25" and action=="islanders_settle":
 		return {"path":"res://assets/h25-20261126/lighthouse-knight.png","frame_size":[16,20],"columns":1,"tile_origin":[-1,2],"native_density":10.0/9.0,"interaction_marker_y":-14,"directions":{"down":[0,0]}}
 	var roster_actor=PostbattleNpcs.actor(game,object)
@@ -2091,6 +2175,7 @@ func _terrain_name(cell: Vector2i) -> String:
 	var authored_label=str(game.battle_data.get("terrain_labels",{}).get("%d,%d"%[cell.x,cell.y],""))
 	if not authored_label.is_empty():return authored_label
 	if not game.in_bounds(cell):return "地图边界"
+	if game.Training.active(game) and game.battle_data.training_target==[cell.x,cell.y]:return "演习据点"
 	if HookBridge.closed_at(game,cell):return "钩索发射架"
 	if game.ArrowPlatforms.has_at(game.battle_data,cell):return "固定箭台"
 	if game.ShipInterception.plank(game,cell):return "登舰跳板"
@@ -2107,69 +2192,97 @@ func _terrain_name(cell: Vector2i) -> String:
 	for module in game.battle_data.get("art_modules",[]):
 		if module.name=="camp_palisade" and module.cells.any(func(p):return cell==Vector2i(p[0],p[1])):return "营地木栅"
 	for obj in game.battle_data.objects:
+		if obj.get("map_only",false):continue
 		if cell==Vector2i(obj.position[0],obj.position[1]):
 			if game.stage_id==405:return ("北井" if obj.id=="well_n" else "南井")+("受控" if game.flags.quest.wells[str(obj.id)] else "失守，可夺回")
 			if game.stage_id in [406,411] and game.flags.quest.get("record_lost",false) and obj.id in ["observatory_record","black_register"]:return "记录已焚毁"
 		if obj.has("completed_label") and game.flags.quest.objects.get(str(obj.id),false) and cell==Vector2i(obj.position[0],obj.position[1]):return str(obj.completed_label)
 		if obj.get("kind","")=="visit" and game.visit_fronts(obj).has(cell):return "访问门前"
 		if obj.get("kind","")=="control" and cell==Vector2i(obj.position[0],obj.position[1]):
+			if game.chapter>=3:return str(obj.get("name_zh",obj.label))
 			return str(obj.get("name_zh","道路哨卡"))+("已控制" if game.flags.quest.objects.get(str(obj.id),false) else "待控制")
-		if obj.get("kind","")=="bridge" and cell==Vector2i(obj.position[0],obj.position[1]):return str(obj.get("name_zh",obj.label))
+		if obj.get("kind","") in ["bridge","talk"] and cell==Vector2i(obj.position[0],obj.position[1]):return str(obj.get("name_zh",obj.label))
 		if not obj.get("optional",false) and cell==Vector2i(obj.position[0],obj.position[1]):return str(obj.label)
-	if game.chapter==3 and game.category(cell) in [0,6,8]:
-		var ground=str(game.battle_data.visual_ground[cell.y][cell.x])
-		if game.battle_data.code=="F33" and cell.x>=6 and cell.x<=10 and cell.y>=13 and cell.y<=17:return "室内石地"
-		if ground=="a":return "盐地"
-		if ground=="c" and str(game.battle_data.code) in ["S31","S32"]:return "室内石地"
-		if ground=="s":return "船体甲板" if game.battle_data.code=="F31" and cell.x<7 else "木栈道"
-		if ground=="=" or ground=="b":return "室外石铺"
-		if ground=="p" or ground==",":return "土路"
-		if ground==".":return "草地"
-	if game.chapter==5 and game.category(cell)==7:
-		if game.battle_data.code=="F51":return "人工水渠"
-		if game.battle_data.code=="F52":return "室内蓄水池"
-		if str(game.battle_data.code) in ["M51","J53","J54"]:return "庭院水池"
-	if game.chapter==5 and game.category(cell) in [0,6,8]:
-		var ground=str(game.battle_data.visual_ground[cell.y][cell.x])
-		match str(game.battle_data.code):
+	# Exercises inherit the landscape of their parent battle, including its local terrain names.
+	var stage=game.battle_data
+	var source:Dictionary=game.stages.get(int(stage.get("training_base",game.stage_id)),stage)
+	var code=str(source.code)
+	var grid:Array=stage.get("visual_ground",[])
+	if code=="M11" or grid.size()!=int(stage.map.height):grid=stage.get("logic_grid",[])
+	var surface=str(grid[cell.y]).substr(cell.x,1) if cell.y<grid.size() else ""
+	var category=game.category(cell)
+	if category==7:
+		match code:
+			"M11","M13","S12","M41":return "河流"
+			"F32":return "盐池"
+			"F33":return "庭院水池"
+			"F43","S42":return "沼泽水道"
+	if category==6:
+		if code in ["M11","M13","S12","M41"]:return "跨河木桥"
+		for connection in stage.get("boarding_connections",[]):
+			var b:Array=connection.bounds
+			if cell.x>=b[0] and cell.y>=b[1] and cell.x<=b[2] and cell.y<=b[3]:
+				if connection.get("initially_closed",false):return "备用跳板"
+				return "登岸跳板" if connection.axis=="v" else "登舰跳板"
+	if category==0:
+		if surface in ["p",","]:return "矿道" if code=="S11" else "洞内小径" if code=="S22" else "土路"
+		if code in ["M11","M12","M13","M14","M15","S12"] and surface in [".","n"]:return "雪地"
+		if surface=="d" and code=="M15":return "沙滩"
+		if surface=="." and code in ["F23","F24","F26","S21","M51","J53","J54"]:return "草地"
+	if game.chapter==3 and category in [0,6,8]:
+		if code=="F33" and cell.x>=6 and cell.x<=10 and cell.y>=13 and cell.y<=17:return "室内石地"
+		if surface=="a":return "盐地"
+		if surface=="c" and code in ["S31","S32"]:return "室内石地"
+		if surface=="s":
+			if code=="F31" and cell.x<8:return "船体甲板"
+			if code=="F31" and cell.x<=10 and cell.y in [20,21,22]:return "登船跳板"
+			return "木栈道"
+		if surface=="=" or surface=="b":return "室外石铺"
+		if surface=="p" or surface==",":return "土路"
+		if surface==".":return "草地"
+	if game.chapter==5 and category==7:
+		if code=="F51":return "人工水渠"
+		if code=="F52":return "室内蓄水池"
+		if code in ["M51","J53","J54"]:return "庭院水池"
+	if game.chapter==5 and category in [0,6,8]:
+		match code:
 			"F51":
-				if ground in ["b","c","="]:return "室内石地"
-				if ground=="s":return "检修木桥"
+				if surface in ["b","c","="]:return "室内石地"
+				if surface=="s":return "检修木桥"
 			"F52":
-				if ground in ["b","c","="]:return "神宫大理石地"
+				if surface in ["b","c","="]:return "神宫大理石地"
 			"S51":
-				if ground=="w":return "室内木地"
-				if ground=="b":return "室内石地"
+				if surface=="w":return "室内木地"
+				if surface=="b":return "室内石地"
 			"M51":
-				if ground=="b":return "病房石地"
-				if ground=="=":return "室外石铺"
+				if surface=="b":return "病房石地"
+				if surface=="=":return "室外石铺"
 			"M52":
-				if ground in ["b","c","="]:return "露天石桥"
+				if surface in ["b","c","="]:return "露天石桥"
 			"J53","J54":
-				if ground in ["b","="]:return "神宫大理石地" if game.battle_data.code=="J54" and cell.y<=15 else "庭院石铺"
-	if game.chapter==4 and game.category(cell) in [0,6,8]:
-		var ground=str(game.battle_data.visual_ground[cell.y][cell.x])
-		if ground in ["=","b"]:return "室外石铺"
-		if ground=="u":return "露天石台"
-		if ground in ["p",","]:return "土路"
-		if ground=="s":return "木栈道"
-		if ground==".":return "草质干地" if game.stage_id in [407,412] else "草地"
-	if game.stage_id>=400:
+				if surface in ["b","="]:return "神宫大理石地" if code=="J54" and cell.y<=15 else "庭院石铺"
+	if game.chapter==4 and category in [0,6,8]:
+		if surface in ["=","b"]:return "室外石铺"
+		if surface=="u":return "露天石台"
+		if surface in ["p",","]:return "土路"
+		if surface=="s":return "木栈道"
+		if surface==".":return "草质干地" if game.stage_id in [407,412] else "草地"
+	if game.chapter>=4 and cell.y<stage.get("logic_grid",[]).size() and cell.x<str(stage.logic_grid[cell.y]).length():
 		var material=str(game.battle_data.logic_grid[cell.y]).substr(cell.x,1)
 		if material=="n":return "雪地"
 		if material=="a":return "盐地"
 		if material=="s":return "木栈台"
 		if material=="," and game.stage_id in [407,412]:return "干地通路"
-	match game.category(cell):
-		0:return "雪地" if game.battle_data.code=="M11" else "洞内平地" if game.battle_data.code in ["S11","S22"] else "平地"
+	match category:
+		0:return "洞内平地" if code in ["S11","S22"] else "平地"
 		1:return "林地"
-		2:return "沙滩" if game.battle_data.code in ["F23","F24"] else "沙地"
+		2:return "沙滩" if code in ["F23","F24","F25","S21"] else "沙地"
 		5:return "山岩"
-		6:return "港侧木栈道" if game.battle_data.code=="M15" else "港口木码头" if game.battle_data.code=="F25" else "修补木桥" if game.battle_data.code=="F26" else "跨河木桥" if game.battle_data.code in ["M11","S12"] else "甲板"
-		7:return "河流" if game.battle_data.code in ["M11","S12"] else "潮水" if game.battle_data.code=="S22" else "海面"
+		6:return "港侧木栈道" if code=="M15" else "港口木码头" if code=="F25" else "修补木桥" if code=="F26" else "甲板"
+		7:return "潮水" if code=="S22" else "海面"
 		8:return "石铺地"
 		10:return "碎石"
-		12:
+		9,12:
 			var building_name=game.VisitBuildings.name_at(game.battle_data,cell)
 			return building_name if not building_name.is_empty() else "建筑障碍"
 		15:return "恢复地形"
@@ -2421,7 +2534,10 @@ func _draw_chapter_end() -> void:
 	draw_rect(Rect2(0,0,256,240),Color(.06,.1,.13));_panel(Rect2(12,20,232,196))
 	_center_text("第四章完成" if game.chapter==4 else "第三章完成" if game.chapter==3 else "第二章完成" if game.chapter==2 else "第一章完成",Rect2(24,38,208,24),Color(.94,.88,.67))
 	_center_text("故人的另一面" if game.chapter==4 else "另一种胜利" if game.chapter==3 else "没有归来的船" if game.chapter==2 else "庆典前夜",Rect2(24,74,208,20))
-	_center_text("两岸保住了部分住处，\n仍有人不能回家。" if game.chapter==4 else "两队分别前往北境与盐原。" if game.chapter==3 else "船团抵达西岸。" if game.chapter==2 else "科兰已败，日光重返西大陆。",Rect2(24,108,208,32))
+	var summary:="科兰已败，日光重返西大陆。"
+	if game.chapter in [2,3,4]:
+		summary=str(preload("res://core/late_dialogue.gd").lines("章节收束画面","正文",game.chapter-2)[2]).trim_prefix("画面说明：")
+	_center_text("\n".join(_wrapped_lines(summary,192)),Rect2(24,100,208,48))
 	_center_text("两队成长与伤情已保存" if game.chapter>=2 else "成长与伤亡已保存",Rect2(24,158,208,20))
 	_center_text("确认打开菜单",Rect2(24,186,208,16))
 
@@ -2607,11 +2723,33 @@ func _draw_mechanical_part_meter(unit:Dictionary,x:float)->void:
 		for j in range(i+1,bounds.size()):
 			if bounds[i].intersects(bounds[j]):layout_errors.append("Core HP labels overlap")
 
+# 按段落排结局。墓前的话按人分开，不把一句话的最后几个字挪到下一页。
+func _append_ending(entry: Dictionary) -> void:
+	var picture:=LateIllustrations.ending(entry.title,entry.text,str(game.flags.get("prometheus_outcome","")))
+	var page_lines:=PackedStringArray()
+	for paragraph in str(entry.text).split("\n"):
+		var lines:=_story_lines(paragraph,192)
+		if page_lines.size()+lines.size()>4 and not page_lines.is_empty():
+			_add_ending_card(entry,page_lines,picture)
+			page_lines.clear()
+		for line in lines:
+			if page_lines.size()==4:
+				_add_ending_card(entry,page_lines,picture)
+				page_lines.clear()
+			page_lines.append(line)
+	if not page_lines.is_empty():_add_ending_card(entry,page_lines,picture)
+
+func _add_ending_card(entry:Dictionary,lines:PackedStringArray,picture:String) -> void:
+	var card:={"title":entry.title,"text":"\n".join(lines),"source_id":entry.source_id}
+	if not picture.is_empty():card.story_picture=picture
+	ending_pages.append(card)
+
 func _start_ending() -> void:
 	if not game.flags.get("campaign_complete",false):return
 	busy=false;batch_running=false;_clear_menu();ending_pages.clear()
 	if game.flags.get("ending_pages",[]).is_empty():
-		for page in preload("res://core/chapter5_endings.gd").entries(game):_ending_page(page.title,page.text,int(page.source_id))
+		for page in preload("res://core/chapter5_endings.gd").entries(game):
+			_append_ending(page)
 		game.flags.ending_pages=ending_pages.duplicate(true)
 	else:ending_pages=game.flags.ending_pages.duplicate(true)
 	ending_index=clampi(int(game.flags.get("ending_index",0)),0,ending_pages.size()-1)
@@ -2621,12 +2759,13 @@ func _draw_ending() -> void:
 	if ending_pages.is_empty():return
 	var page:Dictionary=ending_pages[clampi(ending_index,0,ending_pages.size()-1)]
 	# Dedicated 16:9 panorama retains its aspect ratio; the text uses an opaque safe panel.
-	draw_texture_rect(_tex("res://assets/chapter5/ending-coast.png"),Rect2(0,0,256,144),false)
-	var face=_portrait(int(page.source_id))
-	if not face.is_empty():draw_texture(_tex(face.path),Vector2(104,42))
+	if not LateIllustrations.draw(self,str(page.get("story_picture","")),96):
+		draw_texture_rect(_tex("res://assets/chapter5/ending-coast.png"),Rect2(0,0,256,144),false)
+		var face=_portrait(int(page.source_id))
+		if not face.is_empty():draw_texture(_tex(face.path),Vector2(104,42))
 	_panel(Rect2(8,96,240,136))
 	_center_text(str(page.title),Rect2(24,107,208,20),Color(.94,.88,.67))
-	_center_text(str(page.text),Rect2(24,134,208,68))
+	_center_text(str(page.text),Rect2(24,129,208,76))
 	_center_text("确认继续 · %d/%d"%[ending_index+1,ending_pages.size()],Rect2(24,208,208,14))
 
 func _maybe_trait_choice()->void:

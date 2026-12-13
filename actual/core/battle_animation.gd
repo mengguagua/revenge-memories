@@ -6,6 +6,7 @@ const Rules = preload("res://core/combat_rules.gd")
 const Innate = preload("res://core/innate_attack_animation.gd")
 const CampaignEffects=preload("res://core/campaign_effects.gd")
 const Reviewed = preload("res://core/reviewed_animations.gd")
+const Registration = preload("res://core/battle_registration.gd")
 const CriticalCinema=preload("res://core/critical_cinema.gd")
 const Counter = preload("res://core/counter_animation.gd")
 const MechanicalArt=preload("res://core/mechanical_art.gd")
@@ -39,6 +40,7 @@ var _reaction_actor := ""
 var _reaction_frame: Dictionary = {}
 var _map_guard:Dictionary={}
 var _review_trail: Array[Dictionary] = []
+var _display_span: Array = []
 
 func _init(owner) -> void:
 	_ui_ref = weakref(owner)
@@ -60,6 +62,7 @@ func reset() -> void:
 	pose_tint.clear()
 	active_variant = ""
 	active_tick = -1
+	_display_span = []
 	active_event.clear()
 	contact_calls = 0
 
@@ -240,18 +243,31 @@ func _place_ally_motion_on_left(selected: Dictionary, actor_at: Vector2, target_
 func _vec(value) -> Vector2:
 	return value if value is Vector2 else Vector2(float(value[0]), float(value[1]))
 
+# Keep the recorded source pose intact for effect registration and replays.
+# Resolve the same visual cell for both the actor and its trailing silhouettes.
+func _display_pose(frame: int, flip: bool, offset: Vector2) -> Dictionary:
+	if not _display_span.is_empty():
+		frame = int(_display_span[2])
+		if _display_span[3] != null: flip = bool(_display_span[3])
+		offset += Vector2(_display_span[4], _display_span[5])
+	return {"frame":frame, "flip":flip, "offset":offset}
+
 func _source_frame(event: Dictionary, frame: Dictionary, tick: int, sounds: bool) -> void:
 	var id = str(event.attacker)
 	ui.combat_poses[id] = int(frame.frame)
-	ui.combat_offsets[id] = _vec(frame.get("offset", [0, 0]))
+	# Register the body before recording afterimages. Effects retain their native track.
+	ui.combat_offsets[id] = _vec(frame.get("offset", [0, 0])) + Registration.offset(active_variant, tick)
 	ui.combat_offsets[id].x += float(frame.get("shake",0))
 	flips[id] = bool(frame.get("flip", false))
 	pose_alpha[id] = float(frame.get("alpha",1.0))
 	pose_tint[id] = float(frame.get("tint",1.0))
 	effects = frame.get("effects", []).duplicate(false)
 	active_tick = tick
+	_display_span = Reviewed.Poses.span(active_variant, tick)
 	if review_fx.plan.get("ghosts",false) and not review_fx.contacted:
-		_review_trail.append({"time":review_fx.clock,"frame":int(frame.frame),"offset":ui.combat_offsets[id],"flip":flips[id]})
+		var ghost := _display_pose(int(frame.frame), flips[id], ui.combat_offsets[id])
+		ghost.time = review_fx.clock
+		_review_trail.append(ghost)
 		while _review_trail.size()>1 and float(_review_trail[1].time)<review_fx.clock-.22:
 			_review_trail.pop_front()
 	if frame.has("target_palette"):
@@ -355,6 +371,7 @@ func _source_contact(event: Dictionary, pending: Array[bool]) -> void:
 	pending[0] = false
 
 func _finish_source_pose(id: String, graphic: Dictionary) -> void:
+	_display_span = []
 	ui.combat_offsets[id] = Vector2.ZERO
 	ui.combat_poses[id] = int(graphic.get("sequences", {"idle": [0]}).idle[0])
 	flips.erase(id)
@@ -374,6 +391,7 @@ func _body_frame(event: Dictionary, frame: Dictionary) -> void:
 	ui.queue_redraw()
 
 func play(event: Dictionary) -> void:
+	_display_span = []
 	active_event = event.duplicate(false)
 	active_variant = ""
 	active_tick = -1
@@ -535,8 +553,14 @@ func draw_actors() -> void:
 			_draw_review_trail(unit,graphic)
 		var frame = int(_reaction_frame.frame) if reacting else int(ui.combat_poses.get(id, graphic.sequences.idle[0]))
 		var pose_flip := bool(_reaction_frame.get("flip",false)) if reacting else bool(flips.get(id,graphic.get("idle_flip",false)))
+		var offset := _actor_offset(id)
+		if not reacting and id == str(active_event.get("attacker","")) and not _display_span.is_empty():
+			var display := _display_pose(frame, pose_flip, offset)
+			frame = display.frame
+			pose_flip = display.flip
+			offset = display.offset
 		var flip = Innate.horizontal_flip(graphic,_left(unit,ui.combat),pose_flip) if Rules.Body.is_body(unit) else _left(unit, ui.combat) != pose_flip
-		var at = origin(unit, ui.combat) + _actor_offset(id) - _vec(graphic.anchor)
+		var at = origin(unit, ui.combat) + offset - _vec(graphic.anchor)
 		if flip and frame < int(graphic.get("source_oam_frame_count", 0)):
 			at += _vec(graphic.get("oam_flip_origin_offset", [0, 0]))
 		var shade := float(_reaction_frame.get("tint",1.0)) if reacting else float(pose_tint.get(id,1.0))

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两轮复核明细 · 角色重绘</title>
+<style>
+:root{color-scheme:dark;--fg:#e5f0ef;--muted:#adc1cb;--mint:#afe3d2;--control:#263a44;--panel:#192830}
+*{box-sizing:border-box}
+body{margin:0;background:#0e171e;color:var(--fg);font:15px/1.65 system-ui,-apple-system,'PingFang SC',sans-serif}
+main{max-width:1210px;margin:auto;padding:30px clamp(14px,4vw,52px) 58px}
+header,nav,section,.tools,.tools div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header,.tools{justify-content:space-between}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.4;margin:0}
+h2{font-size:16px;margin:0 0 4px}
+a,input,button{font:inherit;line-height:1.55;color:var(--fg);border:none;background:var(--control);padding:10px 15px;border-radius:10px;min-height:44px}
+a,button{display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;text-decoration:none;color:var(--mint)}
+a:hover,button:hover{background:#30505a}
+button[aria-pressed=true]{background:var(--mint);color:#123830;box-shadow:0 4px 22px #9ae4cf18}
+:focus-visible{outline:none;box-shadow:0 0 0 5px #a8d6c833,0 0 22px #a8d6c840}
+p,small,output{color:var(--muted);margin:0}
+section{margin:22px 0 16px;align-items:stretch;gap:12px}
+section div{background:var(--panel);border-radius:12px;padding:17px 21px;flex:1 1 310px}
+section h2{color:var(--mint)}
+.tools{margin:22px 0 10px}
+input{max-width:100%;min-width:0;flex:1 1 200px}
+.tools div{gap:6px}
+article{display:grid;grid-template-columns:1fr 1.65fr auto;gap:20px;align-items:center;background:var(--panel);border-radius:12px;padding:16px 20px;margin:9px 0}
+article small{display:block;font-size:13px;overflow-wrap:anywhere}
+article h2{font-size:15px;overflow-wrap:anywhere}
+article a{font-size:14px}
+article p{color:#d4e1e4}
+@media(max-width:760px){article{grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;padding:15px}article p{grid-column:1/-1;grid-row:2}body{font-size:14px}.tools div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}a,button{padding:9px 12px}input{font-size:16px}nav{gap:6px}header{gap:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>两轮复核明细</h1><nav><a href="../../index.html">全动作对照</a><a href="../changes.html">保留的修改</a></nav></header>
+<section>
+<div><h2>第一轮 · 对照 12 月 12 日版</h2><p>核对原来的姿势、朝向和遮挡。撤掉拆分双靴、强制转身和改变角色比例的补画。</p></div>
+<div><h2>第二轮 · 连看前后帧</h2><p>检查换步、转向、施法和收势，核对衣饰、持物和特效位置，再核对游戏选帧与预览。</p></div>
+</section>
+<nav aria-label="截图对应的动作"><a href="../../index.html?action=professions-class-12-ally-maps-tactical-walk--walk-right#motion-player">盟军弓箭手 · 第 46 帧</a><a href="../../index.html?action=hunapu-battle--original_class_21_normal#motion-player">胡纳普 · 第 140 帧</a></nav>
+<div class="tools"><div id="tabs" role="group" aria-label="复核结果"></div><input type="search" id="q" aria-label="搜索角色或动作" placeholder="搜索角色、动作或原因"></div>
+<p>含距离、先手和目标变体。回退项标出撤销的帧段，其他条目标出仍有变化的帧段。帧号从 1 开始。</p>
+<output id="count" aria-live="polite"></output>
+<div id="list"></div>
+<a href="#tabs">回到筛选</a>
+</main>
+<script src="records.js?v=20261213-audit2"></script>
+<script>
+const {records,summary}=window.poseAudit,labels={restored:'完整回退',narrowed:'局部调整',kept:'原样保留',initial:'全部'};
+const $=id=>document.getElementById(id);
+let selected='restored';
+function append(node,tag,text){const el=document.createElement(tag);el.textContent=text;node.append(el);return el}
+function refresh(){
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.key===selected));
+ const text=$('q').value.trim().replaceAll('飞马','天马').split(/\s+/);
+ const rows=records.filter(r=>(selected==='initial'||r.status===selected)&&text.every(t=>[r.role,r.name,r.type,r.note].join(' ').includes(t)));
+ $('count').textContent='显示 '+rows.length+' 条';
+ const list=document.createDocumentFragment();
+ for(const r of rows){
+   const row=append(list,'article',''),left=append(row,'div','');
+   append(left,'small',labels[r.status]+' · '+r.type);append(left,'h2',r.role+' · '+r.name);
+   append(left,'small','第 '+r.frames+' 帧');append(row,'p',r.note);
+   const a=append(row,'a',r.status==='restored'?'核对回退':'查看对比');
+   a.href='../../index.html?action='+encodeURIComponent(r.id)+'#motion-player';
+ }
+ $('list').replaceChildren(list);
+}
+for(const [key,label]of Object.entries(labels)){
+ const b=append($('tabs'),'button',label+' '+summary[key]);b.dataset.key=key;
+ b.onclick=()=>{selected=key;refresh()};
+}
+$('q').oninput=refresh;refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,4227 @@
+{
+  "inventory": [
+    {
+      "key": "15_ally",
+      "width": 5120,
+      "height": 1792,
+      "bytes": 30291,
+      "slots": [
+        3,
+        4,
+        5,
+        99
+      ],
+      "purpose": "保留原来扬起披风转身、抬杖三段与前推。补入抬手和落臂的衔接，雷击释放时仍握住杖。"
+    },
+    {
+      "key": "15_enemy",
+      "width": 5120,
+      "height": 1792,
+      "bytes": 21975,
+      "slots": [
+        1,
+        2,
+        99
+      ],
+      "purpose": "保留原高举宽袖与推掌姿势。补入屈肘抬手和收势，雷击释放时仍握住杖。"
+    },
+    {
+      "key": "19_enemy",
+      "width": 1920,
+      "height": 256,
+      "bytes": 5738,
+      "slots": [
+        4
+      ],
+      "purpose": "保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。"
+    },
+    {
+      "key": "18_ally",
+      "width": 2880,
+      "height": 256,
+      "bytes": 5523,
+      "slots": [
+        1,
+        2
+      ],
+      "purpose": "保留原来的站姿和高举姿势，抬杖和放下时补上两个中间姿势，让双袖跟着手臂移动。"
+    },
+    {
+      "key": "16_ally",
+      "width": 960,
+      "height": 512,
+      "bytes": 5415,
+      "slots": [
+        2,
+        3,
+        4
+      ],
+      "purpose": "保留原来的起手、扬臂与推掌。补齐短暂的过渡，施法时把遮在手臂前的头发留在脑后。"
+    },
+    {
+      "key": "16_enemy",
+      "width": 960,
+      "height": 512,
+      "bytes": 9038,
+      "slots": [
+        2,
+        3,
+        4
+      ],
+      "purpose": "保留原来持杖施法的关键姿势，补齐抬臂衔接，修正长发突然盖住手臂的问题。"
+    },
+    {
+      "key": "17_enemy",
+      "width": 6144,
+      "height": 512,
+      "bytes": 20765,
+      "slots": [
+        5
+      ],
+      "purpose": "保留原来的低位、刀光和转身撤回。只修复蓄力时突然换手的姿势，衔接原有高位。"
+    }
+  ],
+  "reviewOnly": {
+    "11_enemy": "保留原来的挥爪、隐入地面与现身过程。",
+    "17_ally": "检查持杖、握点、衣摆与动作回位，保留现有姿势。",
+    "19_ally": "检查道具、手掌与披风在各阶段的遮挡，保留现有姿势。",
+    "18_enemy": "检查眼球、触须与悬浮姿势，未发现意外换向。",
+    "3_enemy": "检查前爪、躯干与碎岩喷吐姿势，保留现有姿势。",
+    "21_enemy": "检查翼喙、日冠和收翅过程，保留现有姿势。",
+    "cyclops": "核对完好与受损形态的动作和部件遮挡。",
+    "owl": "核对完好与受损形态的动作和部件遮挡。",
+    "prometheus": "核对完好与受损形态的动作和部件遮挡。",
+    "pseudo_titan": "核对完好与受损形态的动作和部件遮挡。",
+    "water_monkey": "核对完好与受损形态的动作和部件遮挡。"
+  },
+  "ledger": [
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_23",
+      "item": "火球",
+      "ticks": 118,
+      "contact": 91,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_23_vs_heavy",
+      "item": "火球",
+      "ticks": 120,
+      "contact": 93,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_23_far_ally",
+      "item": "火球",
+      "ticks": 123,
+      "contact": 96,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_23_far_ally_vs_heavy",
+      "item": "火球",
+      "ticks": 124,
+      "contact": 97,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_23_far_enemy",
+      "item": "火球",
+      "ticks": 123,
+      "contact": 96,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_23_far_enemy_vs_heavy",
+      "item": "火球",
+      "ticks": 120,
+      "contact": 93,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_24",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_24_vs_heavy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_24_far_ally",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_24_far_ally_vs_heavy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_24_far_enemy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_24_far_enemy_vs_heavy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_25",
+      "item": "诸神黄昏",
+      "ticks": 413,
+      "contact": 386,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_25_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 414,
+      "contact": 387,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_25_far_ally",
+      "item": "诸神黄昏",
+      "ticks": 418,
+      "contact": 391,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_25_far_ally_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 393,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_25_far_enemy",
+      "item": "诸神黄昏",
+      "ticks": 418,
+      "contact": 391,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_25_far_enemy_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 414,
+      "contact": 387,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_26",
+      "item": "圣光",
+      "ticks": 247,
+      "contact": 220,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_26_vs_heavy",
+      "item": "圣光",
+      "ticks": 255,
+      "contact": 228,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_26_far_ally",
+      "item": "圣光",
+      "ticks": 275,
+      "contact": 248,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_26_far_ally_vs_heavy",
+      "item": "圣光",
+      "ticks": 283,
+      "contact": 256,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_26_far_enemy",
+      "item": "圣光",
+      "ticks": 275,
+      "contact": 248,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_26_far_enemy_vs_heavy",
+      "item": "圣光",
+      "ticks": 255,
+      "contact": 228,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_27",
+      "item": "风刃",
+      "ticks": 115,
+      "contact": 88,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_27_vs_heavy",
+      "item": "风刃",
+      "ticks": 116,
+      "contact": 89,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_27_far_ally",
+      "item": "风刃",
+      "ticks": 119,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_27_far_ally_vs_heavy",
+      "item": "风刃",
+      "ticks": 120,
+      "contact": 93,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_27_far_enemy",
+      "item": "风刃",
+      "ticks": 119,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_27_far_enemy_vs_heavy",
+      "item": "风刃",
+      "ticks": 116,
+      "contact": 89,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_28",
+      "item": "箭雨",
+      "ticks": 326,
+      "contact": 299,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_28_vs_heavy",
+      "item": "箭雨",
+      "ticks": 331,
+      "contact": 304,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_28_far_ally",
+      "item": "箭雨",
+      "ticks": 351,
+      "contact": 324,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_28_far_ally_vs_heavy",
+      "item": "箭雨",
+      "ticks": 356,
+      "contact": 329,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_28_far_enemy",
+      "item": "箭雨",
+      "ticks": 351,
+      "contact": 324,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_28_far_enemy_vs_heavy",
+      "item": "箭雨",
+      "ticks": 331,
+      "contact": 304,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_29",
+      "item": "光环",
+      "ticks": 239,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_29_vs_heavy",
+      "item": "光环",
+      "ticks": 239,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_29_far_ally",
+      "item": "光环",
+      "ticks": 239,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_29_far_ally_vs_heavy",
+      "item": "光环",
+      "ticks": 239,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_29_far_enemy",
+      "item": "光环",
+      "ticks": 239,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_29_far_enemy_vs_heavy",
+      "item": "光环",
+      "ticks": 239,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_31",
+      "item": "鬼火",
+      "ticks": 160,
+      "contact": 103,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_31_vs_heavy",
+      "item": "鬼火",
+      "ticks": 160,
+      "contact": 103,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_31_far_ally",
+      "item": "鬼火",
+      "ticks": 144,
+      "contact": 87,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_31_far_ally_vs_heavy",
+      "item": "鬼火",
+      "ticks": 144,
+      "contact": 87,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_31_far_enemy",
+      "item": "鬼火",
+      "ticks": 160,
+      "contact": 103,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_31_far_enemy_vs_heavy",
+      "item": "鬼火",
+      "ticks": 160,
+      "contact": 103,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_32",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_32_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_32_far_ally",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_32_far_ally_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_32_far_enemy",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "15_ally",
+      "program": "reviewed/professions-class-15-ally-battle/class_15_ally_item_32_far_enemy_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_23",
+      "item": "火球",
+      "ticks": 135,
+      "contact": 91,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_23_vs_heavy",
+      "item": "火球",
+      "ticks": 136,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_23_far_ally",
+      "item": "火球",
+      "ticks": 140,
+      "contact": 96,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_23_far_ally_vs_heavy",
+      "item": "火球",
+      "ticks": 136,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_23_far_enemy",
+      "item": "火球",
+      "ticks": 140,
+      "contact": 96,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_23_far_enemy_vs_heavy",
+      "item": "火球",
+      "ticks": 141,
+      "contact": 97,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_24",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_24_vs_heavy",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_24_far_ally",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_24_far_ally_vs_heavy",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_24_far_enemy",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_24_far_enemy_vs_heavy",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_25",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_25_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_25_far_ally",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_25_far_ally_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_25_far_enemy",
+      "item": "诸神黄昏",
+      "ticks": 438,
+      "contact": 394,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_25_far_enemy_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 438,
+      "contact": 394,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_26",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_26_vs_heavy",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_26_far_ally",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_26_far_ally_vs_heavy",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_26_far_enemy",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_26_far_enemy_vs_heavy",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_27",
+      "item": "风刃",
+      "ticks": 132,
+      "contact": 88,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_27_vs_heavy",
+      "item": "风刃",
+      "ticks": 133,
+      "contact": 89,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_27_far_ally",
+      "item": "风刃",
+      "ticks": 136,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_27_far_ally_vs_heavy",
+      "item": "风刃",
+      "ticks": 133,
+      "contact": 89,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_27_far_enemy",
+      "item": "风刃",
+      "ticks": 136,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_27_far_enemy_vs_heavy",
+      "item": "风刃",
+      "ticks": 137,
+      "contact": 93,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_28",
+      "item": "箭雨",
+      "ticks": 342,
+      "contact": 298,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_28_vs_heavy",
+      "item": "箭雨",
+      "ticks": 330,
+      "contact": 286,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_28_far_ally",
+      "item": "箭雨",
+      "ticks": 312,
+      "contact": 268,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_28_far_ally_vs_heavy",
+      "item": "箭雨",
+      "ticks": 330,
+      "contact": 286,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_28_far_enemy",
+      "item": "箭雨",
+      "ticks": 342,
+      "contact": 298,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_28_far_enemy_vs_heavy",
+      "item": "箭雨",
+      "ticks": 330,
+      "contact": 286,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_29",
+      "item": "光环",
+      "ticks": 250,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_29_vs_heavy",
+      "item": "光环",
+      "ticks": 250,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_29_far_ally",
+      "item": "光环",
+      "ticks": 250,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_29_far_ally_vs_heavy",
+      "item": "光环",
+      "ticks": 250,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_29_far_enemy",
+      "item": "光环",
+      "ticks": 250,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_29_far_enemy_vs_heavy",
+      "item": "光环",
+      "ticks": 250,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_31",
+      "item": "鬼火",
+      "ticks": 193,
+      "contact": 119,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_31_vs_heavy",
+      "item": "鬼火",
+      "ticks": 197,
+      "contact": 123,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_31_far_ally",
+      "item": "鬼火",
+      "ticks": 209,
+      "contact": 135,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_31_far_ally_vs_heavy",
+      "item": "鬼火",
+      "ticks": 197,
+      "contact": 123,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_31_far_enemy",
+      "item": "鬼火",
+      "ticks": 209,
+      "contact": 135,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_31_far_enemy_vs_heavy",
+      "item": "鬼火",
+      "ticks": 213,
+      "contact": 139,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_32",
+      "item": "史莱姆",
+      "ticks": 392,
+      "contact": 348,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_32_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 397,
+      "contact": 353,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_32_far_ally",
+      "item": "史莱姆",
+      "ticks": 413,
+      "contact": 369,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_32_far_ally_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 397,
+      "contact": 353,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_32_far_enemy",
+      "item": "史莱姆",
+      "ticks": 413,
+      "contact": 369,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_32_far_enemy_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 418,
+      "contact": 374,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_33",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_33_vs_heavy",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_33_far_ally",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_33_far_ally_vs_heavy",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_33_far_enemy",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_33_far_enemy_vs_heavy",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_34",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_34_vs_heavy",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_34_far_ally",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_34_far_ally_vs_heavy",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_34_far_enemy",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "15_enemy",
+      "program": "reviewed/professions-class-15-enemy-battle/class_15_enemy_item_34_far_enemy_vs_heavy",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_23",
+      "item": "火球",
+      "ticks": 118,
+      "contact": 91,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_23_vs_heavy",
+      "item": "火球",
+      "ticks": 120,
+      "contact": 93,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_23_far_ally",
+      "item": "火球",
+      "ticks": 123,
+      "contact": 96,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_23_far_ally_vs_heavy",
+      "item": "火球",
+      "ticks": 124,
+      "contact": 97,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_23_far_enemy",
+      "item": "火球",
+      "ticks": 123,
+      "contact": 96,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_23_far_enemy_vs_heavy",
+      "item": "火球",
+      "ticks": 120,
+      "contact": 93,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_24",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_24_vs_heavy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_24_far_ally",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_24_far_ally_vs_heavy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_24_far_enemy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_24_far_enemy_vs_heavy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_25",
+      "item": "诸神黄昏",
+      "ticks": 413,
+      "contact": 386,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_25_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 414,
+      "contact": 387,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_25_far_ally",
+      "item": "诸神黄昏",
+      "ticks": 418,
+      "contact": 391,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_25_far_ally_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 393,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_25_far_enemy",
+      "item": "诸神黄昏",
+      "ticks": 418,
+      "contact": 391,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_25_far_enemy_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 414,
+      "contact": 387,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_26",
+      "item": "圣光",
+      "ticks": 247,
+      "contact": 220,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_26_vs_heavy",
+      "item": "圣光",
+      "ticks": 255,
+      "contact": 228,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_26_far_ally",
+      "item": "圣光",
+      "ticks": 275,
+      "contact": 248,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_26_far_ally_vs_heavy",
+      "item": "圣光",
+      "ticks": 283,
+      "contact": 256,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_26_far_enemy",
+      "item": "圣光",
+      "ticks": 275,
+      "contact": 248,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_26_far_enemy_vs_heavy",
+      "item": "圣光",
+      "ticks": 255,
+      "contact": 228,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_27",
+      "item": "风刃",
+      "ticks": 115,
+      "contact": 88,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_27_vs_heavy",
+      "item": "风刃",
+      "ticks": 116,
+      "contact": 89,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_27_far_ally",
+      "item": "风刃",
+      "ticks": 119,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_27_far_ally_vs_heavy",
+      "item": "风刃",
+      "ticks": 120,
+      "contact": 93,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_27_far_enemy",
+      "item": "风刃",
+      "ticks": 119,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_27_far_enemy_vs_heavy",
+      "item": "风刃",
+      "ticks": 116,
+      "contact": 89,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_28",
+      "item": "箭雨",
+      "ticks": 326,
+      "contact": 299,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_28_vs_heavy",
+      "item": "箭雨",
+      "ticks": 331,
+      "contact": 304,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_28_far_ally",
+      "item": "箭雨",
+      "ticks": 351,
+      "contact": 324,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_28_far_ally_vs_heavy",
+      "item": "箭雨",
+      "ticks": 356,
+      "contact": 329,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_28_far_enemy",
+      "item": "箭雨",
+      "ticks": 351,
+      "contact": 324,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_28_far_enemy_vs_heavy",
+      "item": "箭雨",
+      "ticks": 331,
+      "contact": 304,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_29",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_29_vs_heavy",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_29_far_ally",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_29_far_ally_vs_heavy",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_29_far_enemy",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_29_far_enemy_vs_heavy",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_31",
+      "item": "鬼火",
+      "ticks": 130,
+      "contact": 103,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_31_vs_heavy",
+      "item": "鬼火",
+      "ticks": 130,
+      "contact": 103,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_31_far_ally",
+      "item": "鬼火",
+      "ticks": 114,
+      "contact": 87,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_31_far_ally_vs_heavy",
+      "item": "鬼火",
+      "ticks": 114,
+      "contact": 87,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_31_far_enemy",
+      "item": "鬼火",
+      "ticks": 130,
+      "contact": 103,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_31_far_enemy_vs_heavy",
+      "item": "鬼火",
+      "ticks": 130,
+      "contact": 103,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_32",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_32_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_32_far_ally",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_32_far_ally_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_32_far_enemy",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "16_ally",
+      "program": "reviewed/professions-class-16-ally-battle/class_16_ally_item_32_far_enemy_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 333,
+      "contact": 306,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_23",
+      "item": "火球",
+      "ticks": 118,
+      "contact": 91,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_23_vs_heavy",
+      "item": "火球",
+      "ticks": 119,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_23_far_ally",
+      "item": "火球",
+      "ticks": 123,
+      "contact": 96,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_23_far_ally_vs_heavy",
+      "item": "火球",
+      "ticks": 119,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_23_far_enemy",
+      "item": "火球",
+      "ticks": 123,
+      "contact": 96,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_23_far_enemy_vs_heavy",
+      "item": "火球",
+      "ticks": 124,
+      "contact": 97,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_24",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_24_vs_heavy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_24_far_ally",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_24_far_ally_vs_heavy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_24_far_enemy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_24_far_enemy_vs_heavy",
+      "item": "雷电",
+      "ticks": 101,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_25",
+      "item": "诸神黄昏",
+      "ticks": 403,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_25_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 403,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_25_far_ally",
+      "item": "诸神黄昏",
+      "ticks": 403,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_25_far_ally_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 403,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_25_far_enemy",
+      "item": "诸神黄昏",
+      "ticks": 421,
+      "contact": 394,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_25_far_enemy_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 421,
+      "contact": 394,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_26",
+      "item": "圣光",
+      "ticks": 141,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_26_vs_heavy",
+      "item": "圣光",
+      "ticks": 141,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_26_far_ally",
+      "item": "圣光",
+      "ticks": 141,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_26_far_ally_vs_heavy",
+      "item": "圣光",
+      "ticks": 141,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_26_far_enemy",
+      "item": "圣光",
+      "ticks": 141,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_26_far_enemy_vs_heavy",
+      "item": "圣光",
+      "ticks": 141,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_27",
+      "item": "风刃",
+      "ticks": 115,
+      "contact": 88,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_27_vs_heavy",
+      "item": "风刃",
+      "ticks": 116,
+      "contact": 89,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_27_far_ally",
+      "item": "风刃",
+      "ticks": 119,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_27_far_ally_vs_heavy",
+      "item": "风刃",
+      "ticks": 116,
+      "contact": 89,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_27_far_enemy",
+      "item": "风刃",
+      "ticks": 119,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_27_far_enemy_vs_heavy",
+      "item": "风刃",
+      "ticks": 120,
+      "contact": 93,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_28",
+      "item": "箭雨",
+      "ticks": 325,
+      "contact": 298,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_28_vs_heavy",
+      "item": "箭雨",
+      "ticks": 313,
+      "contact": 286,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_28_far_ally",
+      "item": "箭雨",
+      "ticks": 295,
+      "contact": 268,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_28_far_ally_vs_heavy",
+      "item": "箭雨",
+      "ticks": 313,
+      "contact": 286,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_28_far_enemy",
+      "item": "箭雨",
+      "ticks": 325,
+      "contact": 298,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_28_far_enemy_vs_heavy",
+      "item": "箭雨",
+      "ticks": 313,
+      "contact": 286,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_29",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_29_vs_heavy",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_29_far_ally",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_29_far_ally_vs_heavy",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_29_far_enemy",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_29_far_enemy_vs_heavy",
+      "item": "光环",
+      "ticks": 215,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_31",
+      "item": "鬼火",
+      "ticks": 146,
+      "contact": 119,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_31_vs_heavy",
+      "item": "鬼火",
+      "ticks": 150,
+      "contact": 123,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_31_far_ally",
+      "item": "鬼火",
+      "ticks": 162,
+      "contact": 135,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_31_far_ally_vs_heavy",
+      "item": "鬼火",
+      "ticks": 150,
+      "contact": 123,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_31_far_enemy",
+      "item": "鬼火",
+      "ticks": 162,
+      "contact": 135,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_31_far_enemy_vs_heavy",
+      "item": "鬼火",
+      "ticks": 166,
+      "contact": 139,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_32",
+      "item": "史莱姆",
+      "ticks": 375,
+      "contact": 348,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_32_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 380,
+      "contact": 353,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_32_far_ally",
+      "item": "史莱姆",
+      "ticks": 396,
+      "contact": 369,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_32_far_ally_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 380,
+      "contact": 353,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_32_far_enemy",
+      "item": "史莱姆",
+      "ticks": 396,
+      "contact": 369,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_32_far_enemy_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 401,
+      "contact": 374,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_33",
+      "item": "死亡",
+      "ticks": 258,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_33_vs_heavy",
+      "item": "死亡",
+      "ticks": 258,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_33_far_ally",
+      "item": "死亡",
+      "ticks": 258,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_33_far_ally_vs_heavy",
+      "item": "死亡",
+      "ticks": 258,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_33_far_enemy",
+      "item": "死亡",
+      "ticks": 258,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_33_far_enemy_vs_heavy",
+      "item": "死亡",
+      "ticks": 258,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_34",
+      "item": "美杜莎",
+      "ticks": 502,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_34_vs_heavy",
+      "item": "美杜莎",
+      "ticks": 502,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_34_far_ally",
+      "item": "美杜莎",
+      "ticks": 502,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_34_far_ally_vs_heavy",
+      "item": "美杜莎",
+      "ticks": 502,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_34_far_enemy",
+      "item": "美杜莎",
+      "ticks": 502,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "16_enemy",
+      "program": "reviewed/professions-class-16-enemy-battle/class_16_enemy_item_34_far_enemy_vs_heavy",
+      "item": "美杜莎",
+      "ticks": 502,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_23",
+      "item": "火球",
+      "ticks": 124,
+      "contact": 90,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_23_vs_heavy",
+      "item": "火球",
+      "ticks": 126,
+      "contact": 92,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_23_far_ally",
+      "item": "火球",
+      "ticks": 129,
+      "contact": 95,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_23_far_ally_vs_heavy",
+      "item": "火球",
+      "ticks": 130,
+      "contact": 96,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_23_far_enemy",
+      "item": "火球",
+      "ticks": 129,
+      "contact": 95,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_23_far_enemy_vs_heavy",
+      "item": "火球",
+      "ticks": 126,
+      "contact": 92,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_24",
+      "item": "雷电",
+      "ticks": 116,
+      "contact": 82,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_24_vs_heavy",
+      "item": "雷电",
+      "ticks": 116,
+      "contact": 82,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_24_far_ally",
+      "item": "雷电",
+      "ticks": 116,
+      "contact": 82,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_24_far_ally_vs_heavy",
+      "item": "雷电",
+      "ticks": 116,
+      "contact": 82,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_24_far_enemy",
+      "item": "雷电",
+      "ticks": 116,
+      "contact": 82,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_24_far_enemy_vs_heavy",
+      "item": "雷电",
+      "ticks": 116,
+      "contact": 82,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_25",
+      "item": "诸神黄昏",
+      "ticks": 419,
+      "contact": 385,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_25_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 386,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_25_far_ally",
+      "item": "诸神黄昏",
+      "ticks": 424,
+      "contact": 390,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_25_far_ally_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 426,
+      "contact": 392,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_25_far_enemy",
+      "item": "诸神黄昏",
+      "ticks": 424,
+      "contact": 390,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_25_far_enemy_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 386,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_26",
+      "item": "圣光",
+      "ticks": 253,
+      "contact": 219,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_26_vs_heavy",
+      "item": "圣光",
+      "ticks": 261,
+      "contact": 227,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_26_far_ally",
+      "item": "圣光",
+      "ticks": 281,
+      "contact": 247,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_26_far_ally_vs_heavy",
+      "item": "圣光",
+      "ticks": 289,
+      "contact": 255,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_26_far_enemy",
+      "item": "圣光",
+      "ticks": 281,
+      "contact": 247,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_26_far_enemy_vs_heavy",
+      "item": "圣光",
+      "ticks": 261,
+      "contact": 227,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_27",
+      "item": "风刃",
+      "ticks": 121,
+      "contact": 87,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_27_vs_heavy",
+      "item": "风刃",
+      "ticks": 122,
+      "contact": 88,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_27_far_ally",
+      "item": "风刃",
+      "ticks": 125,
+      "contact": 91,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_27_far_ally_vs_heavy",
+      "item": "风刃",
+      "ticks": 126,
+      "contact": 92,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_27_far_enemy",
+      "item": "风刃",
+      "ticks": 125,
+      "contact": 91,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_27_far_enemy_vs_heavy",
+      "item": "风刃",
+      "ticks": 122,
+      "contact": 88,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_28",
+      "item": "箭雨",
+      "ticks": 341,
+      "contact": 307,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_28_vs_heavy",
+      "item": "箭雨",
+      "ticks": 346,
+      "contact": 312,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_28_far_ally",
+      "item": "箭雨",
+      "ticks": 366,
+      "contact": 332,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_28_far_ally_vs_heavy",
+      "item": "箭雨",
+      "ticks": 371,
+      "contact": 337,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_28_far_enemy",
+      "item": "箭雨",
+      "ticks": 366,
+      "contact": 332,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_28_far_enemy_vs_heavy",
+      "item": "箭雨",
+      "ticks": 346,
+      "contact": 312,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_29",
+      "item": "光环",
+      "ticks": 221,
+      "contact": 187,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_29_vs_heavy",
+      "item": "光环",
+      "ticks": 221,
+      "contact": 187,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_29_far_ally",
+      "item": "光环",
+      "ticks": 221,
+      "contact": 187,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_29_far_ally_vs_heavy",
+      "item": "光环",
+      "ticks": 221,
+      "contact": 187,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_29_far_enemy",
+      "item": "光环",
+      "ticks": 221,
+      "contact": 187,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_29_far_enemy_vs_heavy",
+      "item": "光环",
+      "ticks": 221,
+      "contact": 187,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_31",
+      "item": "鬼火",
+      "ticks": 145,
+      "contact": 111,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_31_vs_heavy",
+      "item": "鬼火",
+      "ticks": 145,
+      "contact": 111,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_31_far_ally",
+      "item": "鬼火",
+      "ticks": 129,
+      "contact": 95,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_31_far_ally_vs_heavy",
+      "item": "鬼火",
+      "ticks": 129,
+      "contact": 95,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_31_far_enemy",
+      "item": "鬼火",
+      "ticks": 145,
+      "contact": 111,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_31_far_enemy_vs_heavy",
+      "item": "鬼火",
+      "ticks": 145,
+      "contact": 111,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_32",
+      "item": "史莱姆",
+      "ticks": 348,
+      "contact": 314,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_32_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 348,
+      "contact": 314,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_32_far_ally",
+      "item": "史莱姆",
+      "ticks": 348,
+      "contact": 314,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_32_far_ally_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 348,
+      "contact": 314,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_32_far_enemy",
+      "item": "史莱姆",
+      "ticks": 348,
+      "contact": 314,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_32_far_enemy_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 348,
+      "contact": 314,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_40",
+      "item": "恢复",
+      "ticks": 145,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_40_vs_heavy",
+      "item": "恢复",
+      "ticks": 145,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_40_far_ally",
+      "item": "恢复",
+      "ticks": 145,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_40_far_ally_vs_heavy",
+      "item": "恢复",
+      "ticks": 145,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_40_far_enemy",
+      "item": "恢复",
+      "ticks": 145,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_40_far_enemy_vs_heavy",
+      "item": "恢复",
+      "ticks": 145,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_41",
+      "item": "远程恢复",
+      "ticks": 158,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_41_vs_heavy",
+      "item": "远程恢复",
+      "ticks": 158,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_41_far_ally",
+      "item": "远程恢复",
+      "ticks": 158,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_41_far_ally_vs_heavy",
+      "item": "远程恢复",
+      "ticks": 158,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_41_far_enemy",
+      "item": "远程恢复",
+      "ticks": 158,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_41_far_enemy_vs_heavy",
+      "item": "远程恢复",
+      "ticks": 158,
+      "contact": 86,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_42",
+      "item": "吸血",
+      "ticks": 215,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_42_vs_heavy",
+      "item": "吸血",
+      "ticks": 215,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_42_far_ally",
+      "item": "吸血",
+      "ticks": 215,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_42_far_ally_vs_heavy",
+      "item": "吸血",
+      "ticks": 215,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_42_far_enemy",
+      "item": "吸血",
+      "ticks": 215,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_42_far_enemy_vs_heavy",
+      "item": "吸血",
+      "ticks": 215,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_43",
+      "item": "传送",
+      "ticks": 219,
+      "contact": 160,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_43_vs_heavy",
+      "item": "传送",
+      "ticks": 219,
+      "contact": 160,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_43_far_ally",
+      "item": "传送",
+      "ticks": 219,
+      "contact": 160,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_43_far_ally_vs_heavy",
+      "item": "传送",
+      "ticks": 219,
+      "contact": 160,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_43_far_enemy",
+      "item": "传送",
+      "ticks": 219,
+      "contact": 160,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_43_far_enemy_vs_heavy",
+      "item": "传送",
+      "ticks": 219,
+      "contact": 160,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_44",
+      "item": "全体恢复",
+      "ticks": 233,
+      "contact": 173,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_44_vs_heavy",
+      "item": "全体恢复",
+      "ticks": 233,
+      "contact": 173,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_44_far_ally",
+      "item": "全体恢复",
+      "ticks": 233,
+      "contact": 173,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_44_far_ally_vs_heavy",
+      "item": "全体恢复",
+      "ticks": 233,
+      "contact": 173,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_44_far_enemy",
+      "item": "全体恢复",
+      "ticks": 233,
+      "contact": 173,
+      "changed": false
+    },
+    {
+      "key": "17_ally",
+      "program": "reviewed/professions-class-17-ally-battle/class_17_ally_item_44_far_enemy_vs_heavy",
+      "item": "全体恢复",
+      "ticks": 233,
+      "contact": 173,
+      "changed": false
+    },
+    {
+      "key": "17_enemy",
+      "program": "reviewed/professions-class-17-enemy-battle/original_class_17_enemy_normal",
+      "item": "original_class_17_enemy_normal",
+      "ticks": 194,
+      "contact": 100,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_40",
+      "item": "恢复",
+      "ticks": 143,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_40_vs_heavy",
+      "item": "恢复",
+      "ticks": 143,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_40_far_ally",
+      "item": "恢复",
+      "ticks": 143,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_40_far_ally_vs_heavy",
+      "item": "恢复",
+      "ticks": 143,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_40_far_enemy",
+      "item": "恢复",
+      "ticks": 143,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_40_far_enemy_vs_heavy",
+      "item": "恢复",
+      "ticks": 143,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_41",
+      "item": "远程恢复",
+      "ticks": 144,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_41_vs_heavy",
+      "item": "远程恢复",
+      "ticks": 144,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_41_far_ally",
+      "item": "远程恢复",
+      "ticks": 144,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_41_far_ally_vs_heavy",
+      "item": "远程恢复",
+      "ticks": 144,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_41_far_enemy",
+      "item": "远程恢复",
+      "ticks": 144,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_41_far_enemy_vs_heavy",
+      "item": "远程恢复",
+      "ticks": 144,
+      "contact": 72,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_42",
+      "item": "吸血",
+      "ticks": 162,
+      "contact": 104,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_42_vs_heavy",
+      "item": "吸血",
+      "ticks": 162,
+      "contact": 104,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_42_far_ally",
+      "item": "吸血",
+      "ticks": 162,
+      "contact": 104,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_42_far_ally_vs_heavy",
+      "item": "吸血",
+      "ticks": 162,
+      "contact": 104,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_42_far_enemy",
+      "item": "吸血",
+      "ticks": 162,
+      "contact": 104,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_42_far_enemy_vs_heavy",
+      "item": "吸血",
+      "ticks": 162,
+      "contact": 104,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_43",
+      "item": "传送",
+      "ticks": 216,
+      "contact": 145,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_43_vs_heavy",
+      "item": "传送",
+      "ticks": 216,
+      "contact": 145,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_43_far_ally",
+      "item": "传送",
+      "ticks": 216,
+      "contact": 145,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_43_far_ally_vs_heavy",
+      "item": "传送",
+      "ticks": 216,
+      "contact": 145,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_43_far_enemy",
+      "item": "传送",
+      "ticks": 216,
+      "contact": 145,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_43_far_enemy_vs_heavy",
+      "item": "传送",
+      "ticks": 216,
+      "contact": 145,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_44",
+      "item": "全体恢复",
+      "ticks": 229,
+      "contact": 158,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_44_vs_heavy",
+      "item": "全体恢复",
+      "ticks": 229,
+      "contact": 158,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_44_far_ally",
+      "item": "全体恢复",
+      "ticks": 229,
+      "contact": 158,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_44_far_ally_vs_heavy",
+      "item": "全体恢复",
+      "ticks": 229,
+      "contact": 158,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_44_far_enemy",
+      "item": "全体恢复",
+      "ticks": 229,
+      "contact": 158,
+      "changed": true
+    },
+    {
+      "key": "18_ally",
+      "program": "reviewed/professions-class-18-ally-battle/class_18_ally_item_44_far_enemy_vs_heavy",
+      "item": "全体恢复",
+      "ticks": 229,
+      "contact": 158,
+      "changed": true
+    },
+    {
+      "key": "18_enemy",
+      "program": "reviewed/professions-class-18-enemy-battle/original_class_18_enemy_normal",
+      "item": "original_class_18_enemy_normal",
+      "ticks": 240,
+      "contact": 83,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_23",
+      "item": "火球",
+      "ticks": 248,
+      "contact": 155,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_23_vs_heavy",
+      "item": "火球",
+      "ticks": 250,
+      "contact": 157,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_23_far_ally",
+      "item": "火球",
+      "ticks": 253,
+      "contact": 160,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_23_far_ally_vs_heavy",
+      "item": "火球",
+      "ticks": 254,
+      "contact": 161,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_23_far_enemy",
+      "item": "火球",
+      "ticks": 253,
+      "contact": 160,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_23_far_enemy_vs_heavy",
+      "item": "火球",
+      "ticks": 250,
+      "contact": 157,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_24",
+      "item": "雷电",
+      "ticks": 238,
+      "contact": 145,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_24_vs_heavy",
+      "item": "雷电",
+      "ticks": 238,
+      "contact": 145,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_24_far_ally",
+      "item": "雷电",
+      "ticks": 238,
+      "contact": 145,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_24_far_ally_vs_heavy",
+      "item": "雷电",
+      "ticks": 238,
+      "contact": 145,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_24_far_enemy",
+      "item": "雷电",
+      "ticks": 238,
+      "contact": 145,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_24_far_enemy_vs_heavy",
+      "item": "雷电",
+      "ticks": 238,
+      "contact": 145,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_25",
+      "item": "诸神黄昏",
+      "ticks": 543,
+      "contact": 450,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_25_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 544,
+      "contact": 451,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_25_far_ally",
+      "item": "诸神黄昏",
+      "ticks": 548,
+      "contact": 455,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_25_far_ally_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 550,
+      "contact": 457,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_25_far_enemy",
+      "item": "诸神黄昏",
+      "ticks": 548,
+      "contact": 455,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_25_far_enemy_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 544,
+      "contact": 451,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_26",
+      "item": "圣光",
+      "ticks": 377,
+      "contact": 284,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_26_vs_heavy",
+      "item": "圣光",
+      "ticks": 385,
+      "contact": 292,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_26_far_ally",
+      "item": "圣光",
+      "ticks": 405,
+      "contact": 312,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_26_far_ally_vs_heavy",
+      "item": "圣光",
+      "ticks": 413,
+      "contact": 320,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_26_far_enemy",
+      "item": "圣光",
+      "ticks": 405,
+      "contact": 312,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_26_far_enemy_vs_heavy",
+      "item": "圣光",
+      "ticks": 385,
+      "contact": 292,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_27",
+      "item": "风刃",
+      "ticks": 245,
+      "contact": 152,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_27_vs_heavy",
+      "item": "风刃",
+      "ticks": 246,
+      "contact": 153,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_27_far_ally",
+      "item": "风刃",
+      "ticks": 249,
+      "contact": 156,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_27_far_ally_vs_heavy",
+      "item": "风刃",
+      "ticks": 250,
+      "contact": 157,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_27_far_enemy",
+      "item": "风刃",
+      "ticks": 249,
+      "contact": 156,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_27_far_enemy_vs_heavy",
+      "item": "风刃",
+      "ticks": 246,
+      "contact": 153,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_28",
+      "item": "箭雨",
+      "ticks": 462,
+      "contact": 369,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_28_vs_heavy",
+      "item": "箭雨",
+      "ticks": 467,
+      "contact": 374,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_28_far_ally",
+      "item": "箭雨",
+      "ticks": 487,
+      "contact": 394,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_28_far_ally_vs_heavy",
+      "item": "箭雨",
+      "ticks": 492,
+      "contact": 399,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_28_far_enemy",
+      "item": "箭雨",
+      "ticks": 487,
+      "contact": 394,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_28_far_enemy_vs_heavy",
+      "item": "箭雨",
+      "ticks": 467,
+      "contact": 374,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_29",
+      "item": "光环",
+      "ticks": 345,
+      "contact": 252,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_29_vs_heavy",
+      "item": "光环",
+      "ticks": 345,
+      "contact": 252,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_29_far_ally",
+      "item": "光环",
+      "ticks": 345,
+      "contact": 252,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_29_far_ally_vs_heavy",
+      "item": "光环",
+      "ticks": 345,
+      "contact": 252,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_29_far_enemy",
+      "item": "光环",
+      "ticks": 345,
+      "contact": 252,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_29_far_enemy_vs_heavy",
+      "item": "光环",
+      "ticks": 345,
+      "contact": 252,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_31",
+      "item": "鬼火",
+      "ticks": 266,
+      "contact": 173,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_31_vs_heavy",
+      "item": "鬼火",
+      "ticks": 266,
+      "contact": 173,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_31_far_ally",
+      "item": "鬼火",
+      "ticks": 250,
+      "contact": 157,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_31_far_ally_vs_heavy",
+      "item": "鬼火",
+      "ticks": 250,
+      "contact": 157,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_31_far_enemy",
+      "item": "鬼火",
+      "ticks": 266,
+      "contact": 173,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_31_far_enemy_vs_heavy",
+      "item": "鬼火",
+      "ticks": 266,
+      "contact": 173,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_32",
+      "item": "史莱姆",
+      "ticks": 463,
+      "contact": 370,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_32_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 463,
+      "contact": 370,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_32_far_ally",
+      "item": "史莱姆",
+      "ticks": 463,
+      "contact": 370,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_32_far_ally_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 463,
+      "contact": 370,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_32_far_enemy",
+      "item": "史莱姆",
+      "ticks": 463,
+      "contact": 370,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_32_far_enemy_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 463,
+      "contact": 370,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_40",
+      "item": "恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_40_vs_heavy",
+      "item": "恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_40_far_ally",
+      "item": "恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_40_far_ally_vs_heavy",
+      "item": "恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_40_far_enemy",
+      "item": "恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_40_far_enemy_vs_heavy",
+      "item": "恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_41",
+      "item": "远程恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_41_vs_heavy",
+      "item": "远程恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_41_far_ally",
+      "item": "远程恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_41_far_ally_vs_heavy",
+      "item": "远程恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_41_far_enemy",
+      "item": "远程恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_41_far_enemy_vs_heavy",
+      "item": "远程恢复",
+      "ticks": 211,
+      "contact": 136,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_42",
+      "item": "吸血",
+      "ticks": 231,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_42_vs_heavy",
+      "item": "吸血",
+      "ticks": 231,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_42_far_ally",
+      "item": "吸血",
+      "ticks": 231,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_42_far_ally_vs_heavy",
+      "item": "吸血",
+      "ticks": 231,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_42_far_enemy",
+      "item": "吸血",
+      "ticks": 231,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_42_far_enemy_vs_heavy",
+      "item": "吸血",
+      "ticks": 231,
+      "contact": 104,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_43",
+      "item": "传送",
+      "ticks": 284,
+      "contact": 209,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_43_vs_heavy",
+      "item": "传送",
+      "ticks": 284,
+      "contact": 209,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_43_far_ally",
+      "item": "传送",
+      "ticks": 284,
+      "contact": 209,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_43_far_ally_vs_heavy",
+      "item": "传送",
+      "ticks": 284,
+      "contact": 209,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_43_far_enemy",
+      "item": "传送",
+      "ticks": 284,
+      "contact": 209,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_43_far_enemy_vs_heavy",
+      "item": "传送",
+      "ticks": 284,
+      "contact": 209,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_44",
+      "item": "全体恢复",
+      "ticks": 297,
+      "contact": 222,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_44_vs_heavy",
+      "item": "全体恢复",
+      "ticks": 297,
+      "contact": 222,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_44_far_ally",
+      "item": "全体恢复",
+      "ticks": 297,
+      "contact": 222,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_44_far_ally_vs_heavy",
+      "item": "全体恢复",
+      "ticks": 297,
+      "contact": 222,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_44_far_enemy",
+      "item": "全体恢复",
+      "ticks": 297,
+      "contact": 222,
+      "changed": false
+    },
+    {
+      "key": "19_ally",
+      "program": "reviewed/professions-class-19-ally-battle/class_19_ally_item_44_far_enemy_vs_heavy",
+      "item": "全体恢复",
+      "ticks": 297,
+      "contact": 222,
+      "changed": false
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_23",
+      "item": "火球",
+      "ticks": 135,
+      "contact": 91,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_23_vs_heavy",
+      "item": "火球",
+      "ticks": 136,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_23_far_ally",
+      "item": "火球",
+      "ticks": 140,
+      "contact": 96,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_23_far_ally_vs_heavy",
+      "item": "火球",
+      "ticks": 136,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_23_far_enemy",
+      "item": "火球",
+      "ticks": 140,
+      "contact": 96,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_23_far_enemy_vs_heavy",
+      "item": "火球",
+      "ticks": 141,
+      "contact": 97,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_24",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_24_vs_heavy",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_24_far_ally",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_24_far_ally_vs_heavy",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_24_far_enemy",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_24_far_enemy_vs_heavy",
+      "item": "雷电",
+      "ticks": 118,
+      "contact": 74,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_25",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_25_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_25_far_ally",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_25_far_ally_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 420,
+      "contact": 376,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_25_far_enemy",
+      "item": "诸神黄昏",
+      "ticks": 438,
+      "contact": 394,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_25_far_enemy_vs_heavy",
+      "item": "诸神黄昏",
+      "ticks": 438,
+      "contact": 394,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_26",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_26_vs_heavy",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_26_far_ally",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_26_far_ally_vs_heavy",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_26_far_enemy",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_26_far_enemy_vs_heavy",
+      "item": "圣光",
+      "ticks": 158,
+      "contact": 114,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_27",
+      "item": "风刃",
+      "ticks": 132,
+      "contact": 88,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_27_vs_heavy",
+      "item": "风刃",
+      "ticks": 133,
+      "contact": 89,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_27_far_ally",
+      "item": "风刃",
+      "ticks": 136,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_27_far_ally_vs_heavy",
+      "item": "风刃",
+      "ticks": 133,
+      "contact": 89,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_27_far_enemy",
+      "item": "风刃",
+      "ticks": 136,
+      "contact": 92,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_27_far_enemy_vs_heavy",
+      "item": "风刃",
+      "ticks": 137,
+      "contact": 93,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_28",
+      "item": "箭雨",
+      "ticks": 342,
+      "contact": 298,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_28_vs_heavy",
+      "item": "箭雨",
+      "ticks": 330,
+      "contact": 286,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_28_far_ally",
+      "item": "箭雨",
+      "ticks": 312,
+      "contact": 268,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_28_far_ally_vs_heavy",
+      "item": "箭雨",
+      "ticks": 330,
+      "contact": 286,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_28_far_enemy",
+      "item": "箭雨",
+      "ticks": 342,
+      "contact": 298,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_28_far_enemy_vs_heavy",
+      "item": "箭雨",
+      "ticks": 330,
+      "contact": 286,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_29",
+      "item": "光环",
+      "ticks": 232,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_29_vs_heavy",
+      "item": "光环",
+      "ticks": 232,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_29_far_ally",
+      "item": "光环",
+      "ticks": 232,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_29_far_ally_vs_heavy",
+      "item": "光环",
+      "ticks": 232,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_29_far_enemy",
+      "item": "光环",
+      "ticks": 232,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_29_far_enemy_vs_heavy",
+      "item": "光环",
+      "ticks": 232,
+      "contact": 188,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_31",
+      "item": "鬼火",
+      "ticks": 163,
+      "contact": 119,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_31_vs_heavy",
+      "item": "鬼火",
+      "ticks": 167,
+      "contact": 123,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_31_far_ally",
+      "item": "鬼火",
+      "ticks": 179,
+      "contact": 135,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_31_far_ally_vs_heavy",
+      "item": "鬼火",
+      "ticks": 167,
+      "contact": 123,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_31_far_enemy",
+      "item": "鬼火",
+      "ticks": 179,
+      "contact": 135,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_31_far_enemy_vs_heavy",
+      "item": "鬼火",
+      "ticks": 183,
+      "contact": 139,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_32",
+      "item": "史莱姆",
+      "ticks": 392,
+      "contact": 348,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_32_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 397,
+      "contact": 353,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_32_far_ally",
+      "item": "史莱姆",
+      "ticks": 413,
+      "contact": 369,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_32_far_ally_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 397,
+      "contact": 353,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_32_far_enemy",
+      "item": "史莱姆",
+      "ticks": 413,
+      "contact": 369,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_32_far_enemy_vs_heavy",
+      "item": "史莱姆",
+      "ticks": 418,
+      "contact": 374,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_33",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_33_vs_heavy",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_33_far_ally",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_33_far_ally_vs_heavy",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_33_far_enemy",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_33_far_enemy_vs_heavy",
+      "item": "死亡",
+      "ticks": 275,
+      "contact": 231,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_34",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_34_vs_heavy",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_34_far_ally",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_34_far_ally_vs_heavy",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_34_far_enemy",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "19_enemy",
+      "program": "reviewed/professions-class-19-enemy-battle/class_19_enemy_item_34_far_enemy_vs_heavy",
+      "item": "美杜莎",
+      "ticks": 519,
+      "contact": 475,
+      "changed": true
+    },
+    {
+      "key": "3_enemy",
+      "program": "reviewed/professions-class-3-enemy-battle/stone-claw",
+      "item": "stone-claw",
+      "ticks": 46,
+      "contact": 26,
+      "changed": false
+    },
+    {
+      "key": "3_enemy",
+      "program": "reviewed/professions-class-3-enemy-battle/stone-spit",
+      "item": "stone-spit",
+      "ticks": 54,
+      "contact": 34,
+      "changed": false
+    },
+    {
+      "key": "3_enemy",
+      "program": "reviewed/professions-class-3-enemy-battle/stone-spit-far",
+      "item": "stone-spit-far",
+      "ticks": 54,
+      "contact": 34,
+      "changed": false
+    },
+    {
+      "key": "5_enemy",
+      "program": "reviewed/professions-class-5-enemy-battle/original_class_5_enemy_normal",
+      "item": "original_class_5_enemy_normal",
+      "ticks": 507,
+      "contact": 243,
+      "changed": false
+    },
+    {
+      "key": "5_enemy",
+      "program": "reviewed/professions-class-5-enemy-battle/innate-bone-bite",
+      "item": "innate-bone-bite",
+      "ticks": 58,
+      "contact": 38,
+      "changed": true
+    },
+    {
+      "key": "5_enemy",
+      "program": "reviewed/professions-class-5-enemy-battle/innate-eroding-breath",
+      "item": "innate-eroding-breath",
+      "ticks": 54,
+      "contact": 34,
+      "changed": true
+    },
+    {
+      "key": "11_enemy",
+      "program": "reviewed/professions-class-11-enemy-battle/original_class_11_enemy_normal",
+      "item": "original_class_11_enemy_normal",
+      "ticks": 472,
+      "contact": 274,
+      "changed": false
+    },
+    {
+      "key": "21_enemy",
+      "program": "reviewed/professions-class-21-enemy-battle/sun-crown",
+      "item": "sun-crown",
+      "ticks": 54,
+      "contact": 34,
+      "changed": false
+    },
+    {
+      "key": "21_enemy",
+      "program": "reviewed/professions-class-21-enemy-battle/sun-crown-far",
+      "item": "sun-crown-far",
+      "ticks": 54,
+      "contact": 34,
+      "changed": false
+    },
+    {
+      "key": "21_enemy",
+      "program": "reviewed/professions-class-21-enemy-battle/wing-beak",
+      "item": "wing-beak",
+      "ticks": 54,
+      "contact": 34,
+      "changed": false
+    }
+  ]
+}

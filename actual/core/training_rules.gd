@@ -99,11 +99,14 @@ static func _stage(g, region: Dictionary, variant: int) -> Dictionary:
 		for cell in near:
 			if occupied.has(cell):continue
 			var score = absi(int(field[cell]) - 7) * 100 + cell.y * 2 + cell.x
+			# Favor open ground so a tree canopy cannot hide the exercise flag.
+			var tile = stage.map.tiles[cell.y * int(stage.map.width) + cell.x]
+			if int(stage.terrain.tile_categories.get(str(int(tile)),0)) == 1:score += 200
 			if score < best_score:best_score = score;target = cell
 	stage.training_target = [target.x, target.y]
 	stage.exit = stage.training_target.duplicate()
 	stage.targets = [stage.training_target.duplicate()]
-	stage.objects = [{"id":"training_goal", "kind":"occupy", "label":"演习据点", "sprite":"white_flag", "position":stage.training_target.duplicate(), "adjacent":false, "optional":true}]
+	stage.objects = [{"id":"training_goal", "kind":"occupy", "marker_only":true, "label":"演习据点", "sprite":"white_flag", "position":stage.training_target.duplicate(), "adjacent":false, "optional":true}]
 	var candidates = []
 	for cell in near:
 		if occupied.has(cell):continue

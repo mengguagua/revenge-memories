@@ -1,6 +1,12 @@
 extends RefCounted
 ## Current renderer uses scene-authored world-space props. The old rectangle
 ## helper below remains only for the archived 0.1.2 geometry checks.
+static func continues_bank(stage: Dictionary, cell: Vector2i) -> bool:
+	if not stage.has("bank_tiles"):return false
+	var edge_x=clampi(cell.x,0,int(stage.map.width)-1)
+	var edge_y=clampi(cell.y,0,int(stage.map.height)-1)
+	return stage.logic_grid[edge_y][edge_x]=="^"
+
 static func visible_props(props: Array,sprites: Dictionary,origin: Vector2,visible: Rect2) -> Array:
 	var out: Array=[]
 	for p in props:

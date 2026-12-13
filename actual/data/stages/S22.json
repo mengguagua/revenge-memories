@@ -703,8 +703,8 @@
     "^^^^.....p...ppppppppp^~~~~~",
     "^^^......p.^.pp.....pp^~~~~~",
     "^^.......p...pp.###.pp~~~~~~",
-    "^^.......p...pp^#.#ppp~~~~~~",
-    "^^....pppppppppp#.#ppp~~~~~~",
+    "^^.......p...pp^#..ppp~~~~~~",
+    "^^....pppppppppp#..ppp~~~~~~",
     "^^....pppppppppp###ppp^~~~~~",
     "^^^...pp.....^^^^^^^^^^^~~~~",
     "^^^...pp.....^^^^^^^^^^^^^^~",
@@ -2920,7 +2920,8 @@
       "walk_through_cells": [],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "北侧避潮洞室，作为地标"
+      "purpose": "北侧避潮洞室，作为地标",
+      "terrain_label": "避潮岩洞"
     },
     {
       "name": "ancient_arch",
@@ -3002,7 +3003,8 @@
       ],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "遗迹厅旧拱门，中部两格贯通"
+      "purpose": "遗迹厅旧拱门，中部两格贯通",
+      "terrain_label": "遗迹拱门"
     },
     {
       "name": "crates",
@@ -3023,7 +3025,8 @@
       "walk_through_cells": [],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "遗物台旁行李"
+      "purpose": "遗物台旁行李",
+      "terrain_label": "货箱"
     },
     {
       "name": "brazier",
@@ -3044,7 +3047,8 @@
       "walk_through_cells": [],
       "logic": "#",
       "runtime_prop": true,
-      "purpose": "北厅辨识火盆"
+      "purpose": "北厅辨识火盆",
+      "terrain_label": "火盆"
     }
   ],
   "natural_props": [],
@@ -5511,6 +5515,20 @@
         376,
         48
       ]
+    },
+    {
+      "path": "res://assets/battle_tiles/modules/stairs_up.png",
+      "position": [
+        0,
+        96
+      ]
+    },
+    {
+      "path": "res://assets/battle_tiles/modules/brazier.png",
+      "position": [
+        256,
+        288
+      ]
     }
   ],
   "tactical_notes": [
@@ -5528,8 +5546,8 @@
     "^^^^^^^^^^^^^^^^^....ppppp^^",
     "^^^^^^^^^^^^^^^^^......ppp^^",
     "^^^^^^~^^^^^^^^^^......pp..^",
-    "^^^~~~~~^^^^^^^pp.p....pp..^",
-    "^^^~~~~~~^^^^^^p.......pp.^^",
+    "ppp~~~~~^^^^^^^pp.p....pp..^",
+    "ppp~~~~~~^^^^^^p.......pp.^^",
     "^^^~~~~~~^^^^.^p..pp.pppp.^^",
     "^^^~~~~~~ppppppp.^ppppppp^^^",
     "^^^~~~~~~p.p.p....pp.....^^^",
@@ -6191,5 +6209,8 @@
     "minion": "S22_e5",
     "spell_name": "岩翼召唤"
   },
-  "open_shelter_route": true
+  "open_shelter_route": true,
+  "terrain_labels": {
+    "16,18": "藏身室火盆"
+  }
 }
