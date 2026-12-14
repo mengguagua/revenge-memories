@@ -3,11 +3,11 @@ const $=id=>document.getElementById(id);
 const {profiles,tracks,summary,gallery}=window.motionReview;
 const fps=60.0988, heroKeys=['21_ally','eileen','23_ally','eileen_promoted'];
 const nav=[
- ['弓手去帽','12_enemy','battle',21],['女法师长发','16_ally','battle',80],
- ['兜帽与肩部','19_enemy','battle',50],['骸卫蓄力','17_enemy','battle',82],
+ ['弓弦与短发','12_enemy','battle',20],['雷电持杖','15_enemy','battle',80,6],
+ ['兜帽与肩部','19_enemy','battle',50],['俯冲轮廓','5_ally','battle',80],
  ['骑士朝向','4_ally','battle',194],['大骑士回位','7_ally','battle',346],
- ['弓骑收势','20_ally','battle',223],['骸翼兽收翼','5_enemy','battle',2],
- ['天马投影','3_ally','map',32,0],['背面盾牌','9_ally','map',32,3],
+ ['弓骑离弦','20_ally','battle',176],['骸翼兽收翼','5_enemy','battle',2],
+ ['天马投影','3_ally','map',32,0],['地图杖身','18_ally','map',32,3],
  ['收步弓梢','13_ally','map',32,0],['裂目兽漂浮','18_enemy','map',32,4]
 ];
 const pick={'12_enemy':[0,20,38]};
@@ -23,7 +23,7 @@ const cache=new Map();
 function loadImage(src){
  if(!cache.has(src)){
   const img=new Image();
-  cache.set(src,new Promise((resolve,reject)=>{img.onload=()=>resolve(img);img.onerror=()=>{cache.delete(src);reject(Error(src))};img.src=src}));
+  cache.set(src,new Promise((resolve,reject)=>{img.onload=()=>resolve(img);img.onerror=()=>{cache.delete(src);reject(Error(src))};img.src=src.endsWith('/infantry/12_enemy.png')?src+'?v=20261214':src}));
   if(cache.size>6) cache.delete(cache.keys().next().value);
  }
  return cache.get(src);
@@ -370,4 +370,4 @@ document.addEventListener('keydown',e=>{
  const id={Space:'play',ArrowLeft:'prev',ArrowRight:'next'}[e.code];if(id){e.preventDefault();$(id).click()}
 });
 window.addEventListener('resize',paint);document.addEventListener('visibilitychange',()=>last=0);
-choose('12_enemy','battle',21,0,'弓手去帽');requestAnimationFrame(tick);
+choose('12_enemy','battle',20,0,'弓弦与短发');requestAnimationFrame(tick);

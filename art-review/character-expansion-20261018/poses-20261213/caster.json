@@ -2,10 +2,7 @@
   "replacements": {
     "res://assets/character-palette-20261212/15_ally-battle.png": "res://assets/character-poses-20261213/caster/15_ally.png",
     "res://assets/character-palette-20261212/15_enemy-battle.png": "res://assets/character-poses-20261213/caster/15_enemy.png",
-    "res://assets/character-art-sync-20261024/professions-class-19-enemy-battle.png": "res://assets/character-poses-20261213/caster/19_enemy.png",
-    "res://assets/character-art-sync-20261024/professions-class-16-ally-battle.png": "res://assets/character-poses-20261213/caster/16_ally.png",
-    "res://assets/character-art-sync-20261024/professions-class-16-enemy-battle.png": "res://assets/character-poses-20261213/caster/16_enemy.png",
-    "res://assets/character-art-sync-20261024/professions-class-17-enemy-battle.png": "res://assets/character-poses-20261213/caster/17_enemy.png"
+    "res://assets/character-art-sync-20261024/professions-class-19-enemy-battle.png": "res://assets/character-poses-20261213/caster/19_enemy.png"
   },
   "tracks": {
     "reviewed/professions-class-15-ally-battle/class_15_ally_item_24": [
@@ -128,16 +125,6 @@
         0
       ]
     ],
-    "reviewed/professions-class-17-enemy-battle/original_class_17_enemy_normal": [
-      [
-        91,
-        96,
-        6,
-        null,
-        0,
-        0
-      ]
-    ],
     "reviewed/professions-class-5-enemy-battle/innate-bone-bite": [
       [
         0,
@@ -210,9 +197,6 @@
   "notes": {
     "15_ally": "释放雷电时，转身后仍握住原来举起的法杖。其余法术沿用原动作。",
     "15_enemy": "释放雷电时，推掌的手仍握住法杖。其余法术沿用原动作。",
-    "16_ally": "推掌时长发继续向后飘，露出施法的手臂。",
-    "16_enemy": "推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。",
-    "17_enemy": "修正蓄力时突然换手的问题，沿用原有抬刀姿势衔接到高位，落刀仍与刀光同步。",
     "19_enemy": "保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。",
     "5_enemy": "沿用原来的收翼姿势，把张翼和张颚分开，结束时合翼回到待机。"
   },
@@ -268,39 +252,12 @@
         4
       ],
       "purpose": "保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。"
-    },
-    {
-      "key": "16_ally",
-      "width": 960,
-      "height": 256,
-      "bytes": 3007,
-      "slots": [
-        2
-      ],
-      "purpose": "推掌时长发继续向后飘，露出施法的手臂。"
-    },
-    {
-      "key": "16_enemy",
-      "width": 960,
-      "height": 256,
-      "bytes": 5606,
-      "slots": [
-        2
-      ],
-      "purpose": "推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。"
-    },
-    {
-      "key": "17_enemy",
-      "width": 6144,
-      "height": 512,
-      "bytes": 20765,
-      "slots": [
-        5
-      ],
-      "purpose": "修正蓄力时突然换手的问题，沿用原有抬刀姿势衔接到高位，落刀仍与刀光同步。"
     }
   ],
   "reviewOnly": {
+    "17_enemy": "恢复普通攻击时向后蓄力的原姿势和抬手时机。",
+    "16_ally": "保留推掌时长发向前摆动的原姿势。",
+    "16_enemy": "保留推掌时长发向前摆动的原姿势。",
     "18_ally": "撤回抬落杖过渡，保留原来袖口的青色内衬、手形和腰带。",
     "11_enemy": "保留原来的挥爪、隐入地面与现身过程。",
     "17_ally": "检查施法手势、宽袖、衣摆与动作回位，保留现有姿势。",
@@ -1281,7 +1238,7 @@
       "item": "火球",
       "ticks": 118,
       "contact": 91,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1289,7 +1246,7 @@
       "item": "火球",
       "ticks": 120,
       "contact": 93,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1297,7 +1254,7 @@
       "item": "火球",
       "ticks": 123,
       "contact": 96,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1305,7 +1262,7 @@
       "item": "火球",
       "ticks": 124,
       "contact": 97,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1313,7 +1270,7 @@
       "item": "火球",
       "ticks": 123,
       "contact": 96,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1321,7 +1278,7 @@
       "item": "火球",
       "ticks": 120,
       "contact": 93,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1329,7 +1286,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1337,7 +1294,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1345,7 +1302,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1353,7 +1310,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1361,7 +1318,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1369,7 +1326,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1377,7 +1334,7 @@
       "item": "诸神黄昏",
       "ticks": 413,
       "contact": 386,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1385,7 +1342,7 @@
       "item": "诸神黄昏",
       "ticks": 414,
       "contact": 387,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1393,7 +1350,7 @@
       "item": "诸神黄昏",
       "ticks": 418,
       "contact": 391,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1401,7 +1358,7 @@
       "item": "诸神黄昏",
       "ticks": 420,
       "contact": 393,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1409,7 +1366,7 @@
       "item": "诸神黄昏",
       "ticks": 418,
       "contact": 391,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1417,7 +1374,7 @@
       "item": "诸神黄昏",
       "ticks": 414,
       "contact": 387,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1425,7 +1382,7 @@
       "item": "圣光",
       "ticks": 247,
       "contact": 220,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1433,7 +1390,7 @@
       "item": "圣光",
       "ticks": 255,
       "contact": 228,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1441,7 +1398,7 @@
       "item": "圣光",
       "ticks": 275,
       "contact": 248,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1449,7 +1406,7 @@
       "item": "圣光",
       "ticks": 283,
       "contact": 256,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1457,7 +1414,7 @@
       "item": "圣光",
       "ticks": 275,
       "contact": 248,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1465,7 +1422,7 @@
       "item": "圣光",
       "ticks": 255,
       "contact": 228,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1473,7 +1430,7 @@
       "item": "风刃",
       "ticks": 115,
       "contact": 88,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1481,7 +1438,7 @@
       "item": "风刃",
       "ticks": 116,
       "contact": 89,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1489,7 +1446,7 @@
       "item": "风刃",
       "ticks": 119,
       "contact": 92,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1497,7 +1454,7 @@
       "item": "风刃",
       "ticks": 120,
       "contact": 93,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1505,7 +1462,7 @@
       "item": "风刃",
       "ticks": 119,
       "contact": 92,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1513,7 +1470,7 @@
       "item": "风刃",
       "ticks": 116,
       "contact": 89,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1521,7 +1478,7 @@
       "item": "箭雨",
       "ticks": 326,
       "contact": 299,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1529,7 +1486,7 @@
       "item": "箭雨",
       "ticks": 331,
       "contact": 304,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1537,7 +1494,7 @@
       "item": "箭雨",
       "ticks": 351,
       "contact": 324,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1545,7 +1502,7 @@
       "item": "箭雨",
       "ticks": 356,
       "contact": 329,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1553,7 +1510,7 @@
       "item": "箭雨",
       "ticks": 351,
       "contact": 324,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1561,7 +1518,7 @@
       "item": "箭雨",
       "ticks": 331,
       "contact": 304,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1569,7 +1526,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1577,7 +1534,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1585,7 +1542,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1593,7 +1550,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1601,7 +1558,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1609,7 +1566,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1617,7 +1574,7 @@
       "item": "鬼火",
       "ticks": 130,
       "contact": 103,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1625,7 +1582,7 @@
       "item": "鬼火",
       "ticks": 130,
       "contact": 103,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1633,7 +1590,7 @@
       "item": "鬼火",
       "ticks": 114,
       "contact": 87,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1641,7 +1598,7 @@
       "item": "鬼火",
       "ticks": 114,
       "contact": 87,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1649,7 +1606,7 @@
       "item": "鬼火",
       "ticks": 130,
       "contact": 103,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1657,7 +1614,7 @@
       "item": "鬼火",
       "ticks": 130,
       "contact": 103,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1665,7 +1622,7 @@
       "item": "史莱姆",
       "ticks": 333,
       "contact": 306,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1673,7 +1630,7 @@
       "item": "史莱姆",
       "ticks": 333,
       "contact": 306,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1681,7 +1638,7 @@
       "item": "史莱姆",
       "ticks": 333,
       "contact": 306,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1689,7 +1646,7 @@
       "item": "史莱姆",
       "ticks": 333,
       "contact": 306,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1697,7 +1654,7 @@
       "item": "史莱姆",
       "ticks": 333,
       "contact": 306,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_ally",
@@ -1705,7 +1662,7 @@
       "item": "史莱姆",
       "ticks": 333,
       "contact": 306,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1713,7 +1670,7 @@
       "item": "火球",
       "ticks": 118,
       "contact": 91,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1721,7 +1678,7 @@
       "item": "火球",
       "ticks": 119,
       "contact": 92,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1729,7 +1686,7 @@
       "item": "火球",
       "ticks": 123,
       "contact": 96,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1737,7 +1694,7 @@
       "item": "火球",
       "ticks": 119,
       "contact": 92,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1745,7 +1702,7 @@
       "item": "火球",
       "ticks": 123,
       "contact": 96,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1753,7 +1710,7 @@
       "item": "火球",
       "ticks": 124,
       "contact": 97,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1761,7 +1718,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1769,7 +1726,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1777,7 +1734,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1785,7 +1742,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1793,7 +1750,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1801,7 +1758,7 @@
       "item": "雷电",
       "ticks": 101,
       "contact": 74,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1809,7 +1766,7 @@
       "item": "诸神黄昏",
       "ticks": 403,
       "contact": 376,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1817,7 +1774,7 @@
       "item": "诸神黄昏",
       "ticks": 403,
       "contact": 376,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1825,7 +1782,7 @@
       "item": "诸神黄昏",
       "ticks": 403,
       "contact": 376,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1833,7 +1790,7 @@
       "item": "诸神黄昏",
       "ticks": 403,
       "contact": 376,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1841,7 +1798,7 @@
       "item": "诸神黄昏",
       "ticks": 421,
       "contact": 394,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1849,7 +1806,7 @@
       "item": "诸神黄昏",
       "ticks": 421,
       "contact": 394,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1857,7 +1814,7 @@
       "item": "圣光",
       "ticks": 141,
       "contact": 114,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1865,7 +1822,7 @@
       "item": "圣光",
       "ticks": 141,
       "contact": 114,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1873,7 +1830,7 @@
       "item": "圣光",
       "ticks": 141,
       "contact": 114,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1881,7 +1838,7 @@
       "item": "圣光",
       "ticks": 141,
       "contact": 114,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1889,7 +1846,7 @@
       "item": "圣光",
       "ticks": 141,
       "contact": 114,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1897,7 +1854,7 @@
       "item": "圣光",
       "ticks": 141,
       "contact": 114,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1905,7 +1862,7 @@
       "item": "风刃",
       "ticks": 115,
       "contact": 88,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1913,7 +1870,7 @@
       "item": "风刃",
       "ticks": 116,
       "contact": 89,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1921,7 +1878,7 @@
       "item": "风刃",
       "ticks": 119,
       "contact": 92,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1929,7 +1886,7 @@
       "item": "风刃",
       "ticks": 116,
       "contact": 89,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1937,7 +1894,7 @@
       "item": "风刃",
       "ticks": 119,
       "contact": 92,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1945,7 +1902,7 @@
       "item": "风刃",
       "ticks": 120,
       "contact": 93,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1953,7 +1910,7 @@
       "item": "箭雨",
       "ticks": 325,
       "contact": 298,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1961,7 +1918,7 @@
       "item": "箭雨",
       "ticks": 313,
       "contact": 286,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1969,7 +1926,7 @@
       "item": "箭雨",
       "ticks": 295,
       "contact": 268,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1977,7 +1934,7 @@
       "item": "箭雨",
       "ticks": 313,
       "contact": 286,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1985,7 +1942,7 @@
       "item": "箭雨",
       "ticks": 325,
       "contact": 298,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -1993,7 +1950,7 @@
       "item": "箭雨",
       "ticks": 313,
       "contact": 286,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2001,7 +1958,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2009,7 +1966,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2017,7 +1974,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2025,7 +1982,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2033,7 +1990,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2041,7 +1998,7 @@
       "item": "光环",
       "ticks": 215,
       "contact": 188,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2049,7 +2006,7 @@
       "item": "鬼火",
       "ticks": 146,
       "contact": 119,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2057,7 +2014,7 @@
       "item": "鬼火",
       "ticks": 150,
       "contact": 123,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2065,7 +2022,7 @@
       "item": "鬼火",
       "ticks": 162,
       "contact": 135,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2073,7 +2030,7 @@
       "item": "鬼火",
       "ticks": 150,
       "contact": 123,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2081,7 +2038,7 @@
       "item": "鬼火",
       "ticks": 162,
       "contact": 135,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2089,7 +2046,7 @@
       "item": "鬼火",
       "ticks": 166,
       "contact": 139,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2097,7 +2054,7 @@
       "item": "史莱姆",
       "ticks": 375,
       "contact": 348,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2105,7 +2062,7 @@
       "item": "史莱姆",
       "ticks": 380,
       "contact": 353,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2113,7 +2070,7 @@
       "item": "史莱姆",
       "ticks": 396,
       "contact": 369,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2121,7 +2078,7 @@
       "item": "史莱姆",
       "ticks": 380,
       "contact": 353,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2129,7 +2086,7 @@
       "item": "史莱姆",
       "ticks": 396,
       "contact": 369,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2137,7 +2094,7 @@
       "item": "史莱姆",
       "ticks": 401,
       "contact": 374,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2145,7 +2102,7 @@
       "item": "死亡",
       "ticks": 258,
       "contact": 231,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2153,7 +2110,7 @@
       "item": "死亡",
       "ticks": 258,
       "contact": 231,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2161,7 +2118,7 @@
       "item": "死亡",
       "ticks": 258,
       "contact": 231,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2169,7 +2126,7 @@
       "item": "死亡",
       "ticks": 258,
       "contact": 231,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2177,7 +2134,7 @@
       "item": "死亡",
       "ticks": 258,
       "contact": 231,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2185,7 +2142,7 @@
       "item": "死亡",
       "ticks": 258,
       "contact": 231,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2193,7 +2150,7 @@
       "item": "美杜莎",
       "ticks": 502,
       "contact": 475,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2201,7 +2158,7 @@
       "item": "美杜莎",
       "ticks": 502,
       "contact": 475,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2209,7 +2166,7 @@
       "item": "美杜莎",
       "ticks": 502,
       "contact": 475,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2217,7 +2174,7 @@
       "item": "美杜莎",
       "ticks": 502,
       "contact": 475,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2225,7 +2182,7 @@
       "item": "美杜莎",
       "ticks": 502,
       "contact": 475,
-      "changed": true
+      "changed": false
     },
     {
       "key": "16_enemy",
@@ -2233,7 +2190,7 @@
       "item": "美杜莎",
       "ticks": 502,
       "contact": 475,
-      "changed": true
+      "changed": false
     },
     {
       "key": "17_ally",
@@ -2913,7 +2870,7 @@
       "item": "original_class_17_enemy_normal",
       "ticks": 194,
       "contact": 100,
-      "changed": true
+      "changed": false
     },
     {
       "key": "18_ally",

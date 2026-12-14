@@ -21,10 +21,8 @@ const clone=p=>{const q=blank(p.width,p.height);paste(q,p,0,0,p.width,p.height);
 const source={};
 const sheets={
   enemy:[[122,356],[532,356],[930,356],[1320,356],[1742,356],[118,773],[524,773],[924,773],[1306,773],[1736,773]],
-  guard:[[491,648],[1159,648],[1838,648]]
 };
 const ramps={
-  '17_enemy':'9b9eb4 172638 57577f d9d8c5 bac4d2 343c5d 8f7b8d',
   '19_enemy':'172638 a77d73 d7a481 353e60 26344d 55567d aaa4bf'
 };
 const groups={};
@@ -39,7 +37,7 @@ function actor(key){
   function draw(name,index,scale,baseX,baseY=255){
     const palette=ramps[key].split(' ').map(s=>[...Buffer.from(s,'hex'),color(s)]);
     const a=source[name]??=read(path.join(src,name+'.png')),q=blank(w,h),[cx,cy]=sheets[name][index];
-    const cols={enemy:5,guard:3}[name],rows=sheets[name].length/cols;
+    const cols={enemy:5}[name],rows=sheets[name].length/cols;
     const x0=Math.round(index%cols*a.width/cols),x1=Math.round((index%cols+1)*a.width/cols);
     const y0=Math.round(Math.floor(index/cols)*a.height/rows),y1=Math.round((Math.floor(index/cols)+1)*a.height/rows);
     // Register the same feet on every pose. Coverage sampling keeps thin fingers and diagonal hems intact.
@@ -101,38 +99,7 @@ function mages(){
   paste(raised,base,0,220,320,36);
   b.add(4,raised);
 }
-function women(){
-  const a=actor('16_ally'),e=actor('16_enemy');
-  for(const g of [a,e]){
-    const cast=g.getSlot(2),lift=g.getSlot(1);
-    // Retain the actual hand, head, dress, and staff. The black locks that
-    // flipped over the casting forearm now stay behind the head as it turns.
-    const front=g===a?185:121;
-    for(let x=g===a?135:63;x<front;x++){
-      let hand=165;
-      for(let y=148;y<161;y++){
-        const c=get(cast,x,y);if(c&&c!==color('172638')){hand=y;break}
-      }
-      const border=Math.min(hand-2,(g===a?148:149)+Math.floor((x-(g===a?135:63))*.09));
-      for(let y=131;y<border;y++){
-        const contour=(g===a?180:116)+Math.max(0,140-y)+Math.max(0,y-145);
-        if(x<contour)set(cast,x,y,0);
-      }
-    }
-    for(let y=138;y<163;y++)for(let x=g===a?209:145;x<(g===a?265:170);x++){
-      const u=g===a?x:145+Math.round((x-145)*2.07);
-      const limit=g===a?265:165-Math.max(0,5-Math.abs(y-143))-Math.max(0,y-152);
-      if(x<limit&&get(cast,x,y)===0&&get(lift,u,y)===color('172638'))set(cast,x,y,color('172638'));
-    }
-    g.add(2,cast);
-  }
-}
-function skeleton(){
-  // The windup is the only old cel with the blade in the opposite hand.
-  const g=actor('17_enemy');
-  g.add(5,g.draw('guard',1,.330,190));
-}
-mages();women();skeleton();
+mages();
 
 const inventory=[],ledger=[];
 function getVariant(p){
@@ -154,10 +121,6 @@ function choreograph(k,j,p,v){
     // Start and finish on the folded-wing idle and separate wing opening from the jaw.
     span(0,4,16);span(open-5,open-1,18);
     span(close+4,close+8,17);span(close+9,length-1,16);
-  }else if(k==='17_enemy'){
-    // Keep the original low blade aligned with the lower sweep at 113–114.
-    assert(f[96]===5&&f[97]===7&&f[113]===4);
-    span(91,96,6);
   }else if((k==='15_ally'||k==='15_enemy')&&/_item_24(?:_|$)/.test(j)){
     const pose=k==='15_enemy'?5:2,release=f.indexOf(pose),rest=f.indexOf(0,release);
     assert(f.includes(100)&&f.includes(101)&&f[release-1]===102);
@@ -177,13 +140,13 @@ for(const key of manifest.checked){
 manifest.notes={
   '15_ally':'释放雷电时，转身后仍握住原来举起的法杖。其余法术沿用原动作。',
   '15_enemy':'释放雷电时，推掌的手仍握住法杖。其余法术沿用原动作。',
-  '16_ally':'推掌时长发继续向后飘，露出施法的手臂。',
-  '16_enemy':'推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。',
-  '17_enemy':'修正蓄力时突然换手的问题，沿用原有抬刀姿势衔接到高位，落刀仍与刀光同步。',
   '19_enemy':'保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。',
   '5_enemy':'沿用原来的收翼姿势，把张翼和张颚分开，结束时合翼回到待机。'
 };
 const reviewOnly={
+ '17_enemy':'恢复普通攻击时向后蓄力的原姿势和抬手时机。',
+ '16_ally':'保留推掌时长发向前摆动的原姿势。',
+ '16_enemy':'保留推掌时长发向前摆动的原姿势。',
  '18_ally':'撤回抬落杖过渡，保留原来袖口的青色内衬、手形和腰带。',
  '11_enemy':'保留原来的挥爪、隐入地面与现身过程。',
  '17_ally':'检查施法手势、宽袖、衣摆与动作回位，保留现有姿势。',

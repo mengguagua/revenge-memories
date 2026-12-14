@@ -160,11 +160,7 @@ function timeline(g,program){
       // The release hand opens in the last 2 ticks; let the string remain taut until then.
       pose(flight-3,flight-2,5,false);
     }else{
-      const settle=f.findIndex((r,i)=>i>flight&&r.frame===16);
-      // Source 15/14 contain the nocked shaft. Reversing those poses on recovery used to
-      // recreate an arrow for six frames, so skip straight to the lowered, empty bow.
-      pose(settle+3,settle+8,13,false);
-      // Keep the drawing fingers on the string until the last moment before release.
+      // Preserve the original 16 → 15 → 14 → 13 recovery in every variant.
       pose(174,flight-2,17,false);
     }
   }
@@ -213,7 +209,7 @@ manifest.notes={
  '5_ally':'去除俯冲时手臂下方及下拍时马腹下方的游离小块。',
  '7_ally':gallopNote,
  '7_enemy':gallopNote,
- '20_ally':'搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。',
+ '20_ally':'保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。',
  '20_enemy':'补齐搭箭、拉弦和离弦前的箭头，缩短箭未离弦时手已张开的时间。'
 };
 manifest.inventory=inventory;

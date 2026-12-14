@@ -5,11 +5,9 @@
     "res://assets/character-art-sync-20261024/professions-class-5-ally-maps-tactical-walk.png": "res://assets/character-poses-20261213/map/5_ally-walk.png",
     "res://assets/character-art-sync-20261024/professions-class-6-ally-maps-tactical-walk.png": "res://assets/character-poses-20261213/map/6_ally-walk.png",
     "res://assets/character-art-sync-20261024/professions-class-6-enemy-maps-tactical-walk.png": "res://assets/character-poses-20261213/map/6_enemy-walk.png",
-    "res://assets/character-art-sync-20261024/professions-class-9-ally-maps-tactical-walk.png": "res://assets/character-poses-20261213/map/9_ally-walk.png",
     "res://assets/character-art-sync-20261024/professions-class-13-ally-maps-tactical-walk.png": "res://assets/character-poses-20261213/map/13_ally-walk.png",
     "res://assets/character-art-sync-20261024/professions-class-13-enemy-maps-tactical-walk.png": "res://assets/character-poses-20261213/map/13_enemy-walk.png",
     "res://assets/character-art-sync-20261024/professions-class-18-enemy-maps-tactical-walk.png": "res://assets/character-poses-20261213/map/18_enemy-walk.png",
-    "res://assets/character-art-sync-20261024/professions-class-9-enemy-maps-tactical-walk.png": "res://assets/character-poses-20261213/map/9_enemy-walk.png",
     "res://assets/character-art-sync-20261024/hunapu-promoted-maps-tactical-walk.png": "res://assets/character-poses-20261213/map/23_ally-walk.png"
   },
   "notes": {
@@ -18,11 +16,9 @@
     "5_ally": "仅统一脚下投影，消除随换步闪动的零散色块。",
     "6_ally": "向下换步时，去掉空手上方多出的短杆，保持握持位置一致。",
     "6_enemy": "向下换步时，去掉空手上方多出的短杆，保持握持位置一致。",
-    "9_ally": "向上换步时，补齐背面盾牌缺失的下半截。",
     "13_ally": "向右收步时，补齐突然消失的弓梢。",
     "13_enemy": "向右收步时，补齐突然消失的弓梢。",
     "18_enemy": "向下移动时复用正面眼球，避免连续两帧在左右侧面之间翻转。",
-    "9_enemy": "向上换步时，补齐背面盾牌缺失的下半截。",
     "23_ally": "只调整向上行走的背面两帧，使盾牌和剑与正面保持同一只手。"
   },
   "checked": [
@@ -225,19 +221,6 @@
       ]
     },
     {
-      "key": "9_ally",
-      "state": "intact",
-      "purpose": "tactical-walk",
-      "width": 1024,
-      "height": 96,
-      "path": "res://assets/character-poses-20261213/map/9_ally-walk.png",
-      "bytes": 2187,
-      "sha256": "f77f874c53885308e5d753ce0e60922a64984a365fa93207caaf59d2411054d2",
-      "slots": [
-        1
-      ]
-    },
-    {
       "key": "13_ally",
       "state": "intact",
       "purpose": "tactical-walk",
@@ -275,19 +258,6 @@
       "slots": [
         4,
         5
-      ]
-    },
-    {
-      "key": "9_enemy",
-      "state": "intact",
-      "purpose": "tactical-walk",
-      "width": 1024,
-      "height": 96,
-      "path": "res://assets/character-poses-20261213/map/9_enemy-walk.png",
-      "bytes": 2187,
-      "sha256": "1d88f700c09c45684a72f8d9d905a0cedba5362c2820337920a48ccca946b462",
-      "slots": [
-        1
       ]
     },
     {
@@ -3850,9 +3820,9 @@
               "lowerCovered": 688
             },
             "after": {
-              "changed": 359,
-              "covered": 2251,
-              "lowerChanged": 355,
+              "changed": 755,
+              "covered": 2491,
+              "lowerChanged": 443,
               "lowerCovered": 688
             }
           },
@@ -3868,9 +3838,9 @@
               "lowerCovered": 688
             },
             "after": {
-              "changed": 359,
-              "covered": 2251,
-              "lowerChanged": 355,
+              "changed": 755,
+              "covered": 2491,
+              "lowerChanged": 443,
               "lowerCovered": 688
             }
           }
@@ -3990,9 +3960,7 @@
           }
         ]
       },
-      "slots": [
-        1
-      ],
+      "slots": [],
       "usedSlots": [
         0,
         1,
@@ -4002,17 +3970,7 @@
         5,
         6,
         7
-      ],
-      "opaquePieces": {
-        "1": {
-          "before": [
-            2235
-          ],
-          "after": [
-            2119
-          ]
-        }
-      }
+      ]
     },
     {
       "key": "8_neutral",
@@ -8159,9 +8117,9 @@
               "lowerCovered": 688
             },
             "after": {
-              "changed": 359,
-              "covered": 2251,
-              "lowerChanged": 355,
+              "changed": 755,
+              "covered": 2491,
+              "lowerChanged": 443,
               "lowerCovered": 688
             }
           },
@@ -8177,9 +8135,9 @@
               "lowerCovered": 688
             },
             "after": {
-              "changed": 359,
-              "covered": 2251,
-              "lowerChanged": 355,
+              "changed": 755,
+              "covered": 2491,
+              "lowerChanged": 443,
               "lowerCovered": 688
             }
           }
@@ -8299,9 +8257,7 @@
           }
         ]
       },
-      "slots": [
-        1
-      ],
+      "slots": [],
       "usedSlots": [
         0,
         1,
@@ -8311,17 +8267,7 @@
         5,
         6,
         7
-      ],
-      "opaquePieces": {
-        "1": {
-          "before": [
-            2235
-          ],
-          "after": [
-            2119
-          ]
-        }
-      }
+      ]
     },
     {
       "key": "23_ally",
@@ -12911,7 +12857,7 @@
     "states": 60,
     "directions": 240,
     "sourceSlots": 581,
-    "changedAtlases": 11,
-    "changedSlots": 29
+    "changedAtlases": 9,
+    "changedSlots": 27
   }
 }

@@ -28,11 +28,6 @@ function mask(a,cb){return remap(a,(x,y,c)=>cb(x,y)?c:0)}
 function flip(a,axis=a.width-1){return remap(a,(x,y)=>pix(a,axis-x,y))}
 function place(a,layer,dx=0,dy=0){return remap(a,(x,y,c)=>pix(layer,x-dx,y-dy)||c)}
 function nearest(a,w,h){return remap(blank(w,h),(x,y)=>pix(a,Math.floor((x+.5)*a.width/w),Math.floor((y+.5)*a.height/h)))}
-function sword(F) {
- // In back view the left hand must keep holding the whole shield during
- // the second step. The former frame lost the bottom part of the shield.
- F[1]=remap(F[1],(x,y,c)=>x<=54&&y<76?pix(F[0],x,y):c);
-}
 function sniper(F) {
  // Restore only the missing upper tip from the other right-facing pose.
  // The second step carries the hand two pixels left. Preserve the exact
@@ -86,16 +81,16 @@ function dawn(F){
 }
 // Retain the original two-phase direction cycles, including repeated cels.
 // Existing art only. No generation masters or reconstructed legs are needed.
+// Class 9 intentionally raises its shield on alternate steps. Keep both original cels.
 const allowed={
  '18_ally':[1,2,3],'18_enemy':[4,5],'23_ally':[0,1],
- '6_ally':[5],'6_enemy':[5],'9_ally':[1],'9_enemy':[1],
+ '6_ally':[5],'6_enemy':[5],
  '13_ally':[3],'13_enemy':[3],
  '3_ally':[0,1,2,3,4,5,6,7],'5_ally':[0,1,2,3,4,5,6,7]
 };
 function apply(key,F,info){
  if(!allowed[key])return;
  switch(key){
-  case '9_ally':case '9_enemy':sword(F);return '向上换步时，补齐背面盾牌缺失的下半截。';
   case '13_ally':case '13_enemy':sniper(F);return '向右收步时，补齐突然消失的弓梢。';
   case '6_ally':case '6_enemy':soldier(F);return '向下换步时，去掉空手上方多出的短杆，保持握持位置一致。';
   case '3_ally':case '5_ally':airborne(F);return '仅统一脚下投影，消除随换步闪动的零散色块。';

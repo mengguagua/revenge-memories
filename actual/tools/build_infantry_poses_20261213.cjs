@@ -73,10 +73,18 @@ function edit(key,desc,fn){
  result.notes[key]=desc;
  result.inventory.push({key,path:pathTo,slots:Object.keys(frames).map(Number)});
 }
-// Preserve the archer's original face and the hand in front of his cheek.
-// Replace only the hat above his fringe. All three source cels are shared
-// by close/far shots and their reaction tracks.
-edit('12_enemy','去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。',({key,slot,put})=>{
+// The string belongs in front of the hair, tunic and bracer. Apply only
+// the registered foreground pixels, never the generated character underneath.
+function foreground(body,name,left,top){
+ const layer=read(path.join(out,'source/archer-20261214',name+'.png'));
+ for(let y=0;y<layer.height;y++)for(let x=0;x<layer.width;x++){
+   const pixel=get(layer,x,y);
+   if(!(pixel&255))continue;
+   assert.equal(get(body,left+x,top+y)&255,255,'string outside sprite');
+   set(body,left+x,top+y,pixel);
+ }
+}
+edit('12_enemy','去掉紫帽，保留棕色短发。第 19–37 帧弓弦从胸前连到指尖，第 38–41 帧回弹时经过护腕前方。',({key,slot,put})=>{
  const hair=cut(key,'hair',36,39);
  for(let [f,x,y]of [[1,124,127],[5,124,126],[6,121,125]]){
   const q=slot(f);
@@ -86,6 +94,8 @@ edit('12_enemy','去掉紫帽，露出棕色短发。保留原来的脸、衣甲
     if(f===5&&j<=6&&i<10&&((old>>>24)>120))continue;
     set(q,x+j,y+i,v);
   }
+  if(f===5)foreground(q,'draw',118,130);
+  if(f===6)foreground(q,'release',85,140);
   put(f,q)
  }
 });

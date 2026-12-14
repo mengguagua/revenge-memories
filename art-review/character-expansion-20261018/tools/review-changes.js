@@ -7,13 +7,13 @@ window.galleryChanges=(()=>{
  const items=new Map(),roles=new Map(),profiles=new Map(),groups=new Map(),byActor=new Map();
  const mark=(el,value)=>el.setAttribute('aria-pressed',String(value));
  const cleanKey=k=>k.replace(/_vs_heavy$/,'').replace(/_far_(ally|enemy)$/,'');
- const asset=path=>prefix+path+(path.includes('character-poses-20261213/')?'?v=audit2':'');
+ const asset=path=>prefix+path+(path.endsWith('/infantry/12_enemy.png')?'?v=20261214':path.includes('character-poses-20261213/')?'?v=audit2':'');
  const stem=k=>({'21_ally':'hunapu','23_ally':'hunapu-promoted',eileen:'eileen',eileen_promoted:'eileen-promoted'})[k]||'professions-class-'+k.replace('_','-');
  const hints={
-  '12_enemy':'战斗去帽 · 棕色短发','13':'向右收步 · 弓梢','21_ally':'弓必杀','23_ally':'背面盾牌 · 弓必杀',
+  '12_enemy':'胸前弓弦 · 战斗去帽','13':'向右收步 · 弓梢','21_ally':'弓必杀','23_ally':'背面盾牌 · 弓必杀',
   '1':'投掷衔接','3':'投掷 · 地面投影','4':'命中朝向 · 投掷','5_ally':'翼下碎块 · 投影 · 投掷','5_enemy':'张翼与张颚',
-  '6':'向下换步 · 短杆','7':'握持 · 回位 · 投掷','9':'背面盾牌','15':'雷电 · 持杖','16':'手臂与长发遮挡',
-  '17_enemy':'蓄力时的持物手','18_ally':'地图 · 手杖','18_enemy':'正面漂浮','19':'肩部 · 兜帽','20':'搭箭 · 离弦 · 收势'
+  '6':'向下换步 · 短杆','7':'握持 · 回位 · 投掷','15':'雷电 · 持杖',
+  '18_ally':'地图 · 手杖','18_enemy':'正面漂浮','19':'肩部 · 兜帽','20':'搭箭 · 离弦'
  };
  const top=['12_enemy','12_ally','21_ally','23_ally','eileen','eileen_promoted','3_ally','5_ally','1_ally','1_enemy','13_ally','13_enemy'];
  const order=[...new Set([...review.gallery.map(e=>e.key),"21_ally","23_ally"])].sort((a,b)=>(top.includes(a)?top.indexOf(a):100+parseInt(a))-(top.includes(b)?top.indexOf(b):100+parseInt(b))||a.localeCompare(b));
@@ -39,7 +39,10 @@ window.galleryChanges=(()=>{
   for(const a of d.actions.filter(a=>a.changed)){
    const act=combat.find(x=>x.key===a.j);
    if(!act||sizeOf(act)!==a.n||act.contactTick!==a.contact||act.fps!==a.fps)throw Error('动作时序不匹配 '+k+' '+a.j);
-   record(role,act,'battle',a.focus,{a});
+   // Only the pre-release changes remain. Locate the original recovery
+   // cels in each variant, since ordinary and silver bows differ in timing.
+   const recovery=k==='20_ally' ? review.tracks[a.index].filter(row=>row[0]>a.contact&&[15,14].includes(row[1])) : [];
+   record(role,act,'battle',a.focus,{a,recovery});
   }
   if(k==='21_ally'||k==='23_ally'){
    const advanced=k==='23_ally',v=cinema.versions[+advanced],n=v.frames.length,id=base+'-battle--cinema-bow';
@@ -271,6 +274,7 @@ window.galleryChanges=(()=>{
  }
  function first(r){
    if(r.restored)return r.tick;
+   if(r.id===requested&&r.recovery?.length&&new URLSearchParams(location.search).get('part')==='recovery')return r.recovery[1][0];
    if(r.v)return r.v.release-r.v.from+6;
    const preferred={'12_enemy':20,'5_ally':80,'20_ally':176,'7_ally':175};
    const t=preferred[r.role.k];
@@ -293,14 +297,18 @@ window.galleryChanges=(()=>{
   const {entry,role,v}=r,offset=v?.from||0;
   $('change-title').textContent=role.name+' · '+entry.name;
   $('change-text').textContent=r.restored?
-    (r.id==='hunapu-battle--original_class_21_normal'?'已撤回两段背身站姿，恢复原来的回跑动作。':
+    (r.sheet&&role.k.startsWith('9_')&&entry.key==='walk-up'?'已恢复盾牌随脚步轻微起伏的动作。':
+     r.a&&role.k==='17_enemy'?'已恢复向后蓄力的原姿势和抬手时机。':
+     r.a&&role.k.startsWith('16_')?'已恢复推掌时长发向前摆动的动作。':
+     r.id==='hunapu-battle--original_class_21_normal'?'已撤回两段背身站姿，恢复原来的回跑动作。':
      r.sheet&&role.k.startsWith('12_')?'已撤回拆分双靴的改动，恢复原来的侧身姿势。':'已回退至 12 月 12 日版。')+' 下方可定位原改动帧。':r.detail;
   $('comparison').hidden=!!v;
   mark($('compare-last'),!original);mark($('compare-original'),original);
   $('source-label').textContent=!v&&original?'原作':'上一版';
   $('source-size').textContent=!v&&original?'原作动作参考':'12 月 12 日';
   $('new-label').textContent=r.restored?'当前 · 已回退':'本次修正';
-  $('ready-state').textContent=r.restored?'与上一版一致':'12 月 13 日';
+  const archer=role.k==='12_enemy'&&entry.kind==='attack';
+  $('ready-state').textContent=r.restored?'与上一版一致':(archer||r.recovery?.length)?'12 月 14 日':'12 月 13 日';
   $('action-note').textContent=r.restored?'两侧按同一时间轴播放。灰段标出已撤回的位置。':v?'仅播放松手至命中前后，按演出原帧编号。':r.sheet?'原地分解行走图格。绿段标出共用修正姿势的帧。':r.a.origin+'。绿段为本轮修改，金色为结算。场景特效沿用对照页演示。';
   const n=sizeOf(entry);
   function marker(type,l,width){
@@ -312,6 +320,20 @@ window.galleryChanges=(()=>{
     marker('i',l,h-l+1);
     const tag='第 '+(l+offset+1)+(l===h?'':'–'+(h+offset+1))+' 帧';
     const el=button(tag,()=>onseek(l));el.dataset.lo=l;el.dataset.hi=h;$('change-jumps').append(el);
+  }
+  if(r.recovery?.length){
+    const [[lo],[mid]]=r.recovery;
+    const hi=review.tracks[r.a.index].find(row=>row[0]>mid)[0]-1;
+    const el=button('收弓已回退 · 第 '+(lo+1)+'–'+(hi+1)+' 帧',()=>onseek(mid));
+    el.dataset.lo=lo;el.dataset.hi=hi;$('change-jumps').append(el);
+  }
+  if(archer){
+    for(const [label,slot] of [['拉弓',5],['松弦',6]]){
+      const t=review.tracks[r.a.index].find(row=>row[5]===slot)[0];
+      const el=button(label+' · 第 '+(t+1)+' 帧',()=>onseek(t));
+      el.dataset.lo=t;el.dataset.hi=review.tracks[r.a.index].find(row=>row[0]>t)[0]-1;
+      $('change-jumps').append(el);
+    }
   }
   if(entry.contactTick!=null)marker('b',entry.contactTick,1);
  }

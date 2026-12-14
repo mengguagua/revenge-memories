@@ -89,7 +89,13 @@ module.exports=function({out,review,rows,gallery,actors,groups}){
  for(const row of rows.filter(r=>r.kind==='cinema'))inspected.set(row.id,{key:row.key,ranges:[],narrow:false});
  assert.deepEqual(new Set(inspected.keys()),new Set(previous));
  assert(rows.every(r=>inspected.has(r.id)));
- const sample={'professions-class-12-ally-maps-tactical-walk--walk-right':45,'hunapu-battle--original_class_21_normal':139};
+ const sample={
+   'professions-class-12-ally-maps-tactical-walk--walk-right':45,
+   'hunapu-battle--original_class_21_normal':139,
+   'professions-class-9-ally-maps-tactical-walk--walk-up':20,
+   'professions-class-16-ally-battle--class_16_ally_item_23':79,
+   'professions-class-17-enemy-battle--original_class_17_enemy_normal':84
+ };
  for(const id of previous){
    const {key,index,ranges,narrow}=inspected.get(id),current=changed.get(id);
    const status=current?(narrow?'narrowed':'kept'):'restored';

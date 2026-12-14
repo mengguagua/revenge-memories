@@ -75,7 +75,14 @@ const url=file=>pathToFileURL(path.join(base,file)).href;
  await p.setViewportSize({width:1320,height:900});
  await p.goto(url('index.html')+'?action=water-monkey-walk-up#motion-player');await ready();
  test(await p.evaluate(()=>!motionReview.getState().revision&&document.getElementById('action').value==='water-monkey-walk-up'),'old reference');
- for(const [id,tick]of [['professions-class-12-ally-maps-tactical-walk--walk-right',45],['hunapu-battle--original_class_21_normal',139]]){
+ const samples={
+   'professions-class-12-ally-maps-tactical-walk--walk-right':45,
+   'hunapu-battle--original_class_21_normal':139,
+   'professions-class-9-ally-maps-tactical-walk--walk-up':20,
+   'professions-class-16-ally-battle--class_16_ally_item_23':79,
+   'professions-class-17-enemy-battle--original_class_17_enemy_normal':84
+ };
+ for(const [id,tick] of Object.entries(samples)){
    await p.locator('.rev-audit a[href*="'+id+'"]').click();await ready();
    const state=await p.evaluate(()=>motionReview.getState());
    test(state.tick===tick&&state.action===id&&!state.revision&&state.restored,'restored link '+id);
@@ -93,7 +100,7 @@ const url=file=>pathToFileURL(path.join(base,file)).href;
  await p.locator('article a').first().click();await ready();await layout(mainScope);
  await p.setViewportSize({width:1320,height:900});
  test(await p.evaluate(ids=>ids.every(id=>galleryChanges.restored.has(id)||galleryChanges.items.has(id)),auditIds),'audit routes');
- const stats=await p.evaluate(async()=>{
+ const stats=await p.evaluate(async feedback=>{
    const issues=[];let checked=0,compared=0;
    const wait=()=>new Promise(resolve=>requestAnimationFrame(resolve));
    for(const [id,r]of galleryChanges.items){
@@ -136,7 +143,7 @@ const url=file=>pathToFileURL(path.join(base,file)).href;
      const s=motionReview.getState();
      if(!s.restored||s.action!==id||s.revision||!s.ready||!document.querySelector('#new-missing').hidden||!document.querySelector('#old-missing').hidden)issues.push('load '+id);
      const samples=new Set([s.tick,...r.ranges.flatMap(([l,h])=>[l,h])]);
-     if(id==='professions-class-12-ally-maps-tactical-walk--walk-right'||id==='hunapu-battle--original_class_21_normal'){
+     if(Object.hasOwn(feedback,id)){
        for(let i=0;i<r.entry.frames.length;i++)samples.add(i);
      }
      for(const t of samples){
@@ -148,7 +155,7 @@ const url=file=>pathToFileURL(path.join(base,file)).href;
      restored++;
    }
    proto.drawImage=draw;return {checked,compared,restored,equalDraws,issues}
- });
+ },samples);
  Object.assign(qa,stats);test(stats.restored===summary.restored&&stats.checked===summary.remaining&&stats.issues.length===0,'missing '+JSON.stringify(stats.issues.slice(0,6)));
  }finally{
  await b.close();fs.writeFileSync(path.join(out,'gallery.json'),JSON.stringify(qa,null,2)+'\n');

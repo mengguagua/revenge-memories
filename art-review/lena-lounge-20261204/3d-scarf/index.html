@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>蕾娜 · 绯帆轻甲 · 半面罩 ｜ 3D 试装</title>
+<link rel="stylesheet" href="style.css?v=veil">
+<script defer src="render.js?v=veil"></script>
+<script defer src="viewer.js?v=veil"></script>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+ <symbol id="compass" viewBox="0 0 64 64">
+   <circle cx="32" cy="32" r="25.5" fill="none" stroke="currentColor" stroke-width="1"/>
+   <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="2"/>
+   <path fill="currentColor" d="M32 0l4 22 12-6-6 12 22 4-22 4 6 12-12-6-4 22-4-22-12 6 6-12L0 32l22-4-6-12 12 6z"/>
+   <path fill="#7c4a30" d="M32 32V4l4 19zm0 0H4l19-4zm0 0v28l-4-19zm0 0h28l-19 4z"/>
+   <circle cx="32" cy="32" r="3.4" fill="#fff0cb"/>
+ </symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="split" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 2v20M6 14l3-3m6 3 3-3"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M19 5l-1.4 1.4"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.4A9.1 9.1 0 019.6 3.3a9 9 0 1011.1 11.1Z"/></symbol>
+ <symbol id="revert" viewBox="0 0 24 24"><path d="M4 5v5h5M4.1 10a8 8 0 118 10 8.2 8.2 0 01-6-2.6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8Z" fill="currentColor"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.8"/></symbol>
+ <symbol id="less" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24"><path d="m5.5 12 4.75 4.5L19 7.5" stroke-width="3"/></symbol>
+ <symbol id="wardrobe" viewBox="0 0 24 24"><path d="M9.3 6.6a2.7 2.7 0 115.4 0C14.7 9.3 12 9 12 11l9 6v2H3v-2l9-6"/></symbol>
+</defs></svg>
+<main>
+<header>
+ <div class="branding"><svg class="brand" aria-hidden="true"><use href="#compass"/></svg><h1>蕾娜</h1><i></i><strong>绯帆轻甲</strong></div>
+ <div class="top-actions">
+  <button id="compare" aria-pressed="false"><svg><use href="#split"/></svg><span>原画对照</span></button>
+  <a class="download" href="lena-scarf.blend" download aria-label="下载 Blender 模型"><svg><use href="#download"/></svg><span><b>Blender </b>模型</span></a>
+ </div>
+</header>
+<div class="workbench">
+ <section class="studio" aria-label="蕾娜 · 模型环视">
+  <div class="tools">
+   <div class="seg" role="group" aria-label="观察部位">
+    <button data-shot="body" aria-pressed="true">全身</button>
+    <button data-shot="bust" aria-pressed="false">半身</button>
+    <button data-shot="head" aria-pressed="false">头部</button>
+   </div>
+   <div class="space"></div>
+   <div class="zoom" role="group" aria-label="缩放">
+    <button id="out" aria-label="缩小"><svg><use href="#less"/></svg></button>
+    <button id="scale" title="还原大小">100%</button>
+    <button id="in" aria-label="放大"><svg><use href="#plus"/></svg></button>
+   </div>
+   <button class="square" id="night" title="深色背景" aria-label="深色背景" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+   <button class="square" id="reset" aria-label="恢复主视角" title="恢复主视角"><svg><use href="#revert"/></svg></button>
+  </div>
+  <div class="panes">
+   <a class="reference" title="打开高分辨率原画" href="lena-scarf.webp?v=veil" target="_blank" rel="noopener">
+    <img src="lena-scarf.webp?v=veil" alt="绯帆轻甲全身原画">
+    <span>新版原画 <svg><use href="#up"/></svg></span>
+   </a>
+   <div class="viewport">
+    <div id="stage" tabindex="0" role="group" aria-label="三维角色，拖动环视，上下拖动俯仰，滚轮缩放，空格自动旋转">
+    <div class="floor"></div>
+    <img id="poster" src="renders/body/34.webp" alt="蕾娜全身主视" draggable="false">
+    <canvas id="lena" aria-label="蕾娜实时 3D 模型"></canvas>
+    </div>
+    <div class="badge"><em></em><span id="engine">正在载入</span></div>
+   </div>
+  </div>
+  <div class="transport">
+   <button class="gold" id="auto" aria-pressed="false" aria-label="自动环视"><svg><use href="#play"/></svg><span>自动环视</span></button>
+   <input type="range" min="0" max="359" value="340" id="angle" aria-label="水平角度">
+   <output for="angle" id="degrees">340°</output>
+  </div>
+  <div class="angles" role="group" aria-label="预设角度">
+   <button data-turn="340" aria-pressed="true">主视</button><button data-turn="0">正面</button><button data-turn="90">左侧</button><button data-turn="180">背面</button><button data-turn="270">右侧</button>
+   <span id="gesture">拖动环视 · 滚轮缩放</span>
+  </div>
+ </section>
+ <aside>
+  <a class="art" href="lena-scarf.webp?v=veil" target="_blank" rel="noopener" title="查看完整原画">
+   <img src="lena-scarf.webp?v=veil" alt="绯帆轻甲原画局部">
+   <span>查看原画 <svg><use href="#up"/></svg></span>
+  </a>
+  <section id="closet" aria-labelledby="parts-title">
+   <div class="closet-title"><h2 id="parts-title"><svg><use href="#wardrobe"/></svg>分件试穿</h2><output id="count" aria-live="polite">7 / 7</output></div>
+   <div class="seg outfits" role="group" aria-label="着装组合">
+    <button data-set="all" aria-pressed="true">整装</button>
+    <button data-set="light" aria-pressed="false" title="保留面罩、围巾、短上衣、贴身短裤和短靴">轻装</button>
+    <button data-set="base" aria-pressed="false">素体</button>
+   </div>
+   <div id="parts"></div>
+   <p id="help">点选部件可单独穿脱</p>
+  </section>
+ </aside>
+</div>
+<a class="mobile-art" href="lena-scarf.webp?v=veil" target="_blank" rel="noopener">查看完整原画 <svg><use href="#up"/></svg></a>
+<noscript>请开启 JavaScript 查看三维模型。</noscript>
+</main>
+</body></html>

@@ -30,13 +30,21 @@ func run():
 	var samples=0
 	var snapshots=0
 	var table: Dictionary=Reviewed.metadata().battle
-	# These two poses were explicitly rejected. Check their actual runtime routes.
+	# Explicit rollbacks must keep the original sheets and pose timings.
 	var walk: String = Reviewed.metadata().maps["12_ally"]["tactical-walk"].path
 	check(Reviewed.texture_path(walk)==walk and ui._tex(walk).resource_path==walk,"archer walk uses original boots")
 	var warrior: String = table["21_ally"].reviewed_variants["original_class_21_normal"]
 	var body: String = Reviewed.battle_art(actor("21_ally","test")).path
 	check(Reviewed.texture_path(body)==body and ui._tex(body).resource_path==body,"warrior sheet restored")
 	check(not overlay.tracks.has(warrior),"warrior turn restored")
+	for side in ["ally","enemy"]:
+		var sword_walk: String = Reviewed.metadata().maps["9_"+side]["tactical-walk"].path
+		check(ui._tex(sword_walk).resource_path==sword_walk,"shield motion "+side)
+	for profile in ["16_ally","16_enemy","17_enemy"]:
+		var original: String = table[profile].path
+		check(ui._tex(original).resource_path==original,"restored combat sheet "+profile)
+		for program in table[profile].reviewed_variants.values():
+			check(not overlay.tracks.has(program),"restored timing "+program)
 	for key in table:
 		var b: Dictionary=table[key]
 		var art: Dictionary=Reviewed.battle_art(actor(key,"test"))
@@ -62,6 +70,8 @@ func run():
 				end=int(span[1])
 			var index=0
 			var spans: Array=overlay.tracks[name]
+			if key=="20_ally" and j.contains("_bow"):
+				check(spans.size()==1 and spans[0][1]<variant.contact_tick,"keep original bow recovery "+name)
 			for t in variant.frames.size():
 				if index<spans.size() and t>spans[index][1]:index+=1
 				var frame: Dictionary=variant.frames[t]
@@ -86,7 +96,7 @@ func run():
 			variants+=1
 	check(snapshots>0 and variants==overlay.tracks.size(),"track coverage")
 	var contacts=0
-	for key in ["12_enemy","13_enemy","21_ally","23_ally","eileen","22_ally","9_ally","8_enemy","1_ally","3_ally","6_ally","15_ally","16_enemy"]:
+	for key in ["12_enemy","13_enemy","21_ally","23_ally","eileen","22_ally","9_ally","8_enemy","1_ally","3_ally","6_ally","15_ally","16_ally","16_enemy","17_enemy"]:
 		var art: Dictionary=table[key]
 		var j=art.reviewed_variants.keys()[0]
 		if key=="23_ally":j="original_class_21_promoted"

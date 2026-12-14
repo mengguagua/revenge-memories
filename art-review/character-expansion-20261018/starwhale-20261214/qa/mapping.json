@@ -1,0 +1,60 @@
+{
+  "name": "星鲸破潮",
+  "type": "独立创作的水系召唤演出，未关联角色技能或数值",
+  "stage": [
+    256,
+    128
+  ],
+  "anchor": [
+    184,
+    106
+  ],
+  "fps": 60,
+  "seed": 61,
+  "duration": 3.2,
+  "events": [
+    {
+      "t": 0,
+      "pose": "聚星"
+    },
+    {
+      "t": 0.4,
+      "pose": "破水"
+    },
+    {
+      "t": 1.14,
+      "pose": "展鳍"
+    },
+    {
+      "t": 1.47,
+      "pose": "转身俯冲"
+    },
+    {
+      "t": 1.7,
+      "pose": "一次入水撞击"
+    },
+    {
+      "t": 2.08,
+      "pose": "浪冠翻卷"
+    },
+    {
+      "t": 3.2,
+      "pose": "透明结束"
+    }
+  ],
+  "battleComparison": {
+    "background": "actual/assets/critical-cinema/backgrounds/coast.png",
+    "use": "fixed 256×128 combat backdrop, uniform downsample to 256×144 then equal 8px bleed removed on top/bottom",
+    "actor": "res://assets/character-art-sync-20261024/professions-class-6-enemy-battle.png",
+    "role": "enemy class 6 as a size reference only",
+    "idle": 19,
+    "atlasDensity": 4,
+    "hit": "reviewed/professions-class-6-enemy-battle/hit",
+    "damageEvents": 0,
+    "visualContact": 1.7,
+    "bounds": [
+      -34,
+      7
+    ]
+  }
+}

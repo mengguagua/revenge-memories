@@ -29,6 +29,7 @@ const groups = new Set(), rows = [], roles = new Map();
 
 // Keep class-wide notes from describing a different ability or direction.
 function battleNote(key, p, a, kind) {
+  if (key === '12_enemy' && kind === 'reaction') return '待机和反应沿用去帽后的棕色短发，动作保持原样。';
   if (a.j.includes('_javelin')) {
     return (key === '1_ally' ? '对齐投掷与待机时的马蹄位置。' : '') +
       '飞行开始前，手里的投枪不再提前消失。命中后收手回到待机。';

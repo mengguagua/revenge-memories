@@ -54,85 +54,85 @@ tbody tr:hover,tbody tr:focus-within{background:#21323b}.ranges{color:var(--mint
 <main id="top">
 <header><h1>角色动作修改清单</h1>
 <nav><a href="../index.html">全动作对照</a><a href="changes.csv" download>下载 CSV</a></nav></header>
-<p class="intro"><strong>28 组角色形象</strong>，共 <strong>313 项</strong>。主站按动作合并后为 88 项，这里分列距离、先手与目标不同的变体。</p>
+<p class="intro"><strong>23 组角色形象</strong>，共 <strong>190 项</strong>。主站按动作合并后为 65 项，这里分列距离、先手与目标不同的变体。</p>
 <p class="guide">帧号从 1 开始，包含首尾帧。弓必杀沿用原演出帧号。地图静止与行走共用首个姿势，分开列出方便核对。</p>
 <form id="filters" role="search">
 <label>搜索<input id="q" type="search" placeholder="角色、动作或修改内容" autocomplete="off"></label>
-<label>角色<select id="role"><option value="">全部角色</option><option value="12_enemy">敌军弓箭手</option><option value="21_ally">胡纳普</option><option value="23_ally">胡纳普 · 破晓勇士</option><option value="3_ally">盟军天马骑士</option><option value="5_ally">盟军隼骑士</option><option value="1_ally">盟军骑兵</option><option value="1_enemy">敌军骑兵</option><option value="13_ally">盟军狙击手</option><option value="13_enemy">敌军狙击手</option><option value="4_ally">盟军骑士</option><option value="4_enemy">敌军骑士</option><option value="5_enemy">敌军骸翼兽</option><option value="6_ally">盟军士兵</option><option value="6_enemy">敌军士兵</option><option value="7_ally">盟军大骑士</option><option value="7_enemy">敌军大骑士</option><option value="9_ally">盟军剑士</option><option value="9_enemy">敌军剑士</option><option value="15_ally">盟军术法师</option><option value="15_enemy">敌军执令术师</option><option value="16_ally">盟军女法师</option><option value="16_enemy">敌军隙行术师</option><option value="17_enemy">敌军骸卫</option><option value="18_ally">盟军疗愈师</option><option value="18_enemy">敌军裂目兽</option><option value="19_enemy">敌军驭魔师</option><option value="20_ally">盟军弓骑士</option><option value="20_enemy">敌军弓骑士</option></select></label>
-<label>类别<select id="kind"><option value="">全部类别</option><option value="attack">战斗动作（278）</option><option value="reaction">战斗待机与反应（4）</option><option value="cinema">弓必杀演出（2）</option><option value="map_walk">地图行走（18）</option><option value="map_idle">地图静止（11）</option></select></label>
+<label>角色<select id="role"><option value="">全部角色</option><option value="12_enemy">敌军弓箭手</option><option value="21_ally">胡纳普</option><option value="23_ally">胡纳普 · 破晓勇士</option><option value="3_ally">盟军天马骑士</option><option value="5_ally">盟军隼骑士</option><option value="1_ally">盟军骑兵</option><option value="1_enemy">敌军骑兵</option><option value="13_ally">盟军狙击手</option><option value="13_enemy">敌军狙击手</option><option value="4_ally">盟军骑士</option><option value="4_enemy">敌军骑士</option><option value="5_enemy">敌军骸翼兽</option><option value="6_ally">盟军士兵</option><option value="6_enemy">敌军士兵</option><option value="7_ally">盟军大骑士</option><option value="7_enemy">敌军大骑士</option><option value="15_ally">盟军术法师</option><option value="15_enemy">敌军执令术师</option><option value="18_ally">盟军疗愈师</option><option value="18_enemy">敌军裂目兽</option><option value="19_enemy">敌军驭魔师</option><option value="20_ally">盟军弓骑士</option><option value="20_enemy">敌军弓骑士</option></select></label>
+<label>类别<select id="kind"><option value="">全部类别</option><option value="attack">战斗动作（157）</option><option value="reaction">战斗待机与反应（4）</option><option value="cinema">弓必杀演出（2）</option><option value="map_walk">地图行走（16）</option><option value="map_idle">地图静止（11）</option></select></label>
 <button type="reset">重置</button>
 </form>
-<div class="summary"><output id="count" aria-live="polite">显示 313 / 313 项</output><span>多个关键词之间用空格分隔</span></div>
+<div class="summary"><output id="count" aria-live="polite">显示 190 / 190 项</output><span>多个关键词之间用空格分隔</span></div>
 <table aria-label="逐项修改与前后对比">
 <thead><tr><th scope="col">角色</th><th scope="col">动作</th><th scope="col">具体修改</th><th scope="col">变化帧段</th><th scope="col">前后对比</th></tr></thead>
 <tbody>
 <tr data-role="12_enemy" data-kind="attack" data-keywords="敌方弓箭手 弓箭手 弓箭攻击 · 近距">
 <th scope="row"><small>001</small>敌军弓箭手</th>
 <td class="action"><small>战斗动作</small>弓箭攻击</td>
-<td class="note">去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。</td>
+<td class="note">去掉紫帽，保留棕色短发。第 19–37 帧弓弦从胸前连到指尖，第 38–41 帧回弹时经过护腕前方。</td>
 <td class="ranges"><span>1–81</span></td>
 <td class="link"><a href="../index.html?action=professions-class-12-enemy-battle--class_12_enemy_bow#motion-player" aria-label="查看敌军弓箭手 弓箭攻击前后对比">查看对比</a></td>
 </tr>
 <tr data-role="12_enemy" data-kind="attack" data-keywords="敌方弓箭手 弓箭手 弓箭攻击 · 近距 · 对重甲">
 <th scope="row"><small>002</small>敌军弓箭手</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 重甲目标</td>
-<td class="note">去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。</td>
+<td class="note">去掉紫帽，保留棕色短发。第 19–37 帧弓弦从胸前连到指尖，第 38–41 帧回弹时经过护腕前方。</td>
 <td class="ranges"><span>1–81</span></td>
 <td class="link"><a href="../index.html?action=professions-class-12-enemy-battle--class_12_enemy_bow_vs_heavy#motion-player" aria-label="查看敌军弓箭手 弓箭攻击 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="12_enemy" data-kind="attack" data-keywords="敌方弓箭手 弓箭手 弓箭攻击 · 远距我方先手">
 <th scope="row"><small>003</small>敌军弓箭手</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 我方远距</td>
-<td class="note">去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。</td>
+<td class="note">去掉紫帽，保留棕色短发。第 19–37 帧弓弦从胸前连到指尖，第 38–41 帧回弹时经过护腕前方。</td>
 <td class="ranges"><span>1–83</span></td>
 <td class="link"><a href="../index.html?action=professions-class-12-enemy-battle--class_12_enemy_bow_far_ally#motion-player" aria-label="查看敌军弓箭手 弓箭攻击 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="12_enemy" data-kind="attack" data-keywords="敌方弓箭手 弓箭手 弓箭攻击 · 远距我方先手 · 对重甲">
 <th scope="row"><small>004</small>敌军弓箭手</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 我方远距 · 重甲目标</td>
-<td class="note">去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。</td>
+<td class="note">去掉紫帽，保留棕色短发。第 19–37 帧弓弦从胸前连到指尖，第 38–41 帧回弹时经过护腕前方。</td>
 <td class="ranges"><span>1–81</span></td>
 <td class="link"><a href="../index.html?action=professions-class-12-enemy-battle--class_12_enemy_bow_far_ally_vs_heavy#motion-player" aria-label="查看敌军弓箭手 弓箭攻击 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="12_enemy" data-kind="attack" data-keywords="敌方弓箭手 弓箭手 弓箭攻击 · 远距敌方先手">
 <th scope="row"><small>005</small>敌军弓箭手</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 敌方远距</td>
-<td class="note">去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。</td>
+<td class="note">去掉紫帽，保留棕色短发。第 19–37 帧弓弦从胸前连到指尖，第 38–41 帧回弹时经过护腕前方。</td>
 <td class="ranges"><span>1–83</span></td>
 <td class="link"><a href="../index.html?action=professions-class-12-enemy-battle--class_12_enemy_bow_far_enemy#motion-player" aria-label="查看敌军弓箭手 弓箭攻击 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="12_enemy" data-kind="attack" data-keywords="敌方弓箭手 弓箭手 弓箭攻击 · 远距敌方先手 · 对重甲">
 <th scope="row"><small>006</small>敌军弓箭手</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 敌方远距 · 重甲目标</td>
-<td class="note">去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。</td>
+<td class="note">去掉紫帽，保留棕色短发。第 19–37 帧弓弦从胸前连到指尖，第 38–41 帧回弹时经过护腕前方。</td>
 <td class="ranges"><span>1–84</span></td>
 <td class="link"><a href="../index.html?action=professions-class-12-enemy-battle--class_12_enemy_bow_far_enemy_vs_heavy#motion-player" aria-label="查看敌军弓箭手 弓箭攻击 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="12_enemy" data-kind="reaction" data-keywords="敌方弓箭手 弓箭手 待机">
 <th scope="row"><small>007</small>敌军弓箭手</th>
 <td class="action"><small>战斗待机与反应</small>战斗待机</td>
-<td class="note">去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。</td>
+<td class="note">待机和反应沿用去帽后的棕色短发，动作保持原样。</td>
 <td class="ranges"><span>1–60</span></td>
 <td class="link"><a href="../index.html?action=professions-class-12-enemy-battle--reaction-idle#motion-player" aria-label="查看敌军弓箭手 战斗待机前后对比">查看对比</a></td>
 </tr>
 <tr data-role="12_enemy" data-kind="reaction" data-keywords="敌方弓箭手 弓箭手 闪避">
 <th scope="row"><small>008</small>敌军弓箭手</th>
 <td class="action"><small>战斗待机与反应</small>未命中 · 待机反应</td>
-<td class="note">去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。</td>
+<td class="note">待机和反应沿用去帽后的棕色短发，动作保持原样。</td>
 <td class="ranges"><span>1–27</span></td>
 <td class="link"><a href="../index.html?action=professions-class-12-enemy-battle--reaction-miss#motion-player" aria-label="查看敌军弓箭手 未命中 · 待机反应前后对比">查看对比</a></td>
 </tr>
 <tr data-role="12_enemy" data-kind="reaction" data-keywords="敌方弓箭手 弓箭手 受击">
 <th scope="row"><small>009</small>敌军弓箭手</th>
 <td class="action"><small>战斗待机与反应</small>受击反馈</td>
-<td class="note">去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。</td>
+<td class="note">待机和反应沿用去帽后的棕色短发，动作保持原样。</td>
 <td class="ranges"><span>1–28</span></td>
 <td class="link"><a href="../index.html?action=professions-class-12-enemy-battle--reaction-hit#motion-player" aria-label="查看敌军弓箭手 受击反馈前后对比">查看对比</a></td>
 </tr>
 <tr data-role="12_enemy" data-kind="reaction" data-keywords="敌方弓箭手 弓箭手 退场">
 <th scope="row"><small>010</small>敌军弓箭手</th>
 <td class="action"><small>战斗待机与反应</small>战败退场</td>
-<td class="note">去掉紫帽，露出棕色短发。保留原来的脸、衣甲、脚步和弓箭动作。</td>
+<td class="note">待机和反应沿用去帽后的棕色短发，动作保持原样。</td>
 <td class="ranges"><span>1–24</span></td>
 <td class="link"><a href="../index.html?action=professions-class-12-enemy-battle--reaction-exit#motion-player" aria-label="查看敌军弓箭手 战败退场前后对比">查看对比</a></td>
 </tr>
@@ -689,1569 +689,708 @@ tbody tr:hover,tbody tr:focus-within{background:#21323b}.ranges{color:var(--mint
 <td class="ranges"><span>19–21、</span><span>59–78</span></td>
 <td class="link"><a href="../index.html?action=professions-class-7-enemy-battle--class_7_enemy_javelin_far_enemy_vs_heavy#motion-player" aria-label="查看敌军大骑士 投枪 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
-<tr data-role="9_ally" data-kind="map_walk" data-keywords="盟军剑士 剑士 ">
-<th scope="row"><small>090</small>盟军剑士</th>
-<td class="action"><small>地图行走</small>行走 · 向上</td>
-<td class="note">向上换步时，补齐背面盾牌缺失的下半截。</td>
-<td class="ranges"><span>17–32、</span><span>49–64、</span><span>81–96</span></td>
-<td class="link"><a href="../index.html?action=professions-class-9-ally-maps-tactical-walk--walk-up#motion-player" aria-label="查看盟军剑士 行走 · 向上前后对比">查看对比</a></td>
-</tr>
-<tr data-role="9_enemy" data-kind="map_walk" data-keywords="敌方剑士 剑士 ">
-<th scope="row"><small>091</small>敌军剑士</th>
-<td class="action"><small>地图行走</small>行走 · 向上</td>
-<td class="note">向上换步时，补齐背面盾牌缺失的下半截。</td>
-<td class="ranges"><span>17–32、</span><span>49–64、</span><span>81–96</span></td>
-<td class="link"><a href="../index.html?action=professions-class-9-enemy-maps-tactical-walk--walk-up#motion-player" aria-label="查看敌军剑士 行走 · 向上前后对比">查看对比</a></td>
-</tr>
 <tr data-role="15_ally" data-kind="attack" data-keywords="术法师（职业样板） 术法师 赫维 雷电 · 近距">
-<th scope="row"><small>092</small>盟军术法师</th>
+<th scope="row"><small>090</small>盟军术法师</th>
 <td class="action"><small>战斗动作</small>雷电 · 近距</td>
 <td class="note">释放雷电时，转身后仍握住原来举起的法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–77</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-ally-battle--class_15_ally_item_24#motion-player" aria-label="查看盟军术法师 雷电 · 近距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="15_ally" data-kind="attack" data-keywords="术法师（职业样板） 术法师 赫维 雷电 · 近距 · 对重甲">
-<th scope="row"><small>093</small>盟军术法师</th>
+<th scope="row"><small>091</small>盟军术法师</th>
 <td class="action"><small>战斗动作</small>雷电 · 近距 · 重甲目标</td>
 <td class="note">释放雷电时，转身后仍握住原来举起的法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–77</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-ally-battle--class_15_ally_item_24_vs_heavy#motion-player" aria-label="查看盟军术法师 雷电 · 近距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="15_ally" data-kind="attack" data-keywords="术法师（职业样板） 术法师 赫维 雷电 · 远距我方先手">
-<th scope="row"><small>094</small>盟军术法师</th>
+<th scope="row"><small>092</small>盟军术法师</th>
 <td class="action"><small>战斗动作</small>雷电 · 我方远距</td>
 <td class="note">释放雷电时，转身后仍握住原来举起的法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–77</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-ally-battle--class_15_ally_item_24_far_ally#motion-player" aria-label="查看盟军术法师 雷电 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="15_ally" data-kind="attack" data-keywords="术法师（职业样板） 术法师 赫维 雷电 · 远距我方先手 · 对重甲">
-<th scope="row"><small>095</small>盟军术法师</th>
+<th scope="row"><small>093</small>盟军术法师</th>
 <td class="action"><small>战斗动作</small>雷电 · 我方远距 · 重甲目标</td>
 <td class="note">释放雷电时，转身后仍握住原来举起的法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–77</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-ally-battle--class_15_ally_item_24_far_ally_vs_heavy#motion-player" aria-label="查看盟军术法师 雷电 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="15_ally" data-kind="attack" data-keywords="术法师（职业样板） 术法师 赫维 雷电 · 远距敌方先手">
-<th scope="row"><small>096</small>盟军术法师</th>
+<th scope="row"><small>094</small>盟军术法师</th>
 <td class="action"><small>战斗动作</small>雷电 · 敌方远距</td>
 <td class="note">释放雷电时，转身后仍握住原来举起的法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–77</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-ally-battle--class_15_ally_item_24_far_enemy#motion-player" aria-label="查看盟军术法师 雷电 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="15_ally" data-kind="attack" data-keywords="术法师（职业样板） 术法师 赫维 雷电 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>097</small>盟军术法师</th>
+<th scope="row"><small>095</small>盟军术法师</th>
 <td class="action"><small>战斗动作</small>雷电 · 敌方远距 · 重甲目标</td>
 <td class="note">释放雷电时，转身后仍握住原来举起的法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–77</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-ally-battle--class_15_ally_item_24_far_enemy_vs_heavy#motion-player" aria-label="查看盟军术法师 雷电 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="15_enemy" data-kind="attack" data-keywords="敌方执令术师 执令术师 雷电 · 近距">
-<th scope="row"><small>098</small>敌军执令术师</th>
+<th scope="row"><small>096</small>敌军执令术师</th>
 <td class="action"><small>战斗动作</small>雷电</td>
 <td class="note">释放雷电时，推掌的手仍握住法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–94</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-enemy-battle--class_15_enemy_item_24#motion-player" aria-label="查看敌军执令术师 雷电前后对比">查看对比</a></td>
 </tr>
 <tr data-role="15_enemy" data-kind="attack" data-keywords="敌方执令术师 执令术师 雷电 · 近距 · 对重甲">
-<th scope="row"><small>099</small>敌军执令术师</th>
+<th scope="row"><small>097</small>敌军执令术师</th>
 <td class="action"><small>战斗动作</small>雷电 · 重甲目标</td>
 <td class="note">释放雷电时，推掌的手仍握住法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–94</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-enemy-battle--class_15_enemy_item_24_vs_heavy#motion-player" aria-label="查看敌军执令术师 雷电 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="15_enemy" data-kind="attack" data-keywords="敌方执令术师 执令术师 雷电 · 远距我方先手">
-<th scope="row"><small>100</small>敌军执令术师</th>
+<th scope="row"><small>098</small>敌军执令术师</th>
 <td class="action"><small>战斗动作</small>雷电 · 我方远距</td>
 <td class="note">释放雷电时，推掌的手仍握住法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–94</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-enemy-battle--class_15_enemy_item_24_far_ally#motion-player" aria-label="查看敌军执令术师 雷电 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="15_enemy" data-kind="attack" data-keywords="敌方执令术师 执令术师 雷电 · 远距我方先手 · 对重甲">
-<th scope="row"><small>101</small>敌军执令术师</th>
+<th scope="row"><small>099</small>敌军执令术师</th>
 <td class="action"><small>战斗动作</small>雷电 · 我方远距 · 重甲目标</td>
 <td class="note">释放雷电时，推掌的手仍握住法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–94</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-enemy-battle--class_15_enemy_item_24_far_ally_vs_heavy#motion-player" aria-label="查看敌军执令术师 雷电 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="15_enemy" data-kind="attack" data-keywords="敌方执令术师 执令术师 雷电 · 远距敌方先手">
-<th scope="row"><small>102</small>敌军执令术师</th>
+<th scope="row"><small>100</small>敌军执令术师</th>
 <td class="action"><small>战斗动作</small>雷电 · 敌方远距</td>
 <td class="note">释放雷电时，推掌的手仍握住法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–94</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-enemy-battle--class_15_enemy_item_24_far_enemy#motion-player" aria-label="查看敌军执令术师 雷电 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="15_enemy" data-kind="attack" data-keywords="敌方执令术师 执令术师 雷电 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>103</small>敌军执令术师</th>
+<th scope="row"><small>101</small>敌军执令术师</th>
 <td class="action"><small>战斗动作</small>雷电 · 敌方远距 · 重甲目标</td>
 <td class="note">释放雷电时，推掌的手仍握住法杖。其余法术沿用原动作。</td>
 <td class="ranges"><span>72–94</span></td>
 <td class="link"><a href="../index.html?action=professions-class-15-enemy-battle--class_15_enemy_item_24_far_enemy_vs_heavy#motion-player" aria-label="查看敌军执令术师 雷电 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 火球 · 近距">
-<th scope="row"><small>104</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>火球 · 近距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–94</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_23#motion-player" aria-label="查看盟军女法师 火球 · 近距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 火球 · 近距 · 对重甲">
-<th scope="row"><small>105</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>火球 · 近距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–96</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_23_vs_heavy#motion-player" aria-label="查看盟军女法师 火球 · 近距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 火球 · 远距我方先手">
-<th scope="row"><small>106</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>火球 · 我方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–99</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_23_far_ally#motion-player" aria-label="查看盟军女法师 火球 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 火球 · 远距我方先手 · 对重甲">
-<th scope="row"><small>107</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>火球 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–100</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_23_far_ally_vs_heavy#motion-player" aria-label="查看盟军女法师 火球 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 火球 · 远距敌方先手">
-<th scope="row"><small>108</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>火球 · 敌方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–99</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_23_far_enemy#motion-player" aria-label="查看盟军女法师 火球 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 火球 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>109</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>火球 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–96</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_23_far_enemy_vs_heavy#motion-player" aria-label="查看盟军女法师 火球 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 雷电 · 近距">
-<th scope="row"><small>110</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>雷电 · 近距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_24#motion-player" aria-label="查看盟军女法师 雷电 · 近距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 雷电 · 近距 · 对重甲">
-<th scope="row"><small>111</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>雷电 · 近距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_24_vs_heavy#motion-player" aria-label="查看盟军女法师 雷电 · 近距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 雷电 · 远距我方先手">
-<th scope="row"><small>112</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>雷电 · 我方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_24_far_ally#motion-player" aria-label="查看盟军女法师 雷电 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 雷电 · 远距我方先手 · 对重甲">
-<th scope="row"><small>113</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>雷电 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_24_far_ally_vs_heavy#motion-player" aria-label="查看盟军女法师 雷电 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 雷电 · 远距敌方先手">
-<th scope="row"><small>114</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>雷电 · 敌方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_24_far_enemy#motion-player" aria-label="查看盟军女法师 雷电 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 雷电 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>115</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>雷电 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_24_far_enemy_vs_heavy#motion-player" aria-label="查看盟军女法师 雷电 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 诸神黄昏 · 近距">
-<th scope="row"><small>116</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏 · 近距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–389</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_25#motion-player" aria-label="查看盟军女法师 诸神黄昏 · 近距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 诸神黄昏 · 近距 · 对重甲">
-<th scope="row"><small>117</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏 · 近距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–390</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_25_vs_heavy#motion-player" aria-label="查看盟军女法师 诸神黄昏 · 近距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 诸神黄昏 · 远距我方先手">
-<th scope="row"><small>118</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏 · 我方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–394</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_25_far_ally#motion-player" aria-label="查看盟军女法师 诸神黄昏 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 诸神黄昏 · 远距我方先手 · 对重甲">
-<th scope="row"><small>119</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–396</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_25_far_ally_vs_heavy#motion-player" aria-label="查看盟军女法师 诸神黄昏 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 诸神黄昏 · 远距敌方先手">
-<th scope="row"><small>120</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏 · 敌方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–394</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_25_far_enemy#motion-player" aria-label="查看盟军女法师 诸神黄昏 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 诸神黄昏 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>121</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–390</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_25_far_enemy_vs_heavy#motion-player" aria-label="查看盟军女法师 诸神黄昏 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 圣光 · 近距">
-<th scope="row"><small>122</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>圣光 · 近距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>64–223</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_26#motion-player" aria-label="查看盟军女法师 圣光 · 近距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 圣光 · 近距 · 对重甲">
-<th scope="row"><small>123</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>圣光 · 近距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>64–231</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_26_vs_heavy#motion-player" aria-label="查看盟军女法师 圣光 · 近距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 圣光 · 远距我方先手">
-<th scope="row"><small>124</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>圣光 · 我方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>64–251</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_26_far_ally#motion-player" aria-label="查看盟军女法师 圣光 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 圣光 · 远距我方先手 · 对重甲">
-<th scope="row"><small>125</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>圣光 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>64–259</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_26_far_ally_vs_heavy#motion-player" aria-label="查看盟军女法师 圣光 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 圣光 · 远距敌方先手">
-<th scope="row"><small>126</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>圣光 · 敌方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>64–251</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_26_far_enemy#motion-player" aria-label="查看盟军女法师 圣光 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 圣光 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>127</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>圣光 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>64–231</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_26_far_enemy_vs_heavy#motion-player" aria-label="查看盟军女法师 圣光 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 风刃 · 近距">
-<th scope="row"><small>128</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>风刃 · 近距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–91</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_27#motion-player" aria-label="查看盟军女法师 风刃 · 近距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 风刃 · 近距 · 对重甲">
-<th scope="row"><small>129</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>风刃 · 近距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–92</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_27_vs_heavy#motion-player" aria-label="查看盟军女法师 风刃 · 近距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 风刃 · 远距我方先手">
-<th scope="row"><small>130</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>风刃 · 我方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–95</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_27_far_ally#motion-player" aria-label="查看盟军女法师 风刃 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 风刃 · 远距我方先手 · 对重甲">
-<th scope="row"><small>131</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>风刃 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–96</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_27_far_ally_vs_heavy#motion-player" aria-label="查看盟军女法师 风刃 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 风刃 · 远距敌方先手">
-<th scope="row"><small>132</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>风刃 · 敌方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–95</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_27_far_enemy#motion-player" aria-label="查看盟军女法师 风刃 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 风刃 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>133</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>风刃 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–92</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_27_far_enemy_vs_heavy#motion-player" aria-label="查看盟军女法师 风刃 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 箭雨 · 近距">
-<th scope="row"><small>134</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>箭雨 · 近距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–302</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_28#motion-player" aria-label="查看盟军女法师 箭雨 · 近距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 箭雨 · 近距 · 对重甲">
-<th scope="row"><small>135</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>箭雨 · 近距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–307</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_28_vs_heavy#motion-player" aria-label="查看盟军女法师 箭雨 · 近距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 箭雨 · 远距我方先手">
-<th scope="row"><small>136</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>箭雨 · 我方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–327</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_28_far_ally#motion-player" aria-label="查看盟军女法师 箭雨 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 箭雨 · 远距我方先手 · 对重甲">
-<th scope="row"><small>137</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>箭雨 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–332</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_28_far_ally_vs_heavy#motion-player" aria-label="查看盟军女法师 箭雨 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 箭雨 · 远距敌方先手">
-<th scope="row"><small>138</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>箭雨 · 敌方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–327</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_28_far_enemy#motion-player" aria-label="查看盟军女法师 箭雨 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 箭雨 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>139</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>箭雨 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>88–307</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_28_far_enemy_vs_heavy#motion-player" aria-label="查看盟军女法师 箭雨 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 光环 · 近距">
-<th scope="row"><small>140</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>光环 · 近距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_29#motion-player" aria-label="查看盟军女法师 光环 · 近距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 光环 · 近距 · 对重甲">
-<th scope="row"><small>141</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>光环 · 近距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_29_vs_heavy#motion-player" aria-label="查看盟军女法师 光环 · 近距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 光环 · 远距我方先手">
-<th scope="row"><small>142</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>光环 · 我方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_29_far_ally#motion-player" aria-label="查看盟军女法师 光环 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 光环 · 远距我方先手 · 对重甲">
-<th scope="row"><small>143</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>光环 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_29_far_ally_vs_heavy#motion-player" aria-label="查看盟军女法师 光环 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 光环 · 远距敌方先手">
-<th scope="row"><small>144</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>光环 · 敌方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_29_far_enemy#motion-player" aria-label="查看盟军女法师 光环 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 光环 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>145</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>光环 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_29_far_enemy_vs_heavy#motion-player" aria-label="查看盟军女法师 光环 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 鬼火 · 近距">
-<th scope="row"><small>146</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>鬼火 · 近距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–106</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_31#motion-player" aria-label="查看盟军女法师 鬼火 · 近距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 鬼火 · 近距 · 对重甲">
-<th scope="row"><small>147</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>鬼火 · 近距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–106</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_31_vs_heavy#motion-player" aria-label="查看盟军女法师 鬼火 · 近距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 鬼火 · 远距我方先手">
-<th scope="row"><small>148</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>鬼火 · 我方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–90</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_31_far_ally#motion-player" aria-label="查看盟军女法师 鬼火 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 鬼火 · 远距我方先手 · 对重甲">
-<th scope="row"><small>149</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>鬼火 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–90</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_31_far_ally_vs_heavy#motion-player" aria-label="查看盟军女法师 鬼火 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 鬼火 · 远距敌方先手">
-<th scope="row"><small>150</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>鬼火 · 敌方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–106</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_31_far_enemy#motion-player" aria-label="查看盟军女法师 鬼火 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 鬼火 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>151</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>鬼火 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>72–106</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_31_far_enemy_vs_heavy#motion-player" aria-label="查看盟军女法师 鬼火 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 史莱姆 · 近距">
-<th scope="row"><small>152</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>史莱姆 · 近距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>152–309</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_32#motion-player" aria-label="查看盟军女法师 史莱姆 · 近距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 史莱姆 · 近距 · 对重甲">
-<th scope="row"><small>153</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>史莱姆 · 近距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>152–309</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_32_vs_heavy#motion-player" aria-label="查看盟军女法师 史莱姆 · 近距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 史莱姆 · 远距我方先手">
-<th scope="row"><small>154</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>史莱姆 · 我方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>152–309</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_32_far_ally#motion-player" aria-label="查看盟军女法师 史莱姆 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 史莱姆 · 远距我方先手 · 对重甲">
-<th scope="row"><small>155</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>史莱姆 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>152–309</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_32_far_ally_vs_heavy#motion-player" aria-label="查看盟军女法师 史莱姆 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 史莱姆 · 远距敌方先手">
-<th scope="row"><small>156</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>史莱姆 · 敌方远距</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>152–309</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_32_far_enemy#motion-player" aria-label="查看盟军女法师 史莱姆 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_ally" data-kind="attack" data-keywords="盟军女法师 女法师 莉莎 诺娅 史莱姆 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>157</small>盟军女法师</th>
-<td class="action"><small>战斗动作</small>史莱姆 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发继续向后飘，露出施法的手臂。</td>
-<td class="ranges"><span>152–309</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-ally-battle--class_16_ally_item_32_far_enemy_vs_heavy#motion-player" aria-label="查看盟军女法师 史莱姆 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 火球 · 近距">
-<th scope="row"><small>158</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>火球</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–94</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_23#motion-player" aria-label="查看敌军隙行术师 火球前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 火球 · 近距 · 对重甲">
-<th scope="row"><small>159</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>火球 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–95</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_23_vs_heavy#motion-player" aria-label="查看敌军隙行术师 火球 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 火球 · 远距我方先手">
-<th scope="row"><small>160</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>火球 · 我方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–99</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_23_far_ally#motion-player" aria-label="查看敌军隙行术师 火球 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 火球 · 远距我方先手 · 对重甲">
-<th scope="row"><small>161</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>火球 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–95</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_23_far_ally_vs_heavy#motion-player" aria-label="查看敌军隙行术师 火球 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 火球 · 远距敌方先手">
-<th scope="row"><small>162</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>火球 · 敌方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–99</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_23_far_enemy#motion-player" aria-label="查看敌军隙行术师 火球 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 火球 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>163</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>火球 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–100</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_23_far_enemy_vs_heavy#motion-player" aria-label="查看敌军隙行术师 火球 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 雷电 · 近距">
-<th scope="row"><small>164</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>雷电</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_24#motion-player" aria-label="查看敌军隙行术师 雷电前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 雷电 · 近距 · 对重甲">
-<th scope="row"><small>165</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>雷电 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_24_vs_heavy#motion-player" aria-label="查看敌军隙行术师 雷电 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 雷电 · 远距我方先手">
-<th scope="row"><small>166</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>雷电 · 我方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_24_far_ally#motion-player" aria-label="查看敌军隙行术师 雷电 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 雷电 · 远距我方先手 · 对重甲">
-<th scope="row"><small>167</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>雷电 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_24_far_ally_vs_heavy#motion-player" aria-label="查看敌军隙行术师 雷电 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 雷电 · 远距敌方先手">
-<th scope="row"><small>168</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>雷电 · 敌方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_24_far_enemy#motion-player" aria-label="查看敌军隙行术师 雷电 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 雷电 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>169</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>雷电 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–77</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_24_far_enemy_vs_heavy#motion-player" aria-label="查看敌军隙行术师 雷电 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 诸神黄昏 · 近距">
-<th scope="row"><small>170</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–379</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_25#motion-player" aria-label="查看敌军隙行术师 诸神黄昏前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 诸神黄昏 · 近距 · 对重甲">
-<th scope="row"><small>171</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–379</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_25_vs_heavy#motion-player" aria-label="查看敌军隙行术师 诸神黄昏 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 诸神黄昏 · 远距我方先手">
-<th scope="row"><small>172</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏 · 我方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–379</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_25_far_ally#motion-player" aria-label="查看敌军隙行术师 诸神黄昏 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 诸神黄昏 · 远距我方先手 · 对重甲">
-<th scope="row"><small>173</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–379</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_25_far_ally_vs_heavy#motion-player" aria-label="查看敌军隙行术师 诸神黄昏 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 诸神黄昏 · 远距敌方先手">
-<th scope="row"><small>174</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏 · 敌方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–397</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_25_far_enemy#motion-player" aria-label="查看敌军隙行术师 诸神黄昏 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 诸神黄昏 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>175</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>诸神黄昏 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–397</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_25_far_enemy_vs_heavy#motion-player" aria-label="查看敌军隙行术师 诸神黄昏 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 圣光 · 近距">
-<th scope="row"><small>176</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>圣光</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>64–117</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_26#motion-player" aria-label="查看敌军隙行术师 圣光前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 圣光 · 近距 · 对重甲">
-<th scope="row"><small>177</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>圣光 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>64–117</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_26_vs_heavy#motion-player" aria-label="查看敌军隙行术师 圣光 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 圣光 · 远距我方先手">
-<th scope="row"><small>178</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>圣光 · 我方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>64–117</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_26_far_ally#motion-player" aria-label="查看敌军隙行术师 圣光 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 圣光 · 远距我方先手 · 对重甲">
-<th scope="row"><small>179</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>圣光 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>64–117</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_26_far_ally_vs_heavy#motion-player" aria-label="查看敌军隙行术师 圣光 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 圣光 · 远距敌方先手">
-<th scope="row"><small>180</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>圣光 · 敌方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>64–117</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_26_far_enemy#motion-player" aria-label="查看敌军隙行术师 圣光 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 圣光 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>181</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>圣光 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>64–117</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_26_far_enemy_vs_heavy#motion-player" aria-label="查看敌军隙行术师 圣光 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 风刃 · 近距">
-<th scope="row"><small>182</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>风刃</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–91</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_27#motion-player" aria-label="查看敌军隙行术师 风刃前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 风刃 · 近距 · 对重甲">
-<th scope="row"><small>183</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>风刃 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–92</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_27_vs_heavy#motion-player" aria-label="查看敌军隙行术师 风刃 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 风刃 · 远距我方先手">
-<th scope="row"><small>184</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>风刃 · 我方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–95</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_27_far_ally#motion-player" aria-label="查看敌军隙行术师 风刃 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 风刃 · 远距我方先手 · 对重甲">
-<th scope="row"><small>185</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>风刃 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–92</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_27_far_ally_vs_heavy#motion-player" aria-label="查看敌军隙行术师 风刃 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 风刃 · 远距敌方先手">
-<th scope="row"><small>186</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>风刃 · 敌方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–95</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_27_far_enemy#motion-player" aria-label="查看敌军隙行术师 风刃 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 风刃 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>187</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>风刃 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–96</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_27_far_enemy_vs_heavy#motion-player" aria-label="查看敌军隙行术师 风刃 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 箭雨 · 近距">
-<th scope="row"><small>188</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>箭雨</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–301</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_28#motion-player" aria-label="查看敌军隙行术师 箭雨前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 箭雨 · 近距 · 对重甲">
-<th scope="row"><small>189</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>箭雨 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–289</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_28_vs_heavy#motion-player" aria-label="查看敌军隙行术师 箭雨 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 箭雨 · 远距我方先手">
-<th scope="row"><small>190</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>箭雨 · 我方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–271</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_28_far_ally#motion-player" aria-label="查看敌军隙行术师 箭雨 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 箭雨 · 远距我方先手 · 对重甲">
-<th scope="row"><small>191</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>箭雨 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–289</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_28_far_ally_vs_heavy#motion-player" aria-label="查看敌军隙行术师 箭雨 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 箭雨 · 远距敌方先手">
-<th scope="row"><small>192</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>箭雨 · 敌方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–301</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_28_far_enemy#motion-player" aria-label="查看敌军隙行术师 箭雨 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 箭雨 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>193</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>箭雨 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>88–289</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_28_far_enemy_vs_heavy#motion-player" aria-label="查看敌军隙行术师 箭雨 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 光环 · 近距">
-<th scope="row"><small>194</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>光环</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_29#motion-player" aria-label="查看敌军隙行术师 光环前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 光环 · 近距 · 对重甲">
-<th scope="row"><small>195</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>光环 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_29_vs_heavy#motion-player" aria-label="查看敌军隙行术师 光环 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 光环 · 远距我方先手">
-<th scope="row"><small>196</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>光环 · 我方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_29_far_ally#motion-player" aria-label="查看敌军隙行术师 光环 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 光环 · 远距我方先手 · 对重甲">
-<th scope="row"><small>197</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>光环 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_29_far_ally_vs_heavy#motion-player" aria-label="查看敌军隙行术师 光环 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 光环 · 远距敌方先手">
-<th scope="row"><small>198</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>光环 · 敌方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_29_far_enemy#motion-player" aria-label="查看敌军隙行术师 光环 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 光环 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>199</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>光环 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>104–191</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_29_far_enemy_vs_heavy#motion-player" aria-label="查看敌军隙行术师 光环 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 鬼火 · 近距">
-<th scope="row"><small>200</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>鬼火</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–122</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_31#motion-player" aria-label="查看敌军隙行术师 鬼火前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 鬼火 · 近距 · 对重甲">
-<th scope="row"><small>201</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>鬼火 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–126</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_31_vs_heavy#motion-player" aria-label="查看敌军隙行术师 鬼火 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 鬼火 · 远距我方先手">
-<th scope="row"><small>202</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>鬼火 · 我方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–138</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_31_far_ally#motion-player" aria-label="查看敌军隙行术师 鬼火 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 鬼火 · 远距我方先手 · 对重甲">
-<th scope="row"><small>203</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>鬼火 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–126</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_31_far_ally_vs_heavy#motion-player" aria-label="查看敌军隙行术师 鬼火 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 鬼火 · 远距敌方先手">
-<th scope="row"><small>204</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>鬼火 · 敌方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–138</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_31_far_enemy#motion-player" aria-label="查看敌军隙行术师 鬼火 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 鬼火 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>205</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>鬼火 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>72–142</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_31_far_enemy_vs_heavy#motion-player" aria-label="查看敌军隙行术师 鬼火 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 史莱姆 · 近距">
-<th scope="row"><small>206</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>史莱姆</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>152–351</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_32#motion-player" aria-label="查看敌军隙行术师 史莱姆前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 史莱姆 · 近距 · 对重甲">
-<th scope="row"><small>207</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>史莱姆 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>152–356</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_32_vs_heavy#motion-player" aria-label="查看敌军隙行术师 史莱姆 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 史莱姆 · 远距我方先手">
-<th scope="row"><small>208</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>史莱姆 · 我方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>152–372</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_32_far_ally#motion-player" aria-label="查看敌军隙行术师 史莱姆 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 史莱姆 · 远距我方先手 · 对重甲">
-<th scope="row"><small>209</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>史莱姆 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>152–356</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_32_far_ally_vs_heavy#motion-player" aria-label="查看敌军隙行术师 史莱姆 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 史莱姆 · 远距敌方先手">
-<th scope="row"><small>210</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>史莱姆 · 敌方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>152–372</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_32_far_enemy#motion-player" aria-label="查看敌军隙行术师 史莱姆 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 史莱姆 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>211</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>史莱姆 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>152–377</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_32_far_enemy_vs_heavy#motion-player" aria-label="查看敌军隙行术师 史莱姆 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 死亡 · 近距">
-<th scope="row"><small>212</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>死亡</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>56–234</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_33#motion-player" aria-label="查看敌军隙行术师 死亡前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 死亡 · 近距 · 对重甲">
-<th scope="row"><small>213</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>死亡 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>56–234</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_33_vs_heavy#motion-player" aria-label="查看敌军隙行术师 死亡 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 死亡 · 远距我方先手">
-<th scope="row"><small>214</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>死亡 · 我方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>56–234</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_33_far_ally#motion-player" aria-label="查看敌军隙行术师 死亡 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 死亡 · 远距我方先手 · 对重甲">
-<th scope="row"><small>215</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>死亡 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>56–234</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_33_far_ally_vs_heavy#motion-player" aria-label="查看敌军隙行术师 死亡 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 死亡 · 远距敌方先手">
-<th scope="row"><small>216</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>死亡 · 敌方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>56–234</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_33_far_enemy#motion-player" aria-label="查看敌军隙行术师 死亡 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 死亡 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>217</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>死亡 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>56–234</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_33_far_enemy_vs_heavy#motion-player" aria-label="查看敌军隙行术师 死亡 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 美杜莎 · 近距">
-<th scope="row"><small>218</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>美杜莎</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>48–478</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_34#motion-player" aria-label="查看敌军隙行术师 美杜莎前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 美杜莎 · 近距 · 对重甲">
-<th scope="row"><small>219</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>美杜莎 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>48–478</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_34_vs_heavy#motion-player" aria-label="查看敌军隙行术师 美杜莎 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 美杜莎 · 远距我方先手">
-<th scope="row"><small>220</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>美杜莎 · 我方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>48–478</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_34_far_ally#motion-player" aria-label="查看敌军隙行术师 美杜莎 · 我方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 美杜莎 · 远距我方先手 · 对重甲">
-<th scope="row"><small>221</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>美杜莎 · 我方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>48–478</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_34_far_ally_vs_heavy#motion-player" aria-label="查看敌军隙行术师 美杜莎 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 美杜莎 · 远距敌方先手">
-<th scope="row"><small>222</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>美杜莎 · 敌方远距</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>48–478</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_34_far_enemy#motion-player" aria-label="查看敌军隙行术师 美杜莎 · 敌方远距前后对比">查看对比</a></td>
-</tr>
-<tr data-role="16_enemy" data-kind="attack" data-keywords="敌方隙行术师 隙行术师 美杜莎 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>223</small>敌军隙行术师</th>
-<td class="action"><small>战斗动作</small>美杜莎 · 敌方远距 · 重甲目标</td>
-<td class="note">推掌时长发留在脑后，露出施法的手臂。持杖的手保持原状。</td>
-<td class="ranges"><span>48–478</span></td>
-<td class="link"><a href="../index.html?action=professions-class-16-enemy-battle--class_16_enemy_item_34_far_enemy_vs_heavy#motion-player" aria-label="查看敌军隙行术师 美杜莎 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
-</tr>
-<tr data-role="17_enemy" data-kind="attack" data-keywords="敌方骸卫 骸卫 普通攻击">
-<th scope="row"><small>224</small>敌军骸卫</th>
-<td class="action"><small>战斗动作</small>普通攻击</td>
-<td class="note">修正蓄力时突然换手的问题，沿用原有抬刀姿势衔接到高位，落刀仍与刀光同步。</td>
-<td class="ranges"><span>74–97</span></td>
-<td class="link"><a href="../index.html?action=professions-class-17-enemy-battle--original_class_17_enemy_normal#motion-player" aria-label="查看敌军骸卫 普通攻击前后对比">查看对比</a></td>
-</tr>
 <tr data-role="18_ally" data-kind="map_walk" data-keywords="盟军疗愈师 疗愈师 芙拉 米蕾 ">
-<th scope="row"><small>225</small>盟军疗愈师</th>
+<th scope="row"><small>102</small>盟军疗愈师</th>
 <td class="action"><small>地图行走</small>行走 · 向上</td>
 <td class="note">对齐袖口下方错开的半截手杖。</td>
 <td class="ranges"><span>17–32、</span><span>49–64、</span><span>81–96</span></td>
 <td class="link"><a href="../index.html?action=professions-class-18-ally-maps-tactical-walk--walk-up#motion-player" aria-label="查看盟军疗愈师 行走 · 向上前后对比">查看对比</a></td>
 </tr>
 <tr data-role="18_ally" data-kind="map_walk" data-keywords="盟军疗愈师 疗愈师 芙拉 米蕾 ">
-<th scope="row"><small>226</small>盟军疗愈师</th>
+<th scope="row"><small>103</small>盟军疗愈师</th>
 <td class="action"><small>地图行走</small>行走 · 向右</td>
 <td class="note">补齐侧面手杖的轮廓。</td>
 <td class="ranges"><span>1–96</span></td>
 <td class="link"><a href="../index.html?action=professions-class-18-ally-maps-tactical-walk--walk-right#motion-player" aria-label="查看盟军疗愈师 行走 · 向右前后对比">查看对比</a></td>
 </tr>
 <tr data-role="18_ally" data-kind="map_idle" data-keywords="盟军疗愈师 疗愈师 芙拉 米蕾 ">
-<th scope="row"><small>227</small>盟军疗愈师</th>
+<th scope="row"><small>104</small>盟军疗愈师</th>
 <td class="action"><small>地图静止</small>静止 · 向右</td>
 <td class="note">沿用行走首姿。补齐侧面手杖的轮廓。</td>
 <td class="ranges"><span>1–32</span></td>
 <td class="link"><a href="../index.html?action=professions-class-18-ally-maps-tactical-walk--idle-right#motion-player" aria-label="查看盟军疗愈师 静止 · 向右前后对比">查看对比</a></td>
 </tr>
 <tr data-role="18_enemy" data-kind="map_walk" data-keywords="敌方裂目兽 裂目兽 ">
-<th scope="row"><small>228</small>敌军裂目兽</th>
+<th scope="row"><small>105</small>敌军裂目兽</th>
 <td class="action"><small>地图行走</small>行走 · 向下</td>
 <td class="note">向下移动时复用正面眼球，避免连续两帧在左右侧面之间翻转。</td>
 <td class="ranges"><span>1–96</span></td>
 <td class="link"><a href="../index.html?action=professions-class-18-enemy-maps-tactical-walk--walk-down#motion-player" aria-label="查看敌军裂目兽 行走 · 向下前后对比">查看对比</a></td>
 </tr>
 <tr data-role="18_enemy" data-kind="map_idle" data-keywords="敌方裂目兽 裂目兽 ">
-<th scope="row"><small>229</small>敌军裂目兽</th>
+<th scope="row"><small>106</small>敌军裂目兽</th>
 <td class="action"><small>地图静止</small>静止 · 向下</td>
 <td class="note">沿用行走首姿。向下移动时复用正面眼球，避免连续两帧在左右侧面之间翻转。</td>
 <td class="ranges"><span>1–32</span></td>
 <td class="link"><a href="../index.html?action=professions-class-18-enemy-maps-tactical-walk--idle-down#motion-player" aria-label="查看敌军裂目兽 静止 · 向下前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 火球 · 近距">
-<th scope="row"><small>230</small>敌军驭魔师</th>
+<th scope="row"><small>107</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>火球</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_23#motion-player" aria-label="查看敌军驭魔师 火球前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 火球 · 近距 · 对重甲">
-<th scope="row"><small>231</small>敌军驭魔师</th>
+<th scope="row"><small>108</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>火球 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_23_vs_heavy#motion-player" aria-label="查看敌军驭魔师 火球 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 火球 · 远距我方先手">
-<th scope="row"><small>232</small>敌军驭魔师</th>
+<th scope="row"><small>109</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>火球 · 我方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_23_far_ally#motion-player" aria-label="查看敌军驭魔师 火球 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 火球 · 远距我方先手 · 对重甲">
-<th scope="row"><small>233</small>敌军驭魔师</th>
+<th scope="row"><small>110</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>火球 · 我方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_23_far_ally_vs_heavy#motion-player" aria-label="查看敌军驭魔师 火球 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 火球 · 远距敌方先手">
-<th scope="row"><small>234</small>敌军驭魔师</th>
+<th scope="row"><small>111</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>火球 · 敌方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_23_far_enemy#motion-player" aria-label="查看敌军驭魔师 火球 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 火球 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>235</small>敌军驭魔师</th>
+<th scope="row"><small>112</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>火球 · 敌方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_23_far_enemy_vs_heavy#motion-player" aria-label="查看敌军驭魔师 火球 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 雷电 · 近距">
-<th scope="row"><small>236</small>敌军驭魔师</th>
+<th scope="row"><small>113</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>雷电</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_24#motion-player" aria-label="查看敌军驭魔师 雷电前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 雷电 · 近距 · 对重甲">
-<th scope="row"><small>237</small>敌军驭魔师</th>
+<th scope="row"><small>114</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>雷电 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_24_vs_heavy#motion-player" aria-label="查看敌军驭魔师 雷电 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 雷电 · 远距我方先手">
-<th scope="row"><small>238</small>敌军驭魔师</th>
+<th scope="row"><small>115</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>雷电 · 我方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_24_far_ally#motion-player" aria-label="查看敌军驭魔师 雷电 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 雷电 · 远距我方先手 · 对重甲">
-<th scope="row"><small>239</small>敌军驭魔师</th>
+<th scope="row"><small>116</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>雷电 · 我方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_24_far_ally_vs_heavy#motion-player" aria-label="查看敌军驭魔师 雷电 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 雷电 · 远距敌方先手">
-<th scope="row"><small>240</small>敌军驭魔师</th>
+<th scope="row"><small>117</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>雷电 · 敌方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_24_far_enemy#motion-player" aria-label="查看敌军驭魔师 雷电 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 雷电 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>241</small>敌军驭魔师</th>
+<th scope="row"><small>118</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>雷电 · 敌方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_24_far_enemy_vs_heavy#motion-player" aria-label="查看敌军驭魔师 雷电 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 诸神黄昏 · 近距">
-<th scope="row"><small>242</small>敌军驭魔师</th>
+<th scope="row"><small>119</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>诸神黄昏</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_25#motion-player" aria-label="查看敌军驭魔师 诸神黄昏前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 诸神黄昏 · 近距 · 对重甲">
-<th scope="row"><small>243</small>敌军驭魔师</th>
+<th scope="row"><small>120</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>诸神黄昏 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_25_vs_heavy#motion-player" aria-label="查看敌军驭魔师 诸神黄昏 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 诸神黄昏 · 远距我方先手">
-<th scope="row"><small>244</small>敌军驭魔师</th>
+<th scope="row"><small>121</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>诸神黄昏 · 我方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_25_far_ally#motion-player" aria-label="查看敌军驭魔师 诸神黄昏 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 诸神黄昏 · 远距我方先手 · 对重甲">
-<th scope="row"><small>245</small>敌军驭魔师</th>
+<th scope="row"><small>122</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>诸神黄昏 · 我方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_25_far_ally_vs_heavy#motion-player" aria-label="查看敌军驭魔师 诸神黄昏 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 诸神黄昏 · 远距敌方先手">
-<th scope="row"><small>246</small>敌军驭魔师</th>
+<th scope="row"><small>123</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>诸神黄昏 · 敌方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_25_far_enemy#motion-player" aria-label="查看敌军驭魔师 诸神黄昏 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 诸神黄昏 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>247</small>敌军驭魔师</th>
+<th scope="row"><small>124</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>诸神黄昏 · 敌方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_25_far_enemy_vs_heavy#motion-player" aria-label="查看敌军驭魔师 诸神黄昏 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 圣光 · 近距">
-<th scope="row"><small>248</small>敌军驭魔师</th>
+<th scope="row"><small>125</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>圣光</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–63</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_26#motion-player" aria-label="查看敌军驭魔师 圣光前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 圣光 · 近距 · 对重甲">
-<th scope="row"><small>249</small>敌军驭魔师</th>
+<th scope="row"><small>126</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>圣光 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–63</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_26_vs_heavy#motion-player" aria-label="查看敌军驭魔师 圣光 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 圣光 · 远距我方先手">
-<th scope="row"><small>250</small>敌军驭魔师</th>
+<th scope="row"><small>127</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>圣光 · 我方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–63</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_26_far_ally#motion-player" aria-label="查看敌军驭魔师 圣光 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 圣光 · 远距我方先手 · 对重甲">
-<th scope="row"><small>251</small>敌军驭魔师</th>
+<th scope="row"><small>128</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>圣光 · 我方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–63</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_26_far_ally_vs_heavy#motion-player" aria-label="查看敌军驭魔师 圣光 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 圣光 · 远距敌方先手">
-<th scope="row"><small>252</small>敌军驭魔师</th>
+<th scope="row"><small>129</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>圣光 · 敌方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–63</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_26_far_enemy#motion-player" aria-label="查看敌军驭魔师 圣光 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 圣光 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>253</small>敌军驭魔师</th>
+<th scope="row"><small>130</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>圣光 · 敌方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–63</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_26_far_enemy_vs_heavy#motion-player" aria-label="查看敌军驭魔师 圣光 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 风刃 · 近距">
-<th scope="row"><small>254</small>敌军驭魔师</th>
+<th scope="row"><small>131</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>风刃</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_27#motion-player" aria-label="查看敌军驭魔师 风刃前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 风刃 · 近距 · 对重甲">
-<th scope="row"><small>255</small>敌军驭魔师</th>
+<th scope="row"><small>132</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>风刃 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_27_vs_heavy#motion-player" aria-label="查看敌军驭魔师 风刃 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 风刃 · 远距我方先手">
-<th scope="row"><small>256</small>敌军驭魔师</th>
+<th scope="row"><small>133</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>风刃 · 我方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_27_far_ally#motion-player" aria-label="查看敌军驭魔师 风刃 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 风刃 · 远距我方先手 · 对重甲">
-<th scope="row"><small>257</small>敌军驭魔师</th>
+<th scope="row"><small>134</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>风刃 · 我方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_27_far_ally_vs_heavy#motion-player" aria-label="查看敌军驭魔师 风刃 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 风刃 · 远距敌方先手">
-<th scope="row"><small>258</small>敌军驭魔师</th>
+<th scope="row"><small>135</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>风刃 · 敌方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_27_far_enemy#motion-player" aria-label="查看敌军驭魔师 风刃 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 风刃 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>259</small>敌军驭魔师</th>
+<th scope="row"><small>136</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>风刃 · 敌方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_27_far_enemy_vs_heavy#motion-player" aria-label="查看敌军驭魔师 风刃 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 箭雨 · 近距">
-<th scope="row"><small>260</small>敌军驭魔师</th>
+<th scope="row"><small>137</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>箭雨</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_28#motion-player" aria-label="查看敌军驭魔师 箭雨前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 箭雨 · 近距 · 对重甲">
-<th scope="row"><small>261</small>敌军驭魔师</th>
+<th scope="row"><small>138</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>箭雨 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_28_vs_heavy#motion-player" aria-label="查看敌军驭魔师 箭雨 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 箭雨 · 远距我方先手">
-<th scope="row"><small>262</small>敌军驭魔师</th>
+<th scope="row"><small>139</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>箭雨 · 我方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_28_far_ally#motion-player" aria-label="查看敌军驭魔师 箭雨 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 箭雨 · 远距我方先手 · 对重甲">
-<th scope="row"><small>263</small>敌军驭魔师</th>
+<th scope="row"><small>140</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>箭雨 · 我方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_28_far_ally_vs_heavy#motion-player" aria-label="查看敌军驭魔师 箭雨 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 箭雨 · 远距敌方先手">
-<th scope="row"><small>264</small>敌军驭魔师</th>
+<th scope="row"><small>141</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>箭雨 · 敌方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_28_far_enemy#motion-player" aria-label="查看敌军驭魔师 箭雨 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 箭雨 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>265</small>敌军驭魔师</th>
+<th scope="row"><small>142</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>箭雨 · 敌方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–87</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_28_far_enemy_vs_heavy#motion-player" aria-label="查看敌军驭魔师 箭雨 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 光环 · 近距">
-<th scope="row"><small>266</small>敌军驭魔师</th>
+<th scope="row"><small>143</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>光环</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–103</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_29#motion-player" aria-label="查看敌军驭魔师 光环前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 光环 · 近距 · 对重甲">
-<th scope="row"><small>267</small>敌军驭魔师</th>
+<th scope="row"><small>144</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>光环 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–103</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_29_vs_heavy#motion-player" aria-label="查看敌军驭魔师 光环 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 光环 · 远距我方先手">
-<th scope="row"><small>268</small>敌军驭魔师</th>
+<th scope="row"><small>145</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>光环 · 我方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–103</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_29_far_ally#motion-player" aria-label="查看敌军驭魔师 光环 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 光环 · 远距我方先手 · 对重甲">
-<th scope="row"><small>269</small>敌军驭魔师</th>
+<th scope="row"><small>146</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>光环 · 我方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–103</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_29_far_ally_vs_heavy#motion-player" aria-label="查看敌军驭魔师 光环 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 光环 · 远距敌方先手">
-<th scope="row"><small>270</small>敌军驭魔师</th>
+<th scope="row"><small>147</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>光环 · 敌方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–103</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_29_far_enemy#motion-player" aria-label="查看敌军驭魔师 光环 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 光环 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>271</small>敌军驭魔师</th>
+<th scope="row"><small>148</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>光环 · 敌方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–103</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_29_far_enemy_vs_heavy#motion-player" aria-label="查看敌军驭魔师 光环 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 鬼火 · 近距">
-<th scope="row"><small>272</small>敌军驭魔师</th>
+<th scope="row"><small>149</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>鬼火</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_31#motion-player" aria-label="查看敌军驭魔师 鬼火前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 鬼火 · 近距 · 对重甲">
-<th scope="row"><small>273</small>敌军驭魔师</th>
+<th scope="row"><small>150</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>鬼火 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_31_vs_heavy#motion-player" aria-label="查看敌军驭魔师 鬼火 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 鬼火 · 远距我方先手">
-<th scope="row"><small>274</small>敌军驭魔师</th>
+<th scope="row"><small>151</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>鬼火 · 我方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_31_far_ally#motion-player" aria-label="查看敌军驭魔师 鬼火 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 鬼火 · 远距我方先手 · 对重甲">
-<th scope="row"><small>275</small>敌军驭魔师</th>
+<th scope="row"><small>152</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>鬼火 · 我方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_31_far_ally_vs_heavy#motion-player" aria-label="查看敌军驭魔师 鬼火 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 鬼火 · 远距敌方先手">
-<th scope="row"><small>276</small>敌军驭魔师</th>
+<th scope="row"><small>153</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>鬼火 · 敌方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_31_far_enemy#motion-player" aria-label="查看敌军驭魔师 鬼火 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 鬼火 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>277</small>敌军驭魔师</th>
+<th scope="row"><small>154</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>鬼火 · 敌方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–71</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_31_far_enemy_vs_heavy#motion-player" aria-label="查看敌军驭魔师 鬼火 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 史莱姆 · 近距">
-<th scope="row"><small>278</small>敌军驭魔师</th>
+<th scope="row"><small>155</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>史莱姆</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–151</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_32#motion-player" aria-label="查看敌军驭魔师 史莱姆前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 史莱姆 · 近距 · 对重甲">
-<th scope="row"><small>279</small>敌军驭魔师</th>
+<th scope="row"><small>156</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>史莱姆 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–151</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_32_vs_heavy#motion-player" aria-label="查看敌军驭魔师 史莱姆 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 史莱姆 · 远距我方先手">
-<th scope="row"><small>280</small>敌军驭魔师</th>
+<th scope="row"><small>157</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>史莱姆 · 我方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–151</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_32_far_ally#motion-player" aria-label="查看敌军驭魔师 史莱姆 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 史莱姆 · 远距我方先手 · 对重甲">
-<th scope="row"><small>281</small>敌军驭魔师</th>
+<th scope="row"><small>158</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>史莱姆 · 我方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–151</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_32_far_ally_vs_heavy#motion-player" aria-label="查看敌军驭魔师 史莱姆 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 史莱姆 · 远距敌方先手">
-<th scope="row"><small>282</small>敌军驭魔师</th>
+<th scope="row"><small>159</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>史莱姆 · 敌方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–151</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_32_far_enemy#motion-player" aria-label="查看敌军驭魔师 史莱姆 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 史莱姆 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>283</small>敌军驭魔师</th>
+<th scope="row"><small>160</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>史莱姆 · 敌方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–151</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_32_far_enemy_vs_heavy#motion-player" aria-label="查看敌军驭魔师 史莱姆 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 死亡 · 近距">
-<th scope="row"><small>284</small>敌军驭魔师</th>
+<th scope="row"><small>161</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>死亡</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–55</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_33#motion-player" aria-label="查看敌军驭魔师 死亡前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 死亡 · 近距 · 对重甲">
-<th scope="row"><small>285</small>敌军驭魔师</th>
+<th scope="row"><small>162</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>死亡 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–55</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_33_vs_heavy#motion-player" aria-label="查看敌军驭魔师 死亡 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 死亡 · 远距我方先手">
-<th scope="row"><small>286</small>敌军驭魔师</th>
+<th scope="row"><small>163</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>死亡 · 我方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–55</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_33_far_ally#motion-player" aria-label="查看敌军驭魔师 死亡 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 死亡 · 远距我方先手 · 对重甲">
-<th scope="row"><small>287</small>敌军驭魔师</th>
+<th scope="row"><small>164</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>死亡 · 我方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–55</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_33_far_ally_vs_heavy#motion-player" aria-label="查看敌军驭魔师 死亡 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 死亡 · 远距敌方先手">
-<th scope="row"><small>288</small>敌军驭魔师</th>
+<th scope="row"><small>165</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>死亡 · 敌方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–55</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_33_far_enemy#motion-player" aria-label="查看敌军驭魔师 死亡 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 死亡 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>289</small>敌军驭魔师</th>
+<th scope="row"><small>166</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>死亡 · 敌方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–55</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_33_far_enemy_vs_heavy#motion-player" aria-label="查看敌军驭魔师 死亡 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 美杜莎 · 近距">
-<th scope="row"><small>290</small>敌军驭魔师</th>
+<th scope="row"><small>167</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>美杜莎</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–47</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_34#motion-player" aria-label="查看敌军驭魔师 美杜莎前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 美杜莎 · 近距 · 对重甲">
-<th scope="row"><small>291</small>敌军驭魔师</th>
+<th scope="row"><small>168</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>美杜莎 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–47</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_34_vs_heavy#motion-player" aria-label="查看敌军驭魔师 美杜莎 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 美杜莎 · 远距我方先手">
-<th scope="row"><small>292</small>敌军驭魔师</th>
+<th scope="row"><small>169</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>美杜莎 · 我方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–47</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_34_far_ally#motion-player" aria-label="查看敌军驭魔师 美杜莎 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 美杜莎 · 远距我方先手 · 对重甲">
-<th scope="row"><small>293</small>敌军驭魔师</th>
+<th scope="row"><small>170</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>美杜莎 · 我方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–47</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_34_far_ally_vs_heavy#motion-player" aria-label="查看敌军驭魔师 美杜莎 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 美杜莎 · 远距敌方先手">
-<th scope="row"><small>294</small>敌军驭魔师</th>
+<th scope="row"><small>171</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>美杜莎 · 敌方远距</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–47</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_34_far_enemy#motion-player" aria-label="查看敌军驭魔师 美杜莎 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="19_enemy" data-kind="attack" data-keywords="敌方驭魔师 驭魔师 美杜莎 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>295</small>敌军驭魔师</th>
+<th scope="row"><small>172</small>敌军驭魔师</th>
 <td class="action"><small>战斗动作</small>美杜莎 · 敌方远距 · 重甲目标</td>
 <td class="note">保留原来的站姿、推掌和袍摆，修补原高举帧肩膀横断、手臂穿过兜帽的问题。</td>
 <td class="ranges"><span>37–47</span></td>
 <td class="link"><a href="../index.html?action=professions-class-19-enemy-battle--class_19_enemy_item_34_far_enemy_vs_heavy#motion-player" aria-label="查看敌军驭魔师 美杜莎 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 弓箭攻击 · 近距">
-<th scope="row"><small>296</small>盟军弓骑士</th>
+<th scope="row"><small>173</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 近距</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–179、</span><span>222–227</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–179</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_bow#motion-player" aria-label="查看盟军弓骑士 弓箭攻击 · 近距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 弓箭攻击 · 近距 · 对重甲">
-<th scope="row"><small>297</small>盟军弓骑士</th>
+<th scope="row"><small>174</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 近距 · 重甲目标</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–179、</span><span>222–227</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–179</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_bow_vs_heavy#motion-player" aria-label="查看盟军弓骑士 弓箭攻击 · 近距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 弓箭攻击 · 远距我方先手">
-<th scope="row"><small>298</small>盟军弓骑士</th>
+<th scope="row"><small>175</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 我方远距</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–179、</span><span>224–229</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–179</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_bow_far_ally#motion-player" aria-label="查看盟军弓骑士 弓箭攻击 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 弓箭攻击 · 远距我方先手 · 对重甲">
-<th scope="row"><small>299</small>盟军弓骑士</th>
+<th scope="row"><small>176</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 我方远距 · 重甲目标</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–179、</span><span>225–230</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–179</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_bow_far_ally_vs_heavy#motion-player" aria-label="查看盟军弓骑士 弓箭攻击 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 弓箭攻击 · 远距敌方先手">
-<th scope="row"><small>300</small>盟军弓骑士</th>
+<th scope="row"><small>177</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 敌方远距</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–179、</span><span>224–229</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–179</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_bow_far_enemy#motion-player" aria-label="查看盟军弓骑士 弓箭攻击 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 弓箭攻击 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>301</small>盟军弓骑士</th>
+<th scope="row"><small>178</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 敌方远距 · 重甲目标</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–179、</span><span>222–227</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–179</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_bow_far_enemy_vs_heavy#motion-player" aria-label="查看盟军弓骑士 弓箭攻击 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 银弓 · 近距">
-<th scope="row"><small>302</small>盟军弓骑士</th>
+<th scope="row"><small>179</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>圣弓攻击 · 近距</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–180、</span><span>198–203</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–180</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_silver_bow#motion-player" aria-label="查看盟军弓骑士 圣弓攻击 · 近距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 银弓 · 近距 · 对重甲">
-<th scope="row"><small>303</small>盟军弓骑士</th>
+<th scope="row"><small>180</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>圣弓攻击 · 近距 · 重甲目标</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–180、</span><span>198–203</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–180</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_silver_bow_vs_heavy#motion-player" aria-label="查看盟军弓骑士 圣弓攻击 · 近距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 银弓 · 远距我方先手">
-<th scope="row"><small>304</small>盟军弓骑士</th>
+<th scope="row"><small>181</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>圣弓攻击 · 我方远距</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–180、</span><span>200–205</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–180</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_silver_bow_far_ally#motion-player" aria-label="查看盟军弓骑士 圣弓攻击 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 银弓 · 远距我方先手 · 对重甲">
-<th scope="row"><small>305</small>盟军弓骑士</th>
+<th scope="row"><small>182</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>圣弓攻击 · 我方远距 · 重甲目标</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–180、</span><span>201–206</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–180</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_silver_bow_far_ally_vs_heavy#motion-player" aria-label="查看盟军弓骑士 圣弓攻击 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 银弓 · 远距敌方先手">
-<th scope="row"><small>306</small>盟军弓骑士</th>
+<th scope="row"><small>183</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>圣弓攻击 · 敌方远距</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–180、</span><span>200–205</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–180</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_silver_bow_far_enemy#motion-player" aria-label="查看盟军弓骑士 圣弓攻击 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_ally" data-kind="attack" data-keywords="盟军弓骑士 弓骑士 银弓 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>307</small>盟军弓骑士</th>
+<th scope="row"><small>184</small>盟军弓骑士</th>
 <td class="action"><small>战斗动作</small>圣弓攻击 · 敌方远距 · 重甲目标</td>
-<td class="note">搭箭到离弦保持箭头轮廓，松弦后用空弓收势，去掉倒放时重新出现的箭。</td>
-<td class="ranges"><span>69–180、</span><span>198–203</span></td>
+<td class="note">保留搭箭和离弦的修正，收弓时恢复上一版的两个过渡姿势。</td>
+<td class="ranges"><span>69–180</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-ally-battle--class_20_ally_silver_bow_far_enemy_vs_heavy#motion-player" aria-label="查看盟军弓骑士 圣弓攻击 · 敌方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_enemy" data-kind="attack" data-keywords="敌方弓骑士 弓骑士 弓箭攻击 · 近距">
-<th scope="row"><small>308</small>敌军弓骑士</th>
+<th scope="row"><small>185</small>敌军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击</td>
 <td class="note">补齐搭箭、拉弦和离弦前的箭头，缩短箭未离弦时手已张开的时间。</td>
 <td class="ranges"><span>1–96</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-enemy-battle--class_20_enemy_bow#motion-player" aria-label="查看敌军弓骑士 弓箭攻击前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_enemy" data-kind="attack" data-keywords="敌方弓骑士 弓骑士 弓箭攻击 · 近距 · 对重甲">
-<th scope="row"><small>309</small>敌军弓骑士</th>
+<th scope="row"><small>186</small>敌军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 重甲目标</td>
 <td class="note">补齐搭箭、拉弦和离弦前的箭头，缩短箭未离弦时手已张开的时间。</td>
 <td class="ranges"><span>1–96</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-enemy-battle--class_20_enemy_bow_vs_heavy#motion-player" aria-label="查看敌军弓骑士 弓箭攻击 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_enemy" data-kind="attack" data-keywords="敌方弓骑士 弓骑士 弓箭攻击 · 远距我方先手">
-<th scope="row"><small>310</small>敌军弓骑士</th>
+<th scope="row"><small>187</small>敌军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 我方远距</td>
 <td class="note">补齐搭箭、拉弦和离弦前的箭头，缩短箭未离弦时手已张开的时间。</td>
 <td class="ranges"><span>1–96</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-enemy-battle--class_20_enemy_bow_far_ally#motion-player" aria-label="查看敌军弓骑士 弓箭攻击 · 我方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_enemy" data-kind="attack" data-keywords="敌方弓骑士 弓骑士 弓箭攻击 · 远距我方先手 · 对重甲">
-<th scope="row"><small>311</small>敌军弓骑士</th>
+<th scope="row"><small>188</small>敌军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 我方远距 · 重甲目标</td>
 <td class="note">补齐搭箭、拉弦和离弦前的箭头，缩短箭未离弦时手已张开的时间。</td>
 <td class="ranges"><span>1–96</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-enemy-battle--class_20_enemy_bow_far_ally_vs_heavy#motion-player" aria-label="查看敌军弓骑士 弓箭攻击 · 我方远距 · 重甲目标前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_enemy" data-kind="attack" data-keywords="敌方弓骑士 弓骑士 弓箭攻击 · 远距敌方先手">
-<th scope="row"><small>312</small>敌军弓骑士</th>
+<th scope="row"><small>189</small>敌军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 敌方远距</td>
 <td class="note">补齐搭箭、拉弦和离弦前的箭头，缩短箭未离弦时手已张开的时间。</td>
 <td class="ranges"><span>1–96</span></td>
 <td class="link"><a href="../index.html?action=professions-class-20-enemy-battle--class_20_enemy_bow_far_enemy#motion-player" aria-label="查看敌军弓骑士 弓箭攻击 · 敌方远距前后对比">查看对比</a></td>
 </tr>
 <tr data-role="20_enemy" data-kind="attack" data-keywords="敌方弓骑士 弓骑士 弓箭攻击 · 远距敌方先手 · 对重甲">
-<th scope="row"><small>313</small>敌军弓骑士</th>
+<th scope="row"><small>190</small>敌军弓骑士</th>
 <td class="action"><small>战斗动作</small>弓箭攻击 · 敌方远距 · 重甲目标</td>
 <td class="note">补齐搭箭、拉弦和离弦前的箭头，缩短箭未离弦时手已张开的时间。</td>
 <td class="ranges"><span>1–96</span></td>
