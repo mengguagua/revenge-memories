@@ -1,6 +1,6 @@
 # 机械傀儡 V3 · 体型和动作
 
-[全动作对照](../index.html) · [同屏体型对照](index.html#scale-review) · [V2 历史预览](../puppet-trio-v2-20261105/index.html)
+[全动作对照](../index.html) · [同屏体型对照](index.html#scale-review) · [V2 历史预览](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/puppet-trio-v2-20261105/index.html)
 
 按实机枪兵的可见轮廓校准同屏比例。地图列采用地图素材的 2 倍密度，战斗列用战斗的 1 倍尺寸；只比较同一列。表内为待机初始姿势的宽×高，不含透明留白和效果。
 

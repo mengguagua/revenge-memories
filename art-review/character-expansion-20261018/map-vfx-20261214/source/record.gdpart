@@ -1,0 +1,86 @@
+func picture():
+ ui.queue_redraw();phone._sync_controls();phone.queue_redraw()
+ await process_frame
+ await RenderingServer.frame_post_draw
+ for msg in ui.layout_errors+phone.layout_errors:
+  if not errors.has(msg):errors.append(msg)
+func point(pos:Array)->Vector2:
+ return ui._canvas_offset()+ui.map_offset+ui._battle_cell_screen(Vector2i(pos[0],pos[1]))+Vector2(8,8)
+func relative(pos:Array,crop:Rect2i)->Array:
+ var v=point(pos)-Vector2(crop.position);return [v.x,v.y]
+func record(actor,center):
+ var g=ui.game;var orig=ui.hero_map_animation
+ ui._clear_menu();ui.busy=true;ui.ui_mode="whole_capture";ui.notice_time=0;ui.phase_time=0;ui.elapsed=.4
+ g.battle_outcome="";g.cursor=center;g.selected_id=actor.id
+ var r=Map.apply(g,actor.id,center,Vector2i.RIGHT)
+ if not r.get("valid",false):errors.append(str(actor.id)+": "+str(r.get("reason","invalid")));return
+ var key=str(r.key);orig.prepare(r)
+ var sw=160;var bias=7
+ if key in ["eileen_advanced","eileen_base"]:sw=208 if r.advanced else 160;bias=14 if r.advanced else 9
+ if key in ["hunapu_advanced","hunapu_bow"]:sw=176
+ if key in ["saint","healer","cross_rain"]:sw=224 if key=="saint" else 208;bias=28 if key=="cross_rain" else 8
+ var focus=(point(r.actor_unit.position)+point(r.center))*.5
+ if r.get("male",false):focus=point(r.actor_unit.position)+Vector2(float(r.depth)*8,0)
+ if r.get("magic",false):focus=point(r.center)-Vector2(10,0)
+ var size=Vector2i(sw,sw*5/8);var view=phone.game_view.size_2d_override
+ var top=Vector2i((focus-Vector2(size)/2-Vector2(0,bias)).round())
+ top.x=clampi(top.x,0,view.x-size.x);top.y=clampi(top.y,0,view.y-size.y)
+ var crop=Rect2i(top,size);var box=Rect2i(top*4,size*4)
+ var n=roundi(orig.duration()*60)
+ var meta={"key":key,"name":r.name,"stage":g.battle_data.code,"map":g.battle_data.name_zh,"actor":r.actor,"caster":r.actor_unit.name_zh,"advanced":r.advanced,"from":relative(r.actor_unit.position,crop),"center":relative(r.center,crop),"targets":[],"seconds":orig.duration(),"release":orig.spec.release,"contact":orig.spec.impact,"frames":n,"width":size.x,"height":size.y,"rect":[box.position.x+phone.game_rect.position.x,box.position.y+phone.game_rect.position.y,box.size.x,box.size.y],"scale":phone.pixel_scale,"camera":[ui.battle_camera.x,ui.battle_camera.y],"screen":[vp.size.x,vp.size.y],"actorSprite":orig.spec.actor.path,"poses":orig.spec.actor.timeline,"range":[],"other":[],"status":orig.spec.get("status",0)}
+ for h in r.targets:
+  var a={"id":h.id,"pos":relative(h.position,crop),"number":h.get("damage",h.get("heal",0)),"hit":orig.hit_time(h),"before":h.hp_before,"after":h.hp_after,"taunted":h.get("taunted",false),"status":h.get("status_name",""),"bonus":h.get("center_bonus",0)}
+  meta.targets.append(a)
+ for c in r.cells:meta.range.append(relative([c.x,c.y],crop))
+ for u in g.units:
+  if u.id!=r.actor and not r.targets.any(func(h):return h.id==u.id):meta.other.append(relative(u.position,crop))
+ if key=="cross_rain":
+  var v=orig.profession_context.launch-ui.battle_camera+ui._canvas_offset()+ui.map_offset-Vector2(top)
+  meta.launch=[v.x,v.y];meta.gravity=orig.spec.gravity
+ var prefix=TMP+key
+ for pass_id in range(2):
+  var player=orig
+  if pass_id==1:
+   player=load(capture_directory+"/plate.gd").new(ui)
+   ui.hero_map_animation=player
+   player.prepare(r);player.bare=true
+   var alpha=ui.map_actor_alpha.duplicate(true)
+   for u in g.units:ui.map_actor_alpha[u.id]=0.
+   await picture();await picture()
+   phone.game_view.get_texture().get_image().get_region(box).save_png(prefix+"-terrain.png")
+   ui.map_actor_alpha=alpha;player.bare=false
+  var out=FileAccess.open(prefix+("-original" if pass_id==0 else "-plate")+".rgba",FileAccess.WRITE)
+  for frame in range(n):
+   player._step(frame/60.);await picture()
+   if frame==0:
+    await picture()
+    if pass_id==0:vp.get_texture().get_image().save_png(prefix+"-full.png")
+   var pixels=phone.game_view.get_texture().get_image().get_region(box)
+   pixels.convert(Image.FORMAT_RGBA8);out.store_buffer(pixels.get_data())
+  out.close()
+  if pass_id==0:
+   meta.audit=player.audit.duplicate(true);meta.cues=orig.spec.get("sounds",[])
+  player.reset()
+ ui.hero_map_animation=orig
+ records.append(meta)
+ var data=FileAccess.open(capture_directory+"/../qa/records.json",FileAccess.WRITE)
+ data.store_string(JSON.stringify({"jobs":records,"errors":errors,"fps":60,"source":"Godot phone SubViewport · exact game renderer and separate no-FX plate, directed placements"}, "  "));data.close()
+ print("MAP_FX_CAPTURE ",key," ",n," ",meta.targets.size()," ",meta.rect)
+func run():
+ capture_directory=get_script().resource_path.get_base_dir()
+ DirAccess.make_dir_recursive_absolute(TMP+"slots")
+ vp=SubViewport.new();vp.size=Vector2i(2556,1179);vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS;root.add_child(vp)
+ phone=load("res://scenes/phone.tscn").instantiate();phone.safe_area_override=Rect2(177,0,2202,1116);phone.journal_directory_override=TMP+"slots";vp.add_child(phone);await process_frame
+ ui=phone.game_ui;ui.set_process(false);ui.set_physics_process(false);ui.instant_mode=true
+ assert(phone.pixel_scale==4)
+ var jobs=JSON.parse_string(FileAccess.get_file_as_string("res://reports/map-skills-20261029/visual-fixtures.json"))
+ for job in jobs:
+  var a=hero_job(job);await record(a,Vector2i(job.center[0],job.center[1]))
+ var heals=JSON.parse_string(FileAccess.get_file_as_string(capture_directory+"/../../../healer-map-20261104/sources/runtime.json")).jobs
+ for job in heals:
+  setup(job,0);await record(ui.game.units[0],ui.game.pos(ui.game.units[1]))
+ for wall in [true,false]:
+  var a=fixture(wall);ui._focus_battle(Vector2i(16,21) if wall else Vector2i(13,21),true)
+  await record(a,Vector2i(16,21))
+ ui.audio.stop_all();phone.queue_free();await process_frame;vp.queue_free();await process_frame
+ print("MAP_FX_COMPLETE ",records.size()," ",errors);quit(0 if records.size()==9 and errors.is_empty() else 1)

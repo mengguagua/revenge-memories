@@ -2,7 +2,7 @@
 
 日期：2026-10-23。当前源码已接入，未重新导出安装包。
 
-[打开统一验收页面](index.html)
+[打开统一验收页面](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/enemy-deployment-20261023/index.html)
 
 ## 实现范围
 

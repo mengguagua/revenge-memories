@@ -2,7 +2,7 @@
 
 本轮仅修正脸部：待机和向下行走露出两只分开的眼睛；左右行走的侧眼位于肤色之内，并与头发分离。友方、敌方和首关村民复用形象同步。
 
-[修改前后及地图对照](index.html) · [完整动作演示](overview.mp4) · [全动作对照](../index.html)
+[修改前后及地图对照](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/mercenary-eyes-v2-20261019/index.html) · [完整动作演示](overview.mp4) · [全动作对照](../index.html)
 
 ## 制作
 

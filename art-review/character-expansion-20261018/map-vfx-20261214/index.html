@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
+<title>MAP 特效对照 · 战斗地图</title>
+<style>
+:root{color-scheme:dark;--base:#0b101a;--surface:#121c2c;--raised:#1b293a;--muted:#a3b3c9;--teal:#8ce3d5;--gold:#f6ca85;--gap:14px;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--base);color:#edf5ff}
+*{box-sizing:border-box}body,p,h1,h2,figure{margin:0}body{background:radial-gradient(ellipse at 52% 3%,#132236 0%,transparent 65%);min-height:100vh;-webkit-font-smoothing:antialiased}
+main{width:min(1392px,96%,max(1000px,157vh));margin:auto;padding:13px 0 20px}
+button,a,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button,a{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;text-decoration:none;font-size:14px;min-height:38px;border-radius:10px;line-height:1.38;font-weight:560;padding:8px 13px;text-align:center;background:transparent;white-space:nowrap;transition:background .16s,color .16s,box-shadow .16s}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 15px 3px #80cce482;background-color:#344557}
+button:active,a:active{transform:translateY(1px)}
+button:hover,a:hover{background-color:#26384b;color:white}button:disabled{opacity:.45;cursor:default}
+svg{flex:none;width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle}
+.flex,.brand,.group,.bar,.head,.controls,.tools,.info,.time{display:flex;align-items:center}
+.head,.bar,.info,.controls{justify-content:space-between;gap:10px}
+.brand{gap:13px}.logo{image-rendering:pixelated;width:35px;height:35px;flex:none;filter:drop-shadow(0 0 8px #84e7d868)}
+h1{font-size:20px;font-weight:680;letter-spacing:.035em;line-height:1.45;text-align:center}.head{padding:0 4px 13px}.head a{color:#c7dae9;background:#1c2a3c;font-size:13px}.head a:hover{background:#293d50}
+.group{background:#111a2a;border-radius:11px;padding:3px;gap:3px}.group button{font-size:13px;color:var(--muted);min-height:33px;padding:6px 12px;border-radius:8px}
+.group button[aria-pressed=true],button.alt[aria-pressed=true]{background:#25434a;color:#b1f5e6;box-shadow:0 2px 15px #0b101a50}
+#skills{display:grid;grid-template-columns:repeat(9,1fr);gap:7px;padding:3px 3px 9px;scroll-padding:4px}
+#skills button{flex-direction:column;background:linear-gradient(#172335,#131e30);font-size:14px;font-weight:630;gap:1px;padding:5px 6px 10px;border-radius:13px;position:relative;isolation:isolate}
+#skills button:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 33%,var(--tint),transparent 68%);opacity:.25;border-radius:inherit}
+#skills button:hover{background:#22344b}#skills button[aria-pressed=true]{background:#284449;color:#cbfff0;box-shadow:0 4px 17px #050d1c74,inset 0 2px 14px #83ffe320}
+#skills button[aria-pressed=true]:after{position:absolute;content:'';bottom:3px;width:20px;height:3px;border-radius:99px;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+#skills button:focus-visible{box-shadow:inset 0 0 23px 1px #83d8ed94}
+#skills img{width:clamp(44px,7vh,66px);aspect-ratio:1;display:block}
+.bar{margin:4px 3px 10px}.tools{gap:8px}
+h2{font-size:21px;font-weight:660;letter-spacing:.025em;line-height:1.42}.where{font-size:13px;color:var(--muted);white-space:nowrap}.detail{gap:14px;justify-content:center;padding:0 5px}
+#stages{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+figure{overflow:hidden;border-radius:14px;min-width:0;background:var(--surface);box-shadow:0 8px 24px #0002}
+figcaption{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;line-height:1.5;font-size:14px;color:#d2def1;font-weight:610;background:#1b2637}
+figcaption:before{content:'';width:7px;height:7px;transform:rotate(45deg);background:#94a8c2}
+figure.new figcaption{background:#193337;color:#aaf6de}figure.new figcaption:before{background:#8bedd2;box-shadow:0 0 8px #68dacb88}
+canvas{background:#0c1422;display:block;width:100%;height:auto;cursor:pointer;aspect-ratio:8/5}
+.wide canvas{aspect-ratio:2556/1179}
+.solo #stages{display:block;margin:auto;max-width:min(100%,max(710px,89vh))}.solo.wide #stages{max-width:min(100%,max(840px,120vh))}.solo .old{display:none}
+.panel{background:linear-gradient(120deg,#162133,#131e2d);padding:12px 18px 15px;border-radius:14px;margin-top:var(--gap)}
+.time{gap:20px}.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;letter-spacing:.025em;color:var(--muted);text-align:center}.num strong{font-weight:570;color:#e7f3ff}
+.rail{flex:1;position:relative;display:flex;align-items:center}input[type=range]{width:100%;height:24px;margin:0;cursor:pointer;appearance:none;border-radius:8px;background:transparent;--fill:0%}
+input::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#88dbcb 0 var(--fill),#35455b var(--fill) 100%)}
+input::-webkit-slider-thumb{appearance:none;border:0;width:15px;height:15px;border-radius:50%;margin-top:-5px;background:#bcfff2;box-shadow:0 0 13px #6cd8c4aa}
+input::-moz-range-thumb{background:#b4f1e7;border:0;border-radius:100%}input::-moz-range-track{height:5px;background:#516176;border-radius:8px}input::-moz-range-progress{background:#97e3d3;height:5px}
+#mark{position:absolute;width:4px;background:var(--gold);height:9px;border-radius:4px;pointer-events:none;transform:translateX(-50%)}
+.controls{margin-top:8px;flex-wrap:wrap}
+.controls .flex{gap:5px}button.icon{width:40px;padding:8px;color:#ccdeec}
+#play{min-width:88px;color:#0b2b29;background:#91e3d3;font-weight:680}#play:hover{background:#b7ffef}
+#speed button{min-width:54px}#steps button{background:#213045;color:#d0deec;font-size:13px;padding:8px 14px}#steps button:hover{background:#2f4259}#steps button:nth-child(2){color:var(--gold)}
+#repeat{color:#b9cedf}#repeat[aria-pressed=true],#audio[aria-pressed=true]{color:var(--teal);background:#244046}
+.info{justify-content:center;flex-wrap:wrap;text-align:center;line-height:1.65;margin:12px 5px;color:#b9c9dc;font-size:14px}.info span{color:var(--teal);font-weight:620}
+footer{font-size:12px;line-height:1.75;text-align:center;color:#90a2b9;margin:8px 0;padding:1px 12px}
+#reel{position:fixed;pointer-events:none;width:2px;height:2px;top:0;left:0;opacity:0}
+#err{text-align:center;color:#ffe4b0}
+@media(max-width:1000px){
+ #skills button{font-size:13px}#skills{gap:5px}.panel{padding:10px 13px 12px}.tools{gap:5px}.where{font-size:12px}
+ #steps button{padding:7px 10px}#speed button{min-width:auto}.controls{gap:7px}.controls .flex{gap:3px}#repeat{padding:7px}.group button{padding:6px 10px}
+}
+@media(max-width:910px){
+ #skills{display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#304657 transparent}#skills button{min-width:100px}
+ #skills img{width:46px}.bar{flex-wrap:wrap}.detail{gap:9px}.bar h2{font-size:18px}.detail{padding:0}
+ .controls{display:grid;grid-template-columns:1fr 1fr}.controls>div:nth-child(2n){justify-self:end}#speed{justify-self:start}.controls>div:last-child{grid-area:1/2}.controls>div#steps{grid-area:2/2}.controls>div#speed{grid-area:2/1}
+}
+@media(max-width:740px){
+ main{width:95%;padding-top:9px}.where{display:none}.bar,.head{justify-content:space-between;gap:7px}.detail{width:100%}.where{display:inline}.tools{justify-content:center;width:100%}
+ #skills img{width:36px}#skills button{padding:3px 6px 8px;min-width:90px;font-size:12px}#skills{padding-bottom:6px}.head{padding-bottom:6px}
+ h1{font-size:17px}.logo{width:26px;height:26px}.brand{gap:6px}.head a{font-size:12px;padding:6px 9px}.time{gap:10px}.bar{margin-bottom:7px}
+ .num{font-size:12px}.num .frame{display:none}.group button{padding:6px 10px;min-height:30px}.panel{padding:7px 10px 10px}#steps button{font-size:12px;padding:6px 9px;min-height:33px}
+ .controls{margin-top:4px}#speed button{font-size:12px;padding:6px 9px}.info{font-size:13px;gap:4px}.tools{gap:7px}
+}
+@media(max-width:630px){
+ :root{--gap:8px}#stages{grid-template-columns:1fr}figcaption{min-height:28px;font-size:12px}.bar h2{font-size:16px}.detail{flex-wrap:wrap;gap:4px 10px}
+ #steps button{padding:6px 8px}#play{min-width:72px}.controls button.icon{width:32px}.controls{display:flex;flex-wrap:wrap}.controls>div#steps{order:4}.controls>div:last-child{order:2}.controls>div#speed{order:3}
+ .group button{padding:6px 9px}.head{padding-inline:1px}figure{border-radius:10px}.head a{gap:5px}.head a svg{width:14px}
+}
+@media(max-width:385px){#steps button{padding:6px}#speed button{padding:6px 7px}.controls .flex{gap:2px}#steps{gap:4px}.tools{gap:3px}.tools button{padding:6px 8px}.head a{font-size:11px}.panel{padding-inline:7px}}
+@media(orientation:landscape) and (max-height:540px){
+ main{width:96%;padding-top:5px}.head,.where{display:none}#skills{padding-bottom:2px}#skills button{min-width:94px;padding:6px;min-height:30px}#skills img{display:none}
+ #stages{grid-template-columns:1fr 1fr}.bar,.tools,.detail{width:auto}.bar{margin:5px 0}.bar h2{font-size:16px}.controls{display:flex}.panel{margin-top:6px;padding:4px 12px 8px}figcaption{min-height:26px;font-size:12px}
+}
+@media(max-width:910px) and (min-width:631px){
+ #skills{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;overflow:visible}
+ #skills button{min-width:0;white-space:normal;line-height:1.35;font-size:12px;padding:5px 2px 8px;word-break:keep-all;text-wrap:balance}
+ #skills img{width:40px}
+}
+@media(max-width:750px) and (min-width:631px){
+ #skills button{font-size:11px}
+}
+@media(max-width:630px){
+ #skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible;padding:3px 0 4px}
+ #skills button{flex-direction:row;gap:5px;min-width:0;min-height:35px;padding:4px 3px;font-size:12px;border-radius:9px}
+ #skills img{width:25px}
+ #skills button[aria-pressed=true]:after{bottom:2px;width:15px;height:2px}
+ .info,footer{text-wrap:balance}
+}
+@media(max-width:365px){
+ #skills img{width:17px}#skills button{font-size:11px;gap:2px}
+ .head h1{font-size:15px;white-space:nowrap;letter-spacing:0}
+ .head a{font-size:11px;padding-inline:7px}.head a svg{width:12px}
+ .logo{width:21px;height:21px}.brand{gap:4px}
+ .controls{gap:6px 3px}.controls button.icon{width:28px;padding:5px}
+ .controls #play{min-width:60px;font-size:13px;padding-inline:7px;gap:4px}
+ #repeat{font-size:12px;padding-inline:5px;gap:4px}
+ #steps button{font-size:12px;padding-inline:5px}
+ .tools .group button{padding:6px 7px}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:631px){
+ #skills button{min-height:29px;padding:5px 2px}
+ #skills button[aria-pressed=true]:after{height:2px;bottom:1px}
+}
+[hidden]{display:none!important}
+ .portrait canvas{image-rendering:pixelated}
+ #timing{font-size:12px;line-height:1.65;color:var(--muted);text-align:center;padding:10px 6px 0;text-wrap:balance}
+ @media(max-width:1000px){.casting .bar{flex-wrap:wrap;justify-content:center}.casting .tools{justify-content:center;flex-wrap:wrap}.casting .detail{width:100%}}
+ @media(max-width:480px){.casting .tools{gap:2px;width:100%}.casting .tools button{padding:7px 6px;font-size:12px;min-height:34px}}
+ @media(max-width:374px){.casting .tools .group button{font-size:11px;padding:7px 5px}.casting .tools .group{gap:1px;padding:2px}}
+</style>
+</head>
+<body>
+<main>
+<header class="head">
+<div class="brand">
+<svg class="logo" viewBox="0 0 24 24" stroke="none" style="stroke:none" aria-hidden="true">
+<path fill="#54879f" d="M0 12h4v-2h2V8h2V6h2V3h2v2h-1v3H9v2H7v2H5v2h1v2h2v2h2v2h2v2H9v-2H7v-2H5v-2H3v-2H0z"/>
+<path fill="#73d5c6" d="M24 12h-4v-2h-2V8h-2V6h-2V3h-2v2h1v3h2v2h2v2h2v2h-1v2h-2v2h-2v2h-2v2h3v-2h2v-2h2v-2h2v-2h3z"/>
+<path fill="#aef4dc" d="M11 0h2v7h1v3h2v1h4v2h-4v1h-2v3h-1v7h-2v-7h-1v-3H8v-1H4v-2h4v-1h2V7h1z"/>
+<path fill="#ffdf9a" d="M11 9h2v2h2v2h-2v2h-2v-2H9v-2h2zM4 2h2v2H4zm14 0h2v2h-2z"/>
+</svg><h1>MAP 特效对照</h1></div>
+<a href="media/Starwhale-Battle.mp4" target="_blank" rel="noopener">星鲸破潮 · 战场版 MP4 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+</header>
+<nav id="skills" aria-label="选择技能"></nav>
+<section class="bar">
+<div class="flex detail"><h2 id="title"></h2><span class="where" id="where"></span></div>
+<div class="tools">
+<div class="group" id="layout"><button aria-pressed="true">双屏对照</button><button aria-pressed="false">只看新版</button></div>
+<div class="group" id="zoom"><button aria-pressed="true">技能近景</button><button aria-pressed="false">实机全景</button><button id="portrait" aria-pressed="false" hidden>人物特写</button></div>
+</div>
+</section>
+<video id="reel" preload="auto" muted playsinline aria-hidden="true"></video>
+<div id="stages">
+<figure class="old"><figcaption>现行版 · 实机录制</figcaption><canvas aria-label="现行版技能" width="832" height="520"></canvas></figure>
+<figure class="new"><figcaption>新版 · 特效预览</figcaption><canvas aria-label="新版技能" width="832" height="520"></canvas></figure>
+</div>
+<p id="err" role="status"></p>
+<section class="panel" aria-label="播放控制">
+<div class="time"><div class="rail"><input type="range" value="0" min="0" max="86" step="1" id="slider" aria-label="逐帧定位"><i id="mark"></i></div><div class="num"><strong id="now">0.00</strong> / <span id="duration">1.45</span> 秒<span class="frame">　<span id="counter">01 / 87</span> 帧</span></div></div>
+<div class="controls">
+<div class="flex"><button id="play"></button><button class="icon" id="back" title="上一帧（←）" aria-label="上一帧"></button><button class="icon" id="next" title="下一帧（→）" aria-label="下一帧"></button><button class="icon" id="again" title="从头重播" aria-label="重播"></button></div>
+<div class="flex" id="steps"><button id="cast">出手</button><button id="contact">命中</button><button id="peak">特效定格</button></div>
+<div id="speed" class="group"><button aria-pressed="false">0.25×</button><button aria-pressed="false">0.5×</button><button aria-pressed="true">1×</button></div>
+<div class="flex"><button id="repeat" aria-pressed="false"></button><button id="audio" class="icon" aria-pressed="false"></button></div>
+</div>
+</section>
+<p id="timing" hidden></p>
+<p class="info" id="description"></p>
+<footer>现行版由 Godot 实机录制，新版在同次施放的画面上分层合成。艾琳的新版加入收剑、吟唱和提剑动作。两边共用结算时点与游戏音效。仅供预览，未接入游戏。</footer>
+</main>
+<script src="source/records.js?v=sunring4"></script>
+<script src="source/player.js?v=sunring4"></script>
+</body>
+</html>

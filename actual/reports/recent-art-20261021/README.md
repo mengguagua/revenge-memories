@@ -16,4 +16,4 @@
 
 未自动启动玩家的可见应用，也未修改真实五槽记录。本地测试应用可双击启动。
 
-[验收页面与截图](index.html) · [导入清单](import.json) · [包内检查汇总](package-checks.json) · [角色重绘 · 全动作对照](../../../art-review/character-expansion-20261018/index.html)
+[验收页面与截图](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/recent-art-20261021/index.html) · [导入清单](import.json) · [包内检查汇总](package-checks.json) · [角色重绘 · 全动作对照](../../../art-review/character-expansion-20261018/index.html)

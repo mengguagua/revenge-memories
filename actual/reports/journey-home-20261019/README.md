@@ -7,8 +7,8 @@
 ## 确认入口
 
 - [角色重绘 · 全动作对照](../../../art-review/character-expansion-20261018/index.html#journey-home)：最上方加入本轮确认区，原人物动作目录保留。
-- [全部设计稿与实机对照](../../../art-review/character-expansion-20261018/journey-home-20261019/index.html)：10个界面/状态，支持设计、实机与并排查看。
-- [12秒动画演示](../../../art-review/character-expansion-20261018/journey-home-20261019/overview.mp4)。
+- [全部设计稿与实机对照](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/journey-home-20261019/index.html)：10个界面/状态，支持设计、实机与并排查看。
+- [12秒动画演示](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/journey-home-20261019/overview.mp4)。
 - [0.8.13 macOS测试包](../../dist/RevengeMemories-0.8.13-JourneyHome-20261020-macOS.zip)。
 
 ## 记录行为

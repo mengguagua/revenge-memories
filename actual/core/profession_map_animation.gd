@@ -62,45 +62,6 @@ static func _frame(ui,sprite:Dictionary,frame:int,cell:Vector2,mirror:bool=false
 	var origin=sprite.get("tile_origin",[8,8]);var w=float(sprite.frame_size[0])/float(sprite.get("native_density",4));var ox=w-16-float(origin[0]) if mirror and sprite.get("map_action_rig",false) else float(origin[0])
 	ui._draw_frame(sprite,frame,cell-Vector2(ox,float(origin[1])),mirror,tint)
 
-static func _tile(p,index:int,at:Vector2,size:float,alpha:float=1.0,rotation:float=0.0)->void:
-	if alpha<=0:return
-	var ui=p._ui();var tex=ui._tex(ROOT+"bastion-fx.png")
-	ui.draw_set_transform(ui._canvas_offset()+ui.map_offset+at,rotation)
-	ui.draw_texture_rect_region(tex,Rect2(Vector2(-size/2,-size/2),Vector2(size,size)),Rect2(Vector2(index%3,floori(index/3.0))*64,Vector2(64,64)),Color(1,1,1,alpha));p._base_transform()
-
-static func _impact(p,layer:String)->void:
-	var age=p.elapsed-float(p.spec.impact)
-	if age<0 or age>=.7:return
-	var ui=p._ui();var fx=p.spec.impact_fx;var frame=mini(int(fx.frames)-1,floori((age+.000001)*float(fx.fps)))
-	var origin=ui._battle_cell_screen(Vector2i(p.receipt.center[0],p.receipt.center[1]))+Vector2(8,8)
-	var source=Rect2(Vector2(frame%int(fx.columns)*72,floori(frame/float(fx.columns))*80),Vector2(72,80))
-	ui.draw_texture_rect_region(ui._tex(str(fx[layer])),Rect2(origin-Vector2(fx.pivot[0],fx.pivot[1]),Vector2(72,80)),source)
-
-static func _arrows(p)->void:
-	var ui=p._ui();var t=p.elapsed
-	if t<float(p.spec.release) or t>=float(p.spec.impact)+.4:return
-	for hit in p.receipt.targets:
-		# Empty cross cells still receive a visual arrow, but never a gameplay event.
-		_draw_arrow(p,hit,t)
-	for cell in p.receipt.cells:
-		if p.receipt.targets.any(func(h):return Vector2i(h.position[0],h.position[1])==cell):continue
-		_draw_arrow(p,{"position":[cell.x,cell.y]},t)
-
-static func _draw_arrow(p,h:Dictionary,t:float)->void:
-	var ui=p._ui();var impact=float(p.spec.impact);var a=flight(p,h,t);var v:Vector2=a.velocity;var at:Vector2=a.point
-	if t<impact:
-		for k in range(1,5):
-			var old=t-k*.028;var older=t-(k+1)*.028
-			if older<float(p.spec.release):continue
-			var aa:Vector2=flight(p,h,old).point;var bb:Vector2=flight(p,h,older).point;var n=v.normalized().orthogonal()*(2.2 if v.y>0 else 1.)
-			for sign_value in [-1,1]:ui.draw_line((aa+n*sign_value).round(),(bb+n*sign_value).round(),Color(.65,.73,.73,(.85 if v.y>0 else .32)*(1.-k/5.0)),1.0,false)
-		ui.draw_set_transform(ui._canvas_offset()+ui.map_offset+at,v.angle())
-		ui.draw_texture_rect(ui._tex(str(p.spec.arrow)),Rect2(-19,-8,24,16),false)
-	else:
-		ui.draw_set_transform(ui._canvas_offset()+ui.map_offset+at,v.angle())
-		ui.draw_texture_rect(ui._tex(str(p.spec.stem)),Rect2(-9,-2,10,4),false,Color(1,1,1,1.-(t-impact)/.4))
-	p._base_transform()
-
 static func _floats(p)->void:
 	var ui=p._ui();var dt=p.elapsed-float(p.spec.impact)
 	if dt<0 or dt>.68:return
@@ -121,25 +82,19 @@ static func _floats(p)->void:
 
 static func draw(p)->void:
 	var ui=p._ui();p._base_transform();var wall=str(p.receipt.key)=="bastion";var hero=p._point(p.receipt.actor_unit.position)
-	if wall and p.elapsed>=.32 and p.elapsed<1.27:
-		var alpha=clampf((1.27-p.elapsed)/.34,0,1);_tile(p,1 if p.elapsed<.57 else 2,hero+Vector2(0,12),56,alpha)
-	elif not wall:_impact(p,"back")
 	for h in p.receipt.targets:
 		var dt=p.elapsed-float(p.spec.impact);var alpha=clampf(1.-maxf(0,dt-.12)/.24,0,1) if int(h.hp_after)==0 else 1.0
 		var sprite=ui._map_unit_sprite(h.unit);var cell=ui._battle_cell_screen(Vector2i(h.position[0],h.position[1]));var shift=Vector2(roundf(sin(dt*80)),0) if dt>=0 and dt<.13 else Vector2.ZERO
 		_frame(ui,sprite,0,cell+shift,bool(sprite.get("idle_flip",false)),Color(1,1,1,alpha))
+		p.vfx.contact(p,h,dt)
 		if alpha>.01:p._hp(p._point(h.position),int(h.hp_before) if dt<0 else int(h.hp_after),int(h.unit.max_hp),Color(.8,.55,.52))
 	var mirror=bool(p.profession_context.get("mirror",false)) if not wall else int(p.receipt.facing[0])<0
 	_frame(ui,p.spec.actor,pose(p),ui._battle_cell_screen(Vector2i(p.receipt.actor_unit.position[0],p.receipt.actor_unit.position[1])),mirror)
 	var hero_hp=int(p.receipt.hp_before) if p.elapsed<float(p.spec.release) else int(p.receipt.hp_before)-int(p.receipt.cost)
 	for h in p.receipt.targets:
 		if p.elapsed>=float(p.spec.impact) and int(h.get("reflection_damage",0))>0:hero_hp=int(h.source_hp_after)
+	p.vfx.foreground(p)
 	p._hp(hero,hero_hp,int(p.receipt.actor_unit.max_hp),Color(.60,.82,.73))
-	if wall:
-		if p.elapsed>=.29 and p.elapsed<.50:_tile(p,0,hero+Vector2(-1,0),31,clampf((.50-p.elapsed)/.12,0,1))
-		if p.elapsed>=.32 and p.elapsed<.48:
-			for h in p.receipt.targets:_tile(p,0,p._point(h.position)+Vector2(0,2),18,clampf((.48-p.elapsed)/.1,0,1))
-	else:_arrows(p);_impact(p,"front")
 	if p.elapsed>=float(p.spec.status):
 		for h in p.receipt.targets:
 			if int(h.hp_after)<=0 or h.blocked:continue

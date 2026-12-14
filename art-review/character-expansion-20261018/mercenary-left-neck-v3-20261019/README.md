@@ -2,7 +2,7 @@
 
 按用户反馈，将向左行走的第二相位改为复用第一相位的固定上半身。友方、敌方和首关村民复用形象同步。待机、其他方向、眼睛、阴影和运行素材保持。
 
-[修改前后](index.html) · [向左行走演示](overview.mp4) · [全动作对照](../index.html)
+[修改前后](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/mercenary-left-neck-v3-20261019/index.html) · [向左行走演示](overview.mp4) · [全动作对照](../index.html)
 
 本轮是既有像素图层的精确同步，不新生成或重绘造型。以 `mercenary-eyes-v2-20261019` 的 `walk-06.png` 为固定层，将其矩形 `[0,0,128,82]` 原样复用至 `walk-07.png`；第二相位 y≥82 的腿脚保持原稿像素。固定范围包括头、颈、上身、双臂、武器和短衣下摆，避免出现半条手臂或衣领单独移动。
 

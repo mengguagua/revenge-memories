@@ -12,7 +12,7 @@
 
 测试使用独立临时记录，未写入玩家记录；未进行完整战役回归。Godot逻辑检查结束时存在资源清理提示；断言均通过，后台图形检查正常退出。现有0.10.0安装包未重新导出，本轮交付为源码与对照记录。
 
-- [画面对照](index.html)
+- [画面对照](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/equipment-clarity-20261021/index.html)
 - [装备检查](equipment-checks.json)
 - [保存入口检查](camp-save-checks.json)
 - [后台画面、字体与安全区域检查](visual.json)

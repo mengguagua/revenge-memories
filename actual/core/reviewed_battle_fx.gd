@@ -16,6 +16,8 @@ var _owner: WeakRef
 var _actor := Vector2.ZERO
 var _target := Vector2.ZERO
 var _mirrored := false
+var _field: Dictionary = {}
+var _extended_flight := -1.0
 var _did_damage := false
 var _played: Dictionary = {}
 var _sound_was_enabled := true
@@ -55,6 +57,8 @@ static func puppet_plan(key: String, variant: Dictionary) -> Dictionary:
 
 func reset() -> void:
 	plan = {}
+	_field = {}
+	_extended_flight = -1.0
 	clock = 0.0
 	contacted = false
 	_played.clear()
@@ -76,6 +80,19 @@ func prepare(recipe: Dictionary, event: Dictionary, actor := Vector2.ZERO, targe
 	_target = target
 	var left := actor.x < target.x
 	_mirrored = plan.has("left") and left != bool(plan.left) and actor != target
+	if recipe.has("field"):
+		# Each atlas contains the whole path, with its own native-scale pivot.
+		# A continuous beam needs both ends fixed, so select its authored span.
+		_field = recipe.field
+		var span := str(roundi(absf(target.x-actor.x)))
+		if _field.get("alternate",{}).has(span):
+			plan = recipe.duplicate(false)
+			plan.layers = _field.alternate[span]
+		var ui = _owner.get_ref()
+		if ui != null and ui.has_method("_tex") and not ui.instant_mode:
+			for layer in plan.layers:
+				for path in data().effects[layer.effect].paths:
+					ui._tex(path)
 
 func plays_audio() -> bool:
 	return plan.has("audio")
@@ -93,6 +110,22 @@ func replaces_hit_sound() -> bool:
 
 func source_tick(tick: int, contact_tick: int, rate := 1.0) -> void:
 	if contacted or plan.is_empty():
+		return
+	if not _field.is_empty():
+		# Distance adds travel ticks, never extra wind-up. Preserve the pose
+		# at release and let the existing contact own the start of the tail.
+		var release := int(_field.release)
+		var source_end := int(_field.contact)
+		var sample := float(tick)
+		_extended_flight = -1.0
+		if tick >= contact_tick:
+			sample = source_end
+		elif tick >= release and source_end != contact_tick:
+			var flight_rate := float(source_end-release)/(contact_tick-release)
+			sample = release + (tick-release)*flight_rate
+			_extended_flight = float(tick-release)/(contact_tick-release)
+			rate *= flight_rate
+		seek(lerpf(float(plan.first),0.0,sample/source_end),true,rate)
 		return
 	seek(lerpf(float(plan.first),0.0,float(tick)/maxi(1,contact_tick)),true,rate)
 
@@ -209,6 +242,26 @@ func _frame_index() -> int:
 	return floori((clock+float(plan.contact))*REVIEW_FPS+.00001)
 
 func _registered(p: Vector2) -> Vector2:
+	if not _field.is_empty():
+		# Only translate the art. Scaling a full frame would stretch the
+		# boulder, blade and impact. Use the exact sampled (60 Hz) position.
+		var from_x := float(_field.actor)
+		var to_x := float(_field.target)
+		var release := float(plan.first)*(1.0-float(_field.release)/float(_field.contact))
+		var first_frame := floorf(release*REVIEW_FPS+.00001)
+		var travel := clampf(1.0-floorf(clock*REVIEW_FPS+.00001)/first_frame,0.0,1.0)
+		var at := lerpf(_actor.x,_target.x,travel)
+		var dx := p.x-lerpf(from_x,to_x,travel)
+		# Long wind paths have more motion ticks than atlas cells. Move the
+		# blade on every tick, including two ticks sharing the same artwork.
+		if _extended_flight >= 0.0 and clock < 0.0 and _field.has("flight"):
+			var offsets := point(_field.flight)
+			var sign_x := -1.0 if _mirrored else 1.0
+			var start_x := _actor.x + offsets.x*sign_x
+			var end_x := _target.x + offsets.y*sign_x
+			at = lerpf(start_x,end_x,_extended_flight)
+			dx = p.x-lerpf(from_x+offsets.x,to_x+offsets.y,travel)
+		return Vector2(at-dx if _mirrored else at+dx,p.y)
 	if plan.has("density"):
 		return p
 	var target_x := _target.x
@@ -217,6 +270,10 @@ func _registered(p: Vector2) -> Vector2:
 	return Vector2(lerpf(_actor.x,target_x,p.x),p.y)
 
 func _cue_visible(cue: Dictionary) -> bool:
+	# The baked impact shares the projectile sheet. A dodge or a fully
+	# blocked hit keeps the approach but cannot show a damaging burst.
+	if not _field.is_empty() and clock >= 0.0 and not _did_damage:
+		return false
 	return clock >= float(cue.start) and clock < float(cue.end) and (not cue.get("hit",false) or _did_damage)
 
 func _cue_point(cue: Dictionary):

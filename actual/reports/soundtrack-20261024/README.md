@@ -8,7 +8,7 @@
 
 已用本地离线音乐模型生成并接入 **28 首原创纯音乐**：24 首循环背景曲、4 首短提示。运行资源总时长 **18 分 19.94 秒**，共 **16,088,463 字节**。所有曲目按无歌词、无人声要求生成；旋律、音色、循环乐句及无人声效果**尚未完成听觉验收**，不把客观指标或提示词视为感知验证。
 
-[打开全部曲目试听页](index.html) · [查看 Markdown 曲目表](tracks.md) · [查看制作与客观检查](production.md) · [查看详细接入依据](integration.md)
+[打开全部曲目试听页](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/soundtrack-20261024/index.html) · [查看 Markdown 曲目表](tracks.md) · [查看制作与客观检查](production.md) · [查看详细接入依据](integration.md)
 
 ## 替换范围
 

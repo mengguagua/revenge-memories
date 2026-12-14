@@ -1,6 +1,6 @@
 # 独眼、飞枭、普罗米修斯 · V2 美术预览
 
-[全动作对照](../index.html) · [交互预览](index.html) · [V1 历史稿](../puppet-trio-v1-20261105/index.html) · [数值](design.json) · [动作与结算](action-effect-mapping.json)
+[全动作对照](../index.html) · [交互预览](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/puppet-trio-v2-20261105/index.html) · [V1 历史稿](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/puppet-trio-v1-20261105/index.html) · [数值](design.json) · [动作与结算](action-effect-mapping.json)
 
 - **独眼傀儡**：地图待机改为双侧同步、足底固定；核心完整和破损的四个向上姿势都显示背甲。治疗场景取 F25 当前地图数据第 `(14,6)` 起的 8×5 格及实机敌军枪兵。默认六名枪兵中五名受伤，另有八名受伤、空地及核心破损示例。只有实际回血的在场队友出效果；空地、满血、本体及对手无治疗特效。
 - **飞枭傀儡**：青钢、骨白和旧铜，双喷口嵌入背甲；完整引擎在爬升、俯冲和战后再移动时表现尾焰。攻击是起飞、收翼、俯冲、双爪命中、回位，只结算一次；引擎破损仍能靠双翼完成，取消尾焰、穿甲和战后移动。

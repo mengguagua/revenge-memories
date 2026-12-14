@@ -1,6 +1,6 @@
 # 全流程评估与修复 · 2026-10-25
 
-[总览与逐关结果](index.html) · [连续存档链](campaign-summary.json) · [结局正常菜单续读](ending-reload-checks.json)
+[总览与逐关结果](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/full-assessment-20261025/index.html) · [连续存档链](campaign-summary.json) · [结局正常菜单续读](ending-reload-checks.json)
 
 本轮完成当前 `actual/` 五章40关的一条新档连续存档链、定向可靠性与剧情检查、AI反例搜索、运行资源及性能优化。全部制作与测试在本机隔离存档或后台渲染中执行，没有安装、更新或启动iPhone，也没有写玩家原存档。
 

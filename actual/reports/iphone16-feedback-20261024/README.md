@@ -4,7 +4,7 @@
 
 第6项已按后续要求改为实际诊所岗位、可见运输员和完整交接／邀请流程，见[后续修改依据与正常通关记录](../clinic-medicine-20261024/README.md)。下表第6项保留初版处理经过。
 
-[后台画面与声音试听](index.html) · [本轮渲染检查](visual-checks.json) · [两处增量检查](visual-delta-checks.json) · [音乐检查](audio-routing.json) · [音效检查](sfx-regression.json)
+[后台画面与声音试听](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/iphone16-feedback-20261024/index.html) · [本轮渲染检查](visual-checks.json) · [两处增量检查](visual-delta-checks.json) · [音乐检查](audio-routing.json) · [音效检查](sfx-regression.json)
 
 | 编号 | 用户问题 | 定位与处理 | 验证／依据 |
 |---|---|---|---|

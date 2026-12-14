@@ -11,4 +11,4 @@
 
 [24项定向输入检查](checks.json)通过，覆盖菜单点击、方向／顶部箭头、首尾循环、隐藏／阵亡排除、零／单敌军、合流分支、我方状态、返回、详情内打开菜单及只读性。后台使用2556×1179手机横屏布局验证，菜单和敌军详情均通过文字与边框安全区检查，见[后台检查](visual-checks.json)。显示检查结束后仅补修菜单方向键优先级，并通过定向输入验证；没有重复截图或重跑战役。
 
-仅保留[菜单与详情两张画面](index.html)。未连接或更新iPhone，没有新增美术素材。修改位于`actual/core/legacy_main.gd`和`actual/core/main.gd`，验证脚本为`actual/tests/enemy_overview.gd`；[交付记录](delivery-checks.json)。
+仅保留[菜单与详情两张画面](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/enemy-overview-20261025/index.html)。未连接或更新iPhone，没有新增美术素材。修改位于`actual/core/legacy_main.gd`和`actual/core/main.gd`，验证脚本为`actual/tests/enemy_overview.gd`；[交付记录](delivery-checks.json)。

@@ -1,6 +1,6 @@
 # 第一章剧情与M12反馈 · 2026-10-26
 
-[逐句对照、运行画面与验证记录](index.html)。
+[逐句对照、运行画面与验证记录](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/ch1-story-20261026/index.html)。
 
 - 故事范围：M11、M12、M13、M14、M15、S11、S12。
 - 数值范围：只改M12。六名士兵（包含指挥官）最大生命+2；两名弓手生命-2、力量+2；佣兵等级+1并增加本关固定成长。

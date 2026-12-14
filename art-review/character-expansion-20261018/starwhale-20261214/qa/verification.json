@@ -1,0 +1,92 @@
+{
+  "original": "source/fx/tide/starwhale.js",
+  "date": "2026-12-14",
+  "referenceOnly": "PixelFX 0.3.0, wave-crash, MIT, a84159688af3ca37a4be05a0d422b94451b2e24e",
+  "duration": 3.2,
+  "native": [
+    256,
+    128
+  ],
+  "sampleFPS": 60,
+  "hitFrame": 102,
+  "firstAndLastTransparent": [
+    true,
+    true
+  ],
+  "sourceClippedFrames": 0,
+  "toolkit": {
+    "passed": true,
+    "warnings": 0
+  },
+  "browser": {
+    "views": [
+      [
+        1280,
+        720
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "overflowControls": 0,
+    "overlaps": 0,
+    "checks": [
+      "opening and replay",
+      "keyframe seek",
+      "one frame forward",
+      "1:1",
+      "coast and target",
+      "equal native scale with Wave crash",
+      "same clock"
+    ]
+  },
+  "media": [
+    {
+      "file": "media/Starwhale.mp4",
+      "bytes": 3884881,
+      "sha256": "10ac0c267a3992f04c77f0faff93ae9e398ffa0fc3b65088b8919c18c173d185",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 640,
+            "r_frame_rate": "60/1",
+            "duration": "3.200000",
+            "nb_frames": "192"
+          },
+          {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "r_frame_rate": "0/0",
+            "duration": "3.200000",
+            "nb_frames": "151"
+          }
+        ]
+      }
+    },
+    {
+      "file": "media/coast.png",
+      "bytes": 19589,
+      "sha256": "1fd9137fc505d4e6fc0f12ac2107061f0bfac4dc1fc51abb6dc3bdc2b4c2b350",
+      "size": [
+        256,
+        128
+      ],
+      "use": "combat scale background"
+    },
+    {
+      "file": "media/poster.png",
+      "bytes": 27332,
+      "sha256": "4613d69f13b778643304a2928a2d168cb9d30b6e1a00fc679292c1811992dbbc",
+      "size": [
+        256,
+        128
+      ],
+      "use": "offline preview poster"
+    }
+  ]
+}

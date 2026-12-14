@@ -2,7 +2,7 @@
 
 2026-10-24。第6项已从说明文字调整为实际关卡表现和入队流程。没有访问、安装或更新 iPhone；没有重新打包。
 
-[查看三张最终后台画面](index.html) · [定向检查](checks.json) · [画面检查](visual-checks.json) · [正常操作通关记录](../full-playtest-20261023/ch1/clinic-medicine-20261024/clinic-medicine-20261024-play.json)
+[查看三张最终后台画面](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/clinic-medicine-20261024/index.html) · [定向检查](checks.json) · [画面检查](visual-checks.json) · [正常操作通关记录](../full-playtest-20261023/ch1/clinic-medicine-20261024/clinic-medicine-20261024-play.json)
 
 ## 修改与依据
 

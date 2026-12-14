@@ -23,7 +23,7 @@
 
 ## 交付与证据
 
-- [画面对照](index.html)
+- [画面对照](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/iphone-layout-20261022/index.html)
 - [iPhone IPA](../../dist/RevengeMemories-0.10.2-iPhone-UI-20261022.ipa)
 - [交付汇总与逐图尺寸／字节数](delivery.json)
 - [触控检查](phone-touch-checks.json) · [长按加速检查](touch-speed-checks.json)

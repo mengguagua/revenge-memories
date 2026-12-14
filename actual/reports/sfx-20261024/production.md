@@ -4,7 +4,7 @@
 
 2026-10-24 完成 **41 个不同请求的原创音效**，覆盖原作 42 个物理 OGG 文件。`menu_move` 与 `hp_tick` 同属 `0x12`且原始内容相同，共用一个新文件，未为凑数重复生成。
 
-最终运行文件合计 **1,302,534 字节**，总时长 **93.709 秒**。文件、场景、原请求和播放器见 [试听页](index.html)；逐项数据见 [指标表](tracks.md)、[generation-report.json](generation-report.json)及 `tracks/`。
+最终运行文件合计 **1,302,534 字节**，总时长 **93.709 秒**。文件、场景、原请求和播放器见 [试听页](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/sfx-20261024/index.html)；逐项数据见 [指标表](tracks.md)、[generation-report.json](generation-report.json)及 `tracks/`。
 
 ## 生成及保留内容
 

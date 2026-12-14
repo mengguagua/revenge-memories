@@ -2,7 +2,7 @@
 
 检查25张第三至第五章地图的目标、战术提示与对应规则，并针对投降、生死分支、名册、修复等待和交付条件执行定向验证。没有改变胜败、招募、装备奖励或伤害数值。
 
-[运行画面](late-story-review.html) · [75项定向分支检查](late-story-checks.json) · [修前8项失败](baseline/late-story-checks.json) · [逐条修改](late-story-changes.json) · [后台文字检查](visual-checks.json)
+[运行画面](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/full-assessment-20261025/story/late-story-review.html) · [75项定向分支检查](late-story-checks.json) · [修前8项失败](baseline/late-story-checks.json) · [逐条修改](late-story-changes.json) · [后台文字检查](visual-checks.json)
 
 ## 修复
 

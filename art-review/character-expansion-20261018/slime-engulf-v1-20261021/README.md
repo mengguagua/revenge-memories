@@ -20,7 +20,7 @@
 - [敌军：史莱姆消失](enemy-gone-frame-389.png)
 - [友军：结算时刻完整吞噬](ally-contact-frame-307.png)
 - [友军：史莱姆消失](ally-gone-frame-330.png)
-- [敌军完整视频](../demos/videos/professions-class-15-enemy-battle--class_15_enemy_item_32.mp4)
+- [敌军完整视频](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/demos/videos/professions-class-15-enemy-battle--class_15_enemy_item_32.mp4)
 - [友军完整视频](../demos/videos/professions-class-15-ally-battle--class_15_ally_item_32.mp4)
 
 ## 制作与检查

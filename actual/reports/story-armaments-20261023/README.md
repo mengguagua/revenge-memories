@@ -1,6 +1,6 @@
 # 守途兵装接入 · 2026-10-23
 
-状态：已按确认方案更新docs2并接入actual源码，未更新安装包。[界面对照](index.html)。
+状态：已按确认方案更新docs2并接入actual源码，未更新安装包。[界面对照](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/story-armaments-20261023/index.html)。
 
 | 原名／ID | 改编名 | 取得节点 | 所属队 |
 |---|---|---|---|

@@ -4,7 +4,7 @@
 
 ## 查看
 
-- [静态样板对照页](index.html)：同场景当前版／样板版、男主参照、原关卡站位和并排站位。
+- [静态样板对照页](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/body-volume-static-20261018/index.html)：同场景当前版／样板版、男主参照、原关卡站位和并排站位。
 - [并排对照图](reviews/comparison.png)：上排当前版，下排样板版，实际地图局部放大 2 倍。
 - [原关卡站位样板](reviews/battle-sample.png)、[当前版本](reviews/battle-current.png)。
 

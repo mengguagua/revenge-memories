@@ -8,7 +8,7 @@
 
 上一批只替换了背景配乐和短乐句，攻击、法术、界面等音效当时仍为原作录音。**本轮已补齐音效：现有原作音频目录中的全部音乐与音效，都有原创替换资源；运行不回退旧录音，导出包也不再包含旧录音。** 没有安装、更新或操作 iPhone。
 
-[音效试听（41 个）](index.html) · [配乐试听（28 首）](../soundtrack-20261024/index.html) · [Markdown 音效指标表](tracks.md) · [逐请求映射与依据](mapping.md)
+[音效试听（41 个）](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/sfx-20261024/index.html) · [配乐试听（28 首）](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/soundtrack-20261024/index.html) · [Markdown 音效指标表](tracks.md) · [逐请求映射与依据](mapping.md)
 
 ## 对照范围
 

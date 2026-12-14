@@ -555,11 +555,10 @@ function streamers(p,t,C,A,S){
   // A flowing wake running off the shoulder. Width depletes towards the tail.
   if(t<.5||t>1.86)return;
   const s=envelope(t,.50,.87,1.56,1.84);
-  const F=spine(t);
   for(let k=0;k<2;k++){
     const curve=u=>{
-      const [x,y]=spineFast(t-u*(.43+.09*k),20+27*u,-9-5*k-5*sin(u*PI));
-      return [x-X-15*u, min(.2,y+u*u*(28-15*k)+3*sin(t*6+u*8+k*3)),s*pow(max(0,1-u),.67)*(k===0?3.3:1.8)]
+      const [x,y]=spineFast(t-u*(.43+.09*k),34+23*u,-6-2*k-(8+5*k)*sin(u*PI));
+      return [x-X-15*u, min(.2,y+u*u*(26-16*k)+2*sin(t*6+u*8+k*3)),s*pow(max(0,1-u),.67)*(k===0?2.8:1.2)]
     };
     let v=1;
     for(let j=1;j<=30;j++){
@@ -569,7 +568,7 @@ function streamers(p,t,C,A,S){
     let fn=u=>curve(u*v);
     fillet(p,fn,18,k?C[3]:C[2],-.8,1,.78*s);
     fillet(p,fn,18,k?C[4]:C[3],-.3,.78,.9*s);
-    stroke(p,u=>fn(u).slice(0,2),24,k?A[3]:C[6],s*.88);
+    stroke(p,u=>fn(u).slice(0,2),24,k?A[3]:C[6],s*.80);
     for(let i=0;i<8;i++){
       const u=i/8,[x,y]=fn(u);
       p.glow(x,y,6,C[4],s*.22);

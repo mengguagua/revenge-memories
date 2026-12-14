@@ -1,6 +1,6 @@
 # 三职业 XSXB 完整剑光 · 剑轨校准版
 
-入口：[接入前后实机对照](index.html)。[优化前 XSXB 实录](index-before-softening.html) 与已确认的 [V3 完整离线样板](../xsxb-slash-20261114/index-v3.html) 均保留。
+入口：[接入前后实机对照](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/xsxb-integrated-20261114/index.html)。[优化前 XSXB 实录](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/xsxb-integrated-20261114/index-before-softening.html) 与已确认的 [V3 完整离线样板](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/xsxb-slash-20261114/index-v3.html) 均保留。
 
 ## 角色、动作与结算
 
@@ -32,7 +32,7 @@
 
 `source/weapon-anchors.json` 保存各姿势的原图坐标；`source/source-sword.json` 是原 WebGL 场景在实际烘焙镜头下的剑柄／剑尖投影，由 `node source/bake-runtime.mjs --anchors` 提取。运行时使用真实动作的位移、密度和 OAM 镜像补偿，按每帧武器轴线计算变换。下斩与上挑采用相反的曲率方向，敌方再同步镜像。动作结束后的余辉留在最后扫过的位置淡出，不随回位姿势挪动。
 
-[五段实机轴线核对图](qa/direction-actual-anchors.png) 中青线连接实际剑柄和剑尖，金圈标示钢刃端点。`qa/direction.json` 逐帧检查原效果发射边的几何注册；误差指标不代表余辉／烟雾亮度中心应贴在剑尖上。完整特效是挥过的路径，因此在收势后仍会短暂停留。
+[五段实机轴线核对图](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/xsxb-integrated-20261114/qa/direction-actual-anchors.png) 中青线连接实际剑柄和剑尖，金圈标示钢刃端点。`qa/direction.json` 逐帧检查原效果发射边的几何注册；误差指标不代表余辉／烟雾亮度中心应贴在剑尖上。完整特效是挥过的路径，因此在收势后仍会短暂停留。
 
 ## 完整效果来源
 

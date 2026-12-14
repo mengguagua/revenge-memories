@@ -4,7 +4,7 @@
 
 2026-10-25。本地源码已修改，没有安装或更新iPhone，没有重新打包。原有角色重绘成果继续复用。
 
-[三张后台验收画面](index.html) · [40关强度及50个单位修改表（MD）](40关强度与修改表.md) · [定向检查](checks.json) · [呈现检查](visual-checks.json) · [六关正常操作结果](play-summary.json)
+[三张后台验收画面](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/combat-balance-20261025/index.html) · [40关强度及50个单位修改表（MD）](40关强度与修改表.md) · [定向检查](checks.json) · [呈现检查](visual-checks.json) · [六关正常操作结果](play-summary.json)
 
 ## 逐项处理与依据
 

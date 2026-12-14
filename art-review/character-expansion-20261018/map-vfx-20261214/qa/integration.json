@@ -1,0 +1,50 @@
+{
+  "game": "Godot 4.7.1 compatibility",
+  "video": "../media/MAP-InGame.mp4",
+  "capture": {
+    "fps": 60,
+    "frames": 771,
+    "cases": 9,
+    "events": "in-game.json",
+    "audio": "Game SFX mixed at measured event times",
+    "device": "Apple M1 Max",
+    "errors": []
+  },
+  "resources": {
+    "source": "game-assets.json",
+    "total": 25,
+    "bytes": 2223914,
+    "validation": "MAP_VFX 23 texture pages, 1209 regions, failures=[]"
+  },
+  "mapTests": [
+    {
+      "test": "map_skills_20261029.gd",
+      "count": 228,
+      "passed": true
+    },
+    {
+      "test": "healer_map_20261104.gd",
+      "count": 143,
+      "passed": true
+    },
+    {
+      "test": "profession_map_20261118.gd",
+      "count": 193,
+      "passed": true
+    }
+  ],
+  "chapter2": {
+    "baseline": "b098c30e5",
+    "sameReportAsBaseline": true,
+    "checks": 611,
+    "errors": [
+      "202 tactical and objective checkpoint reload",
+      "203 tactical and objective checkpoint reload",
+      "204 tactical and objective checkpoint reload",
+      "205 complete explicit objective resolves",
+      "205 settles victory once"
+    ],
+    "passed": false,
+    "scope": "Directed objective/save/retry fixtures, not natural play victories"
+  }
+}

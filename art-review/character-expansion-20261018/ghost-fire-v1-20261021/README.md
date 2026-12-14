@@ -21,7 +21,7 @@
 - [友军爆炸](ally-blast-frame-120.png)
 - [敌军上飘收尾](enemy-rise-frame-174.png)
 - [友军上飘收尾](ally-rise-frame-141.png)
-- [敌军完整对照视频](../demos/videos/professions-class-15-enemy-battle--class_15_enemy_item_31.mp4)
+- [敌军完整对照视频](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/demos/videos/professions-class-15-enemy-battle--class_15_enemy_item_31.mp4)
 - [友军完整对照视频](../demos/videos/professions-class-15-ally-battle--class_15_ally_item_31.mp4)
 
 ## 制作与检查

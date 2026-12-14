@@ -219,7 +219,7 @@ func _sync_context() -> void:
 		_battle_was_active = false
 
 
-func play_sfx(key: String) -> void:
+func play_sfx(key: String, trim_db := 0.0) -> void:
 	if _touch_feedback_depth>0 and key in ["menu_move","menu_confirm","menu_cancel"]:return
 	_ensure_initialized()
 	if not _sfx_enabled:
@@ -243,6 +243,10 @@ func play_sfx(key: String) -> void:
 	player.stop()
 	player.stream = stream
 	player.set_meta("campaign_sfx_key",canonical)
+	# Tick and menu movement share a sample. Attenuate this voice only
+	# and explicitly restore the default whenever a caller reuses it.
+	player.set_meta("sfx_trim_db",trim_db)
+	player.volume_db = linear_to_db(maxf(.000001,_volume*SFX_GAIN)) + trim_db
 	if canonical == "rm_sfx_53" and str(_read_context().get("view","")) == "combat":
 		_last_context_view = "combat"
 	player.play()
@@ -632,7 +636,7 @@ func _apply_volume() -> void:
 	_previous_music_player.volume_db = linear_to_db(maxf(0.000001, gain * previous_gain))
 	_jingle_player.volume_db = linear_to_db(maxf(0.000001, gain))
 	for player in _sfx_players:
-		player.volume_db = linear_to_db(maxf(0.000001, _volume * SFX_GAIN))
+		player.volume_db = linear_to_db(maxf(0.000001, _volume * SFX_GAIN)) + float(player.get_meta("sfx_trim_db",0.0))
 	for player in _reviewed_players:
 		player.volume_db = linear_to_db(maxf(.000001, _volume*SFX_GAIN*float(player.get_meta("reviewed_gain",1.0))))
 	if _step_player!=null:_step_player.volume_db=linear_to_db(maxf(0.000001,_volume*SFX_GAIN))

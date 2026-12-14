@@ -2,7 +2,7 @@
 
 2026-10-24。已完成69个最终运行文件的本地模型音频输入审查、24个循环接头审查及69个最终场景混音复核。本轮改了14首配乐、32个音效，其余保留。每项都有实际输入波形、文件哈希、提示和模型原文；不声称完成了人耳验收。
 
-[69项修改／保留依据表](tracks.md) · [41组原声／新音效对比](../sfx-20261024/index.html) · [28首配乐](../soundtrack-20261024/index.html) · [场景混音](../audio-scene-review-20261024/index.html) · [最终版本与证据索引](final-review.json)
+[69项修改／保留依据表](tracks.md) · [41组原声／新音效对比](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/sfx-20261024/index.html) · [28首配乐](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/soundtrack-20261024/index.html) · [场景混音](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/audio-scene-review-20261024/index.html) · [最终版本与证据索引](final-review.json)
 
 ## 以前是怎样制作的
 

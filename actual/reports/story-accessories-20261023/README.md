@@ -26,4 +26,4 @@ bash actual/tools/capture_campaign.sh res://tools/capture_story_accessories.gd
 python3 actual/tools/build_story_accessories_report.py
 ```
 
-[界面与验收页面](index.html)
+[界面与验收页面](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/story-accessories-20261023/index.html)

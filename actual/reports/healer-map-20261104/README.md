@@ -1,6 +1,6 @@
 # 治疗 MAP 接入 · 2026-11-04
 
-正式渲染验收：[预览页面](../../../art-review/healer-map-20261104/integration.html)。
+正式渲染验收：[预览页面](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/healer-map-20261104/integration.html)。
 
 疗愈师（18）「愈护之环」：最远8格、单体，治疗A／A+3／A+6；济世术师（17）「济世·愈护之环」：最远10格、单体，治疗A+2／A+6／A+10。A为原始力量，不计装备法术威力。每场每名角色3次，消耗行动，代价0／最大HP15%／25%向上取整，保留至少1HP；第三次移动-2、最低1，至下个己方回合结束，不降低伤害或治疗。
 

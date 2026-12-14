@@ -6,4 +6,4 @@
 
 四格为递水、捧杯停顿、喝水、并坐陪伴。运行逻辑尺寸为256×128，最近邻显示；验收包含原生尺寸、手机320×240逻辑画幅与宽屏426×240逻辑画幅，实机截图为3倍整数放大。喝水一格留白，按确认继续，支持同一格读档。不修改确认对白、奖励或角色战斗状态。
 
-完整提示词见 [prompts.json](prompts.json)，尺寸与字节数见 [assets.json](assets.json)，实机对照见 [预览页面](../../art-review/f23-h24-20261117/index.html)。采用无损运行PNG；64色压缩未达到预设视觉质量门槛，保留完整颜色。单幅约55–57KB，为剧情场景图，低于200KB背景优化参考。
+完整提示词见 [prompts.json](prompts.json)，尺寸与字节数见 [assets.json](assets.json)，实机对照见 [预览页面](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/f23-h24-20261117/index.html)。采用无损运行PNG；64色压缩未达到预设视觉质量门槛，保留完整颜色。单幅约55–57KB，为剧情场景图，低于200KB背景优化参考。

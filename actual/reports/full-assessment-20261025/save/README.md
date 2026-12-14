@@ -2,7 +2,7 @@
 
 当前源码已修复并验证；没有连接、安装、启动或更新 iPhone。所有故障注入、进程中断及读写都使用隔离目录或历史检查点副本。
 
-[恢复入口画面](index.html) · [定向检查](checks.json) · [修前失败证据](baseline/checks.json) · [进程中断](process-interruptions.json) · [既有专项回归](regression-summary.json)
+[恢复入口画面](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/full-assessment-20261025/save/index.html) · [定向检查](checks.json) · [修前失败证据](baseline/checks.json) · [进程中断](process-interruptions.json) · [既有专项回归](regression-summary.json)
 
 ## 修复
 

@@ -158,7 +158,7 @@
 
 0.8.14修复护送单位遇险截短路径后停在友军格内、两组流民重叠而看似少一人的问题。读入旧战斗记录时自动将重叠的护送单位移至就近可达空格，保留血量、行动状态、回合与任务进度；同样修正第二章护送分支。说明与针对性检查见[流民重叠修复](reports/m11-overlap-20261020/README.md)。
 
-0.8.13新增雪海首页、开始／继续游戏和五个独立记录槽，显示记录时间；S菜单可选槽保存，旧单文件原件保留。对白与敌方回合续接、覆盖取消、写入失败和旧档兼容已完成两轮针对性检查。设计、动画、实机截图与测试包供本轮确认，详见[首页与五槽记录交付](reports/journey-home-20261019/README.md)及[角色重绘确认页](../art-review/character-expansion-20261018/index.html#journey-home)。
+0.8.13新增雪海首页、开始／继续游戏和五个独立记录槽，显示记录时间；S菜单可选槽保存，旧单文件原件保留。对白与敌方回合续接、覆盖取消、写入失败和旧档兼容已完成两轮针对性检查。设计、动画、实机截图与测试包供本轮确认，详见[首页与五槽记录交付](reports/journey-home-20261019/README.md)及[角色重绘确认页](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/pseudo-titan-20261105/before/art-review/character-expansion-20261018/index.html#journey-home)。
 
 以下为此前的开发记录。
 

@@ -2,7 +2,7 @@
 
 本轮制作友方／敌方佣兵的战斗地图待机、四向行走及独立连续阴影，并在首关实际地图中展示村民复用佣兵的中立配色。仅更新美术审阅区，未导入运行资源、修改游戏代码或生成新测试包。
 
-[本轮审阅页](index.html) · [完整动作演示](overview.mp4) · [角色重绘 · 全动作对照](../index.html)
+[本轮审阅页](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/mercenary-map-review-20261019/index.html) · [完整动作演示](overview.mp4) · [角色重绘 · 全动作对照](../index.html)
 
 ## 服饰与姿势辨认
 

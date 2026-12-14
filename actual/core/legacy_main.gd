@@ -1411,7 +1411,10 @@ func _combat_hp_tick(id: String, hp: int, show_hp := true) -> void:
 	if show_hp:
 		combat_hp[id] = hp
 		_sync_life_link_hp(id,hp)
-	audio.play_sfx("hp_tick")
+	if not instant_mode and battle_animation != null and battle_animation.review_fx.plan.has("hp_tick_db"):
+		audio.play_sfx("hp_tick",float(battle_animation.review_fx.plan.hp_tick_db))
+	else:
+		audio.play_sfx("hp_tick")
 	queue_redraw()
 	await _wait(1.0 / 60.0988)
 

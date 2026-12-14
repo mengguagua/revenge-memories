@@ -10,7 +10,7 @@
 
 画面中的主角等级3、经验45、最大生命28为重现用户截图的夹具；“修复前”展示旧记录中16/28的状态，“修复后”实际调用修复版读档并显示28/28。濒死和战斗中途截图分别保留0/23和16/28。
 
-- [画面对照](index.html)
+- [画面对照](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/postbattle-hp-20261021/index.html)
 - [定向检查](checks.json)
 - [原逻辑对照](before-checks.json)
 - [已有救治检查](casualty-checks.json)

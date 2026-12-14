@@ -2,7 +2,7 @@
 
 本轮仅修改美术验收目录、主对照页及其展示脚本。游戏运行代码、数据、关卡和设备安装均未改动；未指定投放关卡。以下为待确认的建议数值与触发口径。
 
-[进入交互示例](index.html) · [全部动作对照](../index.html#puppet-trio-review) · [完整设计](design.json) · [ImageGen提示词与来源](source/prompts.json)
+[进入交互示例](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/puppet-trio-v1-20261105/index.html) · [全部动作对照](../index.html#puppet-trio-review) · [完整设计](design.json) · [ImageGen提示词与来源](source/prompts.json)
 
 | 单位 | 等级 | 生命 | 力量 | 技巧 | 速度 | 幸运 | 物防／魔防 | 移动 | 经验基础B／等级价值V |
 |---|---:|---:|---:|---:|---:|---:|---|---:|---|
@@ -43,7 +43,7 @@
 
 左右侧走单独生成交替腿姿势；独眼与飞枭仅对称装备的整套右／左向做完整镜像，普罗米修斯双侧独立生成。飞枭地图原图的翼拍跨过均分行界，因此按实际完整透明轮廓测量24个独立矩形切图，保留翼尖、钩爪且无邻图串入。
 
-移动端按真实原生像素验收：独眼战斗主体约36像素、飞枭中间翼位约44像素、普罗米修斯约56像素；地图素材密度2，主体约24／24／30逻辑像素。网页提供原生1倍、整数2倍及地图实际1倍，深浅背景可切换；原生整姿势和方向对照保存在qa目录：[实际1倍深底](qa/native-1x-dark.png)、[实际1倍浅底](qa/native-1x-light.png)、[四向与交替腿](qa/map-directions-light.png)、[动作关键帧](qa/action-contact-sheet.png)。独眼大眼、飞枭背部引擎与Boss橙绿双核在小尺寸下分别可辨，无明显人脸。
+移动端按真实原生像素验收：独眼战斗主体约36像素、飞枭中间翼位约44像素、普罗米修斯约56像素；地图素材密度2，主体约24／24／30逻辑像素。网页提供原生1倍、整数2倍及地图实际1倍，深浅背景可切换；原生整姿势和方向对照保存在qa目录：[实际1倍深底](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/puppet-trio-v1-20261105/qa/native-1x-dark.png)、[实际1倍浅底](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/puppet-trio-v1-20261105/qa/native-1x-light.png)、[四向与交替腿](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/puppet-trio-v1-20261105/qa/map-directions-light.png)、[动作关键帧](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/puppet-trio-v1-20261105/qa/action-contact-sheet.png)。独眼大眼、飞枭背部引擎与Boss橙绿双核在小尺寸下分别可辨，无明显人脸。
 
 ## 检查范围
 

@@ -33,7 +33,11 @@ func run():
 	for pair in [[stone,0],[spit,4]]:
 		var old_attack=pair[0].duplicate(true);old_attack.side="player";old_attack.character_id=1;old_attack.item_id=pair[1]
 		var old_stats=Rules.attack_stats(old_attack,target,0);var new_stats=Rules.attack_stats(pair[0],target,0)
-		for key in ["damage","hit","attack_speed","hp_cost","magic"]:check(old_stats[key]==new_stats[key],str(pair[0].id)+" retains original attack balance "+key)
+		for key in ["damage","attack_speed","hp_cost","magic"]:check(old_stats[key]==new_stats[key],str(pair[0].id)+" retains original attack balance "+key)
+		# The campaign's +5 accuracy override for item 4 is equipment-only.
+		var original=State.read_json("res://data/legacy/rules_full.json").items[pair[1]]
+		var expected_hit=clampi(int(pair[0].skill)+int(original.hit)-Rules.attack_speed(target),0,100)
+		check(new_stats.hit==expected_hit,str(pair[0].id)+" retains original innate accuracy")
 	for u in [stone,spit,bone,god]:
 		for item in [4,49,55,59,62,66]:check(not Items.can_use(u,item),str(u.id)+" cannot equip human item "+str(item))
 		check(Items.spells(u).is_empty(),str(u.id)+" has no borrowed human spell menu")
@@ -114,7 +118,8 @@ func run():
 	check(BodyAnimation.horizontal_flip(left_art,true),"legacy left-facing body at left mirrors toward opponent")
 	check(BodyAnimation.safe_origin(right_art,Vector2(32,128))==Vector2(72,128),"ranged large body keeps eight pixel horizontal field inset")
 	check(BodyAnimation.safe_origin(right_art,Vector2(208,128))==Vector2(184,128),"right-side large body stays inside field")
-	check(BodyAnimation.effect_sprites().innate_glow.path.ends_with("cde5d1cef16d92.png"),"crown light uses inspected pure light orb, no insects")
+	var halo=BodyAnimation.effect_sprites().innate_glow.path
+	check(halo.ends_with("review-halo-ally-charge-8198b40abef726.png") and ResourceLoader.exists(halo) and not preload("res://core/campaign_effects.gd").excluded(halo),"fallback uses the campaign halo")
 	check(preload("res://core/portrait_library.gd").unit(State.new(),god).get("key","")=="vucub","named final boss uses its own portrait")
 	var dir="res://reports/enemy-deployment-20261023/";DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	var f=FileAccess.open(dir+"innate-checks.json",FileAccess.WRITE);f.store_string(JSON.stringify({"checks":checks.size(),"errors":errors,"labels":checks},"\t"));f.close()

@@ -4,7 +4,7 @@
 
 **真正逐条听审尚未完成。** 当前模型接收音频的测试明确返回“不支持音频输入”，因此无法判断音色、音乐乐句是否自然、是否有类人声纹理或重复播放是否疲劳。本轮完成的是逐项信号、场景混音与真实触发时序核对，以及原声／新声对比工具；所有 `auditory_review` 继续为 `false`。
 
-[41 组原声／新音效对比](../sfx-20261024/index.html) · [69 条场景样例](index.html) · [69 条逐项检查表](tracks.md) · [完整检查结果](validation.json)
+[41 组原声／新音效对比](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/sfx-20261024/index.html) · [69 条场景样例](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/audio-scene-review-20261024/index.html) · [69 条逐项检查表](tracks.md) · [完整检查结果](validation.json)
 
 ## 实际检查范围
 

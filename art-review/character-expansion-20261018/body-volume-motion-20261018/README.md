@@ -7,7 +7,7 @@
 - 双方弓箭手、双方枪兵：战斗地图待机和四向行走，共 56 个帧槽。
 - 友军剧情地图：复用本兵种待机首帧，保持单张静态图。
 - 统一放大 6.25%，增厚肩部、胸腰、裙甲、四肢与靴子，保留四色及既有姿势。
-- 待机首帧与已验收的[静态样板](../body-volume-static-20261018/index.html)逐像素一致。
+- 待机首帧与已验收的[静态样板](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/body-volume-static-20261018/index.html)逐像素一致。
 - 男主、其他职业、战斗特写动作、玩法、存档、移动控制器速度均未在本轮改动。脚下阴影沿用此前连续投影。
 
 ## 部位运动

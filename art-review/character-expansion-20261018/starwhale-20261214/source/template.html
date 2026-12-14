@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#090e19">
+<title>星鲸破潮 · Starwhale</title>
+<style>
+*{box-sizing:border-box}html{background:#090e19;color:#dee9f2;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft Yahei',sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 49% 0,#13233866,transparent 62%);min-height:100vh}
+:root{--gold:#efcd97;--ice:#bceedd;--dim:#8c9eb5;--pane:#151f2e;--mid:#a5b5c6}
+button,a,select,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,select{border:0;cursor:pointer}
+button{background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:0;color:var(--mid);transition:background .16s,color .16s,box-shadow .16s}
+button:hover,a:hover,select:hover{color:white}button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:none;box-shadow:0 0 0 4px #7edec342,0 0 24px #76cbda36}
+button[aria-pressed=true]{color:var(--ice);background:#2b4651;box-shadow:0 3px 15px #030b1654}
+a{color:#a9becf;text-decoration:none}svg{width:18px;height:18px;flex-shrink:0;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:1080px;margin:0 auto;padding:0 28px 24px}
+header,.brand,.tools,.bar,.theme,.toggle,.transport,.left,.right,.subhead,footer,.keytxt,.readouts{display:flex;align-items:center}
+header{justify-content:space-between;min-height:92px;gap:16px}.brand{gap:15px}.signature{width:48px;height:48px;stroke:none;shape-rendering:crispEdges}
+h1{margin:0;line-height:1.4;font-weight:600;letter-spacing:.09em;font-size:26px;font-family:STSong,'Songti SC','Noto Serif SC',serif;color:#ffebc9}
+.kicker{color:#819bb6;font-weight:560;font-size:10px;line-height:1.7;letter-spacing:.24em}
+.tools{gap:14px}.theme,.toggle{border-radius:10px;background:#131e2c;padding:4px;gap:3px}
+.theme button,.toggle button,.mode{min-height:32px;padding:0 15px;border-radius:7px;font-size:13px;font-weight:500}
+.mode{background:#152131;min-height:40px}.mode[aria-pressed=true]{color:#fff0cb;background:#494136}
+.player{background:#101926;border-radius:14px;overflow:hidden;box-shadow:0 16px 48px #03081442}
+.stage{display:flex;align-items:center;justify-content:center;background:#080f20;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2/1}
+.stage canvas,.stage img{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;flex:none}.stage canvas{cursor:pointer}
+.stage img{position:absolute;inset:0;pointer-events:none;z-index:2}
+.stage.native canvas{width:min(256px,100%);box-shadow:0 10px 46px #0006}
+.stage[data-view=clear]{background-color:#2e3843;background-image:conic-gradient(#394450 25%,#0000 0 50%,#394450 0 75%,#0000 0);background-size:22px 22px}
+.stage[data-view=compare]{aspect-ratio:auto;gap:0;background:#384055;align-items:stretch}
+#referenceBox{display:none}.stage[data-view=compare] .stagebox{width:50%;padding-top:0;position:relative}
+.stage[data-view=compare] #referenceBox{display:block}.stagebox{width:100%;position:relative}
+.cap{display:none;text-align:center;padding:10px;line-height:20px;background:#151f2c;color:#c7d5db;font-size:13px}.stage[data-view=compare] .cap{display:block}
+.transport{padding:14px 20px 17px;gap:18px;justify-content:space-between}.left,.right,.readouts{gap:8px}.icon{border-radius:8px;width:34px;height:34px}.icon:hover{background:#202f41}
+#play{background:var(--gold);color:#18222e;width:40px;height:40px;border-radius:50%;margin-right:3px}#play:hover{background:#ffe3b4}
+#play svg{fill:currentColor;stroke:none;width:19px;height:19px}
+#sound{width:auto;gap:6px;padding:0 10px;font-size:13px}
+.clock{font:500 13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap;color:#9aafc4}
+#time{color:#e7f0f5}.rail{position:relative;height:28px;display:flex;align-items:center;margin:0 24px;padding-top:5px}
+input[type=range]{--done:0%;width:100%;appearance:none;-webkit-appearance:none;height:5px;border-radius:10px;background:linear-gradient(to right,#82cfc7 0 var(--done),#324359 var(--done) 100%);cursor:pointer;margin:0;z-index:1}
+input::-webkit-slider-thumb{appearance:none;height:14px;width:14px;background:#d5fff4;border-radius:50%;box-shadow:0 0 10px #73ddd68c}
+input::-moz-range-thumb{height:14px;width:14px;background:#d5fff4;border-radius:50%;border:0}
+#phase{color:var(--ice);font-size:13px;background:#1a303a;padding:4px 12px;border-radius:7px;min-width:66px;text-align:center}
+.readouts{gap:14px}.grow{flex:1}.speed{position:relative;display:inline-flex;align-items:center}.speed select{background:#1a293b;border-radius:8px;font-size:13px;padding:8px 27px 8px 12px;appearance:none;line-height:18px;color:#d1dce6}
+.speed:after{content:"";position:absolute;width:5px;height:5px;right:12px;top:13px;transform:rotate(45deg);border-right:1.5px solid #9caec0;border-bottom:1.5px solid #9caec0;pointer-events:none}
+.subhead{justify-content:space-between;gap:12px;margin:24px 0 14px}.subhead h2{font-size:14px;font-weight:550;margin:0;letter-spacing:.09em;color:#ccdae7}.subhead span,.note,footer{font-size:12px;color:var(--dim)}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.keys button{display:block;overflow:hidden;border-radius:9px;text-align:left;background:#101927;color:#c0cbda;min-width:0}.keys button:hover{background:#1c2d40;box-shadow:0 4px 20px #132a41}
+.keys button.active{background:#243d48;color:#effff9;box-shadow:0 4px 19px #132e4061}
+.keys canvas{display:block;background:#080f20;width:100%;height:auto;image-rendering:pixelated}
+.keytxt{justify-content:space-between;padding:9px 12px;gap:4px;font-size:13px}.keytxt span+span{font-size:11px;color:#98adbf;font-family:ui-monospace,monospace}
+.note{margin:15px 0 0;min-height:19px;color:#9ab0c6}footer{margin-top:24px;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:10px}footer div{display:flex;align-items:center;gap:19px;flex-wrap:wrap}footer a{display:inline-flex;gap:7px;align-items:center;min-height:26px}footer svg{width:15px;height:15px}
+[hidden]{display:none!important}
+@media(max-width:900px){header{min-height:85px}.tools{gap:7px}.brand{gap:10px}.theme button,.mode{padding:0 11px}.signature{width:41px;height:41px}.subhead{margin-top:20px}.keys{gap:8px}.keytxt{padding:9px 10px}.left,.right{gap:4px}.transport{gap:10px}}
+@media(max-width:740px){main{padding:0 14px 25px}header{flex-wrap:wrap;margin:20px 0 15px;gap:14px}.brand{width:100%}.signature{width:38px;height:38px}h1{font-size:22px}.tools{flex:1;justify-content:space-between}.theme{flex:1}.theme button{flex:1;padding:0 7px}.mode{padding:0 10px}.transport{padding:8px 13px 14px;flex-wrap:wrap;gap:8px}.rail{margin:0 17px}.readouts{margin-left:auto}.right{width:100%;justify-content:space-between}.grow{display:none}.right .speed{margin-left:auto}.icon{height:35px;width:33px}.keys{gap:9px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px 0}.keys button{min-width:0}.subhead{margin:17px 0 6px}.subhead span{display:none}.keytxt{padding:8px}.stage[data-view=compare]{flex-direction:column}.stage[data-view=compare] .stagebox{width:100%}#phase{min-width:0;padding:4px 8px}.clock{font-size:12px}.note{line-height:1.7}.stage.native{min-height:148px}footer{gap:9px;margin-top:14px}}
+@media(max-width:360px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.theme button{padding:0 2px!important}.mode{padding:0 6px}.tools{gap:4px}.readouts{margin-inline:auto}.left{margin-inline:auto}}@media(max-width:420px){.theme button{font-size:12px;padding:0 4px}.theme{gap:1px}.mode{font-size:12px;gap:5px}.mode svg{width:15px}.transport{padding:7px 10px 12px}.left,.readouts{gap:3px}.readouts{gap:8px}#play{width:34px;height:34px}#phase{font-size:12px}.left .icon{width:29px}.clock{font-size:11px}.keys button{flex-basis:114px}}
+.player:fullscreen,.player.focusview{background:#080e1a;display:flex;flex-direction:column;justify-content:center;align-items:stretch}.player.focusview{position:fixed;inset:0;z-index:5}.player:fullscreen .stage,.player.focusview .stage{width:min(100%,calc((100dvh - 111px)*2));margin-inline:auto}.player:fullscreen .stage[data-view=compare],.player.focusview .stage[data-view=compare]{width:100%}.player:fullscreen .transport,.player.focusview .transport{justify-content:center}.player:fullscreen .rail,.player.focusview .rail{flex-shrink:0}.stage.native .stagebox{display:flex;justify-content:center}.stage[data-view=compare] .stagebox+.stagebox{box-shadow:-1px 0 #4b5366}.keys .keytxt{line-height:20px}.stage[data-view=compare]{border-radius:0}
+@media(max-width:740px){.player:fullscreen .stage,.player.focusview .stage{width:min(100%,calc((100dvh - 165px)*2))}.player:fullscreen .stage[data-view=compare],.player.focusview .stage[data-view=compare]{width:min(100%,calc(100dvh - 225px))}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg class="signature" viewBox="0 0 48 48" aria-hidden="true"><path fill="#477e9b" d="M3 16h6v2h6v2h5v4h4v3h2v-4h4v-5h5v-3h9v3h-4v5h-4v3h-6v3h-3v5h2v4h-7v-6h-3v-4h-6v-3H8v-3H5v-3H3z"/><path fill="#95e2d5" d="M3 15h7v2h6v2h5v3h3v6h-3v-3h-4v-3h-5v-2H7v-2H3zm22 11h3v-5h3v-4h4v-3h10v2h-6v2h-4v3h-4v4h-3v4h-3z"/><path fill="#f8d899" d="M23 5h2v5h2v2h4v2h-4v2h-2v5h-2v-5h-2v-2h-4v-2h4v-2h2zM6 33h10v2H6zm24 2h12v2H30zM12 39h25v2H12z"/></svg><div><h1>星鲸破潮</h1><div class="kicker">STARWHALE</div></div></div>
+<div class="tools"><nav class="theme" aria-label="背景"><button data-mode="sea" aria-pressed="true">夜海</button><button data-mode="battle" aria-pressed="false">战场</button><button data-mode="ground" aria-pressed="false">暗底</button><button data-mode="light" aria-pressed="false">浅底</button><button data-mode="clear" aria-pressed="false">透明</button></nav><button class="mode" id="compare" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v16h5M15 4h5v16h-5M12 3v18"/></svg>同尺对照</button></div></header>
+<div class="player">
+<div class="stage" id="stage" data-view="sea"><div class="stagebox"><canvas id="main" width="256" height="128" aria-label="原创星鲸破潮逐帧动画"></canvas><div class="cap">原创 · 星鲸破潮</div></div><div class="stagebox" id="referenceBox"><canvas id="reference" width="256" height="128" aria-label="PixelFX Wave crash 同尺播放"></canvas><div class="cap">PixelFX · Wave crash</div></div><img id="poster" alt="星鲸跃出海面" src="data:image/png;base64,POSTER_PNG"></div>
+<div class="rail"><input id="seek" type="range" min="0" max="192" value="0" step="1" aria-label="动画进度"></div>
+<div class="transport"><div class="left">
+<button id="play" class="icon" title="暂停或播放（空格）" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<button class="icon" id="restart" title="从头重播" aria-label="重播"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.6 7M3 4v6h6"/></svg></button>
+<button class="icon" id="prev" aria-label="上一帧" title="上一帧（←）"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5 9 12l9 7Z"/></svg></button>
+<button class="icon" id="next" aria-label="下一帧" title="下一帧（→）"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
+</div><div class="readouts"><div class="clock"><span id="time">0.00</span> / 3.20 s</div><span id="phase">引星</span></div>
+<div class="grow"></div><div class="right">
+<button id="sound" class="icon" aria-pressed="false" title="开关原创音效"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4z"/><path id="soundGlyph" d="m17 10 5 5m0-5-5 5"/></svg><span>音效关</span></button>
+<button id="repeat" class="icon" aria-pressed="true" title="自动循环" aria-label="自动循环"><svg viewBox="0 0 24 24"><path d="M3 11V9a3 3 0 0 1 3-3h13l-3-3m3 3-3 3M21 13v2a3 3 0 0 1-3 3H5l3 3m-3-3 3-3"/></svg></button>
+<button id="native" class="icon" aria-pressed="false" title="原生像素尺寸" aria-label="原生像素尺寸">1∶1</button>
+<div class="speed"><select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select></div>
+<button id="expand" class="icon" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</div></div></div>
+<p id="note" class="note">原创夜海场景　·　256 × 128 像素　·　60 帧／秒</p>
+<div class="subhead"><h2>关键帧</h2><span>点击定格，使用 ← → 逐帧查看</span></div><div class="keys" id="keys"></div>
+<footer><span>独立特效样片 · 未接入游戏</span><div><a href="https://patch-gg.github.io/pixelfx/" target="_blank" rel="noopener">PixelFX 图库 ↗</a><a href="source/fx/tide/starwhale.js" download>特效源码</a><a href="media/Starwhale.mp4" download="星鲸破潮.mp4"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>有声 MP4</a></div></footer>
+</main>
+<script>
+/* 
+/*LICENCE*/
+*/
+'use strict';
+const mods={};
+/*BUNDLE*/
+/*PLAYER*/
+</script></body></html>

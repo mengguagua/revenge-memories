@@ -2,7 +2,7 @@
 
 2026-10-25。本次按最后补充，将第5点落实为**战后据点人物和对话头像**；静止村民只接入一张正面待机图。没有安装、更新或启动iPhone游戏。
 
-[运行画面、人物素材与音乐试听](index.html)
+[运行画面、人物素材与音乐试听](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/recruit-npcs-20261025/index.html)
 
 | 反馈 | 修改 | 依据 |
 |---|---|---|

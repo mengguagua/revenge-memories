@@ -18,7 +18,7 @@
 - [友军：头顶蓄力放大完成](ally-charge-frame-100.png)
 - [敌军：光点收尾](enemy-scatter-frame-234.png)
 - [友军：光点收尾](ally-scatter-frame-223.png)
-- [敌军完整对照视频](../demos/videos/professions-class-15-enemy-battle--class_15_enemy_item_29.mp4)
+- [敌军完整对照视频](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/art-review/character-expansion-20261018/demos/videos/professions-class-15-enemy-battle--class_15_enemy_item_29.mp4)
 - [友军完整对照视频](../demos/videos/professions-class-15-ally-battle--class_15_ally_item_29.mp4)
 
 ## 制作与检查

@@ -1,6 +1,6 @@
 # 主角专属职业接入 · 2026-10-23
 
-状态：已接入 actual 源码，既有导出应用未重新打包。[界面对照](index.html)。
+状态：已接入 actual 源码，既有导出应用未重新打包。[界面对照](https://github.com/mengguagua/revenge-memories/blob/b098c30e5830c92d05b9f7b1548bb4c294f60cb3/actual/reports/hero-professions-20261023/index.html)。
 
 | 角色 | 职业与节点 | 实际能力 |
 |---|---|---|

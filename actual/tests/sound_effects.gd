@@ -14,6 +14,7 @@ class Host extends Node:
 	var plot_return="hub"
 	var training_reward_open=false
 class FrameUI extends RefCounted:
+	func get_tree() -> SceneTree: return Engine.get_main_loop() as SceneTree
 	var audio
 	var game
 	var instant_mode=false
@@ -51,6 +52,32 @@ func check(ok:bool,label:String):
 	checks.append(label)
 	if not ok:errors.append(label);push_error(label)
 func stopped()->bool:return audio._sfx_players.all(func(p):return not p.playing and p.stream==null)
+func check_projectile_cues(fx: BattlePlayer.ReviewFx):
+	var counts := {"eileen-wind":0, "rockspit":0, "suncrown":0}
+	for key in BattlePlayer.ReviewFx.data().battle:
+		var recipe: Dictionary = BattlePlayer.ReviewFx.data().battle[key]
+		if not recipe.has("field"):continue
+		var program = str(key).get_slice("|",0)
+		var contact := int(BattlePlayer.Reviewed.variant(program).contact_tick)
+		var name = {"27":"eileen-wind","1002":"rockspit","1006":"suncrown"}[str(key).get_slice("|",1)]
+		counts[name] += 1
+		for outcome in ["hit","miss","blocked"]:
+			var damage = outcome == "hit"
+			var event = {"hit":outcome!="miss","hp_before":40,"hp_after":29 if damage else 40}
+			var start = played.size()
+			fx.prepare(recipe,event,Vector2(recipe.field.actor,128),Vector2(recipe.field.target,128))
+			for tick in range(contact):
+				fx.source_tick(tick,contact)
+			var expected = [name+"-charge",name+"-release"]
+			check(played.slice(start)==expected and fx.clock<0,"charge and release before contact "+key+" "+outcome)
+			fx.source_tick(contact,contact)
+			fx.contact()
+			if damage:expected.append(name+"-resolve")
+			check(played.slice(start)==expected and fx.replaces_hit_sound()==damage,"impact audio "+key+" "+outcome)
+			check(fx._cue_visible(fx.plan.layers[0])==damage,"impact layer "+key+" "+outcome)
+			audio.stop_reviewed_sfx()
+			fx.reset()
+	check(counts=={"eileen-wind":12,"rockspit":2,"suncrown":2},"all approved normal attack variants")
 func any_sfx()->bool:return audio._sfx_players.any(func(p):return p.playing)
 func active_keys()->Array:return audio._sfx_players.filter(func(p):return p.playing).map(func(p):return str(p.get_meta("campaign_sfx_key","")))
 func fixture(seconds:float,loop:bool=false)->AudioStreamWAV:
@@ -137,6 +164,12 @@ func run():
 	audio.set_sfx_enabled(true);check(not any_sfx(),"unmuting SFX does not resurrect stopped effects")
 	audio.play_request(0x23);audio.play_request(0x26);audio.play_sfx("hp_tick")
 	check(audio._sfx_players.size()==2 and audio._sfx_players.all(func(p):return p.playing),"high-rate ticks retain original bounded two-voice replacement")
+	audio.play_sfx("hp_tick",-10.0)
+	var tick_voice=audio._sfx_players[(audio._next_sfx_voice+1)%2]
+	audio.set_volume(.5)
+	check(is_equal_approx(tick_voice.volume_db,linear_to_db(.5*audio.SFX_GAIN)-10.0),"tick trim survives master volume changes")
+	audio.play_sfx("menu_move");audio.play_sfx("menu_move")
+	check(audio._sfx_players.all(func(p):return is_equal_approx(p.volume_db,linear_to_db(.5*audio.SFX_GAIN))),"tick trim does not leak into the menu sample")
 	# Existing animation frames dispatch original requests in their stored order.
 	var frame_ui=FrameUI.new();frame_ui.audio=audio;frame_ui.game=FixtureGame.new();var animation=BattlePlayer.new(frame_ui)
 	var programs=animation._source().variants
@@ -177,6 +210,7 @@ func run():
 	await maps.play_program(2,unit)
 	check(audio.requests.is_empty() and played.slice(reviewed_start)==["warp-charge","warp-resolve"],"reviewed warp cues replace legacy requests in live playback")
 	audio.stop_reviewed_sfx()
+	check_projectile_cues(animation.review_fx)
 	check(playback_errors.is_empty(),"all verified fixture routing loads without unexpected failures")
 	# Deliberate missing/corrupt mappings fail explicitly and never load old OGGs.
 	var original:Dictionary=audio._manifest.sfx.rm_sfx_03.duplicate(true)
